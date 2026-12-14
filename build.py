@@ -52,10 +52,14 @@ NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/"
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    return f'''<a class="bar" href="/prodotti/caso-chiuso/">Caso Chiuso · Scopri il primo libro di Lumen</a>
-<header class="wrap top">
+    promo = ""
+    product_link = ""
+    if path != "/":
+        promo = '<a class="bar" href="/prodotti/caso-chiuso/">Caso Chiuso · Scopri il primo libro di Lumen</a>\n'
+        product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
+    return f'''{promo}<header class="wrap top">
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
-<nav class="nav" aria-label="Menu principale">{items}<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a></nav>
+<nav class="nav" aria-label="Menu principale">{items}{product_link}</nav>
 </header>'''
 
 FOOTER = f'''<footer class="foot">
@@ -112,28 +116,22 @@ def mini_case():
 </div>"""
 
 # ---------------- HOME ----------------
-home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
+home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-home">
 <div class="drop-copy stack">
-<p class="lab">Lumen · Cose di carta, fatte a più mani</p>
-<h1 class="h" id="titolo-home">Hai fiuto da <em>detective?</em></h1>
-<p class="lead"><strong>Caso Chiuso</strong> è il nostro primo libro. Tra messaggi cifrati, interrogatori e griglie di logica, hai 200 enigmi per mettere alla prova il tuo intuito.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a><a href="#prova" class="jump-link">Prova un enigma</a></div>
+<h1 class="h" id="titolo-home">Cose di carta, <em>fatte a più mani.</em></h1>
+<p class="lead">Libri da giocare, carta per il tuo matrimonio, agende e adesivi. Li progettiamo insieme ad artisti e creativi, per usarli ogni giorno o regalarli a qualcuno.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="#linee">Esplora le linee</a><a href="/chi-siamo/" class="jump-link">Chi siamo</a></div>
 </div>
-<figure class="drop-art"><img src="/assets/img/lumen-enigmi.svg" alt="Due mani risolvono un enigma a penna, accanto a una tazza di caffè" width="1000" height="667" fetchpriority="high"></figure>
-</section>
-<div class="drop-facts" aria-label="In breve"><span>200 enigmi</span>{spark()}<span>3 livelli di difficoltà</span>{spark()}<span>Un caso finale a Villa Ferri</span></div>
-<section class="wrap split proof" id="prova">
-<div class="stack">
-<p class="lab">Un assaggio del gioco</p>
-<h2 class="h h-l">Parti da un indizio.</h2>
-<p class="lead">Ti bastano un minuto e un po’ di intuito. Leggi, escludi le ipotesi e poi controlla la soluzione.</p>
-<a class="jump-link" href="{PRODUCT_URL}">Scopri cosa c’è nel libro</a>
+<div class="drop-art" aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1.55">
+<div style="display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)">
+{spark("#F7A8C8", 54)}{spark("#2B4BF2", 140)}{spark("#D6F27E", 36)}
 </div>
-{mini_case()}
+</div>
 </section>
-<section class="wrap collections">
-<div class="row-head"><h2 class="h h-l">Le altre cose di carta.</h2></div>
+<section class="wrap collections" id="linee">
+<div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
 <div class="grid">
+<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Libri di enigmi per menti curiose.</p><span class="go">Esplora i giochi</span></div></a>
 <a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Guestbook, segnaposto e menù personalizzati.</p><span class="go">Scopri la linea</span></div></a>
 <a class="card" href="/linee/agende/"><div class="body"><h3 class="h h-s">Agende</h3><p>Copertine d’artista, pagine per tutti i giorni.</p><span class="go">Avvisami al lancio</span></div></a>
 <a class="card c-lime" href="/linee/adesivi/"><div class="body"><h3 class="h h-s">Adesivi</h3><p>Piccole illustrazioni per le cose che usi ogni giorno.</p><span class="go">Avvisami al lancio</span></div></a>
@@ -141,7 +139,7 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div class="collab-link"><p>Sei un’artista o un creativo? Facciamo qualcosa insieme.</p><a class="jump-link" href="/collab/">Proponi una collab</a></div>
 </section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen.")
-pages.append(page("/", "lumen · cose di carta, fatte a più mani", "Scopri Caso Chiuso, il primo libro di enigmi di Lumen. Giochi, agende, adesivi e carta per matrimoni, disegnati insieme ad artisti.", home, "home"))
+pages.append(page("/", "lumen · cose di carta, fatte a più mani", "Lumen è un marchio di cose di carta, fatte a più mani. Scopri giochi, agende, adesivi e carta per matrimoni, disegnati insieme ad artisti.", home, "home"))
 
 # ---------------- PRODOTTO ----------------
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
@@ -183,11 +181,22 @@ pdp = f'''<section class="wrap product-intro">
 pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti e nonni.", pdp, "prodotto"))
 
 # ---------------- LINEA GIOCHI ----------------
-giochi = f'''<section class="wrap drop-hero line-hero">
+giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 <div class="drop-copy stack">
-<p class="lab">Lumen Giochi</p><h1 class="h">Giochi di carta, <em>menti curiose.</em></h1>
-<p class="lead">Libri di enigmi con una storia da seguire. Si comincia con Caso Chiuso, 200 sfide di logica e un mistero finale.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a></div>
+<p class="lab">Lumen Giochi</p>
+<h1 class="h" id="titolo-giochi">Hai fiuto da <em>detective?</em></h1>
+<p class="lead"><strong>Caso Chiuso</strong> è il nostro primo libro. Tra messaggi cifrati, interrogatori e griglie di logica, hai 200 enigmi per mettere alla prova il tuo intuito.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a><a href="#prova" class="jump-link">Prova un enigma</a></div>
+</div>
+<figure class="drop-art"><img src="/assets/img/lumen-enigmi.svg" alt="Due mani risolvono un enigma a penna, accanto a una tazza di caffè" width="1000" height="667" fetchpriority="high"></figure>
+</section>
+<div class="drop-facts" aria-label="In breve"><span>200 enigmi</span>{spark()}<span>3 livelli di difficoltà</span>{spark()}<span>Un caso finale a Villa Ferri</span></div>
+<section class="wrap split proof" id="prova">
+<div class="stack">
+<p class="lab">Un assaggio del gioco</p>
+<h2 class="h h-l">Parti da un indizio.</h2>
+<p class="lead">Ti bastano un minuto e un po’ di intuito. Leggi, escludi le ipotesi e poi controlla la soluzione.</p>
+<a class="jump-link" href="{PRODUCT_URL}">Scopri cosa c’è nel libro</a>
 </div>
 {mini_case()}
 </section>
