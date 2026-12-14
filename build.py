@@ -8,6 +8,8 @@ import os, json, datetime, hashlib
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DOMAIN = "https://ehilumen.com"
 FREE_SHIPPING_DRAFT = 39
+KAKEBO_URL = "/prodotti/kakebo-2027/"
+KAKEBO_PRICE = 16.90
 
 def ver(rel):
     """Versione del file per forzare il browser a scaricare quella nuova dopo una modifica."""
@@ -36,6 +38,10 @@ def head(title, desc, path):
         structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/"}
         site_schema = f'<script type="application/ld+json">{json.dumps(structured_data)}</script>\n'
     og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n' if path == "/prodotti/caso-chiuso/" else ""
+    kakebo_style = ""
+    if path in (KAKEBO_URL, "/linee/agende/"):
+        css = "assets/css/kakebo.css"
+        kakebo_style = f'<link rel="stylesheet" href="/{css}?v={ver(css)}">\n'
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -51,7 +57,7 @@ def head(title, desc, path):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
-{site_schema}</head>'''
+{kakebo_style}{site_schema}</head>'''
 
 NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/", "Collabora"), ("/chi-siamo/", "Chi siamo")]
 
@@ -60,6 +66,8 @@ def header(path):
     product_link = ""
     if path in ("/linee/giochi/", "/prodotti/caso-chiuso/"):
         product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
+    elif path == KAKEBO_URL:
+        product_link = '<a class="btn btn-ink" href="#novita">Avvisami al lancio</a>'
     shipping_label = f"Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma" if path == "/" else "Spedizioni e resi"
     return f'''<a class="bar" href="/spedizioni-e-resi/">{shipping_label}</a>
 <header class="wrap top">
@@ -92,14 +100,16 @@ def page(path, title, desc, body, key=""):
     open(out, "w", encoding="utf-8").write(html)
     return path
 
-def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio."):
+def newsletter(title="il prossimo drop, prima di tutti",
+               text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.",
+               submit="Iscrivimi", success="Fatto! Ti scriviamo al prossimo drop."):
     return f'''<section class="bg-blu newsletter" id="novita"><div class="wrap center" style="max-width:820px">
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
-<form class="inline-form" data-form="newsletter" data-ok="Fatto! Ti scriviamo al prossimo drop."><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<form class="inline-form" data-form="newsletter" data-ok="{success}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="nl-email">La tua email</label>
 <input id="nl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
-<button class="btn btn-lime" type="submit">Iscrivimi</button>
+<button class="btn btn-lime" type="submit">{submit}</button>
 <p class="form-msg" role="status" style="width:100%"></p>
 </form>
 <p style="margin:0;font-size:13px;opacity:.85">Iscrivendoti accetti la <a href="/privacy/" style="color:inherit">privacy policy</a>. Puoi cancellarti quando vuoi.</p>
@@ -219,14 +229,113 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
 
-for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e quaderni con copertine d'artista e interni pensati per l'uso di tutti i giorni."),
-                                ("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
-    body = f'''<section class="wrap center" style="padding-bottom:40px">
+# ---------------- KAKEBO 2027 ----------------
+KAKEBO_PREVIEWS = [
+    ("piano", "Il piano del mese", "Fissa l’obiettivo, poi metti in fila entrate e spese fisse.",
+     "Pagina del piano di gennaio, con spese fisse e riquadri per obiettivo e budget."),
+    ("settimana", "Le spese della settimana", "Una riga per spesa, con le quattro categorie a colori.",
+     "Pagina delle spese dal 4 al 7 gennaio, con un riquadro per ogni giornata."),
+    ("bilancio", "Il bilancio mensile", "Raccogli i totali e confronta il risparmio effettivo con quello che avevi previsto.",
+     "Tabella di bilancio di gennaio con riepilogo delle settimane e saldo."),
+    ("anno", "Il riepilogo dell’anno", "Ritrova in un colpo d’occhio come sono andati tutti e dodici i mesi.",
+     "Tabella del 2027 con entrate, spese fisse, variabili e risparmio per ogni mese."),
+]
+preview_links = "".join(
+    f'<a href="#anteprima-{slug}">{name}</a>' for slug, name, detail, alt in KAKEBO_PREVIEWS
+)
+preview_pages = "".join(
+    f"""<figure class="kakebo-preview-card" id="anteprima-{slug}">
+<a class="kakebo-page-link" href="/assets/img/kakebo-2027-{slug}.svg" target="_blank" rel="noopener" aria-label="Apri {name.lower()} in una nuova scheda">
+<img src="/assets/img/kakebo-2027-{slug}.svg" alt="{alt}" width="648" height="972" loading="lazy" decoding="async">
+</a>
+<figcaption><h3 class="h h-s">{name}</h3><p>{detail}</p></figcaption>
+</figure>"""
+    for slug, name, detail, alt in KAKEBO_PREVIEWS
+)
+
+kakebo_cover = """<img src="/assets/img/kakebo-2027-copertina.svg"
+alt="Copertina blu del Kakebo 2027 di Lumen, con la scritta verde e uno scontrino illustrato."
+width="800" height="1200" fetchpriority="high">"""
+
+kakebo = f'''<section class="wrap kakebo-hero">
+<div class="kakebo-intro stack">
+<a class="kakebo-crumb" href="/linee/agende/">Lumen Agende</a>
+<h1 class="h">Kakebo <span>2027.</span></h1>
+<p class="kakebo-deck">Il quaderno dei conti di casa.</p>
+<p class="lead">Ti è mai capitato di arrivare a fine mese e chiederti dove sono finiti i soldi? Il Kakebo ti aiuta a ricostruirlo, una spesa alla volta. Metti su carta le entrate, scegli quanto vorresti risparmiare e segui le tue spese lungo tutto il 2027.</p>
+<p class="kakebo-price"><strong>{eur(KAKEBO_PRICE)}</strong><span>Prezzo previsto · In arrivo</span></p>
+<div class="drop-actions">
+<a class="btn btn-blu" href="#novita">Avvisami al lancio</a>
+<a class="jump-link" href="#anteprima">Sfoglia l’anteprima</a>
+</div>
+</div>
+<figure class="kakebo-cover">{kakebo_cover}</figure>
+</section>
+<div class="drop-facts" aria-label="Caratteristiche">
+<span>Gennaio–dicembre 2027</span>{spark()}<span>196 pagine a colori</span>{spark()}<span>15,2 × 22,9 cm</span>
+</div>
+<section class="wrap kakebo-rhythm" aria-labelledby="metodo">
+<div class="kakebo-section-head">
+<h2 class="h h-l" id="metodo">Come si usa il Kakebo.</h2>
+<p class="lead">Il metodo giapponese dei conti di casa, su carta. Puoi cominciare dal mese in cui sei e riprendere da dove vuoi se salti qualche giorno.</p>
+</div>
+<div class="grid kakebo-steps">
+<div class="step"><h3>A inizio mese</h3><p>Scrivi quanto entra, sottrai le spese fisse e decidi quanto vuoi mettere da parte.</p></div>
+<div class="step c-rosa"><h3>Durante il mese</h3><p>Appunta le spese e segnala la categoria. A fine settimana trovi lo spazio per i totali.</p></div>
+<div class="step c-lime"><h3>A fine mese</h3><p>Fai il bilancio e rispondi alle quattro domande. Usa quello che hai osservato per il mese dopo.</p></div>
+</div>
+<ul class="kakebo-categories" aria-label="Le quattro categorie di spesa">
+<li>Necessità</li><li>Optional</li><li>Cultura</li><li>Extra</li>
+</ul>
+</section>
+<section class="kakebo-preview" id="anteprima" aria-labelledby="titolo-anteprima">
+<div class="wrap">
+<div class="kakebo-section-head">
+<h2 class="h h-l" id="titolo-anteprima">Sfoglia alcune pagine.</h2>
+<p class="lead">Dal piano del mese al riepilogo dell’anno. Scegli una pagina oppure scorri le anteprime.</p>
+</div>
+<nav class="kakebo-preview-links" aria-label="Pagine in anteprima">{preview_links}</nav>
+<div class="kakebo-preview-rail" role="region" aria-label="Anteprima delle pagine del Kakebo" tabindex="0">{preview_pages}</div>
+</div>
+</section>
+<section class="wrap split kakebo-faq" aria-labelledby="titolo-dettagli">
+<div class="stack">
+<h2 class="h h-l" id="titolo-dettagli">Cosa trovi nel quaderno.</h2>
+<p class="lead">Oltre ai conti del mese, hai il calendario 2027, le scadenze dell’anno, gli obiettivi di risparmio e le pagine per abbonamenti, desideri e prestiti.</p>
+</div>
+<div>
+<details><summary>È un quaderno cartaceo?</summary><p>Sì. Il formato previsto è 15,2 × 22,9 cm e l’interno ha 196 pagine a colori.</p></details>
+<details><summary>Devo iniziare per forza a gennaio?</summary><p>Puoi aprirlo al mese in cui sei. Le pagine sono datate da gennaio a dicembre 2027.</p></details>
+<details><summary>Quando potrò acquistarlo?</summary><p>Il Kakebo 2027 è in preparazione. Lascia la tua email per ricevere l’avviso quando sarà disponibile.</p></details>
+</div>
+</section>
+''' + newsletter("Ti avviso quando esce.", "Iscriviti per sapere quando il Kakebo 2027 sarà disponibile.",
+                  submit="Avvisami al lancio", success="Fatto! Ti scriveremo quando il Kakebo 2027 sarà disponibile.")
+pages.append(page(KAKEBO_URL, "Kakebo 2027 | Quaderno dei conti di casa | Lumen",
+                  "Kakebo 2027 di Lumen è il quaderno cartaceo dei conti di casa. Scopri 196 pagine a colori per pianificare il budget, seguire le spese e annotare il risparmio.", kakebo, "kakebo"))
+
+# ---------------- AGENDE E ADESIVI ----------------
+agende = f'''<section class="wrap kakebo-hero">
+<div class="kakebo-intro stack">
+<h1 class="h">Lumen <span>Agende.</span></h1>
+<h2 class="h h-m">Kakebo 2027</h2>
+<p class="lead">Il quaderno dei conti di casa. Dodici mesi per fare un piano, annotare le spese e capire quanto riesci a mettere da parte.</p>
+<p class="kakebo-price"><strong>{eur(KAKEBO_PRICE)}</strong><span>Prezzo previsto · In arrivo</span></p>
+<div class="drop-actions"><a class="btn btn-blu" href="{KAKEBO_URL}">Scopri il Kakebo 2027</a></div>
+</div>
+<figure class="kakebo-cover">{kakebo_cover}</figure>
+</section>
+''' + newsletter("Le novità di Lumen Agende.", "Iscriviti per ricevere le anteprime e gli aggiornamenti sulle agende Lumen.")
+pages.append(page("/linee/agende/", "Agende e quaderni | Lumen Agende",
+                  "Scopri Lumen Agende e il Kakebo 2027, il quaderno cartaceo per annotare le spese e seguire il bilancio di casa.", agende, "linea"))
+
+adesivi_text = "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce."
+adesivi = f'''<section class="wrap center" style="padding-bottom:40px">
 <span class="lab">In arrivo</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
-<p class="lead">{text} Stiamo scegliendo artisti e carte: lascia la tua email e sarai tra i primi a vederle.</p>
-</section>''' + newsletter(f"avvisami quando escono le {name}", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
-    pages.append(page(f"/linee/{slug}/", f"{name.capitalize()} · lumen", text, body, "linea"))
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">adesivi</span></h1>
+<p class="lead">{adesivi_text} Stiamo scegliendo artisti e carte: lascia la tua email e sarai tra i primi a vederle.</p>
+</section>''' + newsletter("avvisami quando escono le adesivi", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
+pages.append(page("/linee/adesivi/", "Adesivi · lumen", adesivi_text, adesivi, "linea"))
 
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">
