@@ -6,7 +6,7 @@ per pagamenti, moduli e pixel modifica site/assets/js/config.js."""
 import os, json, datetime, hashlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-DOMAIN = "https://lumen-sito.pages.dev"   # sostituisci con il dominio vero (serve a sitemap e anteprime social)
+DOMAIN = "https://ehilumen.com"
 
 def ver(rel):
     """Versione del file per forzare il browser a scaricare quella nuova dopo una modifica."""

@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /grazie/
 Disallow: /admin/
 Disallow: /api/
-Sitemap: https://lumen-sito.pages.dev/sitemap.xml
+Sitemap: https://ehilumen.com/sitemap.xml

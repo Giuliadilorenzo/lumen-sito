@@ -106,3 +106,9 @@ Dopo aver cambiato le variabili serve un nuovo deploy (basta un push o "Retry de
 
 ### Webhook Stripe
 Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/api/stripe-webhook`, evento `checkout.session.completed`. Copia il segreto `whsec_...` in `STRIPE_WEBHOOK_SECRET`. Nel backoffice, scheda Prodotti, inserisci l'ID del Payment Link (`plink_...`) per collegare gli ordini al prodotto.
+
+## Dominio
+
+- Dominio principale: **https://ehilumen.com** (registrato su Cloudflare, stesso account).
+- `www.ehilumen.com` e `lumen-sito.pages.dev` fanno redirect 301 al dominio principale (`functions/_middleware.js`).
+- Backoffice: https://ehilumen.com/admin, protetto da Cloudflare Access (app "Lumen backoffice", team `long-hill-633f`).
