@@ -1,0 +1,103 @@
+/* lumen · funzioni del sito: consenso cookie, pixel, acquisti, moduli */
+(function () {
+  var C = window.LUMEN || {};
+  var KEY = "lumen-consenso";
+
+  // ---------- consenso e Meta Pixel ----------
+  function getConsent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function setConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function loadPixel() {
+    if (!C.metaPixelId || window.fbq) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', C.metaPixelId);
+    fbq('track', 'PageView');
+    document.dispatchEvent(new Event('lumen:pixel'));
+  }
+  function track(ev, data) { if (window.fbq) fbq('track', ev, data || {}); }
+  window.lumenTrack = track;
+
+  var banner = document.querySelector('.cookie');
+  if (banner) {
+    var c = getConsent();
+    if (c === 'si') loadPixel();
+    else if (c !== 'no' && C.metaPixelId) banner.classList.add('show');
+    banner.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-consent]'); if (!b) return;
+      var v = b.getAttribute('data-consent'); setConsent(v);
+      banner.classList.remove('show');
+      if (v === 'si') loadPixel();
+    });
+  }
+  document.querySelectorAll('[data-open-cookie]').forEach(function (a) {
+    a.addEventListener('click', function (e) { e.preventDefault(); if (banner) banner.classList.add('show'); });
+  });
+
+  // ---------- pulsanti di acquisto ----------
+  document.querySelectorAll('[data-buy]').forEach(function (btn) {
+    var id = btn.getAttribute('data-buy');
+    var link = (C.stripe || {})[id];
+    if (link) {
+      btn.href = link;
+      btn.removeAttribute('aria-disabled');
+      btn.addEventListener('click', function () {
+        track('InitiateCheckout', { content_ids: [id], value: parseFloat(btn.dataset.price || 0), currency: 'EUR' });
+      });
+    } else {
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = 'Disponibile a breve';
+    }
+  });
+  document.querySelectorAll('[data-amazon]').forEach(function (a) {
+    var link = (C.amazon || {})[a.getAttribute('data-amazon')];
+    if (link) { a.href = link; a.hidden = false; }
+  });
+  var vc = document.querySelector('[data-view-content]');
+  if (vc) {
+    var send = function () { track('ViewContent', { content_ids: [vc.dataset.viewContent], value: parseFloat(vc.dataset.price || 0), currency: 'EUR' }); };
+    if (window.fbq) send(); else document.addEventListener('lumen:pixel', send, { once: true });
+  }
+  if (document.body.dataset.page === 'grazie') {
+    var p = new URLSearchParams(location.search).get('p');
+    var price = { 'caso-chiuso': 13.99 }[p];
+    var buy = function () { track('Purchase', { content_ids: [p], value: price || 0, currency: 'EUR' }); };
+    if (window.fbq) buy(); else document.addEventListener('lumen:pixel', buy, { once: true });
+  }
+
+  // ---------- contatti nel footer ----------
+  document.querySelectorAll('[data-email]').forEach(function (a) {
+    if (C.email) { a.href = 'mailto:' + C.email; a.textContent = C.email; } else a.closest('li') && a.closest('li').remove();
+  });
+  document.querySelectorAll('[data-social]').forEach(function (a) {
+    var u = C[a.getAttribute('data-social')];
+    if (u) a.href = u; else a.closest('li') && a.closest('li').remove();
+  });
+  document.querySelectorAll('[data-piva]').forEach(function (s) { s.textContent = C.piva ? 'P.IVA ' + C.piva : ''; });
+
+  // ---------- moduli ----------
+  document.querySelectorAll('form[data-form]').forEach(function (form) {
+    var kind = form.getAttribute('data-form');
+    var msg = form.querySelector('.form-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      var data = new FormData(form);
+      var endpoint = (C.forms || {})[kind];
+      var ok = function () {
+        form.reset();
+        if (msg) msg.textContent = form.dataset.ok || 'Grazie! Ti rispondiamo presto.';
+        track(kind === 'newsletter' ? 'CompleteRegistration' : 'Lead', { content_name: kind });
+      };
+      if (endpoint) {
+        fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+          .then(function (r) { if (r.ok) ok(); else throw 0; })
+          .catch(function () { if (msg) msg.textContent = 'Qualcosa non ha funzionato: riprova o scrivici direttamente.'; });
+      } else if (C.email) {
+        var lines = []; data.forEach(function (v, k) { if (k !== 'privacy') lines.push(k + ': ' + v); });
+        location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Richiesta ' + kind + ' dal sito') + '&body=' + encodeURIComponent(lines.join('\n'));
+        ok();
+      } else {
+        if (msg) msg.textContent = 'Il modulo non è ancora collegato: torna tra poco!';
+      }
+    });
+  });
+})();
