@@ -16,15 +16,6 @@ SPARK = 'M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 3
 def spark(color="#2B4BF2", size=16, extra=""):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" {extra}><path d="{SPARK}" fill="{color}"/></svg>'
 
-def ph(label, cls="sq", img=None, bg="#F2ECE4", r=None, alt=""):
-    """Segnaposto foto: se esiste /assets/img/<img> la mostra, altrimenti resta l'etichetta."""
-    style = f"--bg:{bg}" + (f";--r:{r}" if r else "")
-    im = f'<img src="/assets/img/{img}" alt="{alt}" loading="lazy" onerror="this.remove()">' if img else ""
-    return f'<figure class="ph {cls}" style="{style}"><span>{label}</span>{im}</figure>'
-
-def giochi_artwork(cls="sq"):
-    return f'<div class="ph {cls}" style="--bg:#D9E0FF" aria-hidden="true">{spark(size=64)}</div>'
-
 PRODUCTS = {
     "caso-chiuso": {
         "name": "Caso Chiuso", "line": "giochi", "price": 13.99,
@@ -39,7 +30,7 @@ PRODUCTS = {
 }
 
 def head(title, desc, path):
-    og_image = "" if path in ("/", "/linee/giochi/") else f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n'
+    og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n' if path == "/prodotti/caso-chiuso/" else ""
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -61,10 +52,10 @@ NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/"
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    return f'''<a class="bar" href="/prodotti/caso-chiuso/">Drop 01 · Caso Chiuso è qui ✦ scoprilo</a>
+    return f'''<a class="bar" href="/prodotti/caso-chiuso/">Caso Chiuso · Scopri il primo libro di Lumen</a>
 <header class="wrap top">
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
-<nav class="nav" aria-label="Menu principale">{items}<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Compra ora</a></nav>
+<nav class="nav" aria-label="Menu principale">{items}<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a></nav>
 </header>'''
 
 FOOTER = f'''<footer class="foot">
@@ -93,7 +84,7 @@ def page(path, title, desc, body, key=""):
     return path
 
 def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio."):
-    return f'''<section class="bg-blu"><div class="wrap center" style="max-width:820px">
+    return f'''<section class="bg-blu newsletter" id="novita"><div class="wrap center" style="max-width:820px">
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
 <form class="inline-form" data-form="newsletter" data-ok="Fatto! Ti scriviamo al prossimo drop."><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
@@ -110,107 +101,104 @@ def eur(x): return f"{x:.2f}".replace(".", ",") + " €"
 pages = []
 P = PRODUCTS["caso-chiuso"]
 
+PRODUCT_URL = "/prodotti/caso-chiuso/"
+
+def mini_case():
+    return """<div class="mini-case">
+<p class="lab">Mini-enigma di Lumen</p>
+<h3 class="h h-m">Dov’è la chiave?</h3>
+<p>È in uno di tre cassetti: blu, rosa o verde. Il blu è vuoto. Se fosse nel verde, il cassetto sarebbe aperto, ma è chiuso.</p>
+<details><summary>Scopri la soluzione</summary><p>Nel cassetto rosa. Il blu è vuoto e il verde è chiuso: resta solo il rosa.</p></details>
+</div>"""
+
 # ---------------- HOME ----------------
-home = f'''<section class="wrap center hero">
-<span class="hand" style="font-size:34px;color:var(--cobalto);transform:rotate(-3deg)">ciao, siamo lumen ✿</span>
-<h1 class="h h-xl" style="max-width:1100px">cose di carta, fatte a più mani.</h1>
-<p class="lead">Agende, libri, adesivi e piccole cose belle, disegnate insieme ad artisti e creativi. Da usare, regalare e far vedere a tutti.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
-<a class="btn btn-blu" href="/prodotti/caso-chiuso/">Vai allo shop</a>
-<a class="btn btn-rosa" href="/collab/">Sei un'artista? Scrivici</a>
+home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
+<div class="drop-copy stack">
+<p class="lab">Lumen · Cose di carta, fatte a più mani</p>
+<h1 class="h" id="titolo-home">Hai fiuto da <em>detective?</em></h1>
+<p class="lead"><strong>Caso Chiuso</strong> è il nostro primo libro. Tra messaggi cifrati, interrogatori e griglie di logica, hai 200 enigmi per mettere alla prova il tuo intuito.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a><a href="#prova" class="jump-link">Prova un enigma</a></div>
 </div>
-<p class="trust">Tirature limitate · Firmate dagli artisti · Pensate per essere regalate</p>
+<figure class="drop-art"><img src="/assets/img/lumen-enigmi.svg" alt="Due mani risolvono un enigma a penna, accanto a una tazza di caffè" width="1000" height="667" fetchpriority="high"></figure>
 </section>
-<div class="reels" aria-label="Foto della community">
-<div class="reel">{ph("Video cliente","p916","ugc-1.jpg","#FFD6E8","0")}<span class="cap">“[frase del cliente]”</span></div>
-<div class="reel">{ph("Unboxing","p916","ugc-2.jpg","#D9E0FF","0")}<span class="note hand">aprimi!</span></div>
-<div class="reel">{giochi_artwork("p916")}<span class="tag">drop 01 · giochi</span></div>
-<div class="reel">{ph("Artista al lavoro","p916","ugc-3.jpg","#EEFBC9","0")}<span class="tag">lumen × @[artista]</span></div>
-<div class="reel">{ph("Agenda sulla scrivania","p916","ugc-4.jpg","#FFE0D2","0")}</div>
-</div>
-<div class="marquee" aria-hidden="true"><span>agende ✦ libri ✦ adesivi ✦ matrimonio ✦ cartoline ✦ collab ✦ agende ✦ libri ✦ adesivi ✦ matrimonio ✦ cartoline ✦ collab ✦</span><span>agende ✦ libri ✦ adesivi ✦ matrimonio ✦ cartoline ✦ collab ✦ agende ✦ libri ✦ adesivi ✦ matrimonio ✦ cartoline ✦ collab ✦</span></div>
-
-<section class="wrap">
-<div class="row-head"><h2 class="h h-l">le linee</h2><span class="hand" style="font-size:30px;color:var(--cobalto)">pochi pezzi, fatti bene ✿</span></div>
-<div class="grid">
-<a class="card c-blu" href="/prodotti/caso-chiuso/">{giochi_artwork()}<div class="body"><span class="lab" style="color:var(--lime)">Giochi · disponibile</span><h3 class="h h-s">Caso Chiuso</h3><p>200 enigmi gialli per allenare la mente.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
-<a class="card c-ink" href="/matrimonio/">{ph("Foto guestbook","sq","linea-matrimonio.jpg","#3A3734")}<div class="body"><span class="lab" style="color:var(--gomma)">Nuova linea</span><h3 class="h h-s">Matrimonio</h3><p>Guestbook, segnaposto, menù e adesivi per bomboniere.</p><span class="go">Scopri la linea →</span></div></a>
-<a class="card c-rosa" href="/linee/agende/">{ph("Foto agenda","sq","linea-agende.jpg","#FFD6E8")}<div class="body"><span class="lab">In arrivo</span><h3 class="h h-s">Agende</h3><p>Copertine d'artista, interni pensati per tutti i giorni.</p><span class="go">Avvisami →</span></div></a>
-<a class="card c-lime" href="/linee/adesivi/">{ph("Foto adesivi","sq","linea-adesivi.jpg","#EEFBC9")}<div class="body"><span class="lab">In arrivo</span><h3 class="h h-s">Adesivi</h3><p>Fogli e sticker singoli, per agende, laptop e borracce.</p><span class="go">Avvisami →</span></div></a>
-</div>
-</section>
-
-<section class="bg-rosa"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><h2 class="h h-l">visti da voi</h2><p style="margin:0;font-size:19px">Le vostre foto sono la parte più bella di lumen.</p></div><span class="btn btn-ink" style="pointer-events:none">Taggaci con #lumenamano</span></div>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px">
-{"".join(f'<div class="stack" style="gap:8px">{ph(l,"p45",f"voi-{i+1}.jpg",b)}<span style="font-size:14px;font-weight:700">@[utente]</span></div>' for i,(l,b) in enumerate([("Foto cliente","#FFD6E8"),("Flat lay","#D9E0FF"),("Regalo scartato","#EEFBC9"),("Gioco in famiglia","#FFE0D2"),("Adesivi sul laptop","#FFF8F2")]))}
-</div></div></section>
-
-<section class="wrap split">
+<div class="drop-facts" aria-label="In breve"><span>200 enigmi</span>{spark()}<span>3 livelli di difficoltà</span>{spark()}<span>Un caso finale a Villa Ferri</span></div>
+<section class="wrap split proof" id="prova">
 <div class="stack">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(46px,8vw,64px)">lumen</span><span class="hand" style="font-size:clamp(40px,7vw,56px);color:var(--cobalto);transform:rotate(-4deg)">matrimonio</span></div>
-<h2 class="h h-l">il vostro sì, su carta.</h2>
-<p class="lead">Guestbook da sfogliare negli anni, segnaposto e menù coordinati, adesivi per le bomboniere. Disegnati con artisti e personalizzati con i vostri nomi.</p>
-<a class="btn btn-ink" href="/matrimonio/" style="align-self:flex-start">Scopri la linea sposi</a>
+<p class="lab">Un assaggio del gioco</p>
+<h2 class="h h-l">Parti da un indizio.</h2>
+<p class="lead">Ti bastano un minuto e un po’ di intuito. Leggi, escludi le ipotesi e poi controlla la soluzione.</p>
+<a class="jump-link" href="{PRODUCT_URL}">Scopri cosa c’è nel libro</a>
 </div>
-<div class="gallery">{ph("Tavolo degli sposi","p45","matrimonio-1.jpg","#FBE3EC")}{ph("Guestbook aperto","p45","matrimonio-2.jpg","#E3E8FF")}</div>
+{mini_case()}
 </section>
-
-<section class="bg-ink"><div class="wrap stack" style="gap:36px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:18px"><span class="wm" style="font-size:clamp(64px,9vw,104px)">lumen</span><span class="h" style="font-size:64px;font-weight:600">×</span><span class="hand" style="font-size:clamp(80px,11vw,120px);line-height:.7;color:var(--lime)">te</span></div>
-<p class="lead" style="color:#D8D3CC;max-width:720px">Illustratrici, grafici, creativi: lumen esiste per le collaborazioni. Tu porti il tuo segno, noi pensiamo a produzione, vendita e contenuti. Il tuo nome va sul prodotto, accanto al nostro.</p>
-<a class="btn btn-rosa" href="/collab/" style="align-self:flex-start">Proponi una collab</a>
-</div></section>
-''' + newsletter()
-pages.append(page("/", "lumen · cose di carta, fatte a più mani", "Agende, libri, adesivi e oggetti di carta disegnati insieme ad artisti e creativi. Tirature limitate, pensate per essere regalate.", home, "home"))
+<section class="wrap collections">
+<div class="row-head"><h2 class="h h-l">Le altre cose di carta.</h2></div>
+<div class="grid">
+<a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Guestbook, segnaposto e menù personalizzati.</p><span class="go">Scopri la linea</span></div></a>
+<a class="card" href="/linee/agende/"><div class="body"><h3 class="h h-s">Agende</h3><p>Copertine d’artista, pagine per tutti i giorni.</p><span class="go">Avvisami al lancio</span></div></a>
+<a class="card c-lime" href="/linee/adesivi/"><div class="body"><h3 class="h h-s">Adesivi</h3><p>Piccole illustrazioni per le cose che usi ogni giorno.</p><span class="go">Avvisami al lancio</span></div></a>
+</div>
+<div class="collab-link"><p>Sei un’artista o un creativo? Facciamo qualcosa insieme.</p><a class="jump-link" href="/collab/">Proponi una collab</a></div>
+</section>
+''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen.")
+pages.append(page("/", "lumen · cose di carta, fatte a più mani", "Scopri Caso Chiuso, il primo libro di enigmi di Lumen. Giochi, agende, adesivi e carta per matrimoni, disegnati insieme ad artisti.", home, "home"))
 
 # ---------------- PRODOTTO ----------------
-specs = "".join(f"<tr><th scope=\"row\">{k}</th><td>{v}</td></tr>" for k, v in P["specs"])
-pdp = f'''<section class="wrap" style="padding-top:32px">
-<p style="margin:0 0 24px;font-size:14px"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {P["name"]}</p>
+specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
+pdp = f'''<section class="wrap product-intro">
+<p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {P["name"]}</p>
 <div class="pdp" data-view-content="caso-chiuso" data-price="{P["price"]}">
-<div class="gallery">
-<div class="main"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso: titolo nero su fondo giallo con una grande impronta digitale" width="935" height="1210"></div>
-{ph("Pagina interna: Delitto in pianta","sq","caso-chiuso-interno-1.jpg","#E3E8FF")}
-{ph("Il libro in mano","sq","caso-chiuso-mano.jpg","#FFE0D2")}
-</div>
+<div class="product-cover"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso: titolo nero e impronta digitale su fondo giallo" width="935" height="1210" fetchpriority="high"></div>
 <div class="buy">
-<span class="lab" style="color:var(--cobalto)">lumen giochi · drop 01</span>
+<p class="lab">Lumen Giochi · Libro di enigmi</p>
 <h1 class="h h-l">{P["name"]}</h1>
-<p style="margin:0;font-size:20px;font-style:italic">{P["subtitle"]}</p>
-<div class="price">{eur(P["price"])} <span style="font-family:Figtree;font-size:15px;font-weight:500;color:var(--muted);letter-spacing:0">IVA inclusa</span></div>
-<p style="margin:0">{P["desc"]}</p>
-<a class="btn btn-blu" data-buy="caso-chiuso" data-price="{P["price"]}" href="#" style="width:100%">Acquista</a>
-<a class="btn btn-line" data-amazon="caso-chiuso" href="#" hidden style="width:100%">Preferisci Amazon? Compralo lì</a>
-<div class="ship"><strong>Spedizione</strong><span>Stampato su richiesta e spedito tramite Amazon all'indirizzo che inserisci al pagamento. Consegna in <span class="todo">[X-Y]</span> giorni lavorativi in Italia.</span><span>Reso entro 14 giorni: <a href="/spedizioni-e-resi/">come funziona</a>.</span></div>
-<table class="specs"><tbody>{specs}</tbody></table>
-<div>
-<details><summary>Che giochi ci sono dentro?</summary><p>60 Delitti in pianta (sistemi i sospettati sulla piantina e scopri chi era solo con la vittima), 40 sudoku "cassaforte", 25 interrogatori a griglia logica, 20 messaggi cifrati, 25 crucipuzzle, 15 labirinti, anagrammi e codici numerici.</p></details>
-<details><summary>È adatto ai nonni?</summary><p>Sì: caratteri chiari, griglie ampie e tre livelli di difficoltà. È pensato anche per giocare insieme, nonni e nipoti.</p></details>
-<details><summary>Posso regalarlo a qualcuno?</summary><p>Certo: al pagamento inserisci direttamente l'indirizzo della persona a cui vuoi farlo arrivare.</p></details>
+<p class="lead">{P["subtitle"]}. Da risolvere da soli o con qualcuno che vede gli indizi che ti sfuggono.</p>
+<ul class="product-points"><li>200 enigmi e un caso finale ambientato a Villa Ferri</li><li>Tre livelli di difficoltà, con tutte le soluzioni</li><li>Griglie ampie e 246 pagine in brossura</li></ul>
+<div class="price">{eur(P["price"])} <span>IVA inclusa</span></div>
+<div class="purchase" id="acquista">
+<a class="btn btn-blu" data-buy="caso-chiuso" data-price="{P["price"]}" data-buy-fallback="#novita" href="#novita">Avvisami quando posso acquistarlo</a>
+<a class="btn btn-line" data-amazon="caso-chiuso" href="#" hidden>Vedi il libro su Amazon</a>
+<a class="shipping-link" href="/spedizioni-e-resi/">Informazioni su spedizioni e resi</a>
 </div>
 </div>
 </div>
 </section>
-''' + newsletter("vuoi il prossimo libro per primo?", "Iscriviti: anteprime dei prossimi drop e qualche enigma in regalo.")
-pages.append(page("/prodotti/caso-chiuso/", "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti e nonni.", pdp, "prodotto"))
+<section class="wrap split proof">
+<div class="stack"><h2 class="h h-l">Il caso di Villa Ferri.</h2><p class="lead">{P["desc"]}</p></div>
+{mini_case()}
+</section>
+<section class="wrap product-details">
+<h2 class="h h-m">Dentro il libro.</h2>
+<div class="details-grid">
+<table class="specs"><tbody>{specs}</tbody></table>
+<div>
+<details><summary>Che giochi ci sono?</summary><p>Delitti in pianta, sudoku cassaforte, interrogatori a griglia logica, messaggi cifrati, crucipuzzle, labirinti, anagrammi e codici numerici.</p></details>
+<details><summary>È adatto anche ai nonni?</summary><p>Le griglie sono ampie e gli enigmi sono divisi in tre livelli. Si può giocare anche insieme, nonni e nipoti.</p></details>
+<details><summary>Posso regalarlo?</summary><p>Se acquisti dal sito, al pagamento puoi indicare l’indirizzo della persona che riceverà il libro.</p></details>
+</div>
+</div>
+</section>
+<a href="#acquista" class="mobile-buy btn btn-blu">Vai alla sezione acquisto</a>
+''' + newsletter("Novità su Caso Chiuso.", "Lascia la tua email per ricevere notizie sul libro e sui prossimi giochi di Lumen.")
+pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti e nonni.", pdp, "prodotto"))
 
 # ---------------- LINEA GIOCHI ----------------
-giochi = f'''<section class="wrap">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">giochi</span></div>
-<p class="lead" style="margin-bottom:40px">Libri di enigmi e giochi di logica per tutte le età, curati come romanzi: ognuno ha una storia che lo tiene insieme.</p>
-<div class="grid">
-<a class="card c-blu" href="/prodotti/caso-chiuso/">{giochi_artwork()}<div class="body"><span class="lab" style="color:var(--lime)">Disponibile</span><h2 class="h h-s">Caso Chiuso</h2><p>{P["subtitle"]}.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
-<div class="card c-lime">{ph("Prossimo libro","sq",None,"#EEFBC9")}<div class="body"><span class="lab">In preparazione</span><h2 class="h h-s">Il prossimo fascicolo</h2><p>Iscriviti alla newsletter per saperlo per primo.</p></div></div>
+giochi = f'''<section class="wrap drop-hero line-hero">
+<div class="drop-copy stack">
+<p class="lab">Lumen Giochi</p><h1 class="h">Giochi di carta, <em>menti curiose.</em></h1>
+<p class="lead">Libri di enigmi con una storia da seguire. Si comincia con Caso Chiuso, 200 sfide di logica e un mistero finale.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a></div>
 </div>
-</section>''' + newsletter()
+{mini_case()}
+</section>
+''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
 pages.append(page("/linee/giochi/", "Giochi · lumen", "Libri di enigmi e giochi di logica per tutte le età, firmati lumen.", giochi, "linea"))
 
 for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e quaderni con copertine d'artista e interni pensati per l'uso di tutti i giorni."),
                                 ("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
     body = f'''<section class="wrap center" style="padding-bottom:40px">
 <span class="lab">In arrivo</span>
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></div>
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
 <p class="lead">{text} Stiamo scegliendo artisti e carte: lascia la tua email e sarai tra i primi a vederle.</p>
 </section>''' + newsletter(f"avvisami quando escono le {name}", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
     pages.append(page(f"/linee/{slug}/", f"{name.capitalize()} · lumen", text, body, "linea"))
@@ -224,7 +212,7 @@ matr = f'''<section class="wrap split">
 <div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip">Guestbook</span><span class="chip">Segnaposto</span><span class="chip">Menù</span><span class="chip">Adesivi bomboniere</span><span class="chip">Agenda della sposa</span></div>
 <a class="btn btn-ink" href="#richiesta" style="align-self:flex-start">Richiedi il catalogo sposi</a>
 </div>
-<div class="gallery">{ph("Tavolo degli sposi","p45","matrimonio-1.jpg","#FBE3EC")}{ph("Segnaposto","p45","matrimonio-3.jpg","#F2ECE4")}{ph("Guestbook aperto","sq","matrimonio-2.jpg","#E3E8FF")}{ph("Adesivi bomboniere","sq","matrimonio-4.jpg","#EEFBC9")}</div>
+<div class="wedding-art" aria-hidden="true">{spark(size=104)}<span class="hand">sì.</span></div>
 </section>
 <section class="bg-white"><div class="wrap">
 <h2 class="h h-m" style="margin-bottom:28px">come funziona</h2>
@@ -235,7 +223,7 @@ matr = f'''<section class="wrap split">
 </div></div></section>
 <section class="wrap" id="richiesta" style="max-width:860px">
 <h2 class="h h-m" style="margin-bottom:10px">richiedi il catalogo sposi</h2>
-<p class="muted" style="margin:0 0 28px">Rispondiamo entro <span class="todo">[X]</span> giorni lavorativi.</p>
+<p class="muted" style="margin:0 0 28px">Raccontateci la vostra idea e vi rispondiamo via email con il catalogo.</p>
 <form class="form" data-form="matrimonio" data-ok="Grazie! Vi scriviamo presto con il catalogo." novalidate>
 <input type="hidden" name="tipo" value="matrimonio"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nomi degli sposi<input name="nomi" required autocomplete="name"></label>
@@ -291,7 +279,7 @@ pages.append(page("/chi-siamo/", "Chi siamo · lumen", "lumen è un piccolo marc
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
 <span class="hand" style="font-size:40px;color:var(--cobalto)">grazie! ✿</span>
 <h1 class="h h-l">ordine ricevuto.</h1>
-<p class="lead">Ti abbiamo mandato la conferma via email. Quando arriva, se ti va, fai una foto e taggaci con <strong>#lumenamano</strong>: potresti finire sul sito.</p>
+<p class="lead">La conferma dell’ordine arriva via email. Buona indagine!</p>
 <a class="btn btn-ink" href="/">Torna alla home</a>
 </section>'''
 pages.append(page("/grazie/", "Grazie per il tuo ordine · lumen", "Conferma d'ordine lumen.", grazie, "grazie"))
