@@ -7,6 +7,7 @@ import os, json, datetime, hashlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DOMAIN = "https://ehilumen.com"
+FREE_SHIPPING_DRAFT = 39
 
 def ver(rel):
     """Versione del file per forzare il browser a scaricare quella nuova dopo una modifica."""
@@ -59,7 +60,8 @@ def header(path):
     product_link = ""
     if path in ("/linee/giochi/", "/prodotti/caso-chiuso/"):
         product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
-    return f'''<a class="bar" href="/spedizioni-e-resi/">Spedizioni e resi</a>
+    shipping_label = f"Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma" if path == "/" else "Spedizioni e resi"
+    return f'''<a class="bar" href="/spedizioni-e-resi/">{shipping_label}</a>
 <header class="wrap top">
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
 <nav class="nav" aria-label="Menu principale">{items}{product_link}</nav>
@@ -319,6 +321,7 @@ legal = {
   ("Garanzia legale", "Tutti i prodotti sono coperti dalla garanzia legale di conformità prevista dal Codice del Consumo."),
   ("Legge applicabile", "[Da completare con il professionista.]")]),
  "spedizioni-e-resi": ("Spedizioni e resi", [
+  ("Spedizione gratuita in programma", f"Stiamo valutando la spedizione gratuita a partire da {FREE_SHIPPING_DRAFT} € di prodotti. La soglia è provvisoria e le condizioni saranno confermate prima di attivare l'offerta."),
   ("Come spediamo", "I libri vengono stampati su richiesta e spediti tramite Amazon all'indirizzo che inserisci al pagamento. Alcuni prodotti possono essere spediti direttamente da noi, con il nostro imballaggio."),
   ("Tempi e costi", "Italia: [X-Y] giorni lavorativi, [costo]. Altri paesi: [da definire]."),
   ("Regalo", "Puoi far arrivare il prodotto direttamente a un'altra persona: inserisci il suo indirizzo come indirizzo di spedizione."),
