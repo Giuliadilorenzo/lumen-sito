@@ -1,3 +1,3 @@
 User-agent: *
 Disallow: /grazie/
-Sitemap: https://www.DOMINIO.it/sitemap.xml
+Sitemap: https://lumen-sito.pages.dev/sitemap.xml

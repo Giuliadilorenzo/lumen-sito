@@ -6,7 +6,7 @@ per pagamenti, moduli e pixel modifica site/assets/js/config.js."""
 import os, json, datetime
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
-DOMAIN = "https://www.DOMINIO.it"   # sostituisci con il dominio vero (serve a sitemap e anteprime social)
+DOMAIN = "https://lumen-sito.pages.dev"   # sostituisci con il dominio vero (serve a sitemap e anteprime social)
 
 SPARK = 'M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z'
 def spark(color="#2B4BF2", size=16, extra=""):
