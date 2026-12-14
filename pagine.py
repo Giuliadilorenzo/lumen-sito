@@ -94,9 +94,9 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
 <div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
 <div class="mosaic">
-{foto("foto-kakebo-tavolo", "Il Kakebo 2027 su un tavolo chiaro, accanto a una penna blu e a una tazza di caffè", sizes="(max-width: 800px) 100vw, 50vw")}
-{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 25vw")}
-{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 25vw")}
+{foto("foto-kakebo-tavolo-v", "Il Kakebo 2027 su un tavolo chiaro, accanto a una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 33vw")}
+{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 33vw")}
 </div>
 </section>
 
@@ -220,7 +220,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div class="photo-row">
 {foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar in pietra, con una mano che tiene una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
 {foto("foto-kakebo-aperto", "Il kakebo aperto sulla pagina di gennaio, compilato a mano con le spese della settimana", sizes="(max-width: 800px) 100vw, 33vw")}
-{foto("foto-kakebo-tavolo", "Il Kakebo 2027 chiuso su un tavolo chiaro, con penna e caffè", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-tavolo-v", "Il Kakebo 2027 chiuso su un tavolo chiaro, con una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
 </div>
 </section>
 
@@ -300,7 +300,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # ================= SHOP =================
 shop = f'''<section class="wrap product-intro">
 <div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
-<div class="photo-wide">{foto("foto-kakebo-caso-chiuso", "Il Kakebo 2027 e Caso Chiuso affiancati su un tavolo azzurro, con evidenziatore, penna e caffè freddo", sizes="100vw", eager=True)}</div>
+<div class="photo-wide">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", sizes="100vw", eager=True)}</div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
 <div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()

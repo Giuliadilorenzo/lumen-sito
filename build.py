@@ -18,9 +18,9 @@ def spark(color="#2B4BF2", size=16, extra=""):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" {extra}><path d="{SPARK}" fill="{color}"/></svg>'
 
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
-FOTO = {"foto-kakebo-tavolo": (1600, 900), "foto-kakebo-caso-chiuso": (1600, 899), "foto-regalo": (1600, 900),
+FOTO = {"foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
-        "foto-caffe-scontrini": (1100, 1375)}
+        "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175)}
 def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=False):
     w, h = FOTO[name]
     small = 800 if w > h else 600
