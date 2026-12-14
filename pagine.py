@@ -94,9 +94,8 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
 <div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
 <div class="mosaic">
-{foto("foto-kakebo-tavolo-v", "Il Kakebo 2027 su un tavolo chiaro, accanto a una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
-{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 33vw")}
-{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 33vw")}
+{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 50vw")}
+{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 50vw")}
 </div>
 </section>
 
