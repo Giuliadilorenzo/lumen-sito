@@ -124,7 +124,7 @@ def mini_case():
 home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-home">
 <div class="drop-copy stack">
 <h1 class="h" id="titolo-home">Piccole idee, <em>su carta.</em></h1>
-<p class="lead">Lumen è uno studio indipendente di libri di enigmi, agende e progetti di carta. Per giocare, organizzare i giorni importanti e regalare qualcosa di pensato.</p>
+<p class="lead">Lumen è uno studio indipendente che crea libri, agende e altre cose di carta. Da leggere, da usare e da regalare.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="#linee">Esplora le linee</a><a href="/chi-siamo/" class="jump-link">Chi siamo</a></div>
 </div>
 <div class="drop-art" aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1.55">
@@ -136,7 +136,7 @@ home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-hom
 <section class="wrap collections" id="linee">
 <div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
 <div class="grid">
-<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Libri di enigmi per menti curiose.</p><span class="go">Scopri i libri di enigmi</span></div></a>
+<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Giochi di carta per menti curiose.</p><span class="go">Esplora i giochi</span></div></a>
 <a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Scopri le agende e i libri</span></div></a>
 <a class="card" href="/linee/agende/"><div class="body"><h3 class="h h-s">Agende</h3><p>Copertine d’artista, pagine per tutti i giorni.</p><span class="go">Avvisami al lancio</span></div></a>
 <a class="card c-lime" href="/linee/adesivi/"><div class="body"><h3 class="h h-s">Adesivi</h3><p>Piccole illustrazioni per le cose che usi ogni giorno.</p><span class="go">Avvisami al lancio</span></div></a>
@@ -144,8 +144,8 @@ home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-hom
 </section>
 <section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
-<h2 class="h h-l" id="titolo-storia">Da un enigma a Lumen.</h2>
-<p class="lead">Mi piace quel momento in cui un indizio trova finalmente il suo posto. Da lì è nato Caso Chiuso, il mio primo libro di enigmi. Poi ho continuato a inventare cose da sfogliare, usare e regalare.</p>
+<h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
+<p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>
 <a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
 </div>
 <div class="mini-case">
@@ -155,7 +155,7 @@ home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-hom
 </div>
 </div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen.")
-pages.append(page("/", "Lumen | Libri di enigmi, agende e progetti di carta", "Lumen è uno studio italiano indipendente di libri di enigmi, agende, adesivi e libri per il matrimonio. Esplora le linee e scopri la storia del progetto.", home, "home"))
+pages.append(page("/", "Lumen | Libri, agende e progetti di carta", "Lumen è uno studio italiano indipendente che crea libri, agende, adesivi e progetti di carta per il matrimonio. Esplora le linee e scopri la storia di Lumen.", home, "home"))
 
 # ---------------- PRODOTTO ----------------
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
@@ -290,15 +290,15 @@ pages.append(page("/collab/", "Collaborazioni per illustratori, designer e autor
 chi = f'''<section class="wrap split">
 <div class="stack">
 <p class="lab" style="color:var(--cobalto);margin:0">Ciao, sono Giulia.</p>
-<h1 class="h h-l">Tutto è cominciato da un enigma.</h1>
-<p class="lead">Mi piace quando un enigma resta in testa. Chiudi il libro, fai altro e all’improvviso capisci a cosa serviva quell’indizio. È la sensazione che volevo ritrovare in Caso Chiuso, il mio primo libro di cruciverba, puzzle e piccoli misteri da risolvere.</p>
+<h1 class="h h-l">Tutto è cominciato da una pagina.</h1>
+<p class="lead">Mi piace quando una pagina ti rimane in testa anche dopo aver chiuso il libro. È la sensazione da cui sono partita quando ho immaginato Caso Chiuso, il mio primo libro.</p>
 <p class="lead">Da quelle prime pagine mi è venuta voglia di inventare altre cose da tenere a portata di mano: un’agenda da riempire, un libro da regalare, una piccola illustrazione da incollare dove capita. A un certo punto, tutte quelle idee avevano bisogno di un nome. È nato Lumen.</p>
-<p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul prossimo enigma, mentre qualcuno si promette che sarà l’ultimo prima di dormire.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="/linee/giochi/">Scopri i libri di enigmi</a><a class="jump-link" href="/collab/">Crea qualcosa con me</a></div>
+<p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul comodino, mentre qualcuno si promette che leggerà soltanto un’altra pagina prima di dormire.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="/#linee">Esplora le linee di Lumen</a><a class="jump-link" href="/collab/">Crea qualcosa con me</a></div>
 </div>
 <div class="wedding-art" aria-hidden="true">{spark("#2B4BF2", 140)}</div>
 </section>''' + newsletter()
-pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi enigmi al progetto", "Scopri come Giulia ha dato vita a Lumen partendo da Caso Chiuso, un libro di enigmi, cruciverba e puzzle, e da tante idee da mettere su carta.", chi, "chi"))
+pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi libri ai progetti di carta", "Scopri la storia di Giulia e di Lumen, lo studio indipendente nato dal desiderio di creare un libro e cresciuto con agende, adesivi e altre idee su carta.", chi, "chi"))
 
 # ---------------- GRAZIE ----------------
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
