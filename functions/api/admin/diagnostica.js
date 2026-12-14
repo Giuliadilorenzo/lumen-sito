@@ -31,3 +31,21 @@ export async function onRequestGet({ env }) {
   }
   return json(out);
 }
+
+// POST: invia un'email di prova a NOTIFICHE_EMAIL e restituisce la risposta di Brevo.
+export async function onRequestPost({ env }) {
+  if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !env.NOTIFICHE_EMAIL) return json({ ok: false, errore: 'variabili mancanti' }, 400);
+  const r = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
+    body: JSON.stringify({
+      sender: { email: env.BREVO_SENDER, name: 'lumen' },
+      to: [{ email: env.NOTIFICHE_EMAIL }],
+      subject: 'Prova invio dal sito lumen',
+      htmlContent: '<p>Se leggi questa email, le notifiche del sito funzionano.</p>',
+    }),
+  });
+  const t = await r.text();
+  let body; try { body = JSON.parse(t); } catch { body = t.slice(0, 300); }
+  return json({ ok: r.ok, status: r.status, risposta: body });
+}
