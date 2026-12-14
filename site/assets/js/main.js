@@ -38,10 +38,15 @@
     var link = (C.stripe || {})[id];
     if (link) {
       btn.href = link;
+      if (btn.hasAttribute('data-buy-fallback')) btn.textContent = 'Acquista Caso Chiuso';
       btn.removeAttribute('aria-disabled');
       btn.addEventListener('click', function () {
         track('InitiateCheckout', { content_ids: [id], value: parseFloat(btn.dataset.price || 0), currency: 'EUR' });
       });
+    } else if (btn.hasAttribute('data-buy-fallback')) {
+      var fallback = (C.amazon || {})[id];
+      btn.href = fallback || btn.getAttribute('data-buy-fallback');
+      if (fallback) btn.textContent = 'Acquista su Amazon';
     } else {
       btn.setAttribute('aria-disabled', 'true');
       btn.textContent = 'Disponibile a breve';
@@ -49,7 +54,8 @@
   });
   document.querySelectorAll('[data-amazon]').forEach(function (a) {
     var link = (C.amazon || {})[a.getAttribute('data-amazon')];
-    if (link) { a.href = link; a.hidden = false; }
+    var direct = (C.stripe || {})[a.getAttribute('data-amazon')];
+    if (link && (direct || !document.querySelector('[data-buy-fallback]'))) { a.href = link; a.hidden = false; }
   });
   var vc = document.querySelector('[data-view-content]');
   if (vc) {
