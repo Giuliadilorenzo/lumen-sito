@@ -18,6 +18,18 @@ def spark(color="#2B4BF2", size=16, extra=""):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" {extra}><path d="{SPARK}" fill="{color}"/></svg>'
 
 PRODUCTS = {
+    "kakebo-2027": {
+        "name": "Kakebo 2027", "line": "agende", "price": 16.90,
+        # "in_arrivo" mostra la lista d'attesa; "attivo" mostra il pulsante Acquista (link Stripe in config.js)
+        "stato": "in_arrivo",
+        "subtitle": "Il quaderno dei conti di casa",
+        "cover": "kakebo-copertina.jpg",
+        "desc": ("Il metodo giapponese per risparmiare, una spesa alla volta. Due minuti la sera per scrivere cosa hai speso, "
+                 "un piano a inizio mese, le somme la domenica e quattro domande a fine mese. Niente app e niente fogli di calcolo: "
+                 "solo carta, penna e un anno intero per vedere dove vanno i tuoi soldi."),
+        "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "196, interamente a colori"), ("Periodo", "dal 1° gennaio al 31 dicembre 2027"),
+                  ("Struttura", "12 mesi · 4 categorie · 4 domande"), ("Per chi", "chi vuole risparmiare senza app, da solo o in coppia")],
+    },
     "caso-chiuso": {
         "name": "Caso Chiuso", "line": "giochi", "price": 13.99,
         "subtitle": "200 enigmi gialli per allenare la mente",
@@ -30,12 +42,14 @@ PRODUCTS = {
     }
 }
 
-def head(title, desc, path):
+def head(title, desc, path, og=None, extra=""):
     site_schema = ""
     if path == "/":
         structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/"}
         site_schema = f'<script type="application/ld+json">{json.dumps(structured_data)}</script>\n'
-    og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n' if path == "/prodotti/caso-chiuso/" else ""
+    if og is None:
+        og = "og.jpg" if path == "/prodotti/caso-chiuso/" else "og-kakebo.jpg"
+    og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/{og}">\n'
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -51,17 +65,20 @@ def head(title, desc, path):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
-{site_schema}</head>'''
+{site_schema}{extra}</head>'''
 
-NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/", "Collabora"), ("/chi-siamo/", "Chi siamo")]
+NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/pubblica-con-lumen/", "Pubblica con Lumen"), ("/chi-siamo/", "Chi siamo")]
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
     product_link = ""
     if path in ("/linee/giochi/", "/prodotti/caso-chiuso/"):
         product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
-    shipping_label = f"Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma" if path == "/" else "Spedizioni e resi"
-    return f'''<a class="bar" href="/spedizioni-e-resi/">{shipping_label}</a>
+    if path.startswith("/kakebo-2027/"):
+        bar = f'<a class="bar" href="/spedizioni-e-resi/">Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma</a>'
+    else:
+        bar = '<a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è in arrivo · entra in lista d’attesa</a>'
+    return f'''{bar}
 <header class="wrap top">
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
 <nav class="nav" aria-label="Menu principale">{items}{product_link}</nav>
@@ -69,9 +86,9 @@ def header(path):
 
 FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo" href="/" style="color:#FFF8F2" aria-label="lumen, home"><span class="wm" style="font-size:40px">lumen</span>{spark("#F7A8C8", 13)}</a><p style="margin:0">Piccole idee, su carta.</p></div>
-<div><h4>Le linee</h4><ul><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/agende/">Agende</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
-<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/collab/">Collabora con noi</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div class="stack" style="gap:12px"><a class="logo" href="/" style="color:#FFF8F2" aria-label="lumen, home"><span class="wm" style="font-size:40px">lumen</span>{spark("#F7A8C8", 13)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni, e una casa editrice per creator.</p></div>
+<div><h4>Shop</h4><ul><li><a href="/kakebo-2027/">Kakebo 2027</a></li><li><a href="/linee/agende/">Agende e planner</a></li><li><a href="/linee/diari/">Diari e scrapbook</a></li><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
+<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Pagamenti sicuri con Stripe</span></div>
@@ -85,25 +102,37 @@ FOOTER = f'''<footer class="foot">
 </body>
 </html>'''
 
-def page(path, title, desc, body, key=""):
-    html = head(title, desc, path) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + FOOTER
+def page(path, title, desc, body, key="", og=None, extra=""):
+    html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + FOOTER
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
     return path
 
-def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio."):
+def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop."):
     return f'''<section class="bg-blu newsletter" id="novita"><div class="wrap center" style="max-width:820px">
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
-<form class="inline-form" data-form="newsletter" data-ok="Fatto! Ti scriviamo al prossimo drop."><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<form class="inline-form" data-form="newsletter" data-ok="{ok}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="nl-email">La tua email</label>
 <input id="nl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
-<button class="btn btn-lime" type="submit">Iscrivimi</button>
+<button class="btn btn-lime" type="submit">{button}</button>
 <p class="form-msg" role="status" style="width:100%"></p>
 </form>
 <p style="margin:0;font-size:13px;opacity:.85">Iscrivendoti accetti la <a href="/privacy/" style="color:inherit">privacy policy</a>. Puoi cancellarti quando vuoi.</p>
 </div></section>'''
+
+_nid = [0]
+def signup(button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", cls="btn-blu"):
+    """Modulo email compatto (lista d'attesa o newsletter): va a /api/newsletter e alla lista Brevo."""
+    _nid[0] += 1; i = f"em-{_nid[0]}"
+    return f'''<form class="inline-form waitlist" data-form="newsletter" data-ok="{ok}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="{i}">La tua email</label>
+<input id="{i}" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
+<button class="btn {cls}" type="submit">{button}</button>
+<p class="form-msg" role="status" style="width:100%"></p>
+</form>
+<p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Niente spam, ti cancelli con un clic.</p>'''
 
 def eur(x): return f"{x:.2f}".replace(".", ",") + " €"
 
@@ -120,42 +149,7 @@ def mini_case():
 <details><summary>Scopri la soluzione</summary><p>Nel cassetto rosa. Il blu è vuoto e il verde è chiuso: resta solo il rosa.</p></details>
 </div>"""
 
-# ---------------- HOME ----------------
-home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-home">
-<div class="drop-copy stack">
-<h1 class="h" id="titolo-home">Piccole idee, <em>su carta.</em></h1>
-<p class="lead">Lumen è uno studio indipendente che crea libri, agende e altre cose di carta. Da leggere, da usare e da regalare.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="#linee">Esplora le linee</a><a href="/chi-siamo/" class="jump-link">Chi siamo</a></div>
-</div>
-<div class="drop-art" aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1.55">
-<div style="display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,24px)">
-{spark("#F7A8C8", 54)}{spark("#2B4BF2", 140)}{spark("#D6F27E", 36)}
-</div>
-</div>
-</section>
-<section class="wrap collections" id="linee">
-<div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
-<div class="grid">
-<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Giochi di carta per menti curiose.</p><span class="go">Esplora i giochi</span></div></a>
-<a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Scopri le agende e i libri</span></div></a>
-<a class="card" href="/linee/agende/"><div class="body"><h3 class="h h-s">Agende</h3><p>Copertine d’artista, pagine per tutti i giorni.</p><span class="go">Avvisami al lancio</span></div></a>
-<a class="card c-lime" href="/linee/adesivi/"><div class="body"><h3 class="h h-s">Adesivi</h3><p>Piccole illustrazioni per le cose che usi ogni giorno.</p><span class="go">Avvisami al lancio</span></div></a>
-</div>
-</section>
-<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
-<div class="stack">
-<h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
-<p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>
-<a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
-</div>
-<div class="mini-case">
-<h2 class="h h-m">Disegni, scrivi o inventi giochi?</h2>
-<p>Mi piacerebbe conoscere il tuo lavoro e immaginare cosa potremmo creare insieme.</p>
-<a class="jump-link" href="/collab/">Collabora con Lumen</a>
-</div>
-</div></section>
-''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen.")
-pages.append(page("/", "Lumen | Libri, agende e progetti di carta", "Lumen è uno studio italiano indipendente che crea libri, agende, adesivi e progetti di carta per il matrimonio. Esplora le linee e scopri la storia di Lumen.", home, "home"))
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
 
 # ---------------- PRODOTTO ----------------
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
@@ -192,6 +186,7 @@ pdp = f'''<section class="wrap product-intro">
 </div>
 </div>
 </section>
+<section class="wrap" style="padding-top:0"><a class="feature" href="/kakebo-2027/"><img src="/assets/img/kakebo-copertina.jpg" alt="Copertina del Kakebo 2027" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">La novità di Lumen</p><h2 class="h h-m">Kakebo 2027.</h2><p class="lead">Il quaderno giapponese dei conti di casa: due minuti al giorno per vedere dove vanno i tuoi soldi.</p><span class="go">Scopri il Kakebo →</span></div></a></section>
 <a href="#acquista" class="mobile-buy btn btn-blu">Vai alla sezione acquisto</a>
 ''' + newsletter("Novità su Caso Chiuso.", "Lascia la tua email per ricevere notizie sul libro e sui prossimi giochi di Lumen.")
 pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti, con tre livelli e soluzioni.", pdp, "prodotto"))
@@ -219,8 +214,7 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
 
-for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e quaderni con copertine d'artista e interni pensati per l'uso di tutti i giorni."),
-                                ("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
+for slug, name, color, text in [("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
     body = f'''<section class="wrap center" style="padding-bottom:40px">
 <span class="lab">In arrivo</span>
 <h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
@@ -231,10 +225,11 @@ for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e q
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">
 <div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Lumen Matrimonio</p>
+<p class="lab" style="color:var(--cobalto);margin:0">Lumen Matrimonio · in arrivo</p>
 <h1 class="h h-l">Agende e libri per il matrimonio.</h1>
 <p class="lead">Ci sono mille cose da scegliere prima di dire sì. Ho pensato a un’agenda per rimetterle in ordine e a libri da sfogliare quando vi serve un’idea o un punto da cui partire.</p>
-<a class="btn btn-blu" href="#richiesta" style="align-self:flex-start">Chiedi informazioni sulla linea sposi</a>
+<p style="margin:0;font-size:17px">La linea è in preparazione. Se vi sposate presto, scrivetemi: vi avviso al lancio e, se la data è vicina, ci pensiamo insieme.</p>
+<a class="btn btn-blu" href="#richiesta" style="align-self:flex-start">Avvisatemi al lancio</a>
 </div>
 <div class="wedding-art" aria-hidden="true">{spark(size=104)}<span class="hand">sì.</span></div>
 </section>
@@ -258,33 +253,7 @@ matr = f'''<section class="wrap split">
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
 </form>
 </section>'''
-pages.append(page("/matrimonio/", "Agende, libri e manuali per il matrimonio | Lumen", "Scopri la linea matrimonio di Lumen: agende per organizzare il matrimonio e libri e manuali da consultare durante i preparativi. Scrivi per informazioni.", matr, "matrimonio"))
-
-# ---------------- COLLAB ----------------
-collab = f'''<section class="bg-ink"><div class="wrap stack" style="gap:26px">
-<h1 class="h h-l">Collabora con Lumen.</h1>
-<p class="lead" style="color:#D8D3CC;max-width:720px">Cerco illustratrici, illustratori, designer, autrici e autori con cui creare libri, agende e adesivi. Se hai un’idea che vorresti vedere su carta, oppure vuoi farmi conoscere il tuo lavoro, scrivimi.</p>
-<a class="btn btn-rosa" href="#proposta" style="align-self:flex-start">Proponi una collaborazione</a>
-<div class="grid">
-<div class="step c-blu"><h2 class="h h-s">Mi presenti il tuo lavoro</h2><p>Mandami il tuo portfolio o profilo e raccontami cosa ti piacerebbe creare.</p></div>
-<div class="step c-man" style="color:var(--ink)"><h2 class="h h-s">Parliamo dell’idea</h2><p>Se il progetto si incastra con Lumen, ragioniamo insieme su formato, ruoli e condizioni.</p></div>
-<div class="step c-lime" style="color:var(--ink)"><h2 class="h h-s">Le diamo forma</h2><p>Dalla prima bozza al prodotto, il tuo contributo avrà la tua firma.</p></div>
-</div></div></section>
-<section class="wrap" id="proposta" style="max-width:860px">
-<h2 class="h h-m" style="margin-bottom:12px">Raccontami la tua idea.</h2>
-<p class="muted" style="margin:0 0 24px">Bastano un link e poche righe. Puoi scrivermi anche se il progetto è ancora tutto da immaginare.</p>
-<form class="form" data-form="collab" data-ok="Grazie! Ho ricevuto la tua proposta." novalidate>
-<input type="hidden" name="tipo" value="collab"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
-<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
-<label class="field">Portfolio o profilo social<input name="portfolio" required placeholder="https://"></label>
-<label class="field">Cosa ti piacerebbe creare?<select name="prodotto"><option>Ho voglia di parlarne</option><option>Agenda</option><option>Adesivi</option><option>Libro o gioco</option><option>Altro</option></select></label>
-<label class="field full">Parlami di te o del tuo progetto<textarea name="idea" required></textarea></label>
-<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a>.</label>
-<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la proposta</button><p class="form-msg" role="status"></p></div>
-</form>
-</section>'''
-pages.append(page("/collab/", "Collaborazioni per illustratori, designer e autori | Lumen", "Proponi una collaborazione con Lumen per creare libri, giochi, agende e adesivi. Invia il tuo portfolio e racconta la tua idea per un progetto su carta.", collab, "collab"))
+pages.append(page("/matrimonio/", "Agende, libri e manuali per il matrimonio · in arrivo | Lumen", "La linea matrimonio di Lumen è in arrivo: agende per organizzare il matrimonio e libri e manuali da consultare durante i preparativi. Lascia i tuoi dati per essere avvisata al lancio.", matr, "matrimonio"))
 
 # ---------------- CHI SIAMO ----------------
 chi = f'''<section class="wrap split">
@@ -293,8 +262,9 @@ chi = f'''<section class="wrap split">
 <h1 class="h h-l">Tutto è cominciato da una pagina.</h1>
 <p class="lead">Mi piace quando una pagina ti rimane in testa anche dopo aver chiuso il libro. È la sensazione da cui sono partita quando ho immaginato Caso Chiuso, il mio primo libro.</p>
 <p class="lead">Da quelle prime pagine mi è venuta voglia di inventare altre cose da tenere a portata di mano: un’agenda da riempire, un libro da regalare, una piccola illustrazione da incollare dove capita. A un certo punto, tutte quelle idee avevano bisogno di un nome. È nato Lumen.</p>
+<p class="lead">Il primo quaderno nato davvero come Lumen è il <a href="/kakebo-2027/">Kakebo 2027</a>, il quaderno giapponese dei conti di casa. Da qui Lumen cresce in due direzioni: una linea di agende, planner, diari e scrapbook da usare e da mostrare, e una piccola casa editrice per creator che vogliono pubblicare il loro libro, la loro agenda o il loro planner.</p>
 <p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul comodino, mentre qualcuno si promette che leggerà soltanto un’altra pagina prima di dormire.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="/#linee">Esplora le linee di Lumen</a><a class="jump-link" href="/collab/">Crea qualcosa con me</a></div>
+<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Esplora lo shop</a><a class="jump-link" href="/pubblica-con-lumen/">Pubblica con Lumen</a></div>
 </div>
 <div class="wedding-art" aria-hidden="true">{spark("#2B4BF2", 140)}</div>
 </section>''' + newsletter()

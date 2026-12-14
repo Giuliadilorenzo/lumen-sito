@@ -46,7 +46,7 @@
     },
     richieste: function () {
       return api('richieste').then(function (r) {
-        if (!r.richieste.length) return '<p class="empty">Nessuna richiesta per ora. Qui arrivano i moduli sposi e collab.</p>';
+        if (!r.richieste.length) return '<p class="empty">Nessuna richiesta per ora. Qui arrivano i moduli sposi e le proposte di pubblicazione.</p>';
         return '<table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Stato</th></tr></thead><tbody>' +
           r.richieste.map(function (q) {
             var d = {}; try { d = JSON.parse(q.dati || '{}'); } catch (e) {}

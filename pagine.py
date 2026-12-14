@@ -1,0 +1,356 @@
+# Pagine nuove del sito Lumen: home, Kakebo 2027, shop, agende e planner, diari, Pubblica con Lumen.
+# Viene eseguito da build.py e usa le sue funzioni (page, spark, eur, signup, newsletter, PRODUCTS).
+# Per cambiare un testo modifica qui e rilancia: python3 build.py
+
+K = PRODUCTS["kakebo-2027"]
+CC = PRODUCTS["caso-chiuso"]
+K_LIVE = K["stato"] == "attivo"
+K_URL = "/kakebo-2027/"
+
+def kakebo_cta():
+    """Acquista se il Kakebo è disponibile, altrimenti lista d'attesa."""
+    if K_LIVE:
+        return (f'<div class="drop-actions"><a class="btn btn-blu" data-buy="kakebo-2027" data-price="{K["price"]}" href="#">Acquista · {eur(K["price"])}</a>'
+                f'<a class="btn btn-line" data-amazon="kakebo-2027" href="#" hidden>Vedi su Amazon</a></div>')
+    return signup("Avvisami all’uscita", "Sei in lista! Ti scrivo appena il Kakebo 2027 è disponibile.")
+
+DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i style="--c:#F7A8C8">O</i><i style="--c:#D6F27E">C</i><i style="--c:#FF7A45">E</i></span>'
+
+# ================= HOME =================
+home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
+<div class="drop-copy stack">
+<p class="lab">Lumen Agende · il primo quaderno</p>
+<h1 class="h" id="titolo-home">Kakebo <em>2027.</em></h1>
+<p class="lead"><strong>Due minuti al giorno per vedere dove vanno i tuoi soldi.</strong> Il quaderno giapponese dei conti di casa, ripensato da Lumen: un anno intero su carta, niente app.</p>
+<div class="facts"><span>{eur(K["price"])}</span><span>196 pagine a colori</span><span>15,2 × 22,9 cm</span></div>
+<div class="stack" style="gap:6px;width:100%;max-width:560px">{kakebo_cta()}</div>
+<a class="jump-link" href="{K_URL}">Scopri come funziona</a>
+</div>
+<div class="hero-art">
+<img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
+<span class="sticker s1 hand">spendi meno,<br>noti di più</span>
+<span class="sticker s2">{spark("#141414", 18)}<b>in arrivo</b></span>
+</div>
+</section>
+<div class="drop-facts" aria-label="Lumen in breve"><span>Agende e planner</span>{spark()}<span>Diari e scrapbook</span>{spark()}<span>Libri e giochi</span>{spark()}<span>Una casa editrice per creator</span></div>
+
+<section class="wrap" aria-labelledby="titolo-lumen">
+<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Cos’è Lumen</p><h2 class="h h-l" id="titolo-lumen">Piccole idee, su carta.</h2></div>
+<p class="lead" style="max-width:520px">Lumen è uno studio indipendente italiano che crea cose di carta da usare e da mostrare. Ha due anime, e un solo modo di lavorare: pochi pezzi, fatti bene.</p></div>
+<div class="pillars">
+<a class="pillar c-rosa" href="/shop/">
+<span class="lab">01 · Le linee di Lumen</span>
+<h3 class="h h-m">Quaderni da usare e da mostrare.</h3>
+<p>Agende, planner, quaderni guidati, diari di viaggio e scrapbook. Pagine pensate per l’uso di tutti i giorni, copertine che vien voglia di fotografare.</p>
+<span class="go">Vai allo shop →</span>
+</a>
+<a class="pillar c-ink" href="/pubblica-con-lumen/">
+<span class="lab" style="color:var(--lime)">02 · La casa editrice</span>
+<h3 class="h h-m">Il tuo libro, con Lumen.</h3>
+<p>Sei un creator, un’illustratrice, un’autrice? Trasformiamo la tua idea in un libro, un’agenda o un planner con il tuo nome: progettazione, stampa, vendita e lancio.</p>
+<span class="go">Pubblica con Lumen →</span>
+</a>
+</div>
+</section>
+
+<section class="bg-white" aria-labelledby="titolo-metodo"><div class="wrap split">
+<div class="pages-fan">
+<img src="/assets/img/kakebo-pag-mese.jpg" alt="Pagina di apertura di gennaio: calendario del mese e spazio per le entrate" loading="lazy">
+<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale: un riquadro per ogni giorno con le quattro categorie a colori" loading="lazy">
+<img src="/assets/img/kakebo-pag-esempio.jpg" alt="Esempio di giornata compilata nel kakebo" loading="lazy">
+</div>
+<div class="stack">
+<p class="lab" style="color:var(--cobalto);margin:0">Il prodotto di punta</p>
+<h2 class="h h-l" id="titolo-metodo">Il metodo giapponese per risparmiare.</h2>
+<p class="lead">Il kakebo nasce in Giappone nel 1904 e funziona per un motivo semplice: <strong>scrivere a mano rallenta, e rallentare fa pensare.</strong> Il Kakebo 2027 lo rende facile, bello e tuo per un anno intero.</p>
+<ol class="rhythm">
+<li><b>Prima.</b> A inizio mese fai il piano: entrate, spese fisse, quanto vuoi mettere da parte.</li>
+<li><b>Durante.</b> Ogni sera scrivi le spese e colori la categoria. {DOTS}</li>
+<li><b>Dopo.</b> A fine mese tiri le somme e rispondi alle quattro domande.</li>
+</ol>
+<a class="btn btn-blu" href="{K_URL}" style="align-self:flex-start">Scopri il Kakebo 2027</a>
+</div>
+</div></section>
+
+<section class="wrap collections" id="linee" style="padding-top:clamp(64px,9vw,104px)">
+<div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
+<div class="grid">
+<a class="card" href="/linee/agende/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h3 class="h h-s">Agende e planner</h3><p>Il Kakebo 2027 e i quaderni per organizzare tempo, soldi e idee.</p><span class="go">Scopri la linea</span></div></a>
+<a class="card c-lime" href="/linee/diari/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Diari e scrapbook</h3><p>Diari di viaggio e album da riempire di biglietti, foto e ricordi.</p><span class="go">Avvisami al lancio</span></div></a>
+<a class="card" href="/linee/giochi/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Disponibile</p><h3 class="h h-s">Giochi</h3><p>Giochi di carta per menti curiose, a partire da Caso Chiuso.</p><span class="go">Esplora i giochi</span></div></a>
+<a class="card c-rosa" href="/matrimonio/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Avvisatemi al lancio</span></div></a>
+</div>
+</section>
+
+<section class="bg-ink" aria-labelledby="titolo-pubblica"><div class="wrap split">
+<div class="stack" style="gap:24px">
+<p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
+<h2 class="h h-l" id="titolo-pubblica">Hai un libro in testa? Facciamolo.</h2>
+<p class="lead" style="color:#D8D3CC">Lumen è anche una casa editrice moderna. Lavoro con creator, illustratori e autori che hanno una community e un’idea: un’agenda, un planner, un manuale, un diario guidato. Tu porti la voce, Lumen il resto.</p>
+<a class="btn btn-lime" href="/pubblica-con-lumen/" style="align-self:flex-start">Proponi il tuo progetto</a>
+</div>
+<ol class="steps-mini">
+<li><b>01</b><span>Mi racconti l’idea e la tua community</span></li>
+<li><b>02</b><span>Progettiamo contenuti, grafica e impaginazione insieme</span></li>
+<li><b>03</b><span>Lo stampiamo e lo distribuiamo, su Amazon e su Lumen</span></li>
+<li><b>04</b><span>Lo lanciamo insieme, con contenuti e campagne</span></li>
+</ol>
+</div></section>
+
+<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
+<div class="stack">
+<h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
+<p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>
+<a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
+</div>
+<div class="promise">
+<div>{spark("#2B4BF2", 26)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
+<div>{spark("#F7A8C8", 26)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
+<div>{spark("#D6F27E", 26)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
+<div>{spark("#FF7A45", 26)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
+</div>
+</div></section>
+''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
+pages.append(page("/", "Lumen | Kakebo 2027, agende, libri e una casa editrice per creator",
+                  "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri, ed è una casa editrice per creator. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
+                  home, "home"))
+
+# ================= KAKEBO 2027 =================
+inside = [("Un piano per ogni mese", "entrate, spese fisse e obiettivo di risparmio, prima di cominciare"),
+          ("Pagine settimanali", "un giorno per riquadro, con le 4 categorie a colori e le somme della domenica"),
+          ("Bilancio mensile", "il mese in numeri e le quattro domande per fare meglio il mese dopo"),
+          ("Calendario 2027 e scadenze", "bollo, assicurazione, rinnovi, compleanni: tutto in un posto"),
+          ("Obiettivi di risparmio", "fino a tre obiettivi, con il conto di quanto manca"),
+          ("Abbonamenti e spese ricorrenti", "le piccole spese che pesano, finalmente visibili"),
+          ("Riepilogo dell’anno", "dodici mesi uno accanto all’altro e il totale per categoria"),
+          ("Lista dei desideri", "la regola dei 30 giorni per gli acquisti d’impulso, più prestiti e note")]
+inside_html = "".join(f'<li>{spark("#2B4BF2", 14)}<div><b>{t}</b><span>{d}</span></div></li>' for t, d in inside)
+kspecs = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td></tr>' for a, b in K["specs"])
+faq = [("Cos’è il kakebo e come si legge?", "Si legge kakèibo e vuol dire più o meno «libro dei conti di casa». È un metodo giapponese del 1904 ideato da Hani Motoko, considerata la prima giornalista donna del Giappone: si scrive a mano ogni spesa, la si divide in quattro categorie e a fine mese ci si fanno quattro domande."),
+       ("Serve essere bravi con i numeri?", "No. Bastano somme e sottrazioni, e all’inizio del quaderno trovi le istruzioni e una giornata d’esempio già compilata. Servono due minuti la sera e una penna."),
+       ("Le pagine sono datate?", "Sì: il quaderno copre tutto il 2027, dal 1° gennaio al 31 dicembre, con una pagina settimanale per ogni settimana dell’anno. Se cominci più avanti, parti dal mese in cui sei."),
+       ("Va bene per una coppia o una famiglia?", "Sì, il kakebo nasce proprio per il bilancio di casa. Potete usarne uno in due, tenendo insieme entrate e spese comuni."),
+       ("Quali sono le quattro categorie?", "Necessità (spesa, farmacia, trasporti), Optional (ristoranti, shopping, sfizi), Cultura (libri, corsi, mostre) ed Extra (imprevisti, regali, riparazioni). Ogni spesa ha il suo pallino colorato."),
+       ("Posso regalarlo?", "Certo, è un regalo utile per l’inizio dell’anno. Se acquisti dal sito, al pagamento puoi indicare l’indirizzo della persona che lo riceverà."),
+       ("Quando esce?", "Il Kakebo 2027 è in arrivo a breve. Lascia la tua email nella lista d’attesa: ti scrivo appena è disponibile, prima di annunciarlo sui social.")]
+faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}, ensure_ascii=False)
+prod_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Kakebo 2027", "brand": {"@type": "Brand", "name": "Lumen"},
+    "image": f"{DOMAIN}/assets/img/{K['cover']}", "description": K["desc"],
+    "offers": {"@type": "Offer", "price": f"{K['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{K_URL}",
+               "availability": "https://schema.org/InStock" if K_LIVE else "https://schema.org/PreOrder"}}, ensure_ascii=False)
+k_status = "Lumen Agende · disponibile" if K_LIVE else "Lumen Agende · in arrivo"
+
+kakebo = f'''<section class="wrap product-intro">
+<p class="crumb"><a href="/">Home</a> / <a href="/linee/agende/">Agende e planner</a> / Kakebo 2027</p>
+<div class="pdp" data-view-content="kakebo-2027" data-price="{K["price"]}">
+<div class="product-cover k-cover"><img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high"></div>
+<div class="buy">
+<p class="lab">{k_status}</p>
+<h1 class="h h-l">Kakebo 2027.</h1>
+<p class="lead">Il quaderno dei conti di casa. Il metodo giapponese per risparmiare, una spesa alla volta.</p>
+<ul class="product-points"><li>Due minuti la sera, una penna e gli scontrini della giornata</li><li>Tutto il 2027, settimana per settimana, con 4 categorie a colori</li><li>196 pagine interamente a colori, formato 15,2 × 22,9 cm</li></ul>
+<div class="price">{eur(K["price"])} <span>IVA inclusa</span></div>
+<div class="purchase" id="acquista">
+{"" if K_LIVE else '<p style="margin:0;font-weight:700">Esce a breve. Lascia la tua email: ti avviso appena è disponibile.</p>'}
+{kakebo_cta()}
+<a class="shipping-link" href="/spedizioni-e-resi/">Informazioni su spedizioni e resi</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="wrap split proof">
+<div class="stack">
+<p class="lab">Perché funziona</p>
+<h2 class="h h-l">I soldi non spariscono. Smettono di essere invisibili.</h2>
+<p class="lead">Un caffè al bar è niente. Quando diventa una riga sulla pagina, e poi una colonna a fine mese, cambia tutto. Il kakebo non ti chiede di rinunciare a tutto: ti chiede di <strong>decidere</strong>. Prima di spendere, mentre spendi, dopo.</p>
+<p class="lead">E se una settimana salti, va bene: si riprende dalla pagina dopo. <span class="hand" style="font-size:30px;color:var(--cobalto)">il kakebo non giudica, conta.</span></p>
+</div>
+<img class="page-shot" src="/assets/img/kakebo-pag-esempio.jpg" alt="Una giornata compilata nel kakebo, con il piano del mese in breve" loading="lazy">
+</section>
+
+<section class="bg-white"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:32px">Il ritmo del kakebo.</h2>
+<div class="grid">
+<div class="step c-blu"><span class="h" style="font-size:40px">1 · Prima.</span><h3>Il piano del mese</h3><p>Entrate, spese fisse e quanto vuoi risparmiare. Ne esce il budget giornaliero.</p></div>
+<div class="step c-rosa"><span class="h" style="font-size:40px">2 · Durante.</span><h3>Le spese di ogni giorno</h3><p>Due minuti la sera: una riga per spesa, il pallino della categoria, il totale.</p></div>
+<div class="step c-lime"><span class="h" style="font-size:40px">3 · Dopo.</span><h3>Il bilancio del mese</h3><p>Le somme per categoria e le quattro domande per fare meglio il mese dopo.</p></div>
+</div>
+</div></section>
+
+<section class="bg-blu"><div class="wrap split">
+<div class="stack">
+<p class="lab" style="color:var(--lime);margin:0">Il cuore del metodo</p>
+<h2 class="h h-l">Quattro domande, ogni mese.</h2>
+<ol class="q4">
+<li><b>Quanti soldi hai a disposizione?</b><span>Entrate meno spese fisse: la cifra con cui giochi davvero.</span></li>
+<li><b>Quanto vorresti risparmiare?</b><span>Decidilo prima, non dopo. Mettilo da parte come fosse una bolletta.</span></li>
+<li><b>Quanto stai spendendo?</b><span>Lo scopri giorno per giorno, scrivendo.</span></li>
+<li><b>Come puoi migliorare?</b><span>Basta un’abitudine piccola, scelta con cura, per il mese dopo.</span></li>
+</ol>
+</div>
+<div class="stack" style="gap:18px">
+<h3 class="h h-m">E quattro colori.</h3>
+<div class="cats">
+<div style="--c:#2B4BF2"><i>N</i><b>Necessità</b><span>spesa, farmacia, trasporti, casa</span></div>
+<div style="--c:#F7A8C8"><i>O</i><b>Optional</b><span>ristoranti, aperitivi, shopping, sfizi</span></div>
+<div style="--c:#D6F27E"><i>C</i><b>Cultura</b><span>libri, corsi, cinema, mostre</span></div>
+<div style="--c:#FF7A45"><i>E</i><b>Extra</b><span>imprevisti, regali, riparazioni</span></div>
+</div>
+</div>
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Cosa c’è dentro.</h2>
+<div class="split" style="align-items:flex-start">
+<ul class="inside">{inside_html}</ul>
+<div class="stack" style="gap:8px;flex:1 1 480px;min-width:0">
+<div class="strip" tabindex="0" aria-label="Pagine interne del Kakebo 2027, scorri per vederle tutte">
+<img src="/assets/img/kakebo-pag-mese.jpg" alt="Apertura del mese di gennaio" loading="lazy">
+<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale" loading="lazy">
+<img src="/assets/img/kakebo-pag-bilancio.jpg" alt="Gennaio in numeri: bilancio del mese" loading="lazy">
+<img src="/assets/img/kakebo-pag-domande.jpg" alt="Le quattro domande di fine mese" loading="lazy">
+<img src="/assets/img/kakebo-pag-categorie.jpg" alt="Le quattro categorie di spesa" loading="lazy">
+<img src="/assets/img/kakebo-pag-desideri.jpg" alt="Lista dei desideri e regola dei 30 giorni" loading="lazy">
+</div>
+<span class="hand" style="font-size:26px;color:var(--cobalto)">scorri per sfogliarlo →</span>
+</div>
+</div>
+</section>
+
+<section class="wrap product-details">
+<h2 class="h h-m">Dettagli e domande.</h2>
+<div class="details-grid">
+<table class="specs"><tbody>{kspecs}</tbody></table>
+<div>{faq_html}</div>
+</div>
+</section>
+<a href="#acquista" class="mobile-buy btn btn-blu">{"Acquista il Kakebo 2027" if K_LIVE else "Avvisami all’uscita"}</a>
+''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
+pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
+                  "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,90 €.",
+                  kakebo, "prodotto", "og-kakebo.jpg",
+                  f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
+
+# ================= SHOP =================
+shop = f'''<section class="wrap product-intro">
+<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
+<div class="grid shop-grid">
+<a class="pcard" href="{K_URL}"><div class="pimg" style="background:var(--lilla)"><img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy"></div><p class="lab">Agende · {"disponibile" if K_LIVE else "in arrivo"}</p><h2 class="h h-s">Kakebo 2027</h2><p>Il quaderno dei conti di casa.</p><span class="go">{eur(K["price"])} · {"Acquista" if K_LIVE else "Avvisami"}</span></a>
+<a class="pcard" href="/prodotti/caso-chiuso/"><div class="pimg" style="background:#FFF1C9"><img src="/assets/img/{CC["cover"]}" alt="Copertina di Caso Chiuso" loading="lazy"></div><p class="lab">Giochi</p><h2 class="h h-s">Caso Chiuso</h2><p>{CC["subtitle"]}.</p><span class="go">{eur(CC["price"])} · Scopri</span></a>
+<a class="pcard" href="/linee/diari/"><div class="pimg ph-soft" style="background:var(--lime)">{spark("#141414", 56)}</div><p class="lab">In arrivo</p><h2 class="h h-s">Diari e scrapbook</h2><p>Per viaggi, ricordi e collezioni.</p><span class="go">Avvisami al lancio</span></a>
+<a class="pcard" href="/matrimonio/"><div class="pimg ph-soft" style="background:var(--gomma)"><span class="hand" style="font-size:64px;color:var(--cobalto)">sì.</span></div><p class="lab">In arrivo</p><h2 class="h h-s">Matrimonio</h2><p>Agende e libri per i preparativi.</p><span class="go">Avvisatemi al lancio</span></a>
+</div>
+</section>''' + newsletter()
+pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
+
+# ================= AGENDE E PLANNER =================
+agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-agende">
+<div class="drop-copy stack">
+<p class="lab">Lumen Agende</p>
+<h1 class="h" id="titolo-agende">Agende e <em>planner.</em></h1>
+<p class="lead">Quaderni per organizzare tempo, soldi e idee. Pagine studiate una per una, copertine che hai voglia di lasciare sul tavolo. La novità è il <strong>Kakebo 2027</strong>.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo 2027 · {eur(K["price"])}</a><a href="#prossimi" class="jump-link">Cosa arriva dopo</a></div>
+</div>
+<div class="hero-art"><img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" width="919" height="1388"><span class="sticker s2">{spark("#141414", 18)}<b>novità</b></span></div>
+</section>
+<section class="wrap" id="prossimi" style="padding-top:0">
+<div class="row-head"><h2 class="h h-m">Prossimamente.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">ci sto lavorando ✿</span></div>
+<div class="grid">
+<div class="step c-rosa"><h3>Planner</h3><p>Settimane, abitudini e obiettivi, senza date da buttare.</p></div>
+<div class="step c-lime"><h3>Quaderni guidati</h3><p>Manuali da compilare, un tema alla volta.</p></div>
+<div class="step c-blu"><h3>Agende d’artista</h3><p>Copertine firmate dai creativi con cui collaboro.</p></div>
+</div>
+</section>''' + newsletter("Vuoi vederle per prima?", "Una mail a ogni nuovo quaderno, con anteprima e qualche pagina in regalo.")
+pages.append(page("/linee/agende/", "Agende e planner · Kakebo 2027 | Lumen", "Agende, planner e quaderni guidati Lumen. La novità: il Kakebo 2027, il quaderno giapponese dei conti di casa.", agende, "linea"))
+
+# ================= DIARI E SCRAPBOOK =================
+diari = f'''<section class="wrap center" style="padding-bottom:40px">
+<span class="lab">In arrivo</span>
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">diari</span></h1>
+<p class="lead">Diari di viaggio, scrapbook e album da riempire di biglietti, foto, mappe e ricordi. Pagine con spazio per incollare, scrivere e disegnare. Sto scegliendo carte e artisti: lascia la tua email e sarai tra i primi a vederli.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><span class="chip">Diari di viaggio</span><span class="chip">Scrapbook</span><span class="chip">Album dei ricordi</span><span class="chip">Quaderni da collage</span></div>
+</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.")
+pages.append(page("/linee/diari/", "Diari di viaggio e scrapbook · in arrivo | Lumen", "Diari di viaggio, scrapbook e album dei ricordi Lumen: in arrivo. Iscriviti per vederli per primo.", diari, "linea"))
+
+# ================= PUBBLICA CON LUMEN =================
+pub_faq = [("Chi può proporre un progetto?", "Creator, illustratori, autori, educatori e professionisti che hanno qualcosa da dire e una community con cui condividerlo, piccola o grande. Conta di più un’idea chiara e un pubblico che ti segue con interesse."),
+           ("Che tipo di prodotti pubblica Lumen?", "Prodotti editoriali di carta: libri, agende, planner, quaderni guidati, manuali, diari e scrapbook. Il Kakebo 2027 è un esempio di quello che so fare."),
+           ("Devo avere già il contenuto pronto?", "No. Puoi arrivare con un’idea, una bozza o un progetto quasi finito: lo sviluppiamo insieme dal punto in cui sei."),
+           ("Come funzionano compenso e diritti?", "Ogni progetto è diverso, quindi definiamo insieme un accordo scritto e trasparente prima di iniziare. Il tuo nome resta sul prodotto, accanto a quello di Lumen."),
+           ("Dove verrà venduto?", "Sullo shop di Lumen e su Amazon, con stampa su richiesta: niente magazzino da riempire. Lo lanciamo insieme con contenuti, newsletter e campagne."),
+           ("Sono un’illustratrice, posso collaborare anche senza un libro mio?", "Sì: cerco anche illustratrici, illustratori e designer per copertine, agende e adesivi. Usa lo stesso modulo e scegli «Collaborazione grafica».")]
+pub_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pub_faq)
+pubblica = f'''<section class="bg-ink"><div class="wrap split">
+<div class="stack" style="gap:24px">
+<p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
+<h1 class="h h-l">Il tuo libro, la tua agenda, il tuo nome.</h1>
+<p class="lead" style="color:#D8D3CC">Lumen è una casa editrice moderna per creator. Se hai una community e un’idea, la trasformiamo in un prodotto di carta bello, utile e pronto da vendere: un libro, un’agenda, un planner, un quaderno guidato.</p>
+<a class="btn btn-lime" href="#proposta" style="align-self:flex-start">Proponi il tuo progetto</a>
+</div>
+<div class="who"><span class="chip">Creator e influencer</span><span class="chip">Illustratrici e illustratori</span><span class="chip">Autrici e autori</span><span class="chip">Coach ed educatori</span><span class="chip">Professionisti con un metodo</span></div>
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Cosa possiamo fare insieme.</h2>
+<div class="grid">
+<div class="step c-rosa"><h3>Libri</h3><p>Raccolte, manuali, libri illustrati o di giochi, con la tua voce.</p></div>
+<div class="step c-lime"><h3>Agende e planner</h3><p>Il tuo metodo per organizzare tempo, soldi, abitudini o progetti.</p></div>
+<div class="step c-blu"><h3>Quaderni guidati</h3><p>Pagine da compilare che accompagnano la tua community passo passo.</p></div>
+<div class="step c-man"><h3>Diari e scrapbook</h3><p>Per viaggi, ricordi e collezioni, con il tuo stile dalla copertina all’ultima pagina.</p></div>
+</div>
+</section>
+
+<section class="bg-white"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Come funziona.</h2>
+<div class="timeline">
+<div><b>01</b><h3>Mi racconti l’idea</h3><p>Chi sei, a chi parli e cosa vorresti creare. Ti rispondo con un primo parere.</p></div>
+<div><b>02</b><h3>Lo progettiamo insieme</h3><p>Struttura, contenuti, grafica e impaginazione. Vedi e approvi ogni pagina.</p></div>
+<div><b>03</b><h3>Stampa e distribuzione</h3><p>Stampa su richiesta, vendita sullo shop di Lumen e su Amazon. Niente magazzino.</p></div>
+<div><b>04</b><h3>Il lancio</h3><p>Lo presentiamo insieme: contenuti per i tuoi social, newsletter e campagne.</p></div>
+</div>
+</div></section>
+
+<section class="wrap split">
+<div class="stack">
+<p class="lab" style="color:var(--cobalto);margin:0">Cosa mette Lumen</p>
+<h2 class="h h-l">Tu porti la voce. Lumen tutto il resto.</h2>
+<ul class="ticks big">
+<li>{spark("#2B4BF2", 14)} Sviluppo dell’idea e struttura editoriale</li>
+<li>{spark("#2B4BF2", 14)} Design, copertina e impaginazione</li>
+<li>{spark("#2B4BF2", 14)} Stampa, pubblicazione e distribuzione</li>
+<li>{spark("#2B4BF2", 14)} Pagina prodotto, vendita e assistenza clienti</li>
+<li>{spark("#2B4BF2", 14)} Strategia di lancio e campagne pubblicitarie</li>
+</ul>
+</div>
+<a class="feature" href="{K_URL}" style="flex:1 1 380px">
+<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
+<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Un esempio</p><h3 class="h h-m">Kakebo 2027</h3><p>196 pagine progettate, scritte e impaginate da Lumen.</p><span class="go">Sfoglialo →</span></div>
+</a>
+</section>
+
+<section class="mini-wrap" id="proposta"><div class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:10px">Proponi il tuo progetto.</h2>
+<p class="muted" style="margin:0 0 26px">Bastano un link e poche righe. Leggo tutte le proposte e rispondo a ognuna.</p>
+<form class="form" data-form="pubblica" data-ok="Grazie! Ho ricevuto il tuo progetto: ti rispondo presto." novalidate>
+<input type="hidden" name="tipo" value="pubblica"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+<label class="field">Instagram, TikTok, portfolio o sito<input name="profilo" required placeholder="@tuonome o https://"></label>
+<label class="field">Quanto è grande la tua community<select name="community"><option>Sto iniziando</option><option>Meno di 5.000 persone</option><option>Da 5.000 a 50.000</option><option>Da 50.000 a 250.000</option><option>Oltre 250.000</option></select></label>
+<label class="field">Cosa vorresti creare<select name="prodotto"><option>Libro</option><option>Agenda o planner</option><option>Quaderno guidato</option><option>Manuale</option><option>Diario o scrapbook</option><option>Collaborazione grafica (copertine, agende, adesivi)</option><option>Non lo so ancora</option></select></label>
+<label class="field">A che punto sei<select name="fase"><option>Ho un’idea</option><option>Ho una bozza</option><option>Il contenuto è quasi pronto</option></select></label>
+<label class="field full">Raccontami il progetto<textarea name="idea" required placeholder="Di cosa parla, a chi si rivolge, perché proprio tu"></textarea></label>
+<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la proposta</button><p class="form-msg" role="status"></p></div>
+</form>
+</div></section>
+
+<section class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
+{pub_faq_html}
+</section>'''
+pages.append(page("/pubblica-con-lumen/", "Pubblica con Lumen · casa editrice per creator, illustratori e autori",
+                  "Sei un creator, un’illustratrice o un’autrice? Con Lumen pubblichi il tuo libro, la tua agenda o il tuo planner: progettazione, stampa, vendita e lancio.",
+                  pubblica, "pubblica"))
