@@ -91,6 +91,15 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 
+<section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
+<div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
+<div class="mosaic">
+{foto("foto-kakebo-tavolo", "Il Kakebo 2027 su un tavolo chiaro, accanto a una penna blu e a una tazza di caffè", sizes="(max-width: 800px) 100vw, 50vw")}
+{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 25vw")}
+{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 25vw")}
+</div>
+</section>
+
 <section class="bg-white" aria-labelledby="titolo-metodo"><div class="wrap split">
 <div class="pages-fan">
 <img src="/assets/img/kakebo-pag-mese.jpg" alt="Pagina di apertura di gennaio: calendario del mese e spazio per le entrate" loading="lazy">
@@ -136,6 +145,13 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <li><b>04</b><span>Lo lanciamo insieme, con contenuti e campagne</span></li>
 </ol>
 </div></section>
+
+<section class="wrap" aria-labelledby="titolo-regalo">
+<a class="photo-banner" href="/shop/">
+{foto("foto-regalo", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", cls="photo", sizes="100vw")}
+<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="titolo-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Scegli dallo shop →</span></div>
+</a>
+</section>
 
 {recensioni_section()}{ugc_section()}<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
@@ -197,6 +213,14 @@ kakebo = f'''<section class="wrap product-intro">
 <a class="shipping-link" href="/spedizioni-e-resi/">Informazioni su spedizioni e resi</a>
 </div>
 </div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:0" aria-label="Il Kakebo 2027 in foto">
+<div class="photo-row">
+{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar in pietra, con una mano che tiene una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-aperto", "Il kakebo aperto sulla pagina di gennaio, compilato a mano con le spese della settimana", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-tavolo", "Il Kakebo 2027 chiuso su un tavolo chiaro, con penna e caffè", sizes="(max-width: 800px) 100vw, 33vw")}
 </div>
 </section>
 
@@ -276,6 +300,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # ================= SHOP =================
 shop = f'''<section class="wrap product-intro">
 <div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
+<div class="photo-wide">{foto("foto-kakebo-caso-chiuso", "Il Kakebo 2027 e Caso Chiuso affiancati su un tavolo azzurro, con evidenziatore, penna e caffè freddo", sizes="100vw", eager=True)}</div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
 <div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()
@@ -289,7 +314,7 @@ agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-a
 <p class="lead">Quaderni per organizzare tempo, soldi e idee. Pagine studiate una per una, copertine che hai voglia di lasciare sul tavolo. La novità è il <strong>Kakebo 2027</strong>.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo 2027 · {eur(K["price"])}</a><a href="#prossimi" class="jump-link">Cosa arriva dopo</a></div>
 </div>
-<div class="hero-art"><img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" width="919" height="1388"><span class="sticker s2">{spark("#141414", 18)}<b>novità</b></span></div>
+<div class="hero-art photo-art">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, con una mano che tiene la penna", sizes="(max-width: 800px) 100vw, 45vw", eager=True)}<span class="sticker s2">{spark("#141414", 18)}<b>novità</b></span></div>
 </section>
 <section class="wrap" id="prossimi" style="padding-top:0">
 <div class="row-head"><h2 class="h h-m">Prossimamente.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">ci sto lavorando ✿</span></div>
@@ -307,7 +332,8 @@ diari = f'''<section class="wrap center" style="padding-bottom:40px">
 <h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">diari</span></h1>
 <p class="lead">Diari di viaggio, scrapbook e album da riempire di biglietti, foto, mappe e ricordi. Pagine con spazio per incollare, scrivere e disegnare. Sto scegliendo carte e artisti: lascia la tua email e sarai tra i primi a vederli.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><span class="chip">Diari di viaggio</span><span class="chip">Scrapbook</span><span class="chip">Album dei ricordi</span><span class="chip">Quaderni da collage</span></div>
-</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.")
+</section>
+<section class="wrap" style="padding-top:0;max-width:760px">{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 100vw, 760px")}</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.")
 pages.append(page("/linee/diari/", "Diari di viaggio e scrapbook · in arrivo | Lumen", "Diari di viaggio, scrapbook e album dei ricordi Lumen: in arrivo. Iscriviti per vederli per primo.", diari, "linea"))
 
 # ================= PUBBLICA CON LUMEN =================

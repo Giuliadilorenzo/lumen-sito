@@ -17,6 +17,17 @@ SPARK = 'M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 3
 def spark(color="#2B4BF2", size=16, extra=""):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" {extra}><path d="{SPARK}" fill="{color}"/></svg>'
 
+# Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
+FOTO = {"foto-kakebo-tavolo": (1600, 900), "foto-kakebo-caso-chiuso": (1600, 899), "foto-regalo": (1600, 900),
+        "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
+        "foto-caffe-scontrini": (1100, 1375)}
+def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=False):
+    w, h = FOTO[name]
+    small = 800 if w > h else 600
+    load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<img class="{cls}" src="/assets/img/{name}.jpg" srcset="/assets/img/{name}-800.jpg {small}w, /assets/img/{name}.jpg {w}w" '
+            f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}>')
+
 PRODUCTS = {
     "kakebo-2027": {
         "name": "Kakebo 2027", "line": "agende", "price": 16.90,
@@ -292,7 +303,7 @@ chi = f'''<section class="wrap split">
 <p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul comodino, mentre qualcuno si promette che leggerà soltanto un’altra pagina prima di dormire.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="/shop/">Esplora lo shop</a><a class="jump-link" href="/pubblica-con-lumen/">Pubblica con Lumen</a></div>
 </div>
-<div class="wedding-art" aria-hidden="true">{spark("#2B4BF2", 140)}</div>
+<div>{foto("foto-caffe-travertino", "Una tazza di caffè blu, scontrini con una molletta e due penne su un tavolo di travertino al sole", sizes="(max-width: 800px) 100vw, 50vw")}</div>
 </section>''' + newsletter()
 pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi libri ai progetti di carta", "Scopri la storia di Giulia e di Lumen, lo studio indipendente nato dal desiderio di creare un libro e cresciuto con agende, adesivi e altre idee su carta.", chi, "chi"))
 
