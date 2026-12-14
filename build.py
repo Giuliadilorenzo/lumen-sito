@@ -30,6 +30,10 @@ PRODUCTS = {
 }
 
 def head(title, desc, path):
+    site_schema = ""
+    if path == "/":
+        structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/"}
+        site_schema = f'<script type="application/ld+json">{json.dumps(structured_data)}</script>\n'
     og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n' if path == "/prodotti/caso-chiuso/" else ""
     return f'''<!doctype html>
 <html lang="it">
@@ -46,25 +50,24 @@ def head(title, desc, path):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
-</head>'''
+{site_schema}</head>'''
 
-NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/", "Collab"), ("/chi-siamo/", "Chi siamo")]
+NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/", "Collabora"), ("/chi-siamo/", "Chi siamo")]
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    promo = ""
     product_link = ""
-    if path != "/":
-        promo = '<a class="bar" href="/prodotti/caso-chiuso/">Caso Chiuso · Scopri il primo libro di Lumen</a>\n'
+    if path in ("/linee/giochi/", "/prodotti/caso-chiuso/"):
         product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
-    return f'''{promo}<header class="wrap top">
+    return f'''<a class="bar" href="/spedizioni-e-resi/">Spedizioni e resi</a>
+<header class="wrap top">
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
 <nav class="nav" aria-label="Menu principale">{items}{product_link}</nav>
 </header>'''
 
 FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo" href="/" style="color:#FFF8F2" aria-label="lumen, home"><span class="wm" style="font-size:40px">lumen</span>{spark("#F7A8C8", 13)}</a><p style="margin:0">Cose di carta, fatte a più mani.</p></div>
+<div class="stack" style="gap:12px"><a class="logo" href="/" style="color:#FFF8F2" aria-label="lumen, home"><span class="wm" style="font-size:40px">lumen</span>{spark("#F7A8C8", 13)}</a><p style="margin:0">Piccole idee, su carta.</p></div>
 <div><h4>Le linee</h4><ul><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/agende/">Agende</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
 <div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/collab/">Collabora con noi</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
@@ -118,8 +121,8 @@ def mini_case():
 # ---------------- HOME ----------------
 home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-home">
 <div class="drop-copy stack">
-<h1 class="h" id="titolo-home">Cose di carta, <em>fatte a più mani.</em></h1>
-<p class="lead">Libri da giocare, carta per il tuo matrimonio, agende e adesivi. Li progettiamo insieme ad artisti e creativi, per usarli ogni giorno o regalarli a qualcuno.</p>
+<h1 class="h" id="titolo-home">Piccole idee, <em>su carta.</em></h1>
+<p class="lead">Lumen è uno studio indipendente di libri di enigmi, agende e progetti di carta. Per giocare, organizzare i giorni importanti e regalare qualcosa di pensato.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="#linee">Esplora le linee</a><a href="/chi-siamo/" class="jump-link">Chi siamo</a></div>
 </div>
 <div class="drop-art" aria-hidden="true" style="display:grid;place-items:center;aspect-ratio:1.55">
@@ -131,15 +134,26 @@ home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-hom
 <section class="wrap collections" id="linee">
 <div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
 <div class="grid">
-<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Libri di enigmi per menti curiose.</p><span class="go">Esplora i giochi</span></div></a>
-<a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Guestbook, segnaposto e menù personalizzati.</p><span class="go">Scopri la linea</span></div></a>
+<a class="card" href="/linee/giochi/"><div class="body"><h3 class="h h-s">Giochi</h3><p>Libri di enigmi per menti curiose.</p><span class="go">Scopri i libri di enigmi</span></div></a>
+<a class="card c-rosa" href="/matrimonio/"><div class="body"><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Scopri le agende e i libri</span></div></a>
 <a class="card" href="/linee/agende/"><div class="body"><h3 class="h h-s">Agende</h3><p>Copertine d’artista, pagine per tutti i giorni.</p><span class="go">Avvisami al lancio</span></div></a>
 <a class="card c-lime" href="/linee/adesivi/"><div class="body"><h3 class="h h-s">Adesivi</h3><p>Piccole illustrazioni per le cose che usi ogni giorno.</p><span class="go">Avvisami al lancio</span></div></a>
 </div>
-<div class="collab-link"><p>Sei un’artista o un creativo? Facciamo qualcosa insieme.</p><a class="jump-link" href="/collab/">Proponi una collab</a></div>
 </section>
+<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
+<div class="stack">
+<h2 class="h h-l" id="titolo-storia">È cominciato con i miei nonni.</h2>
+<p class="lead">Volevo inventare un libro di giochi gialli per loro. Ho iniziato da un enigma, poi sono arrivati i cruciverba, i puzzle e tutte quelle piccole cose di carta che oggi si chiamano Lumen.</p>
+<a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
+</div>
+<div class="mini-case">
+<h2 class="h h-m">Disegni, scrivi o inventi giochi?</h2>
+<p>Mi piacerebbe conoscere il tuo lavoro e immaginare cosa potremmo creare insieme.</p>
+<a class="jump-link" href="/collab/">Collabora con Lumen</a>
+</div>
+</div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen.")
-pages.append(page("/", "lumen · cose di carta, fatte a più mani", "Lumen è un marchio di cose di carta, fatte a più mani. Scopri giochi, agende, adesivi e carta per matrimoni, disegnati insieme ad artisti.", home, "home"))
+pages.append(page("/", "Lumen | Libri di enigmi, agende e progetti di carta", "Lumen è uno studio italiano indipendente di libri di enigmi, agende, adesivi e libri per il matrimonio. Esplora le linee e scopri la storia del progetto.", home, "home"))
 
 # ---------------- PRODOTTO ----------------
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
@@ -201,7 +215,7 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 {mini_case()}
 </section>
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
-pages.append(page("/linee/giochi/", "Giochi · lumen", "Libri di enigmi e giochi di logica per tutte le età, firmati lumen.", giochi, "linea"))
+pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
 
 for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e quaderni con copertine d'artista e interni pensati per l'uso di tutti i giorni."),
                                 ("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
@@ -215,74 +229,74 @@ for slug, name, color, text in [("agende", "agende", "var(--gomma)", "Agende e q
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">
 <div class="stack">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(46px,8vw,64px)">lumen</span><span class="hand" style="font-size:clamp(40px,7vw,56px);color:var(--cobalto);transform:rotate(-4deg)">matrimonio</span></div>
-<h1 class="h h-l">il vostro sì, su carta.</h1>
-<p class="lead">Guestbook da sfogliare negli anni, segnaposto e menù coordinati, adesivi per le bomboniere, l'agenda della sposa. Disegnati insieme ad artisti e personalizzati con i vostri nomi, i colori e la data.</p>
-<div style="display:flex;flex-wrap:wrap;gap:10px"><span class="chip">Guestbook</span><span class="chip">Segnaposto</span><span class="chip">Menù</span><span class="chip">Adesivi bomboniere</span><span class="chip">Agenda della sposa</span></div>
-<a class="btn btn-ink" href="#richiesta" style="align-self:flex-start">Richiedi il catalogo sposi</a>
+<p class="lab" style="color:var(--cobalto);margin:0">Lumen Matrimonio</p>
+<h1 class="h h-l">Agende e libri per il matrimonio.</h1>
+<p class="lead">Ci sono mille cose da scegliere prima di dire sì. Ho pensato a un’agenda per rimetterle in ordine e a libri da sfogliare quando vi serve un’idea o un punto da cui partire.</p>
+<a class="btn btn-blu" href="#richiesta" style="align-self:flex-start">Chiedi informazioni sulla linea sposi</a>
 </div>
 <div class="wedding-art" aria-hidden="true">{spark(size=104)}<span class="hand">sì.</span></div>
 </section>
 <section class="bg-white"><div class="wrap">
-<h2 class="h h-m" style="margin-bottom:28px">come funziona</h2>
+<h2 class="h h-m" style="margin-bottom:28px">Per i mesi prima del sì.</h2>
 <div class="grid">
-<div class="step c-rosa"><span class="h" style="font-size:44px">1</span><h3>Ci raccontate il giorno</h3><p>Data, luogo, stile e cosa vi serve. Vi mandiamo il catalogo e le proposte.</p></div>
-<div class="step c-lime"><span class="h" style="font-size:44px">2</span><h3>Scegliamo insieme</h3><p>Grafica, carta e personalizzazione. Vedete una bozza prima della stampa.</p></div>
-<div class="step c-blu"><span class="h" style="font-size:44px">3</span><h3>Arriva tutto a casa</h3><p>Pronto per il grande giorno, con tempi concordati in anticipo.</p></div>
+<div class="step c-rosa"><h3>Agende per il matrimonio</h3><p>Per raccogliere le idee, tenere insieme le scadenze e ritrovare le cose importanti.</p></div>
+<div class="step c-lime"><h3>Libri e manuali</h3><p>Da consultare quando cercate uno spunto o avete bisogno di fare chiarezza sulla prossima scelta.</p></div>
 </div></div></section>
 <section class="wrap" id="richiesta" style="max-width:860px">
-<h2 class="h h-m" style="margin-bottom:10px">richiedi il catalogo sposi</h2>
-<p class="muted" style="margin:0 0 28px">Raccontateci la vostra idea e vi rispondiamo via email con il catalogo.</p>
-<form class="form" data-form="matrimonio" data-ok="Grazie! Vi scriviamo presto con il catalogo." novalidate>
+<h2 class="h h-m" style="margin-bottom:10px">Scrivetemi per la linea sposi.</h2>
+<p class="muted" style="margin:0 0 28px">Ditemi a che punto siete e cosa vi sarebbe utile. Vi risponderò via email.</p>
+<form class="form" data-form="matrimonio" data-ok="Grazie! Vi risponderò via email." novalidate>
 <input type="hidden" name="tipo" value="matrimonio"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-<label class="field">Nomi degli sposi<input name="nomi" required autocomplete="name"></label>
+<label class="field">I vostri nomi<input name="nomi" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
-<label class="field">Data del matrimonio<input name="data" type="date"></label>
-<label class="field">Numero di invitati<input name="invitati" type="number" min="1" inputmode="numeric"></label>
-<label class="field full">Cosa vi interessa<select name="interesse"><option>Un po' di tutto</option><option>Guestbook</option><option>Segnaposto e menù</option><option>Adesivi per bomboniere</option><option>Agenda della sposa</option></select></label>
-<label class="field full">Raccontateci il vostro giorno<textarea name="messaggio" placeholder="Stile, colori, location, idee..."></textarea></label>
+<label class="field">Data del matrimonio, se la sapete<input name="data" type="date"></label>
+<label class="field">Cosa vi interessa<select name="interesse"><option>Agenda per il matrimonio</option><option>Libro o manuale per il matrimonio</option><option>Vorremmo saperne di più</option></select></label>
+<label class="field full">Cos’altro vi sarebbe utile?<textarea name="messaggio"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
 </form>
 </section>'''
-pages.append(page("/matrimonio/", "Matrimonio · guestbook, segnaposto e menù | lumen", "La linea matrimonio di lumen: guestbook, segnaposto, menù e adesivi per bomboniere disegnati con artisti e personalizzati per voi.", matr, "matrimonio"))
+pages.append(page("/matrimonio/", "Agende, libri e manuali per il matrimonio | Lumen", "Scopri la linea matrimonio di Lumen: agende per organizzare il matrimonio e libri e manuali da consultare durante i preparativi. Scrivi per informazioni.", matr, "matrimonio"))
 
 # ---------------- COLLAB ----------------
-collab = f'''<section class="bg-ink"><div class="wrap stack" style="gap:36px">
-<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:18px"><span class="wm" style="font-size:clamp(64px,9vw,104px)">lumen</span><span class="h" style="font-size:64px;font-weight:600">×</span><span class="hand" style="font-size:clamp(80px,11vw,120px);line-height:.7;color:var(--lime)">te</span></div>
-<h1 class="sr">Collabora con lumen</h1>
-<p class="lead" style="color:#D8D3CC;max-width:720px">Illustratrici, grafici, creativi: lumen esiste per le collaborazioni. Tu porti il tuo segno, noi pensiamo a produzione, vendita e contenuti. Il tuo nome va sul prodotto, accanto al nostro.</p>
+collab = f'''<section class="bg-ink"><div class="wrap stack" style="gap:26px">
+<h1 class="h h-l">Collabora con Lumen.</h1>
+<p class="lead" style="color:#D8D3CC;max-width:720px">Cerco illustratrici, illustratori, designer, autrici e autori con cui creare libri, agende e adesivi. Se hai un’idea che vorresti vedere su carta, oppure vuoi farmi conoscere il tuo lavoro, scrivimi.</p>
+<a class="btn btn-rosa" href="#proposta" style="align-self:flex-start">Proponi una collaborazione</a>
 <div class="grid">
-<div class="step c-blu"><span class="h" style="font-size:44px">1</span><h3>Ci scrivi</h3><p>Portfolio o profilo Instagram, e l'oggetto che sogni di disegnare.</p></div>
-<div class="step c-man" style="color:var(--ink)"><span class="h" style="font-size:44px">2</span><h3>Lo progettiamo insieme</h3><p>Formato, carta, tiratura e condizioni della collaborazione.</p></div>
-<div class="step c-lime" style="color:var(--ink)"><span class="h" style="font-size:44px">3</span><h3>Lo lanciamo con la tua firma</h3><p>Un drop dedicato e contenuti per i social di entrambi.</p></div>
+<div class="step c-blu"><h2 class="h h-s">Mi presenti il tuo lavoro</h2><p>Mandami il tuo portfolio o profilo e raccontami cosa ti piacerebbe creare.</p></div>
+<div class="step c-man" style="color:var(--ink)"><h2 class="h h-s">Parliamo dell’idea</h2><p>Se il progetto si incastra con Lumen, ragioniamo insieme su formato, ruoli e condizioni.</p></div>
+<div class="step c-lime" style="color:var(--ink)"><h2 class="h h-s">Le diamo forma</h2><p>Dalla prima bozza al prodotto, il tuo contributo avrà la tua firma.</p></div>
 </div></div></section>
-<section class="wrap" style="max-width:860px">
-<h2 class="h h-m" style="margin-bottom:28px">proponi una collab</h2>
-<form class="form" data-form="collab" data-ok="Grazie! Guardiamo il tuo lavoro e ti rispondiamo." novalidate>
+<section class="wrap" id="proposta" style="max-width:860px">
+<h2 class="h h-m" style="margin-bottom:12px">Raccontami la tua idea.</h2>
+<p class="muted" style="margin:0 0 24px">Bastano un link e poche righe. Puoi scrivermi anche se il progetto è ancora tutto da immaginare.</p>
+<form class="form" data-form="collab" data-ok="Grazie! Ho ricevuto la tua proposta." novalidate>
 <input type="hidden" name="tipo" value="collab"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
-<label class="field">Portfolio o Instagram<input name="portfolio" required placeholder="https://"></label>
-<label class="field">Cosa ti piacerebbe creare<select name="prodotto"><option>Agenda</option><option>Adesivi</option><option>Libro</option><option>Linea matrimonio</option><option>Altro</option></select></label>
-<label class="field full">Raccontaci la tua idea<textarea name="idea"></textarea></label>
+<label class="field">Portfolio o profilo social<input name="portfolio" required placeholder="https://"></label>
+<label class="field">Cosa ti piacerebbe creare?<select name="prodotto"><option>Ho voglia di parlarne</option><option>Agenda</option><option>Adesivi</option><option>Libro o gioco</option><option>Altro</option></select></label>
+<label class="field full">Parlami di te o del tuo progetto<textarea name="idea" required></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a>.</label>
-<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia</button><p class="form-msg" role="status"></p></div>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la proposta</button><p class="form-msg" role="status"></p></div>
 </form>
 </section>'''
-pages.append(page("/collab/", "Collabora con lumen · artisti e creativi", "Sei un'illustratrice, un grafico o un creativo? Crea con lumen agende, adesivi e libri firmati con il tuo nome.", collab, "collab"))
+pages.append(page("/collab/", "Collaborazioni per illustratori, designer e autori | Lumen", "Proponi una collaborazione con Lumen per creare libri, giochi, agende e adesivi. Invia il tuo portfolio e racconta la tua idea per un progetto su carta.", collab, "collab"))
 
 # ---------------- CHI SIAMO ----------------
 chi = f'''<section class="wrap split">
 <div class="stack">
-<span class="lab" style="color:var(--cobalto)">Chi siamo</span>
-<h1 class="h h-l">lumen vuol dire luce.</h1>
-<p class="lead">Siamo un piccolo marchio indipendente italiano. Il primo prodotto è nato come regalo per un nonno appassionato di gialli; da lì è venuta voglia di fare altre cose di carta, con altre mani.</p>
-<p class="lead">Ci piacciono gli oggetti che si usano davvero, le illustrazioni che fanno sorridere e le collaborazioni in cui tutti ci mettono il nome.</p>
+<p class="lab" style="color:var(--cobalto);margin:0">Ciao, sono Giulia.</p>
+<h1 class="h h-l">Lumen è nato da un regalo per i miei nonni.</h1>
+<p class="lead">Volevo inventare un libro di giochi per loro. Qualcosa da aprire per fare un cruciverba e da lasciare aperto per tornarci il giorno dopo. Ci ho messo misteri da risolvere, enigmi, puzzle e piccoli indizi da seguire.</p>
+<p class="lead">Da quel libro sono nate altre idee. Ho iniziato a dare forma a tanti piccoli pezzi, uno alla volta, finché mi sono accorta che avevano bisogno di un nome. Quel nome è Lumen.</p>
+<p class="lead">Mi piace pensare che una cosa nata per due persone a cui voglio bene oggi possa finire in altre case, tra le mani di chi ama un buon enigma o semplicemente il piacere di sfogliare qualcosa su carta. È questo che voglio condividere con voi.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="/linee/giochi/">Scopri i libri di enigmi</a><a class="jump-link" href="/collab/">Crea qualcosa con me</a></div>
 </div>
-<div style="display:flex;justify-content:center"><svg width="300" height="300" viewBox="0 0 200 200" role="img" aria-label="Adesivo lumen: cose di carta, fatte a più mani"><circle cx="100" cy="100" r="96" fill="#D6F27E"/><path id="g2" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><text font-family="Figtree, sans-serif" font-weight="800" font-size="16" letter-spacing="3" fill="#141414"><textPath href="#g2">LUMEN · COSE DI CARTA · FATTE A PIÙ MANI · </textPath></text><path d="M100 60C102 86 112 96 140 100C112 104 102 114 100 140C98 114 88 104 60 100C88 96 98 86 100 60Z" fill="#2B4BF2"/></svg></div>
+<div class="wedding-art" aria-hidden="true">{spark("#2B4BF2", 140)}</div>
 </section>''' + newsletter()
-pages.append(page("/chi-siamo/", "Chi siamo · lumen", "lumen è un piccolo marchio indipendente italiano di cose di carta, fatte insieme ad artisti e creativi.", chi, "chi"))
+pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi enigmi al progetto", "Scopri la storia di Giulia e di Lumen, il progetto di carta nato da un libro di giochi gialli, cruciverba e puzzle pensato come regalo per i suoi nonni.", chi, "chi"))
 
 # ---------------- GRAZIE ----------------
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
