@@ -67,22 +67,45 @@ def head(title, desc, path, og=None, extra=""):
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
 {site_schema}{extra}</head>'''
 
-NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/pubblica-con-lumen/", "Pubblica con Lumen"), ("/chi-siamo/", "Chi siamo")]
+NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
+       ("/pubblica-con-lumen/", "Pubblica con Lumen"), ("/chi-siamo/", "Chi siamo")]
+
+CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    product_link = ""
-    if path in ("/linee/giochi/", "/prodotti/caso-chiuso/"):
-        product_link = '<a class="btn btn-ink" href="/prodotti/caso-chiuso/">Scopri il libro</a>'
     if path.startswith("/kakebo-2027/"):
         bar = f'<a class="bar" href="/spedizioni-e-resi/">Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma</a>'
     else:
         bar = '<a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è in arrivo · entra in lista d’attesa</a>'
     return f'''{bar}
 <header class="wrap top">
+<button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
-<nav class="nav" aria-label="Menu principale">{items}{product_link}</nav>
+<nav class="nav" id="menu" aria-label="Menu principale">{items}</nav>
+<div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello">{CART_ICON}<span class="cart-count" data-cart-count hidden>0</span></button></div>
 </header>'''
+
+DRAWER = '''<div class="drawer" hidden><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrello">
+<div class="drawer-head"><h2 class="h h-s">Il tuo carrello</h2><button class="drawer-close" type="button" aria-label="Chiudi il carrello">×</button></div>
+<div class="free" hidden><span></span><div class="free-bar"><i></i></div></div>
+<div class="drawer-items"></div>
+<div class="drawer-foot"><div class="drawer-sub"><span>Subtotale</span><b data-subtotal>0,00 €</b></div>
+<p class="fine">Spedizione e codici sconto si inseriscono al pagamento.</p>
+<button class="btn btn-blu" type="button" data-checkout style="width:100%">Vai al pagamento</button>
+<p class="drawer-msg" role="status"></p></div>
+</aside></div>'''
+
+WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-t">
+<button class="welcome-x" type="button" data-welcome-close aria-label="Chiudi">×</button>
+<p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
+<h2 class="h h-m" id="welcome-t">10% di sconto sul primo ordine.</h2>
+<p style="margin:0">Iscriviti al club Lumen: ti mandiamo subito il codice via email, più anteprime e lanci prima di tutti.</p>
+<form class="inline-form waitlist" data-form="newsletter" data-ok="Fatto! Controlla la tua email: il codice è in arrivo."><input type="hidden" name="fonte" value="popup"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="w-email">La tua email</label><input id="w-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
+<button class="btn btn-blu" type="submit">Voglio il codice</button><p class="form-msg" role="status" style="width:100%"></p></form>
+<p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
+</div></div>'''
 
 FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
@@ -98,7 +121,10 @@ FOOTER = f'''<footer class="foot">
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
+{DRAWER}
+{WELCOME}
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
+<script src="/assets/js/carrello.js?v={ver("assets/js/carrello.js")}"></script>
 </body>
 </html>'''
 
@@ -164,7 +190,7 @@ pdp = f'''<section class="wrap product-intro">
 <ul class="product-points"><li>200 enigmi e un caso finale ambientato a Villa Ferri</li><li>Tre livelli di difficoltà, con tutte le soluzioni</li><li>Griglie ampie e 246 pagine in brossura</li></ul>
 <div class="price">{eur(P["price"])} <span>IVA inclusa</span></div>
 <div class="purchase" id="acquista">
-<a class="btn btn-blu" data-buy="caso-chiuso" data-price="{P["price"]}" data-buy-fallback="#novita" href="#novita">Avvisami quando posso acquistarlo</a>
+{add_btn("caso-chiuso", "btn btn-blu", "Aggiungi al carrello · " + eur(P["price"]), "#novita", "Avvisami quando posso acquistarlo")}
 <a class="btn btn-line" data-amazon="caso-chiuso" href="#" hidden>Vedi il libro su Amazon</a>
 <a class="shipping-link" href="/spedizioni-e-resi/">Informazioni su spedizioni e resi</a>
 </div>
@@ -274,7 +300,7 @@ pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi libri ai proget
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
 <span class="hand" style="font-size:40px;color:var(--cobalto)">grazie! ✿</span>
 <h1 class="h h-l">ordine ricevuto.</h1>
-<p class="lead">La conferma dell’ordine arriva via email. Buona indagine!</p>
+<p class="lead">La conferma dell’ordine arriva via email. Quando il pacco arriva, se ti va, fotografalo e taggaci con <strong>#ehilumen</strong>.</p>
 <a class="btn btn-ink" href="/">Torna alla home</a>
 </section>'''
 pages.append(page("/grazie/", "Grazie per il tuo ordine · lumen", "Conferma d'ordine lumen.", grazie, "grazie"))

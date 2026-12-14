@@ -22,20 +22,30 @@ export async function onRequestPost({ request, env }) {
   const cd = s.customer_details || {};
   const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   let prodotto = null;
+  let righe = []; // [{id, nome, qty}] per gli ordini dal carrello
   if (s.payment_link && env.DB) {
     const row = await env.DB.prepare('SELECT id, nome FROM prodotti WHERE stripe_link_id = ?').bind(s.payment_link).first();
     if (row) prodotto = row;
   }
+  if (s.metadata && s.metadata.carrello && env.DB) {
+    let lista = []; try { lista = JSON.parse(s.metadata.carrello); } catch (e) {}
+    for (const [id, qty] of lista) {
+      const row = await env.DB.prepare('SELECT id, nome FROM prodotti WHERE id = ?').bind(String(id)).first();
+      if (row) righe.push({ id: row.id, nome: row.nome, qty: Number(qty) || 1 });
+    }
+    if (righe.length) prodotto = { id: righe[0].id, nome: righe.map((r) => `${r.qty}× ${r.nome}`).join(', ') };
+  }
+  const nota = righe.length ? 'Carrello: ' + righe.map((r) => `${r.qty}× ${r.nome}`).join(', ') : null;
   if (env.DB) {
-    await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(s.id, prodotto ? prodotto.id : null, s.amount_total, s.currency, ship.name || cd.name || '', cd.email || '', cd.phone || '', JSON.stringify(ship.address || cd.address || {}))
+    await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo, note)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(s.id, prodotto ? prodotto.id : null, s.amount_total, s.currency, ship.name || cd.name || '', cd.email || '', cd.phone || '', JSON.stringify(ship.address || cd.address || {}), nota)
       .run();
   }
   if (cd.email) {
     await brevoEmail(env, {
       to: cd.email, name: cd.name, subject: 'Abbiamo ricevuto il tuo ordine ✦',
-      html: `<p>Ciao ${esc(cd.name || '')},</p><p>grazie per il tuo ordine${prodotto ? ` di <b>${esc(prodotto.nome)}</b>` : ''}! Lo stiamo preparando e ti scriviamo appena parte, con il numero di tracking.</p><p>A presto,<br>lumen ✦</p>`,
+      html: `<p>Ciao ${esc(cd.name || '')},</p><p>grazie per il tuo ordine${prodotto ? ` di <b>${esc(prodotto.nome)}</b>` : ''}! Lo stiamo preparando e ti scriviamo appena parte, con il numero di tracking.</p><p>A presto,<br>Lumen ✦</p>`,
     }).catch(() => {});
     if (s.consent && s.consent.promotions === 'opt_in') await brevoAddContact(env, cd.email).catch(() => {});
   }

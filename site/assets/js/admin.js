@@ -37,7 +37,7 @@
         return '<table class="t"><thead><tr><th>#</th><th>Data</th><th>Cliente</th><th>Spedire a</th><th>Prodotto</th><th>Importo</th><th>Stato</th><th>Tracking</th><th></th></tr></thead><tbody>' +
           r.ordini.map(function (o) {
             return '<tr data-id="' + o.id + '"><td>' + o.id + '</td><td>' + data(o.creato_il) + '</td><td><b>' + esc(o.cliente_nome) + '</b><br><a class="small" href="mailto:' + esc(o.cliente_email) + '">' + esc(o.cliente_email) + '</a>' + (o.telefono ? '<br><span class="small">' + esc(o.telefono) + '</span>' : '') + '</td>' +
-              '<td class="small">' + indirizzo(o.indirizzo) + '</td><td>' + esc(o.prodotto_nome || o.prodotto_id || '–') + '</td><td>' + eur(o.importo_cent) + '</td>' +
+              '<td class="small">' + indirizzo(o.indirizzo) + '</td><td>' + esc(o.note && o.note.indexOf('Carrello: ') === 0 ? o.note.slice(10) : (o.prodotto_nome || o.prodotto_id || '–')) + '</td><td>' + eur(o.importo_cent) + '</td>' +
               '<td><span class="pill p-' + o.stato + '">' + esc(o.stato.replace('_', ' ')) + '</span><br><select aria-label="Stato ordine ' + o.id + '" name="stato" style="margin-top:6px">' + opts(STATI_O, o.stato) + '</select></td>' +
               '<td><input aria-label="Tracking ordine ' + o.id + '" name="tracking" value="' + esc(o.tracking) + '" placeholder="Codice"></td>' +
               '<td><button class="btn btn-ink mini" data-save-ordine>Salva</button></td></tr>';

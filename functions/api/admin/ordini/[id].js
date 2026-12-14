@@ -15,7 +15,7 @@ export async function onRequestPatch({ env, request, params }) {
     const t = tracking || prima.tracking;
     emailInviata = await brevoEmail(env, {
       to: prima.cliente_email, name: prima.cliente_nome, subject: 'Il tuo ordine è partito ✦',
-      html: `<p>Ciao ${esc(prima.cliente_nome || '')},</p><p>il tuo ordine${prima.prodotto_nome ? ` di <b>${esc(prima.prodotto_nome)}</b>` : ''} è in viaggio!${t ? ` Puoi seguirlo con questo codice: <b>${esc(t)}</b>.` : ''}</p><p>Quando arriva, se ti va, fai una foto e taggaci con <b>#lumenamano</b>.</p><p>lumen ✦</p>`,
+      html: `<p>Ciao ${esc(prima.cliente_nome || '')},</p><p>il tuo ordine${prima.prodotto_nome ? ` di <b>${esc(prima.prodotto_nome)}</b>` : ''} è in viaggio!${t ? ` Puoi seguirlo con questo codice: <b>${esc(t)}</b>.` : ''}</p><p>Quando arriva, se ti va, fai una foto e taggaci con <b>#ehilumen</b>.</p><p>Lumen ✦</p>`,
     }).catch(() => false);
   }
   return json({ ok: true, emailInviata });

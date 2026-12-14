@@ -10,11 +10,63 @@ K_URL = "/kakebo-2027/"
 def kakebo_cta():
     """Acquista se il Kakebo è disponibile, altrimenti lista d'attesa."""
     if K_LIVE:
-        return (f'<div class="drop-actions"><a class="btn btn-blu" data-buy="kakebo-2027" data-price="{K["price"]}" href="#">Acquista · {eur(K["price"])}</a>'
-                f'<a class="btn btn-line" data-amazon="kakebo-2027" href="#" hidden>Vedi su Amazon</a></div>')
+        return f'<div class="drop-actions">{add_btn("kakebo-2027", "btn btn-blu", "Aggiungi al carrello · " + eur(K["price"]))}</div>'
     return signup("Avvisami all’uscita", "Sei in lista! Ti scrivo appena il Kakebo 2027 è disponibile.")
 
 DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i style="--c:#F7A8C8">O</i><i style="--c:#D6F27E">C</i><i style="--c:#FF7A45">E</i></span>'
+
+# ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
+URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/"}
+BG = {"kakebo-2027": "var(--lilla)", "caso-chiuso": "#FFF1C9"}
+CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
+
+def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None, fallback_label="Scopri come acquistarlo"):
+    """Pulsante carrello. Finché i pagamenti non sono attivi (config.js: checkout) porta all'alternativa."""
+    p = PRODUCTS[pid]
+    fb = fallback or f"{URLS[pid]}#acquista"
+    return (f'<a class="{cls}" href="{fb}" data-add="{pid}" data-name="{p["name"]}" data-price="{p["price"]}" '
+            f'data-img="/assets/img/{p["cover"]}" data-fallback="{fb}" data-fallback-label="{fallback_label}">{label}</a>')
+
+def pcard(pid):
+    p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
+    badge = '<span class="badge">Novità</span>' if pid == "kakebo-2027" else ""
+    btn = add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello") if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
+    return f'''<article class="pcard" data-cat="{p["line"]}{"" if live else " arrivo"}">
+<a class="pimg" href="{URLS[pid]}" style="background:{BG[pid]}" tabindex="-1">{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
+<p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
+<h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
+<p>{p["subtitle"]}</p>
+<div class="prow"><b class="pprice">{eur(p["price"])}</b>{btn}</div>
+</article>'''
+
+def tcard(href, title, text, bg, art, cat="arrivo"):
+    return f'''<article class="pcard" data-cat="{cat}">
+<a class="pimg" href="{href}" style="background:{bg}" tabindex="-1">{art}</a>
+<p class="lab">In arrivo</p>
+<h3 class="h h-s"><a href="{href}">{title}</a></h3>
+<p>{text}</p>
+<div class="prow"><a class="btn btn-line pbtn" href="{href}">Avvisami al lancio</a></div>
+</article>'''
+
+def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "var(--lime)", spark("#141414", 56), "arrivo diari")
+def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", "var(--gomma)", '<span class="hand" style="font-size:64px;color:var(--cobalto)">sì.</span>', "arrivo matrimonio")
+
+# ---------- recensioni e foto dei clienti: le sezioni compaiono solo quando qui c'è qualcosa ----------
+# Esempio: RECENSIONI = [{"nome": "Martina", "testo": "Finalmente so dove finiscono i miei soldi.", "prodotto": "Kakebo 2027", "stelle": 5}]
+RECENSIONI = []
+# Esempio: UGC = [{"foto": "voi-1.jpg", "utente": "@martina"}]   (foto in site/assets/img/)
+UGC = []
+HASHTAG = "#ehilumen"
+
+def recensioni_section():
+    if not RECENSIONI: return ""
+    cards = "".join(f'''<figure class="review"><div class="stars" aria-label="{r.get("stelle", 5)} stelle su 5">{"★" * r.get("stelle", 5)}</div><blockquote>«{r["testo"]}»</blockquote><figcaption><b>{r["nome"]}</b> · {r.get("prodotto", "")}</figcaption></figure>''' for r in RECENSIONI)
+    return f'''<section class="wrap"><div class="row-head"><h2 class="h h-l">Cosa dicono di Lumen.</h2></div><div class="reviews">{cards}</div></section>'''
+
+def ugc_section():
+    if not UGC: return ""
+    tiles = "".join(f'''<figure class="ugc"><img src="/assets/img/{u["foto"]}" alt="Foto di {u.get("utente", "una cliente")} con un prodotto Lumen" loading="lazy"><figcaption>{u.get("utente", "")}</figcaption></figure>''' for u in UGC)
+    return f'''<section class="bg-rosa"><div class="wrap"><div class="row-head"><div class="stack" style="gap:8px"><h2 class="h h-l">Lumen, a casa vostra.</h2><p style="margin:0;font-size:19px">Fotografa il tuo quaderno e taggaci con {HASHTAG}.</p></div></div><div class="ugc-grid">{tiles}</div></div></section>'''
 
 # ================= HOME =================
 home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
@@ -34,23 +86,9 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 </section>
 <div class="drop-facts" aria-label="Lumen in breve"><span>Agende e planner</span>{spark()}<span>Diari e scrapbook</span>{spark()}<span>Libri e giochi</span>{spark()}<span>Una casa editrice per creator</span></div>
 
-<section class="wrap" aria-labelledby="titolo-lumen">
-<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Cos’è Lumen</p><h2 class="h h-l" id="titolo-lumen">Piccole idee, su carta.</h2></div>
-<p class="lead" style="max-width:520px">Lumen è uno studio indipendente italiano che crea cose di carta da usare e da mostrare. Ha due anime, e un solo modo di lavorare: pochi pezzi, fatti bene.</p></div>
-<div class="pillars">
-<a class="pillar c-rosa" href="/shop/">
-<span class="lab">01 · Le linee di Lumen</span>
-<h3 class="h h-m">Quaderni da usare e da mostrare.</h3>
-<p>Agende, planner, quaderni guidati, diari di viaggio e scrapbook. Pagine pensate per l’uso di tutti i giorni, copertine che vien voglia di fotografare.</p>
-<span class="go">Vai allo shop →</span>
-</a>
-<a class="pillar c-ink" href="/pubblica-con-lumen/">
-<span class="lab" style="color:var(--lime)">02 · La casa editrice</span>
-<h3 class="h h-m">Il tuo libro, con Lumen.</h3>
-<p>Sei un creator, un’illustratrice, un’autrice? Trasformiamo la tua idea in un libro, un’agenda o un planner con il tuo nome: progettazione, stampa, vendita e lancio.</p>
-<span class="go">Pubblica con Lumen →</span>
-</a>
-</div>
+<section class="wrap" aria-labelledby="titolo-shop">
+<div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
+<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 
 <section class="bg-white" aria-labelledby="titolo-metodo"><div class="wrap split">
@@ -72,13 +110,15 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 </div>
 </div></section>
 
-<section class="wrap collections" id="linee" style="padding-top:clamp(64px,9vw,104px)">
-<div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
-<div class="grid">
-<a class="card" href="/linee/agende/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h3 class="h h-s">Agende e planner</h3><p>Il Kakebo 2027 e i quaderni per organizzare tempo, soldi e idee.</p><span class="go">Scopri la linea</span></div></a>
-<a class="card c-lime" href="/linee/diari/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Diari e scrapbook</h3><p>Diari di viaggio e album da riempire di biglietti, foto e ricordi.</p><span class="go">Avvisami al lancio</span></div></a>
-<a class="card" href="/linee/giochi/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Disponibile</p><h3 class="h h-s">Giochi</h3><p>Giochi di carta per menti curiose, a partire da Caso Chiuso.</p><span class="go">Esplora i giochi</span></div></a>
-<a class="card c-rosa" href="/matrimonio/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Avvisatemi al lancio</span></div></a>
+<section class="wrap" id="linee" aria-labelledby="titolo-cat">
+<div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
+<div class="cats-nav">
+<a href="/linee/agende/" style="background:var(--lilla)"><span class="lab" style="color:var(--cobalto)">Novità</span><b>Agende e planner</b></a>
+<a href="/linee/giochi/" style="background:#FFF1C9"><span class="lab">Disponibile</span><b>Giochi</b></a>
+<a href="/linee/diari/" style="background:var(--lime)"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
+<a href="/matrimonio/" style="background:var(--gomma)"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
+<a href="/linee/adesivi/" style="background:#FFE0D2"><span class="lab">In arrivo</span><b>Adesivi</b></a>
+<a href="/pubblica-con-lumen/" class="c-ink"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
 </div>
 </section>
 
@@ -97,7 +137,7 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 </ol>
 </div></section>
 
-<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
+{recensioni_section()}{ugc_section()}<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
 <h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
 <p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>
@@ -236,13 +276,9 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # ================= SHOP =================
 shop = f'''<section class="wrap product-intro">
 <div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
-<div class="grid shop-grid">
-<a class="pcard" href="{K_URL}"><div class="pimg" style="background:var(--lilla)"><img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy"></div><p class="lab">Agende · {"disponibile" if K_LIVE else "in arrivo"}</p><h2 class="h h-s">Kakebo 2027</h2><p>Il quaderno dei conti di casa.</p><span class="go">{eur(K["price"])} · {"Acquista" if K_LIVE else "Avvisami"}</span></a>
-<a class="pcard" href="/prodotti/caso-chiuso/"><div class="pimg" style="background:#FFF1C9"><img src="/assets/img/{CC["cover"]}" alt="Copertina di Caso Chiuso" loading="lazy"></div><p class="lab">Giochi</p><h2 class="h h-s">Caso Chiuso</h2><p>{CC["subtitle"]}.</p><span class="go">{eur(CC["price"])} · Scopri</span></a>
-<a class="pcard" href="/linee/diari/"><div class="pimg ph-soft" style="background:var(--lime)">{spark("#141414", 56)}</div><p class="lab">In arrivo</p><h2 class="h h-s">Diari e scrapbook</h2><p>Per viaggi, ricordi e collezioni.</p><span class="go">Avvisami al lancio</span></a>
-<a class="pcard" href="/matrimonio/"><div class="pimg ph-soft" style="background:var(--gomma)"><span class="hand" style="font-size:64px;color:var(--cobalto)">sì.</span></div><p class="lab">In arrivo</p><h2 class="h h-s">Matrimonio</h2><p>Agende e libri per i preparativi.</p><span class="go">Avvisatemi al lancio</span></a>
-</div>
-</section>''' + newsletter()
+<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
+<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
+</section>{recensioni_section()}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 
 # ================= AGENDE E PLANNER =================

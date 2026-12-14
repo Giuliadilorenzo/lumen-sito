@@ -112,3 +112,23 @@ Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/ap
 - Dominio principale: **https://ehilumen.com** (registrato su Cloudflare, stesso account).
 - `www.ehilumen.com` e `lumen-sito.pages.dev` fanno redirect 301 al dominio principale (`functions/_middleware.js`).
 - Backoffice: https://ehilumen.com/admin, protetto da Cloudflare Access (app "Lumen backoffice", team `long-hill-633f`).
+
+## Carrello e pagamenti (Stripe Checkout)
+
+Il carrello vive nel browser; al pagamento `functions/api/checkout.js` ricalcola tutto dai prezzi del database
+(Backoffice → Prodotti: solo i prodotti con stato «attivo» sono acquistabili).
+
+| Variabile (Cloudflare → lumen-sito → Variabili e segreti) | Cosa | Tipo |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | chiave segreta Stripe (`sk_live_…` o `sk_test_…`) | segreto |
+| `STRIPE_WEBHOOK_SECRET` | firma del webhook `checkout.session.completed` | segreto |
+| `SPEDIZIONE_CENT` | costo spedizione in centesimi (es. `490`); se manca, nessun costo | testo |
+| `SPEDIZIONE_GRATIS_DA_CENT` | soglia spedizione gratuita (es. `3900`) | testo |
+| `CODICE_BENVENUTO` | codice promozionale creato in Stripe (es. `BENVENUTO10`), inviato da chi si iscrive dal popup | testo |
+
+Poi in `site/assets/js/config.js`: `checkout: true` (mostra il carrello), `spedizioneGratisDa: 39` (barra nel carrello),
+`benvenuto.attivo: true` (popup). Anteprime senza attivare nulla: `?anteprima=carrello`, `?anteprima=popup`.
+
+## Recensioni e foto dei clienti
+
+In `pagine.py`: liste `RECENSIONI` e `UGC`. Finché sono vuote le sezioni non compaiono. Hashtag: `#ehilumen`.

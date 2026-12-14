@@ -30,6 +30,15 @@ window.LUMEN = {
     pubblica: "/api/richiesta"
   },
 
+  // Carrello: diventa true quando su Cloudflare c'è la chiave STRIPE_SECRET_KEY.
+  // Per vederlo in anteprima prima: apri il sito con ?anteprima=carrello
+  checkout: false,
+  // Soglia della spedizione gratuita mostrata nel carrello (null = non mostrarla)
+  spedizioneGratisDa: null,
+  // Popup 10% di benvenuto: attivalo quando il codice esiste su Stripe e su Cloudflare (CODICE_BENVENUTO).
+  // Per vederlo in anteprima: ?anteprima=popup
+  benvenuto: { attivo: false, dopoSecondi: 15 },
+
   // Meta Pixel: si attiva SOLO dopo il consenso ai cookie di marketing.
   metaPixelId: ""
 };

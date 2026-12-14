@@ -13,13 +13,15 @@
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=4517c6ac">
+<link rel="stylesheet" href="/assets/css/style.css?v=0616e630">
 </head>
 <body data-page="legale">
 <a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è in arrivo · entra in lista d’attesa</a>
 <header class="wrap top">
+<button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg></a>
-<nav class="nav" aria-label="Menu principale"><a href="/shop/">Shop</a><a href="/kakebo-2027/">Kakebo 2027</a><a href="/pubblica-con-lumen/">Pubblica con Lumen</a><a href="/chi-siamo/">Chi siamo</a></nav>
+<nav class="nav" id="menu" aria-label="Menu principale"><a href="/shop/">Shop</a><a href="/kakebo-2027/">Kakebo 2027</a><a href="/linee/agende/">Agende e planner</a><a href="/linee/giochi/">Giochi</a><a href="/pubblica-con-lumen/">Pubblica con Lumen</a><a href="/chi-siamo/">Chi siamo</a></nav>
+<div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart-count" data-cart-count hidden>0</span></button></div>
 </header>
 <main id="contenuto">
 <section class="wrap"><div class="prose"><h1 class="h h-l">termini di vendita</h1><p class="todo" style="padding:12px 14px;border-radius:12px">Bozza da completare e far verificare da un professionista prima della pubblicazione. Le parti tra parentesi quadre vanno sostituite.</p><h2>Chi vende</h2><p>Il venditore è [NOME E COGNOME / DITTA], con sede in [INDIRIZZO], P.IVA [NUMERO], email [EMAIL].</p><h2>Prodotti e prezzi</h2><p>I prezzi sono in euro e comprendono l'IVA. Le caratteristiche di ogni prodotto sono descritte nella relativa scheda.</p><h2>Ordine e pagamento</h2><p>L'ordine si conclude con il pagamento tramite Stripe. Al termine ricevi un'email di conferma. [Indicare i metodi di pagamento accettati.]</p><h2>Consegna</h2><p>I prodotti vengono stampati su richiesta e spediti tramite Amazon o direttamente da noi all'indirizzo indicato. Tempi indicativi: [X-Y] giorni lavorativi. [Indicare paesi serviti e costi di spedizione.]</p><h2>Diritto di recesso</h2><p>Puoi recedere dall'acquisto entro 14 giorni dalla consegna, senza indicarne il motivo, scrivendo a [EMAIL]. [Indicare chi sostiene le spese di restituzione e i tempi di rimborso.] Il recesso non si applica ai prodotti personalizzati, come gli articoli della linea matrimonio realizzati su misura.</p><h2>Garanzia legale</h2><p>Tutti i prodotti sono coperti dalla garanzia legale di conformità prevista dal Codice del Consumo.</p><h2>Legge applicabile</h2><p>[Da completare con il professionista.]</p></div></section>
@@ -37,7 +39,27 @@
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
-<script src="/assets/js/config.js?v=da8053d9"></script>
+<script src="/assets/js/config.js?v=898f75df"></script>
+<div class="drawer" hidden><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrello">
+<div class="drawer-head"><h2 class="h h-s">Il tuo carrello</h2><button class="drawer-close" type="button" aria-label="Chiudi il carrello">×</button></div>
+<div class="free" hidden><span></span><div class="free-bar"><i></i></div></div>
+<div class="drawer-items"></div>
+<div class="drawer-foot"><div class="drawer-sub"><span>Subtotale</span><b data-subtotal>0,00 €</b></div>
+<p class="fine">Spedizione e codici sconto si inseriscono al pagamento.</p>
+<button class="btn btn-blu" type="button" data-checkout style="width:100%">Vai al pagamento</button>
+<p class="drawer-msg" role="status"></p></div>
+</aside></div>
+<div class="welcome" hidden><div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-t">
+<button class="welcome-x" type="button" data-welcome-close aria-label="Chiudi">×</button>
+<p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
+<h2 class="h h-m" id="welcome-t">10% di sconto sul primo ordine.</h2>
+<p style="margin:0">Iscriviti al club Lumen: ti mandiamo subito il codice via email, più anteprime e lanci prima di tutti.</p>
+<form class="inline-form waitlist" data-form="newsletter" data-ok="Fatto! Controlla la tua email: il codice è in arrivo."><input type="hidden" name="fonte" value="popup"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="w-email">La tua email</label><input id="w-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
+<button class="btn btn-blu" type="submit">Voglio il codice</button><p class="form-msg" role="status" style="width:100%"></p></form>
+<p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
+</div></div>
 <script src="/assets/js/main.js?v=a49a53cc"></script>
+<script src="/assets/js/carrello.js?v=137f58fe"></script>
 </body>
 </html>

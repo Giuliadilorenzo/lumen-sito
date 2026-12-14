@@ -13,14 +13,16 @@
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=4517c6ac">
+<link rel="stylesheet" href="/assets/css/style.css?v=0616e630">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": "https://ehilumen.com/"}</script>
 </head>
 <body data-page="home">
 <a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è in arrivo · entra in lista d’attesa</a>
 <header class="wrap top">
+<button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
 <a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg></a>
-<nav class="nav" aria-label="Menu principale"><a href="/shop/">Shop</a><a href="/kakebo-2027/">Kakebo 2027</a><a href="/pubblica-con-lumen/">Pubblica con Lumen</a><a href="/chi-siamo/">Chi siamo</a></nav>
+<nav class="nav" id="menu" aria-label="Menu principale"><a href="/shop/">Shop</a><a href="/kakebo-2027/">Kakebo 2027</a><a href="/linee/agende/">Agende e planner</a><a href="/linee/giochi/">Giochi</a><a href="/pubblica-con-lumen/">Pubblica con Lumen</a><a href="/chi-siamo/">Chi siamo</a></nav>
+<div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="cart-count" data-cart-count hidden>0</span></button></div>
 </header>
 <main id="contenuto">
 <section class="drop-hero wrap" aria-labelledby="titolo-home">
@@ -46,23 +48,33 @@
 </section>
 <div class="drop-facts" aria-label="Lumen in breve"><span>Agende e planner</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg><span>Diari e scrapbook</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg><span>Libri e giochi</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg><span>Una casa editrice per creator</span></div>
 
-<section class="wrap" aria-labelledby="titolo-lumen">
-<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Cos’è Lumen</p><h2 class="h h-l" id="titolo-lumen">Piccole idee, su carta.</h2></div>
-<p class="lead" style="max-width:520px">Lumen è uno studio indipendente italiano che crea cose di carta da usare e da mostrare. Ha due anime, e un solo modo di lavorare: pochi pezzi, fatti bene.</p></div>
-<div class="pillars">
-<a class="pillar c-rosa" href="/shop/">
-<span class="lab">01 · Le linee di Lumen</span>
-<h3 class="h h-m">Quaderni da usare e da mostrare.</h3>
-<p>Agende, planner, quaderni guidati, diari di viaggio e scrapbook. Pagine pensate per l’uso di tutti i giorni, copertine che vien voglia di fotografare.</p>
-<span class="go">Vai allo shop →</span>
-</a>
-<a class="pillar c-ink" href="/pubblica-con-lumen/">
-<span class="lab" style="color:var(--lime)">02 · La casa editrice</span>
-<h3 class="h h-m">Il tuo libro, con Lumen.</h3>
-<p>Sei un creator, un’illustratrice, un’autrice? Trasformiamo la tua idea in un libro, un’agenda o un planner con il tuo nome: progettazione, stampa, vendita e lancio.</p>
-<span class="go">Pubblica con Lumen →</span>
-</a>
-</div>
+<section class="wrap" aria-labelledby="titolo-shop">
+<div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
+<div class="shop-grid"><article class="pcard" data-cat="agende arrivo">
+<a class="pimg" href="/kakebo-2027/" style="background:var(--lilla)" tabindex="-1"><span class="badge">Novità</span><img src="/assets/img/kakebo-copertina.jpg" alt="Copertina di Kakebo 2027" loading="lazy"></a>
+<p class="lab">Agende e planner · in arrivo</p>
+<h3 class="h h-s"><a href="/kakebo-2027/">Kakebo 2027</a></h3>
+<p>Il quaderno dei conti di casa</p>
+<div class="prow"><b class="pprice">16,90 €</b><a class="btn btn-line pbtn" href="/kakebo-2027/#acquista">Avvisami all’uscita</a></div>
+</article><article class="pcard" data-cat="giochi">
+<a class="pimg" href="/prodotti/caso-chiuso/" style="background:#FFF1C9" tabindex="-1"><img src="/assets/img/caso-chiuso-copertina.jpg" alt="Copertina di Caso Chiuso" loading="lazy"></a>
+<p class="lab">Giochi</p>
+<h3 class="h h-s"><a href="/prodotti/caso-chiuso/">Caso Chiuso</a></h3>
+<p>200 enigmi gialli per allenare la mente</p>
+<div class="prow"><b class="pprice">13,99 €</b><a class="btn btn-ink pbtn" href="/prodotti/caso-chiuso/#acquista" data-add="caso-chiuso" data-name="Caso Chiuso" data-price="13.99" data-img="/assets/img/caso-chiuso-copertina.jpg" data-fallback="/prodotti/caso-chiuso/#acquista" data-fallback-label="Scopri come acquistarlo">Aggiungi al carrello</a></div>
+</article><article class="pcard" data-cat="arrivo diari">
+<a class="pimg" href="/linee/diari/" style="background:var(--lime)" tabindex="-1"><svg width="56" height="56" viewBox="0 0 100 100" aria-hidden="true" ><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#141414"/></svg></a>
+<p class="lab">In arrivo</p>
+<h3 class="h h-s"><a href="/linee/diari/">Diari e scrapbook</a></h3>
+<p>Per viaggi, ricordi e collezioni.</p>
+<div class="prow"><a class="btn btn-line pbtn" href="/linee/diari/">Avvisami al lancio</a></div>
+</article><article class="pcard" data-cat="arrivo matrimonio">
+<a class="pimg" href="/matrimonio/" style="background:var(--gomma)" tabindex="-1"><span class="hand" style="font-size:64px;color:var(--cobalto)">sì.</span></a>
+<p class="lab">In arrivo</p>
+<h3 class="h h-s"><a href="/matrimonio/">Matrimonio</a></h3>
+<p>Agende e libri per i preparativi.</p>
+<div class="prow"><a class="btn btn-line pbtn" href="/matrimonio/">Avvisami al lancio</a></div>
+</article></div>
 </section>
 
 <section class="bg-white" aria-labelledby="titolo-metodo"><div class="wrap split">
@@ -84,13 +96,15 @@
 </div>
 </div></section>
 
-<section class="wrap collections" id="linee" style="padding-top:clamp(64px,9vw,104px)">
-<div class="row-head"><h2 class="h h-l">Le linee di Lumen.</h2></div>
-<div class="grid">
-<a class="card" href="/linee/agende/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h3 class="h h-s">Agende e planner</h3><p>Il Kakebo 2027 e i quaderni per organizzare tempo, soldi e idee.</p><span class="go">Scopri la linea</span></div></a>
-<a class="card c-lime" href="/linee/diari/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Diari e scrapbook</h3><p>Diari di viaggio e album da riempire di biglietti, foto e ricordi.</p><span class="go">Avvisami al lancio</span></div></a>
-<a class="card" href="/linee/giochi/"><div class="body"><p class="lab" style="color:var(--cobalto);margin:0">Disponibile</p><h3 class="h h-s">Giochi</h3><p>Giochi di carta per menti curiose, a partire da Caso Chiuso.</p><span class="go">Esplora i giochi</span></div></a>
-<a class="card c-rosa" href="/matrimonio/"><div class="body"><p class="lab" style="margin:0">In arrivo</p><h3 class="h h-s">Matrimonio</h3><p>Agende e libri da sfogliare mentre preparate il vostro sì.</p><span class="go">Avvisatemi al lancio</span></div></a>
+<section class="wrap" id="linee" aria-labelledby="titolo-cat">
+<div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
+<div class="cats-nav">
+<a href="/linee/agende/" style="background:var(--lilla)"><span class="lab" style="color:var(--cobalto)">Novità</span><b>Agende e planner</b></a>
+<a href="/linee/giochi/" style="background:#FFF1C9"><span class="lab">Disponibile</span><b>Giochi</b></a>
+<a href="/linee/diari/" style="background:var(--lime)"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
+<a href="/matrimonio/" style="background:var(--gomma)"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
+<a href="/linee/adesivi/" style="background:#FFE0D2"><span class="lab">In arrivo</span><b>Adesivi</b></a>
+<a href="/pubblica-con-lumen/" class="c-ink"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
 </div>
 </section>
 
@@ -147,7 +161,27 @@
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
-<script src="/assets/js/config.js?v=da8053d9"></script>
+<script src="/assets/js/config.js?v=898f75df"></script>
+<div class="drawer" hidden><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrello">
+<div class="drawer-head"><h2 class="h h-s">Il tuo carrello</h2><button class="drawer-close" type="button" aria-label="Chiudi il carrello">×</button></div>
+<div class="free" hidden><span></span><div class="free-bar"><i></i></div></div>
+<div class="drawer-items"></div>
+<div class="drawer-foot"><div class="drawer-sub"><span>Subtotale</span><b data-subtotal>0,00 €</b></div>
+<p class="fine">Spedizione e codici sconto si inseriscono al pagamento.</p>
+<button class="btn btn-blu" type="button" data-checkout style="width:100%">Vai al pagamento</button>
+<p class="drawer-msg" role="status"></p></div>
+</aside></div>
+<div class="welcome" hidden><div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-t">
+<button class="welcome-x" type="button" data-welcome-close aria-label="Chiudi">×</button>
+<p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
+<h2 class="h h-m" id="welcome-t">10% di sconto sul primo ordine.</h2>
+<p style="margin:0">Iscriviti al club Lumen: ti mandiamo subito il codice via email, più anteprime e lanci prima di tutti.</p>
+<form class="inline-form waitlist" data-form="newsletter" data-ok="Fatto! Controlla la tua email: il codice è in arrivo."><input type="hidden" name="fonte" value="popup"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="w-email">La tua email</label><input id="w-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
+<button class="btn btn-blu" type="submit">Voglio il codice</button><p class="form-msg" role="status" style="width:100%"></p></form>
+<p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
+</div></div>
 <script src="/assets/js/main.js?v=a49a53cc"></script>
+<script src="/assets/js/carrello.js?v=137f58fe"></script>
 </body>
 </html>
