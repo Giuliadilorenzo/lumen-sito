@@ -26,7 +26,7 @@ PRODUCTS = {
                  "Per scoprire il colpevole servono 200 casi da risolvere, dal più semplice al più astuto: delitti in pianta, "
                  "casseforti, interrogatori, messaggi cifrati, crucipuzzle e labirinti. Alla fine, il caso di Villa Ferri."),
         "specs": [("Formato", "21,6 × 27,9 cm, brossura"), ("Pagine", "246"), ("Giochi", "200 più il caso finale"),
-                  ("Difficoltà", "tre livelli, con tutte le soluzioni"), ("Per chi", "dagli adulti ai nonni, da soli o in compagnia")],
+                  ("Difficoltà", "tre livelli, con tutte le soluzioni"), ("Per chi", "per adulti, da soli o in compagnia")],
     }
 }
 
@@ -144,8 +144,8 @@ home = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-hom
 </section>
 <section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
-<h2 class="h h-l" id="titolo-storia">È cominciato con i miei nonni.</h2>
-<p class="lead">Volevo inventare un libro di giochi gialli per loro. Ho iniziato da un enigma, poi sono arrivati i cruciverba, i puzzle e tutte quelle piccole cose di carta che oggi si chiamano Lumen.</p>
+<h2 class="h h-l" id="titolo-storia">Da un enigma a Lumen.</h2>
+<p class="lead">Mi piace quel momento in cui un indizio trova finalmente il suo posto. Da lì è nato Caso Chiuso, il mio primo libro di enigmi. Poi ho continuato a inventare cose da sfogliare, usare e regalare.</p>
 <a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
 </div>
 <div class="mini-case">
@@ -187,14 +187,14 @@ pdp = f'''<section class="wrap product-intro">
 <table class="specs"><tbody>{specs}</tbody></table>
 <div>
 <details><summary>Che giochi ci sono?</summary><p>Delitti in pianta, sudoku cassaforte, interrogatori a griglia logica, messaggi cifrati, crucipuzzle, labirinti, anagrammi e codici numerici.</p></details>
-<details><summary>È adatto anche ai nonni?</summary><p>Le griglie sono ampie e gli enigmi sono divisi in tre livelli. Si può giocare anche insieme, nonni e nipoti.</p></details>
+<details><summary>Da quale livello posso iniziare?</summary><p>Puoi partire dagli enigmi più semplici o scegliere subito una sfida. Le griglie sono ampie, i livelli sono tre e trovi tutte le soluzioni nel libro.</p></details>
 <details><summary>Posso regalarlo?</summary><p>Se acquisti dal sito, al pagamento puoi indicare l’indirizzo della persona che riceverà il libro.</p></details>
 </div>
 </div>
 </section>
 <a href="#acquista" class="mobile-buy btn btn-blu">Vai alla sezione acquisto</a>
 ''' + newsletter("Novità su Caso Chiuso.", "Lascia la tua email per ricevere notizie sul libro e sui prossimi giochi di Lumen.")
-pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti e nonni.", pdp, "prodotto"))
+pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti, con tre livelli e soluzioni.", pdp, "prodotto"))
 
 # ---------------- LINEA GIOCHI ----------------
 giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
@@ -290,15 +290,15 @@ pages.append(page("/collab/", "Collaborazioni per illustratori, designer e autor
 chi = f'''<section class="wrap split">
 <div class="stack">
 <p class="lab" style="color:var(--cobalto);margin:0">Ciao, sono Giulia.</p>
-<h1 class="h h-l">Lumen è nato da un regalo per i miei nonni.</h1>
-<p class="lead">Volevo inventare un libro di giochi per loro. Qualcosa da aprire per fare un cruciverba e da lasciare aperto per tornarci il giorno dopo. Ci ho messo misteri da risolvere, enigmi, puzzle e piccoli indizi da seguire.</p>
-<p class="lead">Da quel libro sono nate altre idee. Ho iniziato a dare forma a tanti piccoli pezzi, uno alla volta, finché mi sono accorta che avevano bisogno di un nome. Quel nome è Lumen.</p>
-<p class="lead">Mi piace pensare che una cosa nata per due persone a cui voglio bene oggi possa finire in altre case, tra le mani di chi ama un buon enigma o semplicemente il piacere di sfogliare qualcosa su carta. È questo che voglio condividere con voi.</p>
+<h1 class="h h-l">Tutto è cominciato da un enigma.</h1>
+<p class="lead">Mi piace quando un enigma resta in testa. Chiudi il libro, fai altro e all’improvviso capisci a cosa serviva quell’indizio. È la sensazione che volevo ritrovare in Caso Chiuso, il mio primo libro di cruciverba, puzzle e piccoli misteri da risolvere.</p>
+<p class="lead">Da quelle prime pagine mi è venuta voglia di inventare altre cose da tenere a portata di mano: un’agenda da riempire, un libro da regalare, una piccola illustrazione da incollare dove capita. A un certo punto, tutte quelle idee avevano bisogno di un nome. È nato Lumen.</p>
+<p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul prossimo enigma, mentre qualcuno si promette che sarà l’ultimo prima di dormire.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="/linee/giochi/">Scopri i libri di enigmi</a><a class="jump-link" href="/collab/">Crea qualcosa con me</a></div>
 </div>
 <div class="wedding-art" aria-hidden="true">{spark("#2B4BF2", 140)}</div>
 </section>''' + newsletter()
-pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi enigmi al progetto", "Scopri la storia di Giulia e di Lumen, il progetto di carta nato da un libro di giochi gialli, cruciverba e puzzle pensato come regalo per i suoi nonni.", chi, "chi"))
+pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi enigmi al progetto", "Scopri come Giulia ha dato vita a Lumen partendo da Caso Chiuso, un libro di enigmi, cruciverba e puzzle, e da tante idee da mettere su carta.", chi, "chi"))
 
 # ---------------- GRAZIE ----------------
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
