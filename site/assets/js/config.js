@@ -19,12 +19,12 @@ window.LUMEN = {
     "caso-chiuso": ""
   },
 
-  // Moduli: indirizzo a cui inviare i dati (es. Formspree, Brevo, Basin).
-  // Se vuoto, il modulo apre l'app email con il messaggio già scritto.
+  // Moduli: vanno al database del sito (Cloudflare D1) e la newsletter anche a Brevo.
+  // Non serve cambiarli.
   forms: {
-    newsletter: "",
-    matrimonio: "",
-    collab: ""
+    newsletter: "/api/newsletter",
+    matrimonio: "/api/richiesta",
+    collab: "/api/richiesta"
   },
 
   // Meta Pixel: si attiva SOLO dopo il consenso ai cookie di marketing.

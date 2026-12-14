@@ -93,7 +93,7 @@ def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo
     return f'''<section class="bg-blu"><div class="wrap center" style="max-width:820px">
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
-<form class="inline-form" data-form="newsletter" data-ok="Fatto! Ti scriviamo al prossimo drop.">
+<form class="inline-form" data-form="newsletter" data-ok="Fatto! Ti scriviamo al prossimo drop."><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="nl-email">La tua email</label>
 <input id="nl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn btn-lime" type="submit">Iscrivimi</button>
@@ -234,6 +234,7 @@ matr = f'''<section class="wrap split">
 <h2 class="h h-m" style="margin-bottom:10px">richiedi il catalogo sposi</h2>
 <p class="muted" style="margin:0 0 28px">Rispondiamo entro <span class="todo">[X]</span> giorni lavorativi.</p>
 <form class="form" data-form="matrimonio" data-ok="Grazie! Vi scriviamo presto con il catalogo." novalidate>
+<input type="hidden" name="tipo" value="matrimonio"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nomi degli sposi<input name="nomi" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Data del matrimonio<input name="data" type="date"></label>
@@ -259,6 +260,7 @@ collab = f'''<section class="bg-ink"><div class="wrap stack" style="gap:36px">
 <section class="wrap" style="max-width:860px">
 <h2 class="h h-m" style="margin-bottom:28px">proponi una collab</h2>
 <form class="form" data-form="collab" data-ok="Grazie! Guardiamo il tuo lavoro e ti rispondiamo." novalidate>
+<input type="hidden" name="tipo" value="collab"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Portfolio o Instagram<input name="portfolio" required placeholder="https://"></label>
@@ -328,7 +330,7 @@ for slug, (title, secs) in legal.items():
 page("/404", "Pagina non trovata · lumen", "Pagina non trovata.", '''<section class="wrap center" style="min-height:50vh;justify-content:center"><span class="hand" style="font-size:40px;color:var(--cobalto)">ops</span><h1 class="h h-l">questa pagina si è persa.</h1><a class="btn btn-ink" href="/">Torna alla home</a></section>''', "404")
 
 # ---------------- file di servizio ----------------
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /grazie/\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /grazie/\nDisallow: /admin/\nDisallow: /api/\nSitemap: {DOMAIN}/sitemap.xml\n")
 urls = "".join(f"<url><loc>{DOMAIN}{p}</loc></url>" for p in pages if p != "/grazie/")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 open(os.path.join(ROOT, "_headers"), "w").write("""/*
@@ -341,3 +343,9 @@ open(os.path.join(ROOT, "_headers"), "w").write("""/*
 """)
 open(os.path.join(ROOT, "assets/img/favicon.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#141414"/><path transform="translate(20 20) scale(.6)" d="{SPARK}" fill="#F7A8C8"/></svg>')
 print(len(pages), "pagine generate")
+open(os.path.join(ROOT, "_headers"), "a").write("""/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/api/*
+  X-Robots-Tag: noindex
+""")

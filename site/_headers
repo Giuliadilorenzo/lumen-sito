@@ -5,3 +5,8 @@
   X-Frame-Options: SAMEORIGIN
 /assets/*
   Cache-Control: public, max-age=86400
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+/api/*
+  X-Robots-Tag: noindex

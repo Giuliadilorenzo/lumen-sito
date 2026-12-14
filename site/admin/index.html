@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backoffice · lumen</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>
+body{background:#F6F1EA}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:8px 0 28px}
+.kpi{background:#fff;border-radius:20px;padding:18px 20px;border:1px solid var(--line)}
+.kpi b{display:block;font-family:Gabarito,sans-serif;font-size:36px;letter-spacing:-.03em;line-height:1.1}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font:inherit;font-weight:700;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--latte)}
+.panel{background:#fff;border-radius:22px;border:1px solid var(--line);padding:8px 8px 14px;overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
+.t th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 12px;border-bottom:1px solid var(--line)}
+.t td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.t tr:last-child td{border-bottom:0}
+.t select,.t input{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid #CFC6B8;border-radius:10px;background:#fff;min-height:40px}
+.t input{width:150px}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#EEE7DC}
+.p-ricevuto,.p-nuova{background:var(--gomma)}.p-in_lavorazione,.p-in_corso{background:var(--lime)}.p-spedito{background:#D9E0FF}.p-consegnato,.p-chiusa{background:#E3E0DA}.p-annullato,.p-rimborsato{background:#FFD7C7}
+.small{font-size:13px;color:var(--muted)}
+.mini{min-height:40px;padding:8px 14px;font-size:14px}
+.empty{padding:28px 16px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--latte);padding:12px 20px;border-radius:999px;font-weight:700;display:none}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+<header class="wrap adm-top">
+<a class="logo" href="/" aria-label="Vai al sito"><span class="wm">lumen</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg></a>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="hand" style="font-size:30px;color:var(--cobalto)">backoffice</span><span class="small" id="utente"></span><a class="small" href="/cdn-cgi/access/logout">Esci</a></div>
+</header>
+<main class="wrap" style="padding-bottom:60px">
+<div class="kpis" aria-live="polite">
+<div class="kpi"><span class="small">Ordini nuovi</span><b id="k-nuovi">–</b></div>
+<div class="kpi"><span class="small">Da spedire</span><b id="k-spedire">–</b></div>
+<div class="kpi"><span class="small">Incassato questo mese</span><b id="k-incasso">–</b></div>
+<div class="kpi"><span class="small">Richieste nuove</span><b id="k-richieste">–</b></div>
+<div class="kpi"><span class="small">Iscritti newsletter</span><b id="k-iscritti">–</b></div>
+</div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-tab="ordini">Ordini</button>
+<button role="tab" aria-selected="false" data-tab="richieste">Richieste</button>
+<button role="tab" aria-selected="false" data-tab="iscritti">Iscritti</button>
+<button role="tab" aria-selected="false" data-tab="prodotti">Prodotti</button>
+</div>
+<section class="panel" id="panel" style="padding-top:8px"><p class="empty">Caricamento…</p></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="/assets/js/admin.js"></script>
+</body>
+</html>

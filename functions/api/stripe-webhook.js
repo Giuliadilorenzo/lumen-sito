@@ -1,0 +1,44 @@
+// Riceve da Stripe la conferma di pagamento e salva l'ordine.
+// Variabile richiesta: STRIPE_WEBHOOK_SECRET (whsec_...).
+import { json, brevoEmail, brevoAddContact, esc } from '../_lib/util.js';
+
+async function verify(body, header, secret) {
+  if (!header || !secret) return false;
+  const parts = Object.fromEntries(header.split(',').map((p) => p.split('=')));
+  const t = parts.t, v1 = header.split(',').filter((p) => p.startsWith('v1=')).map((p) => p.slice(3));
+  if (!t || !v1.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${body}`));
+  const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return v1.some((s) => s.length === hex.length && [...s].every((c, i) => c === hex[i]));
+}
+
+export async function onRequestPost({ request, env }) {
+  const body = await request.text();
+  if (!(await verify(body, request.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET))) return json({ ok: false }, 400);
+  const ev = JSON.parse(body);
+  if (ev.type !== 'checkout.session.completed') return json({ ok: true, ignorato: ev.type });
+  const s = ev.data.object;
+  const cd = s.customer_details || {};
+  const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
+  let prodotto = null;
+  if (s.payment_link && env.DB) {
+    const row = await env.DB.prepare('SELECT id, nome FROM prodotti WHERE stripe_link_id = ?').bind(s.payment_link).first();
+    if (row) prodotto = row;
+  }
+  if (env.DB) {
+    await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(s.id, prodotto ? prodotto.id : null, s.amount_total, s.currency, ship.name || cd.name || '', cd.email || '', cd.phone || '', JSON.stringify(ship.address || cd.address || {}))
+      .run();
+  }
+  if (cd.email) {
+    await brevoEmail(env, {
+      to: cd.email, name: cd.name, subject: 'Abbiamo ricevuto il tuo ordine ✦',
+      html: `<p>Ciao ${esc(cd.name || '')},</p><p>grazie per il tuo ordine${prodotto ? ` di <b>${esc(prodotto.nome)}</b>` : ''}! Lo stiamo preparando e ti scriviamo appena parte, con il numero di tracking.</p><p>A presto,<br>lumen ✦</p>`,
+    }).catch(() => {});
+    if (s.consent && s.consent.promotions === 'opt_in') await brevoAddContact(env, cd.email).catch(() => {});
+  }
+  if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, subject: `Nuovo ordine: ${prodotto ? prodotto.nome : 'prodotto'} · ${(s.amount_total / 100).toFixed(2)} €`, html: `<p>Nuovo ordine da ${esc(cd.name || '')} (${esc(cd.email || '')}). Aprilo nel backoffice.</p>` }).catch(() => {});
+  return json({ ok: true });
+}

@@ -1,0 +1,22 @@
+import { json, clean, brevoEmail, esc } from '../../../_lib/util.js';
+const STATI = ['ricevuto', 'in_lavorazione', 'spedito', 'consegnato', 'annullato', 'rimborsato'];
+
+export async function onRequestPatch({ env, request, params }) {
+  const id = Number(params.id);
+  const b = await request.json();
+  const stato = clean(b.stato, 30), tracking = clean(b.tracking, 200), note = clean(b.note, 2000);
+  if (stato && !STATI.includes(stato)) return json({ ok: false, errore: 'stato non valido' }, 400);
+  const prima = await env.DB.prepare('SELECT o.*, p.nome AS prodotto_nome FROM ordini o LEFT JOIN prodotti p ON p.id = o.prodotto_id WHERE o.id = ?').bind(id).first();
+  if (!prima) return json({ ok: false }, 404);
+  await env.DB.prepare("UPDATE ordini SET stato = COALESCE(NULLIF(?, ''), stato), tracking = ?, note = ?, aggiornato_il = datetime('now') WHERE id = ?")
+    .bind(stato, tracking || prima.tracking, note || prima.note, id).run();
+  let emailInviata = false;
+  if (stato === 'spedito' && prima.stato !== 'spedito' && prima.cliente_email) {
+    const t = tracking || prima.tracking;
+    emailInviata = await brevoEmail(env, {
+      to: prima.cliente_email, name: prima.cliente_nome, subject: 'Il tuo ordine è partito ✦',
+      html: `<p>Ciao ${esc(prima.cliente_nome || '')},</p><p>il tuo ordine${prima.prodotto_nome ? ` di <b>${esc(prima.prodotto_nome)}</b>` : ''} è in viaggio!${t ? ` Puoi seguirlo con questo codice: <b>${esc(t)}</b>.` : ''}</p><p>Quando arriva, se ti va, fai una foto e taggaci con <b>#lumenamano</b>.</p><p>lumen ✦</p>`,
+    }).catch(() => false);
+  }
+  return json({ ok: true, emailInviata });
+}

@@ -79,3 +79,30 @@ python3 build.py
 ```
 
 e carica le modifiche su GitHub.
+
+## Backoffice e database
+
+- **Database:** Cloudflare D1 `lumen-db`, collegato al progetto Pages con il nome **`DB`**. Struttura in `db/schema.sql` (prodotti, ordini, richieste, iscritti).
+- **API** (cartella `functions/`):
+  - `POST /api/newsletter` iscrive al database e alla lista Brevo
+  - `POST /api/richiesta` salva i moduli sposi e collab
+  - `POST /api/stripe-webhook` salva gli ordini pagati (evento `checkout.session.completed`)
+  - `/api/admin/*` dati del backoffice, solo per utenti autorizzati
+- **Backoffice:** `/admin/`, protetto da **Cloudflare Access** (entri con la tua email e un codice). Le API admin verificano anche il token di Access.
+
+### Variabili e segreti (Pages → lumen-sito → Impostazioni → Variabili e segreti)
+
+| Nome | Cosa | Tipo |
+|---|---|---|
+| `ACCESS_TEAM_DOMAIN` | es. `nometeam.cloudflareaccess.com` | testo |
+| `ACCESS_AUD` | Application Audience (AUD) dell'app Access | testo |
+| `BREVO_API_KEY` | chiave API Brevo | **segreto** |
+| `BREVO_LIST_ID` | numero della lista newsletter | testo |
+| `BREVO_SENDER` | email mittente verificata su Brevo | testo |
+| `NOTIFICHE_EMAIL` | dove ricevere gli avvisi di ordini e richieste | testo |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_...` del webhook Stripe | **segreto** |
+
+Dopo aver cambiato le variabili serve un nuovo deploy (basta un push o "Retry deployment").
+
+### Webhook Stripe
+Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/api/stripe-webhook`, evento `checkout.session.completed`. Copia il segreto `whsec_...` in `STRIPE_WEBHOOK_SECRET`. Nel backoffice, scheda Prodotti, inserisci l'ID del Payment Link (`plink_...`) per collegare gli ordini al prodotto.
