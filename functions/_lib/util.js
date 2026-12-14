@@ -25,7 +25,7 @@ export async function brevoAddContact(env, email, attributes = {}) {
   if (!env.BREVO_API_KEY || !env.BREVO_LIST_ID) return false;
   const r = await fetch('https://api.brevo.com/v3/contacts', {
     method: 'POST',
-    headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({ email, attributes, listIds: [Number(env.BREVO_LIST_ID)], updateEnabled: true }),
   });
   return r.ok || r.status === 204;
@@ -35,7 +35,7 @@ export async function brevoEmail(env, { to, name, subject, html }) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !to) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
-    headers: { 'api-key': env.BREVO_API_KEY, 'content-type': 'application/json', accept: 'application/json' },
+    headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({ sender: { email: env.BREVO_SENDER, name: 'lumen' }, to: [{ email: to, name: name || to }], subject, htmlContent: html }),
   });
   return r.ok;
