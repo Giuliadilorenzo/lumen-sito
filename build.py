@@ -22,6 +22,9 @@ def ph(label, cls="sq", img=None, bg="#F2ECE4", r=None, alt=""):
     im = f'<img src="/assets/img/{img}" alt="{alt}" loading="lazy" onerror="this.remove()">' if img else ""
     return f'<figure class="ph {cls}" style="{style}"><span>{label}</span>{im}</figure>'
 
+def giochi_artwork(cls="sq"):
+    return f'<div class="ph {cls}" style="--bg:#D9E0FF" aria-hidden="true">{spark(size=64)}</div>'
+
 PRODUCTS = {
     "caso-chiuso": {
         "name": "Caso Chiuso", "line": "giochi", "price": 13.99,
@@ -36,6 +39,7 @@ PRODUCTS = {
 }
 
 def head(title, desc, path):
+    og_image = "" if path in ("/", "/linee/giochi/") else f'<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">\n'
     return f'''<!doctype html>
 <html lang="it">
 <head>
@@ -47,8 +51,7 @@ def head(title, desc, path):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{DOMAIN}/assets/img/og.jpg">
-<meta name="theme-color" content="#FFF8F2">
+{og_image}<meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
@@ -121,7 +124,7 @@ home = f'''<section class="wrap center hero">
 <div class="reels" aria-label="Foto della community">
 <div class="reel">{ph("Video cliente","p916","ugc-1.jpg","#FFD6E8","0")}<span class="cap">“[frase del cliente]”</span></div>
 <div class="reel">{ph("Unboxing","p916","ugc-2.jpg","#D9E0FF","0")}<span class="note hand">aprimi!</span></div>
-<div class="reel"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso" style="width:100%;height:100%;object-fit:cover"><span class="tag">drop 01 · giochi</span></div>
+<div class="reel">{giochi_artwork("p916")}<span class="tag">drop 01 · giochi</span></div>
 <div class="reel">{ph("Artista al lavoro","p916","ugc-3.jpg","#EEFBC9","0")}<span class="tag">lumen × @[artista]</span></div>
 <div class="reel">{ph("Agenda sulla scrivania","p916","ugc-4.jpg","#FFE0D2","0")}</div>
 </div>
@@ -130,7 +133,7 @@ home = f'''<section class="wrap center hero">
 <section class="wrap">
 <div class="row-head"><h2 class="h h-l">le linee</h2><span class="hand" style="font-size:30px;color:var(--cobalto)">pochi pezzi, fatti bene ✿</span></div>
 <div class="grid">
-<a class="card c-blu" href="/prodotti/caso-chiuso/"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px"><div class="body"><span class="lab" style="color:var(--lime)">Giochi · disponibile</span><h3 class="h h-s">Caso Chiuso</h3><p>200 enigmi gialli per allenare la mente.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
+<a class="card c-blu" href="/prodotti/caso-chiuso/">{giochi_artwork()}<div class="body"><span class="lab" style="color:var(--lime)">Giochi · disponibile</span><h3 class="h h-s">Caso Chiuso</h3><p>200 enigmi gialli per allenare la mente.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
 <a class="card c-ink" href="/matrimonio/">{ph("Foto guestbook","sq","linea-matrimonio.jpg","#3A3734")}<div class="body"><span class="lab" style="color:var(--gomma)">Nuova linea</span><h3 class="h h-s">Matrimonio</h3><p>Guestbook, segnaposto, menù e adesivi per bomboniere.</p><span class="go">Scopri la linea →</span></div></a>
 <a class="card c-rosa" href="/linee/agende/">{ph("Foto agenda","sq","linea-agende.jpg","#FFD6E8")}<div class="body"><span class="lab">In arrivo</span><h3 class="h h-s">Agende</h3><p>Copertine d'artista, interni pensati per tutti i giorni.</p><span class="go">Avvisami →</span></div></a>
 <a class="card c-lime" href="/linee/adesivi/">{ph("Foto adesivi","sq","linea-adesivi.jpg","#EEFBC9")}<div class="body"><span class="lab">In arrivo</span><h3 class="h h-s">Adesivi</h3><p>Fogli e sticker singoli, per agende, laptop e borracce.</p><span class="go">Avvisami →</span></div></a>
@@ -197,7 +200,7 @@ giochi = f'''<section class="wrap">
 <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px;margin-bottom:12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">giochi</span></div>
 <p class="lead" style="margin-bottom:40px">Libri di enigmi e giochi di logica per tutte le età, curati come romanzi: ognuno ha una storia che lo tiene insieme.</p>
 <div class="grid">
-<a class="card c-blu" href="/prodotti/caso-chiuso/"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px"><div class="body"><span class="lab" style="color:var(--lime)">Disponibile</span><h2 class="h h-s">Caso Chiuso</h2><p>{P["subtitle"]}.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
+<a class="card c-blu" href="/prodotti/caso-chiuso/">{giochi_artwork()}<div class="body"><span class="lab" style="color:var(--lime)">Disponibile</span><h2 class="h h-s">Caso Chiuso</h2><p>{P["subtitle"]}.</p><span class="go">{eur(P["price"])} · Scopri →</span></div></a>
 <div class="card c-lime">{ph("Prossimo libro","sq",None,"#EEFBC9")}<div class="body"><span class="lab">In preparazione</span><h2 class="h h-s">Il prossimo fascicolo</h2><p>Iscriviti alla newsletter per saperlo per primo.</p></div></div>
 </div>
 </section>''' + newsletter()
