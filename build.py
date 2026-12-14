@@ -3,10 +3,14 @@
 Uso: python3 build.py   (nessuna dipendenza esterna)
 Per cambiare testi o prodotti modifica questo file e rilancialo;
 per pagamenti, moduli e pixel modifica site/assets/js/config.js."""
-import os, json, datetime
+import os, json, datetime, hashlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DOMAIN = "https://lumen-sito.pages.dev"   # sostituisci con il dominio vero (serve a sitemap e anteprime social)
+
+def ver(rel):
+    """Versione del file per forzare il browser a scaricare quella nuova dopo una modifica."""
+    return hashlib.md5(open(os.path.join(ROOT, rel), "rb").read()).hexdigest()[:8]
 
 SPARK = 'M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z'
 def spark(color="#2B4BF2", size=16, extra=""):
@@ -47,7 +51,7 @@ def head(title, desc, path):
 <meta name="theme-color" content="#FFF8F2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>'''
 
 NAV = [("/linee/giochi/", "Giochi"), ("/matrimonio/", "Matrimonio"), ("/collab/", "Collab"), ("/chi-siamo/", "Chi siamo")]
@@ -73,8 +77,8 @@ FOOTER = f'''<footer class="foot">
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/main.js"></script>
+<script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
+<script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 </body>
 </html>'''
 
@@ -333,7 +337,7 @@ open(os.path.join(ROOT, "_headers"), "w").write("""/*
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400
 """)
 open(os.path.join(ROOT, "assets/img/favicon.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#141414"/><path transform="translate(20 20) scale(.6)" d="{SPARK}" fill="#F7A8C8"/></svg>')
 print(len(pages), "pagine generate")

@@ -4,4 +4,4 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   X-Frame-Options: SAMEORIGIN
 /assets/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=86400
