@@ -94,7 +94,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 <span class="drag-hint hand" aria-hidden="true">psst, gli adesivi si staccano ↗</span>
 </div>
 </div></section>
-<div class="tapes">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"])}{tape(["Fatto a più mani", "Spendi meno, noti di più", "Pochi pezzi, fatti bene", "Kakebo 2027", "Da regalare", "lumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
+<div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>

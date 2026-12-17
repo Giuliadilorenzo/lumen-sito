@@ -601,22 +601,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .btn-ink,.bg-ink .btn,.foot .btn,.cookie .btn{box-shadow:0 4px 0 var(--cobalto)}
 .btn-ink:hover,.bg-ink .btn:hover{box-shadow:0 7px 0 var(--cobalto)}
 .btn-line{box-shadow:none}
-/* hero a tutto cobalto */
-.hero3{background:var(--cobalto);color:var(--latte);position:relative;overflow:hidden}
-.hero3 .drop-copy .lab{color:var(--lime)}
-.hero3 .drop-copy h1{color:var(--latte);font-size:clamp(60px,9vw,138px);max-width:none}
-.hero3 .drop-copy h1 em{color:var(--lime)}
-.hero3 .lead,.hero3 .fine,.hero3 .fine a{color:var(--latte)}
-.hero3 .fine{opacity:.8}
-.hero3 .facts span{background:var(--latte);color:var(--ink)}
-.hero3 .facts span:first-child{background:var(--lime)}
-.hero3 .btn-blu{background:var(--lime);color:var(--ink)}
-.hero3 .btn-blu:hover{color:var(--ink)}
-.hero3 .waitlist input{border-color:var(--ink)!important}
-.hero3 .jump-link{color:var(--lime)}
-.hero3 .jump-link:hover{color:var(--latte)}
-.hero3 .form-msg{color:var(--lime)}
-.hero3 .hero-bollino .sticker.s1{background:var(--latte);color:var(--cobalto)}
+/* hero su crema (in v3 era cobalto: tolto su richiesta) */
+.hero3{position:relative;overflow:hidden}
+.hero3 .drop-copy h1{font-size:clamp(60px,9vw,138px);max-width:none}
+.hero3 .hero-bollino .sticker.s1{background:var(--cobalto);color:var(--latte)}
 .hero3 .book{transition:transform .25s ease-out;transform:rotate(3deg)}
 .hero-bollino .hero-shape{transform:translate(-50%,-50%) rotate(calc(var(--sy,0) * .08deg))}
 [data-drag]{cursor:grab;user-select:none;-webkit-user-select:none;translate:var(--dx,0) var(--dy,0);transition:scale .15s ease,filter .15s ease}
@@ -625,7 +613,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .sticker-wrap .sticker.s2{position:static}
 .sticker.s3{position:absolute;left:-2%;bottom:4%;width:clamp(84px,10vw,124px);height:auto;transform:rotate(-14deg);z-index:3;filter:drop-shadow(0 10px 16px rgb(20 20 20 / 25%))}
 .sticker.s4{position:absolute;right:0;top:6%;z-index:3;background:var(--lime);color:var(--ink);font-family:Gabarito,sans-serif;font-weight:800;font-size:20px;padding:10px 16px;border-radius:12px;transform:rotate(8deg);box-shadow:0 4px 0 var(--ink)}
-.drag-hint{position:absolute;left:4%;top:-6px;font-size:24px;color:var(--lime);transform:rotate(-4deg);transition:opacity .4s ease;z-index:3}
+.drag-hint{position:absolute;left:4%;top:-6px;font-size:24px;color:var(--cobalto);transform:rotate(-4deg);transition:opacity .4s ease;z-index:3}
 .drag-hint.gone{opacity:0}
 @media (max-width:800px){.sticker.s4{font-size:15px;top:2%}.drag-hint{font-size:19px;top:auto;bottom:-14px;left:auto;right:4%}}
 /* due nastri incrociati */
@@ -663,3 +651,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .hero3 .drop-hero{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(70px,8vw,110px)}
 .hero3 .hero-bollino{padding:clamp(10px,2vw,24px) 0}
 @media (max-width:800px){.sticker.s3{left:2%;top:3%;bottom:auto}}
+/* un solo nastro, lime */
+.tapes.tapes-1{height:auto;margin-top:0;padding:24px 0 8px;overflow:visible}
+.tapes.tapes-1 .tape{position:relative;top:auto;left:auto;right:auto;translate:none;transform:rotate(-1.5deg);margin:0 -2%;z-index:0}
+.hero3 .drop-hero{padding-bottom:clamp(36px,4vw,56px)}.tapes.tapes-1{padding-top:8px}
