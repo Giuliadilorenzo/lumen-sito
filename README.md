@@ -132,3 +132,12 @@ Poi in `site/assets/js/config.js`: `checkout: true` (mostra il carrello), `spedi
 ## Recensioni e foto dei clienti
 
 In `pagine.py`: liste `RECENSIONI` e `UGC`. Finché sono vuote le sezioni non compaiono. Hashtag: `#ehilumen`.
+
+## Marchio e versioni del sito
+
+- **Marchio v2** (ramo `v2`): logo, bollino smerlato e simbolo presi dallo studio `marchio-lumen-v1`. I file originali sono in `site/assets/brand/`.
+  Palette: cobalto `#2B4BF2`, nero `#141414`, crema `#FFF8F2`, lime `#D6F27E`, rosa `#F7A8C8`. Le regole CSS nuove sono raccolte in fondo a `style.css` («Marchio v2»).
+  In `build.py`: `wordmark()` disegna il logo, `bollino()` il bollino smerlato.
+- **Versione 1** (ramo `v1`): copia ferma del sito com'era online prima del marchio v2.
+- Anteprima della v2 senza toccare il sito online: Cloudflare Pages → lumen-sito → Deployments, alla voce del ramo `v2` (indirizzo tipo `v2.lumen-sito.pages.dev`).
+- Per mettere online la v2: su GitHub apri una pull request da `v2` a `main` e uniscila. Per tornare indietro: pull request da `v1` a `main` (oppure "Revert" della pull request).

@@ -1,4 +1,4 @@
-/* lumen · stile del sito (identità provvisoria v2.1) */
+/* lumen · stile del sito (marchio v2: studio "marchio-lumen-v1", blocco in fondo al file) */
 @font-face{font-family:"Gabarito";src:url("/assets/fonts/Gabarito.woff2") format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Figtree";src:url("/assets/fonts/Figtree.woff2") format("woff2");font-weight:300 900;font-display:swap}
 @font-face{font-family:"Figtree";src:url("/assets/fonts/Figtree-Italic.woff2") format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
@@ -512,3 +512,33 @@ details p{margin:10px 0 0;color:var(--ink-2)}
 .photo-banner .over{position:static;max-width:none;border-radius:0;box-shadow:none}
 }
 
+
+/* ===== Marchio v2 · studio "marchio-lumen-v1" =====
+   Palette: cobalto #2B4BF2 · nero #141414 · crema #FFF8F2 · lime #D6F27E · rosa #F7A8C8
+   (--lilla resta come tinta chiara del cobalto per i fondi; --mandarino solo per la categoria Extra del Kakebo) */
+.logo{align-items:center}
+.logo .wordmark{display:block;height:36px;width:auto}
+.logo-foot{color:var(--latte)}
+.logo-foot:hover{color:var(--latte)}
+.logo-foot .wordmark{height:34px}
+.wm-h{display:inline-flex;line-height:1}
+.wm-h svg{height:.74em;width:auto}
+@media (max-width:560px){.top .logo .wordmark{height:29px}}
+
+.bollino{position:relative;display:inline-grid;place-items:center;width:112px;height:112px;flex:none}
+.bollino>svg{position:absolute;inset:0;width:100%;height:100%}
+.bollino-in{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:14px;line-height:1.05;text-align:center}
+.sticker.bollino{background:none;border-radius:0;box-shadow:none;width:118px;height:118px;padding:0;filter:drop-shadow(0 12px 18px rgb(20 20 20 / 16%))}
+@media (max-width:800px){.sticker.bollino{width:90px;height:90px}.sticker.bollino .bollino-in{font-size:12px}}
+.pcard .badge-b{position:absolute;top:10px;left:10px;z-index:1;color:var(--ink);transform:rotate(-12deg)}
+.pcard .badge-b .bollino-in{font-size:13px}
+@media (max-width:600px){.pcard .badge-b{width:56px!important;height:56px!important;top:6px;left:6px}.pcard .badge-b .bollino-in{font-size:11px}}
+
+.newsletter{background:var(--cobalto);color:var(--latte)}
+.newsletter .btn{background:var(--lime);color:var(--ink)}
+.newsletter .btn:hover{color:var(--ink)}
+.bollino-nl{transform:rotate(-8deg)}
+
+.c-bianco{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.cats-nav a.c-blu,.cats-nav a.c-blu:hover{color:var(--latte)}
+.foot .legal{color:#BDB7AE}

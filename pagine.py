@@ -17,7 +17,7 @@ DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i sty
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
 URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/"}
-BG = {"kakebo-2027": "var(--lilla)", "caso-chiuso": "#FFF1C9"}
+BG = {"kakebo-2027": "var(--lilla)", "caso-chiuso": "var(--ink)"}
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 
 def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None, fallback_label="Scopri come acquistarlo"):
@@ -29,7 +29,7 @@ def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None,
 
 def pcard(pid):
     p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
-    badge = '<span class="badge">Novità</span>' if pid == "kakebo-2027" else ""
+    badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid == "kakebo-2027" else ""
     btn = add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello") if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-cat="{p["line"]}{"" if live else " arrivo"}">
 <a class="pimg" href="{URLS[pid]}" style="background:{BG[pid]}" tabindex="-1">{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
@@ -81,7 +81,7 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div class="hero-art">
 <img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
 <span class="sticker s1 hand">spendi meno,<br>noti di più</span>
-<span class="sticker s2">{spark("#141414", 18)}<b>in arrivo</b></span>
+{bollino("#D6F27E", spark("#141414", 18) + "<b>in arrivo</b>", "bollino sticker s2")}
 </div>
 </section>
 <div class="drop-facts" aria-label="Lumen in breve"><span>Agende e planner</span>{spark()}<span>Diari e scrapbook</span>{spark()}<span>Libri e giochi</span>{spark()}<span>Una casa editrice per creator</span></div>
@@ -121,11 +121,11 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <section class="wrap" id="linee" aria-labelledby="titolo-cat">
 <div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
 <div class="cats-nav">
-<a href="/linee/agende/" style="background:var(--lilla)"><span class="lab" style="color:var(--cobalto)">Novità</span><b>Agende e planner</b></a>
-<a href="/linee/giochi/" style="background:#FFF1C9"><span class="lab">Disponibile</span><b>Giochi</b></a>
+<a href="/linee/agende/" class="c-blu"><span class="lab" style="color:var(--lime)">Novità</span><b>Agende e planner</b></a>
+<a href="/linee/giochi/" style="background:var(--lilla)"><span class="lab">Disponibile</span><b>Giochi</b></a>
 <a href="/linee/diari/" style="background:var(--lime)"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
 <a href="/matrimonio/" style="background:var(--gomma)"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
-<a href="/linee/adesivi/" style="background:#FFE0D2"><span class="lab">In arrivo</span><b>Adesivi</b></a>
+<a href="/linee/adesivi/" class="c-bianco"><span class="lab">In arrivo</span><b>Adesivi</b></a>
 <a href="/pubblica-con-lumen/" class="c-ink"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
 </div>
 </section>
@@ -162,7 +162,7 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div>{spark("#2B4BF2", 26)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
 <div>{spark("#F7A8C8", 26)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
 <div>{spark("#D6F27E", 26)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
-<div>{spark("#FF7A45", 26)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
+<div>{spark("#141414", 26)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
 </div>
 </div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
@@ -313,7 +313,7 @@ agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-a
 <p class="lead">Quaderni per organizzare tempo, soldi e idee. Pagine studiate una per una, copertine che hai voglia di lasciare sul tavolo. La novità è il <strong>Kakebo 2027</strong>.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo 2027 · {eur(K["price"])}</a><a href="#prossimi" class="jump-link">Cosa arriva dopo</a></div>
 </div>
-<div class="hero-art photo-art">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, con una mano che tiene la penna", sizes="(max-width: 800px) 100vw, 45vw", eager=True)}<span class="sticker s2">{spark("#141414", 18)}<b>novità</b></span></div>
+<div class="hero-art photo-art">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, con una mano che tiene la penna", sizes="(max-width: 800px) 100vw, 45vw", eager=True)}{bollino("#D6F27E", spark("#141414", 18) + "<b>novità</b>", "bollino sticker s2")}</div>
 </section>
 <section class="wrap" id="prossimi" style="padding-top:0">
 <div class="row-head"><h2 class="h h-m">Prossimamente.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">ci sto lavorando ✿</span></div>
@@ -328,7 +328,7 @@ pages.append(page("/linee/agende/", "Agende e planner · Kakebo 2027 | Lumen", "
 # ================= DIARI E SCRAPBOOK =================
 diari = f'''<section class="wrap center" style="padding-bottom:40px">
 <span class="lab">In arrivo</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">diari</span></h1>
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">diari</span></h1>
 <p class="lead">Diari di viaggio, scrapbook e album da riempire di biglietti, foto, mappe e ricordi. Pagine con spazio per incollare, scrivere e disegnare. Sto scegliendo carte e artisti: lascia la tua email e sarai tra i primi a vederli.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><span class="chip">Diari di viaggio</span><span class="chip">Scrapbook</span><span class="chip">Album dei ricordi</span><span class="chip">Quaderni da collage</span></div>
 </section>
@@ -359,7 +359,7 @@ pubblica = f'''<section class="bg-ink"><div class="wrap split">
 <div class="step c-rosa"><h3>Libri</h3><p>Raccolte, manuali, libri illustrati o di giochi, con la tua voce.</p></div>
 <div class="step c-lime"><h3>Agende e planner</h3><p>Il tuo metodo per organizzare tempo, soldi, abitudini o progetti.</p></div>
 <div class="step c-blu"><h3>Quaderni guidati</h3><p>Pagine da compilare che accompagnano la tua community passo passo.</p></div>
-<div class="step c-man"><h3>Diari e scrapbook</h3><p>Per viaggi, ricordi e collezioni, con il tuo stile dalla copertina all’ultima pagina.</p></div>
+<div class="step c-lime"><h3>Diari e scrapbook</h3><p>Per viaggi, ricordi e collezioni, con il tuo stile dalla copertina all’ultima pagina.</p></div>
 </div>
 </section>
 

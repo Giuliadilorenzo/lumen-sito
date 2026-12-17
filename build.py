@@ -17,6 +17,27 @@ SPARK = 'M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 3
 def spark(color="#2B4BF2", size=16, extra=""):
     return f'<svg width="{size}" height="{size}" viewBox="0 0 100 100" aria-hidden="true" {extra}><path d="{SPARK}" fill="{color}"/></svg>'
 
+# ---- Marchio (studio "marchio-lumen-v1", file in site/assets/brand/) ----
+# Palette ufficiale: cobalto #2B4BF2, nero #141414, crema #FFF8F2, lime #D6F27E, rosa #F7A8C8
+import re as _re
+_WM = open(os.path.join(ROOT, "assets/brand/lumen-wordmark-positivo.svg")).read()
+WORDMARK_D = _re.search(r'<path d="([^"]+)" fill="#141414"', _WM).group(1)
+_SM = open(os.path.join(ROOT, "assets/brand/lumen-bollino-nero.svg")).read()
+SMERLO = _re.search(r'<g fill="#141414">(.*?)</g>', _SM).group(1)
+
+def wordmark(spark_color="#2B4BF2", cls="wordmark", label=True):
+    """Logotipo vero dello studio: lettere in currentColor, stellina nel colore indicato.
+    Abbinamenti dello studio: su crema stellina cobalto, su cobalto stellina rosa, su nero stellina cobalto."""
+    aria = 'role="img" aria-label="lumen"' if label else 'aria-hidden="true"'
+    return (f'<svg class="{cls}" viewBox="43 -721 2942 735" {aria}><path d="{WORDMARK_D}" fill="currentColor"/>'
+            f'<path transform="translate(2685 -721) scale(3)" d="{SPARK}" fill="{spark_color}"/></svg>')
+
+def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
+    """Bollino smerlato dello studio, con dentro testo o un'icona."""
+    st = f' style="width:{size}px;height:{size}px"' if size else ""
+    return (f'<span class="{cls}"{st}><svg viewBox="0 0 1000 1000" aria-hidden="true"><g fill="{fill}">{SMERLO}</g></svg>'
+            f'<span class="bollino-in">{inner}</span></span>')
+
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
 FOTO = {"foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
@@ -72,8 +93,9 @@ def head(title, desc, path, og=None, extra=""):
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-{og_image}<meta name="theme-color" content="#FFF8F2">
+{og_image}<meta name="theme-color" content="#2B4BF2">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
 {site_schema}{extra}</head>'''
@@ -92,7 +114,7 @@ def header(path):
     return f'''{bar}
 <header class="wrap top">
 <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
-<a class="logo" href="/" aria-label="lumen, home"><span class="wm">lumen</span>{spark()}</a>
+<a class="logo" href="/" aria-label="lumen, home">{wordmark(label=False)}</a>
 <nav class="nav" id="menu" aria-label="Menu principale">{items}</nav>
 <div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello">{CART_ICON}<span class="cart-count" data-cart-count hidden>0</span></button></div>
 </header>'''
@@ -120,7 +142,7 @@ WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog"
 
 FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo" href="/" style="color:#FFF8F2" aria-label="lumen, home"><span class="wm" style="font-size:40px">lumen</span>{spark("#F7A8C8", 13)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni, e una casa editrice per creator.</p></div>
+<div class="stack" style="gap:12px"><a class="logo logo-foot" href="/" aria-label="lumen, home">{wordmark("#2B4BF2", label=False)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni, e una casa editrice per creator.</p></div>
 <div><h4>Shop</h4><ul><li><a href="/kakebo-2027/">Kakebo 2027</a></li><li><a href="/linee/agende/">Agende e planner</a></li><li><a href="/linee/diari/">Diari e scrapbook</a></li><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
 <div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
@@ -148,6 +170,7 @@ def page(path, title, desc, body, key="", og=None, extra=""):
 
 def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop."):
     return f'''<section class="bg-blu newsletter" id="novita"><div class="wrap center" style="max-width:820px">
+{bollino("#F7A8C8", spark("#2B4BF2", 34), "bollino bollino-nl", 84)}
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
 <form class="inline-form" data-form="newsletter" data-ok="{ok}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
@@ -254,7 +277,7 @@ pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen 
 for slug, name, color, text in [("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
     body = f'''<section class="wrap center" style="padding-bottom:40px">
 <span class="lab">In arrivo</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm" style="font-size:clamp(50px,9vw,72px)">lumen</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
 <p class="lead">{text} Stiamo scegliendo artisti e carte: lascia la tua email e sarai tra i primi a vederle.</p>
 </section>''' + newsletter(f"avvisami quando escono le {name}", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
     pages.append(page(f"/linee/{slug}/", f"{name.capitalize()} · lumen", text, body, "linea"))
@@ -365,7 +388,7 @@ open(os.path.join(ROOT, "_headers"), "w").write("""/*
 /assets/*
   Cache-Control: public, max-age=86400
 """)
-open(os.path.join(ROOT, "assets/img/favicon.svg"), "w").write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#141414"/><path transform="translate(20 20) scale(.6)" d="{SPARK}" fill="#F7A8C8"/></svg>')
+open(os.path.join(ROOT, "assets/img/favicon.svg"), "w").write(open(os.path.join(ROOT, "assets/brand/lumen-micro-cobalto.svg")).read())
 print(len(pages), "pagine generate")
 open(os.path.join(ROOT, "_headers"), "a").write("""/admin/*
   X-Robots-Tag: noindex, nofollow
