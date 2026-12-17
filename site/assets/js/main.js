@@ -113,3 +113,21 @@
     });
   });
 })();
+
+// ---------- prossimi drop: gira l'agenda e scegli l'edizione ----------
+(function () {
+  var card = document.querySelector('.drop-ab'); if (!card) return;
+  var flip = card.querySelector('[data-flip]'), a = card.querySelector('.flip-a'), b = card.querySelector('.flip-b');
+  function gira() { flip.classList.toggle('girata'); }
+  flip.addEventListener('click', gira);
+  var btn = card.querySelector('[data-flip-btn]'); if (btn) btn.addEventListener('click', gira);
+  card.querySelectorAll('[data-ed]').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var e = t.getAttribute('data-ed'), nome = t.textContent.trim();
+      a.src = '/assets/img/drop/agenda-lato-' + e + '-a.jpg'; a.alt = 'Agenda Lato A, edizione ' + nome + ': le cose da fare';
+      b.src = '/assets/img/drop/agenda-lato-' + e + '-b.jpg'; b.alt = 'Agenda Lato B, edizione ' + nome + ': le cose da vivere';
+      card.querySelectorAll('[data-ed]').forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+    });
+  });
+  ['vinile', 'cassetta', 'biglietto', 'carta', 'lettera'].forEach(function (e) { ['a', 'b'].forEach(function (s) { var i = new Image(); i.src = '/assets/img/drop/agenda-lato-' + e + '-' + s + '.jpg'; }); });
+})();

@@ -75,6 +75,44 @@ def ugc_section():
     return f'''<section class="bg-rosa"><div class="wrap"><div class="row-head"><div class="stack" style="gap:8px"><h2 class="h h-l">Lumen, a casa vostra.</h2><p style="margin:0;font-size:19px">Fotografa il tuo quaderno e taggaci con {HASHTAG}.</p></div></div><div class="ugc-grid">{tiles}</div></div></section>'''
 
 # ================= HOME =================
+# ---------- prossimi drop (home) ----------
+EDIZIONI = [("vinile", "Vinile"), ("cassetta", "Cassetta"), ("biglietto", "Biglietto"), ("carta", "Carta"), ("lettera", "Lettera")]
+def drops_section():
+    tiles = "".join(f'<button type="button" class="ed-tile{" on" if k == 0 else ""}" data-ed="{e}" aria-pressed="{"true" if k == 0 else "false"}"><img src="/assets/img/drop/agenda-lato-{e}-a.jpg" alt="" loading="lazy"><span>{n}</span></button>' for k, (e, n) in enumerate(EDIZIONI))
+    return f'''<section class="drops" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Settimana prossima</p><h2 class="h h-l" id="titolo-drop">Due nuovi drop.</h2></div>
+</div>
+<div class="drop-grid">
+<article class="drop-card drop-ab">
+<div class="flip-wrap">
+{bollino("#F7A8C8", "", "bollino flip-shape")}
+<button type="button" class="flip" data-flip aria-label="Gira l’agenda: lato A e lato B">
+<img class="flip-a" src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="Agenda Lato A, edizione Vinile: le cose da fare" width="700" height="1113">
+<img class="flip-b" src="/assets/img/drop/agenda-lato-vinile-b.jpg" alt="Agenda Lato B, edizione Vinile: le cose da vivere" width="700" height="1113">
+</button>
+<p class="hand drop-hint">psst: toccala per girarla ↻</p>
+</div>
+<div class="stack" style="gap:14px">
+<p class="lab" style="margin:0;color:var(--cobalto)">Drop 01 · agenda non datata</p>
+<h3 class="h h-m" style="margin:0">Lato A / Lato B</h3>
+<p style="margin:0">Un’agenda a due facciate. Da un lato <b>le cose da fare</b>: mesi, 52 settimane, scadenze e liste. Girala e dall’altro c’è <b>le cose da vivere</b>: posti da provare, i sì che hai detto, outfit e occasioni, desideri senza scadenza.</p>
+<p class="lab" style="margin:6px 0 0">5 edizioni · scegli la tua</p>
+<div class="ed-tiles" role="group" aria-label="Edizioni">{tiles}</div>
+<button type="button" class="btn btn-line flip-btn" data-flip-btn>Gira l’agenda ↻</button>
+{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena Lato A / Lato B è disponibile.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-lato-ab"><input type="text" name="website"', 1)}
+</div>
+</article>
+<article class="drop-card drop-korea">
+<div class="korea-art">{bollino("#2B4BF2", "", "bollino korea-shape")}<span class="korea-q">?</span><span class="hand korea-note">svelato a breve</span></div>
+<div class="stack" style="gap:14px">
+<p class="lab" style="margin:0;color:var(--cobalto)">Drop 02 · planner</p>
+<h3 class="h h-m" style="margin:0">Planner Korea</h3>
+<p style="margin:0">Il secondo drop per ora ha solo un nome. Le pagine le mostriamo qui, e a chi è in lista, prima che a tutti.</p>
+{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il Planner Korea.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-planner-korea"><input type="text" name="website"', 1)}
+</div>
+</article>
+</div></div></section>'''
+
 home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop-hero wrap">
 <div class="drop-copy stack">
 <p class="lab">Lumen Agende · il primo quaderno</p>
@@ -95,6 +133,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 </div>
 </div></section>
 <div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
+{drops_section()}
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
