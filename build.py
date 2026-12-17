@@ -101,7 +101,7 @@ def head(title, desc, path, og=None, extra=""):
 {site_schema}{extra}</head>'''
 
 NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
-       ("/pubblica-con-lumen/", "Pubblica con Lumen"), ("/chi-siamo/", "Chi siamo")]
+       ("/pubblica-con-lumen/", "Pubblica con Lumen"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis")]
 
 CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 
@@ -144,7 +144,7 @@ FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot" href="/" aria-label="lumen, home">{wordmark("#2B4BF2", label=False)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni, e una casa editrice per creator.</p></div>
 <div><h4>Shop</h4><ul><li><a href="/kakebo-2027/">Kakebo 2027</a></li><li><a href="/linee/agende/">Agende e planner</a></li><li><a href="/linee/diari/">Diari e scrapbook</a></li><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
-<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/risorse/">Risorse gratis</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
@@ -212,6 +212,7 @@ def mini_case():
 </div>"""
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py"), encoding="utf-8").read())
 
 # ---------------- PRODOTTO ----------------
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
@@ -379,7 +380,7 @@ for slug, (title, secs) in legal.items():
 page("/404", "Pagina non trovata · lumen", "Pagina non trovata.", '''<section class="wrap center" style="min-height:50vh;justify-content:center"><span class="hand" style="font-size:40px;color:var(--cobalto)">ops</span><h1 class="h h-l">questa pagina si è persa.</h1><a class="btn btn-ink" href="/">Torna alla home</a></section>''', "404")
 
 # ---------------- file di servizio ----------------
-open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /grazie/\nDisallow: /admin/\nDisallow: /api/\nSitemap: {DOMAIN}/sitemap.xml\n")
+open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /grazie/\nDisallow: /risorse/file/\nDisallow: /admin/\nDisallow: /api/\nSitemap: {DOMAIN}/sitemap.xml\n")
 urls = "".join(f"<url><loc>{DOMAIN}{p}</loc></url>" for p in pages if p != "/grazie/")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 open(os.path.join(ROOT, "_headers"), "w").write("""/*

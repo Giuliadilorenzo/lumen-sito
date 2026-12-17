@@ -91,6 +91,12 @@
       var ok = function () {
         form.reset();
         if (msg) msg.textContent = form.dataset.ok || 'Grazie! Ti rispondiamo presto.';
+        var dl = form.dataset.download;
+        if (dl && msg) {
+          var a = document.createElement('a'); a.href = dl; a.className = 'btn btn-ink'; a.textContent = 'Scarica il PDF'; a.setAttribute('download', '');
+          a.style.marginTop = '12px'; msg.appendChild(document.createElement('br')); msg.appendChild(a);
+          var f = document.createElement('a'); f.href = dl; f.setAttribute('download', ''); document.body.appendChild(f); f.click(); f.remove();
+        }
         track(kind === 'newsletter' ? 'CompleteRegistration' : 'Lead', { content_name: kind });
       };
       if (endpoint) {
