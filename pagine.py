@@ -326,7 +326,12 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # ================= SHOP =================
 shop = f'''<section class="wrap product-intro">
 <div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
-<div class="photo-wide">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", sizes="100vw", eager=True)}</div>
+<div class="shop-band" aria-label="Le copertine di Kakebo 2027 e Caso Chiuso">
+{bollino("#F7A8C8", "", "bollino sb-shape sb-s1")}{bollino("#D6F27E", "", "bollino sb-shape sb-s2")}
+<img class="sb-cover sb-c1" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" width="919" height="1388">
+<img class="sb-cover sb-c2" src="/assets/img/{CC["cover"]}" alt="Copertina di Caso Chiuso" width="935" height="1210">
+<span class="sb-note hand">pochi pezzi, fatti bene ✦</span>
+</div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
 <div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()
