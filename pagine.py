@@ -88,7 +88,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 {bollino("#F7A8C8", "", "bollino hero-shape")}
 <img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
 <span class="sticker s1 hand" data-drag>spendi meno,<br>noti di più</span>
-<span data-drag class="sticker-wrap s2w">{bollino("#D6F27E", spark("#141414", 18) + "<b>in arrivo</b>", "bollino sticker s2")}</span>
+<span data-drag class="sticker-wrap s2w">{bollino("#D6F27E", spark("#141414", 18) + "<b>disponibile</b>", "bollino sticker s2")}</span>
 <img data-drag class="sticker s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
 <span data-drag class="sticker s4">#ehilumen</span>
 <span class="drag-hint hand" aria-hidden="true">psst, gli adesivi si staccano ↗</span>
@@ -213,8 +213,8 @@ faq = [("Cos’è il kakebo e come si legge?", "Si legge kakèibo e vuol dire pi
        ("Le pagine sono datate?", "Sì: il quaderno copre tutto il 2027, dal 1° gennaio al 31 dicembre, con una pagina settimanale per ogni settimana dell’anno. Se cominci più avanti, parti dal mese in cui sei."),
        ("Va bene per una coppia o una famiglia?", "Sì, il kakebo nasce proprio per il bilancio di casa. Potete usarne uno in due, tenendo insieme entrate e spese comuni."),
        ("Quali sono le quattro categorie?", "Necessità (spesa, farmacia, trasporti), Optional (ristoranti, shopping, sfizi), Cultura (libri, corsi, mostre) ed Extra (imprevisti, regali, riparazioni). Ogni spesa ha il suo pallino colorato."),
-       ("Posso regalarlo?", "Certo, è un regalo utile per l’inizio dell’anno. Se acquisti dal sito, al pagamento puoi indicare l’indirizzo della persona che lo riceverà."),
-       ("Quando esce?", "Il Kakebo 2027 è in arrivo a breve. Lascia la tua email nella lista d’attesa: ti scrivo appena è disponibile, prima di annunciarlo sui social.")]
+       ("Posso regalarlo?", "Certo, è un regalo utile per l’inizio dell’anno. Su Amazon puoi farlo spedire direttamente all’indirizzo della persona che lo riceverà."),
+       ("Dove lo compro?", "Su Amazon: premi Acquista e si apre la pagina del Kakebo 2027. La stampa e la spedizione sono gestite da Amazon.")]
 faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
 faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}, ensure_ascii=False)
 prod_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Kakebo 2027", "brand": {"@type": "Brand", "name": "Lumen"},
@@ -316,7 +316,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div>{faq_html}</div>
 </div>
 </section>
-<a href="#acquista" class="mobile-buy btn btn-blu">{"Acquista il Kakebo 2027" if K_LIVE else "Avvisami all’uscita"}</a>
+{add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
                   "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,90 €.",

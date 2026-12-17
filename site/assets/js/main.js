@@ -46,7 +46,7 @@
     } else if (btn.hasAttribute('data-buy-fallback')) {
       var fallback = (C.amazon || {})[id];
       btn.href = fallback || btn.getAttribute('data-buy-fallback');
-      if (fallback) btn.textContent = 'Acquista su Amazon';
+      if (fallback) { btn.textContent = 'Acquista'; btn.target = '_blank'; btn.rel = 'noopener'; }
     } else {
       btn.setAttribute('aria-disabled', 'true');
       btn.textContent = 'Disponibile a breve';
@@ -55,7 +55,7 @@
   document.querySelectorAll('[data-amazon]').forEach(function (a) {
     var link = (C.amazon || {})[a.getAttribute('data-amazon')];
     var direct = (C.stripe || {})[a.getAttribute('data-amazon')];
-    if (link && (direct || !document.querySelector('[data-buy-fallback]'))) { a.href = link; a.hidden = false; }
+    if (link && direct) { a.href = link; a.hidden = false; }
   });
   var vc = document.querySelector('[data-view-content]');
   if (vc) {

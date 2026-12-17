@@ -53,7 +53,7 @@ PRODUCTS = {
     "kakebo-2027": {
         "name": "Kakebo 2027", "line": "agende", "price": 16.90,
         # "in_arrivo" mostra la lista d'attesa; "attivo" mostra il pulsante Acquista (link Stripe in config.js)
-        "stato": "in_arrivo",
+        "stato": "attivo",
         "subtitle": "Il quaderno dei conti di casa",
         "cover": "kakebo-copertina.jpg",
         "desc": ("Il metodo giapponese per risparmiare, una spesa alla volta. Due minuti la sera per scrivere cosa hai speso, "
@@ -108,9 +108,9 @@ CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke=
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
     if path.startswith("/kakebo-2027/"):
-        bar = f'<a class="bar" href="/spedizioni-e-resi/">Spedizione gratuita da {FREE_SHIPPING_DRAFT} € · in programma</a>'
+        bar = '<a class="bar" href="https://www.amazon.it/dp/B0HWFBJ1S6" target="_blank" rel="noopener">Il Kakebo 2027 si acquista su Amazon · spedito da Amazon</a>'
     else:
-        bar = '<a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è in arrivo · entra in lista d’attesa</a>'
+        bar = '<a class="bar" href="/kakebo-2027/">Novità: il Kakebo 2027 è disponibile · scoprilo</a>'
     return f'''{bar}
 <header class="wrap top">
 <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>

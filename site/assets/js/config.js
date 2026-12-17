@@ -15,10 +15,10 @@ window.LUMEN = {
     "caso-chiuso": "",
     "kakebo-2027": ""
   },
-  // Link Amazon di riserva, mostrato come alternativa nella scheda prodotto.
+  // Link Amazon: finché il carrello è spento (checkout: false) tutti i pulsanti "Acquista" portano qui.
   amazon: {
-    "caso-chiuso": "",
-    "kakebo-2027": ""
+    "caso-chiuso": "https://www.amazon.it/dp/B0HW9FXXVY",
+    "kakebo-2027": "https://www.amazon.it/dp/B0HWFBJ1S6"
   },
 
   // Moduli: vanno al database del sito (Cloudflare D1) e la newsletter anche a Brevo.

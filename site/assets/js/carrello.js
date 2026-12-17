@@ -74,7 +74,8 @@
       // pagamenti non ancora attivi: il pulsante porta all'alternativa (Amazon o lista d'attesa)
       var amz = (C.amazon || {})[el.getAttribute('data-add')];
       el.href = amz || el.getAttribute('data-fallback') || '#novita';
-      el.textContent = amz ? 'Acquista su Amazon' : (el.getAttribute('data-fallback-label') || 'Avvisami quando è acquistabile');
+      el.textContent = amz ? 'Acquista' : (el.getAttribute('data-fallback-label') || 'Avvisami quando è acquistabile');
+      if (amz) { el.target = '_blank'; el.rel = 'noopener'; el.setAttribute('aria-label', 'Acquista ' + el.getAttribute('data-name') + ' su Amazon (si apre in una nuova scheda)'); }
     }
   });
   if (cartBtn) cartBtn.addEventListener('click', open);
