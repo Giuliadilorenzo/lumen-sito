@@ -28,7 +28,10 @@ export async function brevoAddContact(env, email, attributes = {}) {
     headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
     body: JSON.stringify({ email, attributes, listIds: [Number(env.BREVO_LIST_ID)], updateEnabled: true }),
   });
-  return r.ok || r.status === 204;
+  if (r.ok || r.status === 204) return true;
+  // se Brevo rifiuta un attributo (es. non ancora creato), iscrive comunque il contatto senza attributi
+  if (Object.keys(attributes).length) return brevoAddContact(env, email, {});
+  return false;
 }
 
 export async function brevoEmail(env, { to, name, subject, html }) {

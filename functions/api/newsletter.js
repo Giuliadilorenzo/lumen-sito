@@ -1,5 +1,35 @@
 import { json, readBody, clean, isEmail, sameOrigin, brevoAddContact, brevoEmail, esc } from '../_lib/util.js';
 
+// Risorse gratuite: id (come in contenuti.py, senza "risorsa-") → email da mandare
+const RISORSE = {
+  'un-mese-di-kakebo': {
+    oggetto: 'Il tuo mese di kakebo è qui ✦',
+    titolo: 'Un mese di kakebo',
+    file: 'https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf',
+  },
+};
+
+function emailRisorsa(r) {
+  const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#141414;max-width:560px;margin:0 auto;line-height:1.55;font-size:16px">
+<p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#2B4BF2;margin:0 0 6px">lumen ✦ risorse gratuite</p>
+<h1 style="font-size:30px;line-height:1.1;margin:0 0 16px">${r.titolo}</h1>
+<p>Ciao! Ecco il PDF che hai chiesto: 10 pagine A4 da stampare per provare il kakebo per un mese intero.</p>
+<p style="margin:26px 0"><a href="${r.file}" style="${btn}">Scarica il PDF</a></p>
+<p><b>Come iniziare, in tre righe:</b></p>
+<ul style="padding-left:20px">
+<li>Stampa le pagine (anche in bianco e nero, i colori delle categorie sono segnati con le lettere N, O, C, E).</li>
+<li>Compila la pagina di inizio mese: entrate, spese fisse e quanto vuoi mettere da parte.</li>
+<li>Ogni sera, due minuti: scrivi le spese del giorno nella colonna giusta.</li>
+</ul>
+<p>Se hai dubbi su dove mettere una spesa, c’è la guida <a href="https://ehilumen.com/blog/categorie-kakebo/" style="color:#2B4BF2">Le 4 categorie del kakebo, con esempi</a>.</p>
+<p>Dal 1° gennaio facciamo insieme la sfida <b>31 giorni di kakebo</b>: fotografa le tue pagine e usa <b>#ehilumen</b>.</p>
+<p>E se dopo un mese vuoi continuare, c’è il <a href="https://ehilumen.com/kakebo-2027/" style="color:#2B4BF2">Kakebo 2027</a>, il quaderno per tutto l’anno.</p>
+<p>A presto,<br>Lumen ✦</p>
+<p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
+</div>`;
+}
+
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);
   const b = await readBody(request);
@@ -7,7 +37,13 @@ export async function onRequestPost({ request, env }) {
   const email = clean(b.email, 200).toLowerCase();
   if (!isEmail(email)) return json({ ok: false, errore: 'email non valida' }, 400);
   const fonte = clean((b.fonte ? b.fonte + ' · ' : '') + (request.headers.get('referer') || ''), 300);
-  const brevo = await brevoAddContact(env, email).catch(() => false);
+  const tag = clean(b.fonte, 40) || 'newsletter';
+  const brevo = await brevoAddContact(env, email, { FONTE: tag }).catch(() => false);
+  // risorse gratuite: manda subito l'email con il link al PDF
+  const risorsa = RISORSE[tag.replace(/^risorsa-/, '')];
+  if (tag.startsWith('risorsa-') && risorsa) {
+    await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: emailRisorsa(risorsa) }).catch(() => {});
+  }
   // popup di benvenuto: manda il codice sconto, se è stato impostato su Cloudflare (CODICE_BENVENUTO)
   if (clean(b.fonte, 30) === 'popup' && env.CODICE_BENVENUTO) {
     const codice = esc(String(env.CODICE_BENVENUTO).trim());
