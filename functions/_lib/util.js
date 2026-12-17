@@ -21,16 +21,16 @@ export function sameOrigin(request) {
 }
 
 // ---------------- Brevo ----------------
-export async function brevoAddContact(env, email, attributes = {}) {
+export async function brevoAddContact(env, email, attributes = {}, extraLists = []) {
   if (!env.BREVO_API_KEY || !env.BREVO_LIST_ID) return false;
   const r = await fetch('https://api.brevo.com/v3/contacts', {
     method: 'POST',
     headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ email, attributes, listIds: [Number(env.BREVO_LIST_ID)], updateEnabled: true }),
+    body: JSON.stringify({ email, attributes, listIds: [Number(env.BREVO_LIST_ID), ...extraLists.map(Number)], updateEnabled: true }),
   });
   if (r.ok || r.status === 204) return true;
   // se Brevo rifiuta un attributo (es. non ancora creato), iscrive comunque il contatto senza attributi
-  if (Object.keys(attributes).length) return brevoAddContact(env, email, {});
+  if (Object.keys(attributes).length) return brevoAddContact(env, email, {}, extraLists);
   return false;
 }
 

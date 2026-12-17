@@ -5,6 +5,7 @@ const RISORSE = {
   'un-mese-di-kakebo': {
     oggetto: 'Il tuo mese di kakebo è qui ✦',
     titolo: 'Un mese di kakebo',
+    lista: 4, // lista Brevo «Risorsa · Un mese di kakebo»: fa partire l'automazione dei 25 giorni
     file: 'https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf',
   },
 };
@@ -38,10 +39,11 @@ export async function onRequestPost({ request, env }) {
   if (!isEmail(email)) return json({ ok: false, errore: 'email non valida' }, 400);
   const fonte = clean((b.fonte ? b.fonte + ' · ' : '') + (request.headers.get('referer') || ''), 300);
   const tag = clean(b.fonte, 40) || 'newsletter';
-  const brevo = await brevoAddContact(env, email, { FONTE: tag }).catch(() => false);
-  // risorse gratuite: manda subito l'email con il link al PDF
-  const risorsa = RISORSE[tag.replace(/^risorsa-/, '')];
-  if (tag.startsWith('risorsa-') && risorsa) {
+  // risorse gratuite: ogni risorsa ha la sua lista Brevo, oltre alla newsletter
+  const risorsa = tag.startsWith('risorsa-') ? RISORSE[tag.replace(/^risorsa-/, '')] : null;
+  const brevo = await brevoAddContact(env, email, { FONTE: tag }, risorsa && risorsa.lista ? [risorsa.lista] : []).catch(() => false);
+  // e manda subito l'email con il link al PDF
+  if (risorsa) {
     await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: emailRisorsa(risorsa) }).catch(() => {});
   }
   // popup di benvenuto: manda il codice sconto, se è stato impostato su Cloudflare (CODICE_BENVENUTO)

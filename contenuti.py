@@ -1,7 +1,8 @@
 # Blog e Risorse gratuite di Lumen.
 # Viene eseguito da build.py dopo pagine.py e usa le sue funzioni (page, spark, bollino, signup, newsletter, K, K_URL).
 # Per aggiungere un articolo: aggiungi una voce a ARTICOLI (slug, titolo, descrizione, data, tempo, testo in HTML).
-# Per aggiungere una risorsa: metti il file in site/risorse/file/ e aggiungi una voce a RISORSE.
+# Per aggiungere una risorsa: metti il file in site/risorse/file/, aggiungi una voce a RISORSE qui sotto
+# e una voce con lo stesso id (e il numero della sua lista Brevo) in functions/api/newsletter.js.
 
 RISORSE = [
     {
