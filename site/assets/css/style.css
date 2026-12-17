@@ -542,3 +542,51 @@ details p{margin:10px 0 0;color:var(--ink-2)}
 .c-bianco{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
 .cats-nav a.c-blu,.cats-nav a.c-blu:hover{color:var(--latte)}
 .foot .legal{color:#BDB7AE}
+
+/* ===== Marchio v2 · versione spinta ===== */
+@keyframes giro{to{transform:rotate(360deg)}}
+/* hero: il libro su un bollino gigante */
+.hero-bollino{background:none;box-shadow:none;overflow:visible;padding:clamp(20px,4vw,48px) 0}
+.hero-bollino .hero-shape{position:absolute;width:min(560px,96%);height:auto;aspect-ratio:1;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}
+.hero-bollino .hero-shape>svg{animation:giro 60s linear infinite}
+.hero-bollino .book{position:relative;z-index:1}
+.hero-bollino .sticker{z-index:2}
+.hero-bollino .sticker.s1{background:var(--cobalto);color:var(--latte)}
+@media (max-width:800px){.hero-bollino .hero-shape{width:min(380px,92%)}}
+/* nastro che scorre */
+.tape{background:var(--ink);color:var(--latte);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg);margin:18px -10px 0;position:relative;z-index:1}
+.tape-in{display:flex;width:max-content;animation:scorri-t 40s linear infinite}
+.tape-in>span:not(.bollino),.tape-copy>span:not(.bollino){font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(22px,3vw,34px);letter-spacing:-.02em;white-space:nowrap;padding:0 22px}
+.tape-copy{display:flex;align-items:center}
+.tape-in{align-items:center}
+.tape-b{margin:0 4px}
+@keyframes scorri-t{to{transform:translateX(-50%)}}
+/* schede prodotto: copertina sopra un bollino */
+.pcard .pimg-b{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.pcard .pimg-b .pimg-shape{position:absolute;width:88%;height:auto;aspect-ratio:1;left:6%;top:50%;transform:translateY(-50%);transition:transform .5s ease}
+.pcard .pimg-b:hover .pimg-shape{transform:translateY(-50%) rotate(30deg)}
+.pcard .pimg-b>img{position:relative;z-index:1}
+.pcard .pimg-b .bollino-in{font-size:inherit}
+.pcard .pimg-b .badge-b{z-index:2}
+/* categorie: bollino in angolo */
+.cats-nav a{position:relative;overflow:hidden;isolation:isolate}
+.cats-nav a::after{content:"";position:absolute;z-index:-1;right:-34px;bottom:-34px;width:120px;height:120px;background:var(--deco,var(--cobalto));-webkit-mask:url(/assets/brand/smerlo.svg) center/contain no-repeat;mask:url(/assets/brand/smerlo.svg) center/contain no-repeat;transition:transform .5s ease}
+.cats-nav a:hover::after{transform:rotate(40deg) scale(1.1)}
+/* casa editrice: adesivo con il logo */
+.ed-block{position:relative;overflow:hidden}
+.ed-sticker{width:clamp(96px,12vw,150px);height:auto;transform:rotate(-10deg);margin-bottom:-6px;animation:giro 40s linear infinite}
+/* newsletter: bollini grandi ai bordi */
+.newsletter{position:relative;overflow:hidden}
+.newsletter .wrap{position:relative;z-index:1}
+.nl-deco{position:absolute;width:clamp(180px,26vw,340px);height:auto;aspect-ratio:1}
+.nl-d1{left:-80px;top:-70px}
+.nl-d2{right:-90px;bottom:-110px}
+.nl-deco>svg{animation:giro 80s linear infinite}
+/* footer: logo gigante */
+.foot-giant{color:var(--latte);padding-top:8px;padding-bottom:28px}
+.foot-giant svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){.tape-in,.hero-bollino .hero-shape>svg,.ed-sticker,.nl-deco>svg{animation:none}}
+.cats-nav a::after{right:-30px;bottom:-30px;width:86px;height:86px}
+.cats-nav b{position:relative;max-width:78%}
+html{overflow-x:clip}
+.tape{margin:18px 0 0}

@@ -147,6 +147,7 @@ FOOTER = f'''<footer class="foot">
 <div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
+<div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
 <div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Pagamenti sicuri con Stripe</span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
@@ -169,7 +170,7 @@ def page(path, title, desc, body, key="", og=None, extra=""):
     return path
 
 def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop."):
-    return f'''<section class="bg-blu newsletter" id="novita"><div class="wrap center" style="max-width:820px">
+    return f'''<section class="bg-blu newsletter" id="novita">{bollino("#F7A8C8", "", "bollino nl-deco nl-d1")}{bollino("#D6F27E", "", "bollino nl-deco nl-d2")}<div class="wrap center" style="max-width:820px">
 {bollino("#F7A8C8", spark("#2B4BF2", 34), "bollino bollino-nl", 84)}
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>

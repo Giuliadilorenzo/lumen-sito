@@ -17,7 +17,7 @@ DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i sty
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
 URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/"}
-BG = {"kakebo-2027": "var(--lilla)", "caso-chiuso": "var(--ink)"}
+BG = {"kakebo-2027": "#F7A8C8", "caso-chiuso": "#141414"}
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 
 def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None, fallback_label="Scopri come acquistarlo"):
@@ -32,7 +32,7 @@ def pcard(pid):
     badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid == "kakebo-2027" else ""
     btn = add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello") if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-cat="{p["line"]}{"" if live else " arrivo"}">
-<a class="pimg" href="{URLS[pid]}" style="background:{BG[pid]}" tabindex="-1">{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino(BG[pid], "", "bollino pimg-shape")}{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
 <p>{p["subtitle"]}</p>
@@ -41,15 +41,15 @@ def pcard(pid):
 
 def tcard(href, title, text, bg, art, cat="arrivo"):
     return f'''<article class="pcard" data-cat="{cat}">
-<a class="pimg" href="{href}" style="background:{bg}" tabindex="-1">{art}</a>
+<a class="pimg pimg-b" href="{href}" tabindex="-1">{bollino(bg, art, "bollino pimg-shape")}</a>
 <p class="lab">In arrivo</p>
 <h3 class="h h-s"><a href="{href}">{title}</a></h3>
 <p>{text}</p>
 <div class="prow"><a class="btn btn-line pbtn" href="{href}">Avvisami al lancio</a></div>
 </article>'''
 
-def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "var(--lime)", spark("#141414", 56), "arrivo diari")
-def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", "var(--gomma)", '<span class="hand" style="font-size:64px;color:var(--cobalto)">sì.</span>', "arrivo matrimonio")
+def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "#D6F27E", spark("#141414", 56), "arrivo diari")
+def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", "#2B4BF2", '<span class="hand" style="font-size:64px;color:#F7A8C8">sì.</span>', "arrivo matrimonio")
 
 # ---------- recensioni e foto dei clienti: le sezioni compaiono solo quando qui c'è qualcosa ----------
 # Esempio: RECENSIONI = [{"nome": "Martina", "testo": "Finalmente so dove finiscono i miei soldi.", "prodotto": "Kakebo 2027", "stelle": 5}]
@@ -57,6 +57,12 @@ RECENSIONI = []
 # Esempio: UGC = [{"foto": "voi-1.jpg", "utente": "@martina"}]   (foto in site/assets/img/)
 UGC = []
 HASHTAG = "#ehilumen"
+
+def tape(items):
+    """Nastro nero che scorre, con i bollini dello studio tra una voce e l'altra."""
+    cols = [("#F7A8C8", "#141414"), ("#D6F27E", "#141414"), ("#2B4BF2", "#FFF8F2")]
+    seq = "".join(f'<span>{t}</span>{bollino(cols[i % 3][0], spark(cols[i % 3][1], 14), "bollino tape-b", 34)}' for i, t in enumerate(items))
+    return f'<div class="tape" aria-label="Lumen in breve"><div class="tape-in">{seq}<span class="tape-copy" aria-hidden="true">{seq}</span></div></div>'
 
 def recensioni_section():
     if not RECENSIONI: return ""
@@ -78,13 +84,14 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div class="stack" style="gap:6px;width:100%;max-width:560px">{kakebo_cta()}</div>
 <a class="jump-link" href="{K_URL}">Scopri come funziona</a>
 </div>
-<div class="hero-art">
+<div class="hero-art hero-bollino">
+{bollino("#F7A8C8", "", "bollino hero-shape")}
 <img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
 <span class="sticker s1 hand">spendi meno,<br>noti di più</span>
 {bollino("#D6F27E", spark("#141414", 18) + "<b>in arrivo</b>", "bollino sticker s2")}
 </div>
 </section>
-<div class="drop-facts" aria-label="Lumen in breve"><span>Agende e planner</span>{spark()}<span>Diari e scrapbook</span>{spark()}<span>Libri e giochi</span>{spark()}<span>Una casa editrice per creator</span></div>
+{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"])}
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
@@ -121,17 +128,18 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <section class="wrap" id="linee" aria-labelledby="titolo-cat">
 <div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
 <div class="cats-nav">
-<a href="/linee/agende/" class="c-blu"><span class="lab" style="color:var(--lime)">Novità</span><b>Agende e planner</b></a>
-<a href="/linee/giochi/" style="background:var(--lilla)"><span class="lab">Disponibile</span><b>Giochi</b></a>
-<a href="/linee/diari/" style="background:var(--lime)"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
-<a href="/matrimonio/" style="background:var(--gomma)"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
-<a href="/linee/adesivi/" class="c-bianco"><span class="lab">In arrivo</span><b>Adesivi</b></a>
-<a href="/pubblica-con-lumen/" class="c-ink"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
+<a href="/linee/agende/" class="c-blu" style="--deco:#F7A8C8"><span class="lab" style="color:var(--lime)">Novità</span><b>Agende e planner</b></a>
+<a href="/linee/giochi/" style="background:var(--lilla);--deco:#2B4BF2"><span class="lab">Disponibile</span><b>Giochi</b></a>
+<a href="/linee/diari/" style="background:var(--lime);--deco:#2B4BF2"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
+<a href="/matrimonio/" style="background:var(--gomma);--deco:#FFF8F2"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
+<a href="/linee/adesivi/" class="c-bianco" style="--deco:#D6F27E"><span class="lab">In arrivo</span><b>Adesivi</b></a>
+<a href="/pubblica-con-lumen/" class="c-ink" style="--deco:#2B4BF2"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
 </div>
 </section>
 
 <section class="bg-ink" aria-labelledby="titolo-pubblica"><div class="wrap split">
 <div class="stack" style="gap:24px">
+<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
 <p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
 <h2 class="h h-l" id="titolo-pubblica">Hai un libro in testa? Facciamolo.</h2>
 <p class="lead" style="color:#D8D3CC">Lumen è anche una casa editrice moderna. Lavoro con creator, illustratori e autori che hanno una community e un’idea: un’agenda, un planner, un manuale, un diario guidato. Tu porti la voce, Lumen il resto.</p>
@@ -159,10 +167,10 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
 </div>
 <div class="promise">
-<div>{spark("#2B4BF2", 26)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
-<div>{spark("#F7A8C8", 26)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
-<div>{spark("#D6F27E", 26)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
-<div>{spark("#141414", 26)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
+<div>{bollino("#2B4BF2", spark("#FFF8F2", 22), "bollino", 58)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
+<div>{bollino("#F7A8C8", spark("#2B4BF2", 22), "bollino", 58)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
+<div>{bollino("#D6F27E", spark("#141414", 22), "bollino", 58)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
+<div>{bollino("#141414", spark("#D6F27E", 22), "bollino", 58)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
 </div>
 </div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
@@ -345,6 +353,7 @@ pub_faq = [("Chi può proporre un progetto?", "Creator, illustratori, autori, ed
 pub_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pub_faq)
 pubblica = f'''<section class="bg-ink"><div class="wrap split">
 <div class="stack" style="gap:24px">
+<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
 <p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
 <h1 class="h h-l">Il tuo libro, la tua agenda, il tuo nome.</h1>
 <p class="lead" style="color:#D8D3CC">Lumen è una casa editrice moderna per creator. Se hai una community e un’idea, la trasformiamo in un prodotto di carta bello, utile e pronto da vendere: un libro, un’agenda, un planner, un quaderno guidato.</p>
