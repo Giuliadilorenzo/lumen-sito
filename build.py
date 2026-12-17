@@ -30,7 +30,7 @@ def wordmark(spark_color="#2B4BF2", cls="wordmark", label=True):
     Abbinamenti dello studio: su crema stellina cobalto, su cobalto stellina rosa, su nero stellina cobalto."""
     aria = 'role="img" aria-label="lumen"' if label else 'aria-hidden="true"'
     return (f'<svg class="{cls}" viewBox="43 -721 2942 735" {aria}><path d="{WORDMARK_D}" fill="currentColor"/>'
-            f'<path transform="translate(2685 -721) scale(3)" d="{SPARK}" fill="{spark_color}"/></svg>')
+            f'<g transform="translate(2685 -721) scale(3)"><path class="wm-spark" d="{SPARK}" fill="{spark_color}"/></g></svg>')
 
 def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
     """Bollino smerlato dello studio, con dentro testo o un'icona."""
@@ -158,6 +158,7 @@ FOOTER = f'''<footer class="foot">
 {DRAWER}
 {WELCOME}
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
+<script src="/assets/js/v3.js?v={ver("assets/js/v3.js")}" defer></script>
 <script src="/assets/js/carrello.js?v={ver("assets/js/carrello.js")}"></script>
 </body>
 </html>'''

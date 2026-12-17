@@ -75,7 +75,7 @@ def ugc_section():
     return f'''<section class="bg-rosa"><div class="wrap"><div class="row-head"><div class="stack" style="gap:8px"><h2 class="h h-l">Lumen, a casa vostra.</h2><p style="margin:0;font-size:19px">Fotografa il tuo quaderno e taggaci con {HASHTAG}.</p></div></div><div class="ugc-grid">{tiles}</div></div></section>'''
 
 # ================= HOME =================
-home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
+home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop-hero wrap">
 <div class="drop-copy stack">
 <p class="lab">Lumen Agende · il primo quaderno</p>
 <h1 class="h" id="titolo-home">Kakebo <em>2027.</em></h1>
@@ -87,11 +87,14 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 <div class="hero-art hero-bollino">
 {bollino("#F7A8C8", "", "bollino hero-shape")}
 <img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
-<span class="sticker s1 hand">spendi meno,<br>noti di più</span>
-{bollino("#D6F27E", spark("#141414", 18) + "<b>in arrivo</b>", "bollino sticker s2")}
+<span class="sticker s1 hand" data-drag>spendi meno,<br>noti di più</span>
+<span data-drag class="sticker-wrap s2w">{bollino("#D6F27E", spark("#141414", 18) + "<b>in arrivo</b>", "bollino sticker s2")}</span>
+<img data-drag class="sticker s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
+<span data-drag class="sticker s4">#ehilumen</span>
+<span class="drag-hint hand" aria-hidden="true">psst, gli adesivi si staccano ↗</span>
 </div>
-</section>
-{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"])}
+</div></section>
+<div class="tapes">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"])}{tape(["Fatto a più mani", "Spendi meno, noti di più", "Pochi pezzi, fatti bene", "Kakebo 2027", "Da regalare", "lumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
@@ -160,7 +163,23 @@ home = f'''<section class="drop-hero wrap" aria-labelledby="titolo-home">
 </a>
 </section>
 
-{recensioni_section()}{ugc_section()}<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
+{recensioni_section()}{ugc_section()}<section class="sheet-sec" aria-labelledby="titolo-adesivi"><div class="wrap">
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Il foglio adesivi</p><h2 class="h h-l" id="titolo-adesivi">Staccali. Spostali.<br>Fai un po’ di casino.</h2></div><button class="btn btn-ink" type="button" data-sheet-reset>Rimetti a posto</button></div>
+<div class="sheet" data-sheet>
+<img data-drag class="st" style="--x:6%;--y:10%;--r:-12deg;width:clamp(110px,14vw,170px)" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" draggable="false">
+<img data-drag class="st" style="--x:70%;--y:8%;--r:9deg;width:clamp(100px,12vw,150px)" src="/assets/brand/lumen-bollino-rosa.svg" alt="" draggable="false">
+<img data-drag class="st" style="--x:44%;--y:52%;--r:-4deg;width:clamp(96px,11vw,140px)" src="/assets/brand/lumen-micro-nero.svg" alt="" draggable="false">
+<img data-drag class="st" style="--x:22%;--y:58%;--r:6deg;width:clamp(200px,28vw,340px)" src="/assets/brand/lumen-wordmark-su-cobalto.svg" alt="" draggable="false">
+<img data-drag class="st" style="--x:82%;--y:60%;--r:-14deg;width:clamp(80px,9vw,120px)" src="/assets/brand/lumen-micro-cobalto.svg" alt="" draggable="false">
+<span data-drag class="st st-pill" style="--x:36%;--y:14%;--r:-6deg">carta, non app</span>
+<span data-drag class="st st-hand hand" style="--x:58%;--y:30%;--r:8deg">fatto a<br>più mani</span>
+<span data-drag class="st st-lime" style="--x:4%;--y:72%;--r:-3deg">#ehilumen</span>
+<span data-drag class="st st-tape" style="--x:60%;--y:78%;--r:4deg">KAKEBO · 2027</span>
+<span data-drag class="st st-star" style="--x:88%;--y:28%;--r:0deg">{spark("#2B4BF2", 64)}</span>
+</div>
+<p class="fine" style="margin-top:12px">Con il mouse o con il dito. Sul vero foglio adesivi è uguale, ma te lo porti a casa.</p>
+</div></section>
+<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
 <h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
 <p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>

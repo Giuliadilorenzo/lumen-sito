@@ -141,3 +141,4 @@ In `pagine.py`: liste `RECENSIONI` e `UGC`. Finché sono vuote le sezioni non co
 - **Versione 1** (ramo `v1`): copia ferma del sito com'era online prima del marchio v2.
 - Anteprima della v2 senza toccare il sito online: Cloudflare Pages → lumen-sito → Deployments, alla voce del ramo `v2` (indirizzo tipo `v2.lumen-sito.pages.dev`).
 - Per mettere online la v2: su GitHub apri una pull request da `v2` a `main` e uniscila. Per tornare indietro: pull request da `v1` a `main` (oppure "Revert" della pull request).
+- **Versione 3** (ramo `v3`): marchio spinto al massimo. Hero cobalto con adesivi trascinabili, nastri incrociati, foglio adesivi interattivo, bottoni "pop", inclinazione 3D, stelline al clic, comparsa allo scroll, grana della carta. Le interazioni stanno in `site/assets/js/v3.js` (se non si carica, il sito funziona uguale). Anteprima: `v3.lumen-sito.pages.dev`.
