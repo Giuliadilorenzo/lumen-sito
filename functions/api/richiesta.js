@@ -1,6 +1,6 @@
 import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, esc } from '../_lib/util.js';
 
-const TIPI = ['matrimonio', 'collab', 'pubblica'];
+const TIPI = ['matrimonio', 'collab', 'pubblica', 'autori'];
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);

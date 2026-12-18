@@ -27,7 +27,8 @@ window.LUMEN = {
     newsletter: "/api/newsletter",
     matrimonio: "/api/richiesta",
     collab: "/api/richiesta",
-    pubblica: "/api/richiesta"
+    pubblica: "/api/richiesta",
+    autori: "/api/richiesta"
   },
 
   // Carrello: diventa true quando su Cloudflare c'è la chiave STRIPE_SECRET_KEY.
