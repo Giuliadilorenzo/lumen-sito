@@ -661,3 +661,74 @@ hub = f'''<section class="wrap center" style="padding-bottom:30px">
 pages.append(page("/per-autori/", "Per autori e creator · pubblicare e vendere un libro | Lumen",
                   "Pubblica il tuo libro con Lumen o fai crescere le vendite del libro che hai già pubblicato su Amazon con Amazon Ads e Meta Ads.",
                   hub, "autori"))
+
+# ================= LANDING ADS META · KAKEBO 2027 =================
+# Pagina solo per il traffico delle ads (noindex, fuori dalla sitemap e dal menu).
+# Il pulsante porta al tag Amazon Attribution in config.js → amazonAds["kakebo-2027"]
+# (se è vuoto, al link Amazon normale). Il clic manda al pixel l'evento InitiateCheckout.
+LP_URL = "/kakebo-2027/inizia/"
+def lp_cta(label="Acquista su Amazon", cls="btn btn-blu lp-btn"):
+    return (f'<a class="{cls}" href="https://www.amazon.it/dp/B0HWFBJ1S6" data-amz-go="kakebo-2027" data-price="{K["price"]}" '
+            f'target="_blank" rel="noopener" aria-label="{label} (si apre in una nuova scheda)">{label}</a>')
+
+lp_faq = [("Come arriva?", "Lo compri su Amazon: stampa e spedizione sono gestite da Amazon, con i tempi e i resi di Amazon."),
+          ("Se comincio a febbraio?", "Nessun problema: ogni mese riparte da capo con il suo piano. Cominci dal mese in cui sei."),
+          ("Serve essere bravi con i numeri?", "No. Servono una penna e due minuti la sera. Le somme sono guidate, pagina per pagina."),
+          ("Posso regalarlo?", "Sì. Su Amazon puoi farlo spedire direttamente a chi lo riceve.")]
+lp_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in lp_faq)
+
+landing = f'''<section class="wrap lp-hero" data-view-content="kakebo-2027" data-price="{K["price"]}">
+<div class="lp-cover">{bollino("#F7A8C8", "", "bollino lp-shape")}<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" width="919" height="1388" fetchpriority="high"></div>
+<div class="stack lp-copy">
+<p class="lab" style="color:var(--cobalto);margin:0">Kakebo 2027 · il metodo giapponese</p>
+<h1 class="h h-l">Nel 2027 sai dove vanno i tuoi soldi.</h1>
+<p class="lead">Due minuti la sera, una penna e gli scontrini della giornata. Niente app, niente fogli di calcolo: un quaderno che ti accompagna mese per mese.</p>
+<ul class="product-points"><li>Un piano a inizio mese, le spese ogni giorno, il bilancio alla fine</li><li>4 categorie a colori e 4 domande per risparmiare davvero</li><li>196 pagine a colori, tutto il 2027</li></ul>
+<div class="price">{eur(K["price"])} <span>IVA inclusa · spedito da Amazon</span></div>
+{lp_cta()}
+<span class="hand" style="font-size:24px;color:var(--cobalto)">si apre la pagina Amazon del Kakebo ✦</span>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:0" aria-label="Il Kakebo 2027 in foto">
+<div class="photo-row">
+{foto("foto-kakebo-aperto", "Il kakebo aperto sulla pagina di gennaio, compilato a mano", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, con una penna blu", sizes="(max-width: 800px) 100vw, 33vw")}
+{foto("foto-kakebo-tavolo-v", "Il Kakebo 2027 chiuso su un tavolo chiaro", sizes="(max-width: 800px) 100vw, 33vw")}
+</div>
+</section>
+
+<section class="bg-white"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:32px">Come funziona.</h2>
+<div class="grid">
+<div class="step c-blu"><span class="h" style="font-size:40px">1 · Prima.</span><h3>Il piano del mese</h3><p>Entrate, spese fisse e quanto vuoi mettere da parte. Ne esce il budget di ogni giorno.</p></div>
+<div class="step c-rosa"><span class="h" style="font-size:40px">2 · Durante.</span><h3>Due minuti la sera</h3><p>Una riga per spesa, il pallino della categoria, il totale.</p></div>
+<div class="step c-lime"><span class="h" style="font-size:40px">3 · Dopo.</span><h3>Il bilancio</h3><p>Le somme per categoria e quattro domande per fare meglio il mese dopo.</p></div>
+</div>
+<div class="lp-mid">{lp_cta("Lo voglio per il 2027")}</div>
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-m" style="margin-bottom:20px">Sfoglialo.</h2>
+<div class="strip" tabindex="0" aria-label="Pagine interne del Kakebo 2027, scorri per vederle tutte">
+<img src="/assets/img/kakebo-pag-mese.jpg" alt="Apertura del mese di gennaio" loading="lazy">
+<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale" loading="lazy">
+<img src="/assets/img/kakebo-pag-bilancio.jpg" alt="Bilancio del mese" loading="lazy">
+<img src="/assets/img/kakebo-pag-domande.jpg" alt="Le quattro domande di fine mese" loading="lazy">
+<img src="/assets/img/kakebo-pag-categorie.jpg" alt="Le quattro categorie di spesa" loading="lazy">
+<img src="/assets/img/kakebo-pag-desideri.jpg" alt="Lista dei desideri e regola dei 30 giorni" loading="lazy">
+</div>
+<span class="hand" style="font-size:26px;color:var(--cobalto)">scorri →</span>
+</section>
+
+<section class="wrap product-details">
+<h2 class="h h-m">Domande.</h2>
+<div>{lp_faq_html}</div>
+<div class="lp-mid">{lp_cta()}</div>
+</section>
+{lp_cta("Acquista su Amazon · " + eur(K["price"]), "mobile-buy btn btn-blu")}
+'''
+# non va in "pages": resta fuori dalla sitemap
+page(LP_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
+     "Il metodo giapponese per risparmiare: due minuti la sera e un quaderno per tutto il 2027. Disponibile su Amazon.",
+     landing, "landing", "og-kakebo.jpg", '<meta name="robots" content="noindex, follow">\n')

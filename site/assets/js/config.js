@@ -20,6 +20,11 @@ window.LUMEN = {
     "caso-chiuso": "https://www.amazon.it/dp/B0HW9FXXVY",
     "kakebo-2027": "https://www.amazon.it/dp/B0HWFBJ1S6"
   },
+  // Tag Amazon Attribution (Amazon Ads → Misurazione → Amazon Attribution), usati dalla landing delle ads.
+  // Incolla qui l'URL completo del tag. Se è vuoto la landing usa il link Amazon normale.
+  amazonAds: {
+    "kakebo-2027": ""
+  },
 
   // Moduli: vanno al database del sito (Cloudflare D1) e la newsletter anche a Brevo.
   // Non serve cambiarli.

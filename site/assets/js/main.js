@@ -57,6 +57,22 @@
     var direct = (C.stripe || {})[a.getAttribute('data-amazon')];
     if (link && direct) { a.href = link; a.hidden = false; }
   });
+  // ---------- uscite verso Amazon ----------
+  // Landing ads: il pulsante usa il tag Amazon Attribution se c'è.
+  document.querySelectorAll('[data-amz-go]').forEach(function (a) {
+    var id = a.getAttribute('data-amz-go');
+    var tag = (C.amazonAds || {})[id], link = (C.amazon || {})[id];
+    if (tag || link) a.href = tag || link;
+  });
+  // Ogni clic verso Amazon manda al pixel InitiateCheckout (ascoltato una volta sola, per tutto il sito).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '';
+    if (!/amazon\.[a-z.]+\//i.test(h)) return;
+    var id = a.getAttribute('data-amz-go') || a.getAttribute('data-add') || a.getAttribute('data-buy') || (h.indexOf('B0HWFBJ1S6') > -1 ? 'kakebo-2027' : h.indexOf('B0HW9FXXVY') > -1 ? 'caso-chiuso' : '');
+    var price = parseFloat(a.getAttribute('data-price') || ({ 'kakebo-2027': 16.9, 'caso-chiuso': 13.99 })[id] || 0);
+    track('InitiateCheckout', { content_ids: id ? [id] : [], content_type: 'product', value: price, currency: 'EUR' });
+  }, true);
   var vc = document.querySelector('[data-view-content]');
   if (vc) {
     var send = function () { track('ViewContent', { content_ids: [vc.dataset.viewContent], value: parseFloat(vc.dataset.price || 0), currency: 'EUR' }); };
