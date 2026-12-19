@@ -6,7 +6,7 @@
 window.LUMEN = {
   email: "ciao@ehilumen.com", // (contatti, sposi, collab)
   piva: "",                  // es. "IT01234567890"
-  instagram: "",             // es. "https://instagram.com/lumen"
+  instagram: "https://www.instagram.com/ehilumen/",           // es. "https://instagram.com/lumen"
   tiktok: "",                // es. "https://tiktok.com/@lumen"
 
   // Link di pagamento Stripe (Stripe → Payment Links), uno per prodotto.

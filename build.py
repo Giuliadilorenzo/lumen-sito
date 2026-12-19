@@ -80,6 +80,7 @@ def head(title, desc, path, og=None, extra=""):
         structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/", "inLanguage": "it"}
         org_data = {"@context": "https://schema.org", "@type": "Organization", "name": "Lumen", "alternateName": "Lumen Studio",
                     "url": f"{DOMAIN}/", "logo": f"{DOMAIN}/assets/brand/apple-touch-icon.png",
+                    "sameAs": ["https://www.instagram.com/ehilumen/"],
                     "description": "Casa editrice indipendente: Kakebo 2027, agende, libri di giochi e adesivi. Cose di carta, da scrivere, giocare, regalare."}
         site_schema = (f'<script type="application/ld+json">{json.dumps(structured_data, ensure_ascii=False)}</script>\n'
                        f'<script type="application/ld+json">{json.dumps(org_data, ensure_ascii=False)}</script>\n')
