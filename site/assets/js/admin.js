@@ -47,11 +47,12 @@
     richieste: function () {
       return api('richieste').then(function (r) {
         if (!r.richieste.length) return '<p class="empty">Nessuna richiesta per ora. Qui arrivano i moduli sposi e le proposte di pubblicazione.</p>';
-        return '<table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Stato</th></tr></thead><tbody>' +
+        return '<table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Marketing</th><th>Brevo</th><th>Stato</th></tr></thead><tbody>' +
           r.richieste.map(function (q) {
             var d = {}; try { d = JSON.parse(q.dati || '{}'); } catch (e) {}
-            var det = Object.keys(d).filter(function (k) { return ['nome', 'nomi', 'email'].indexOf(k) < 0 && d[k]; }).map(function (k) { return '<b>' + esc(k) + '</b>: ' + esc(d[k]); }).join('<br>');
+            var det = Object.keys(d).filter(function (k) { return ['nome', 'nomi', 'email', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].indexOf(k) < 0 && d[k]; }).map(function (k) { return '<b>' + esc(k) + '</b>: ' + esc(d[k]); }).join('<br>');
             return '<tr data-id="' + q.id + '"><td>' + data(q.creato_il) + '</td><td><span class="pill">' + esc(q.tipo) + '</span></td><td><b>' + esc(q.nome) + '</b><br><a class="small" href="mailto:' + esc(q.email) + '">' + esc(q.email) + '</a></td><td class="small" style="max-width:420px">' + det + '</td>' +
+              '<td>' + (d.consenso_marketing === 'si' ? 'Sì' : (d.consenso_marketing === 'no' ? 'No' : 'Non raccolto')) + '</td><td>' + (d.brevo_ok === true ? 'Sincronizzato' : '<span class="small">Da sincronizzare</span><br><button class="btn btn-line mini" data-sync-richiesta>Riprova</button>') + '</td>' +
               '<td><select aria-label="Stato richiesta" data-save-richiesta>' + opts(STATI_R, q.stato) + '</select></td></tr>';
           }).join('') + '</tbody></table>';
       });
@@ -61,7 +62,7 @@
         var head = '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px"><b>' + r.iscritti.length + ' iscritti</b><a class="btn btn-line mini" href="/api/admin/iscritti?formato=csv">Scarica CSV</a></div>';
         if (!r.iscritti.length) return head + '<p class="empty">Nessun iscritto ancora.</p>';
         return head + '<table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Su Brevo</th><th>Data</th></tr></thead><tbody>' +
-          r.iscritti.map(function (i) { return '<tr><td>' + esc(i.email) + '</td><td class="small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + (i.brevo_ok ? 'sì' : '<span class="small">no</span>') + '</td><td>' + data(i.creato_il) + '</td></tr>'; }).join('') + '</tbody></table>';
+          r.iscritti.map(function (i) { return '<tr><td>' + esc(i.email) + '</td><td class="small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + (i.brevo_ok ? 'Sincronizzato' : '<span class="small">Da sincronizzare</span><br><button class="btn btn-line mini" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td>' + data(i.creato_il) + '</td></tr>'; }).join('') + '</tbody></table>';
       });
     },
     prodotti: function () {
@@ -89,6 +90,18 @@
   document.querySelector('.tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) show(b.dataset.tab); });
   panel.addEventListener('click', function (e) {
     var tr = e.target.closest('tr');
+    var syncRequest = e.target.closest('[data-sync-richiesta]');
+    var syncSubscriber = e.target.closest('[data-sync-iscritto]');
+    if (syncRequest || syncSubscriber) {
+      var btn = syncRequest || syncSubscriber;
+      var view = syncRequest ? 'richieste' : 'iscritti';
+      var payload = syncRequest ? { id: Number(tr.dataset.id) } : { email: syncSubscriber.dataset.syncIscritto };
+      btn.disabled = true;
+      api(view, { method: 'POST', body: JSON.stringify(payload) })
+        .then(function (r) { toast(r.ok ? 'Sincronizzato con Brevo' : 'Sincronizzazione non riuscita'); if (tab === view) show(view); })
+        .catch(function () { toast('Sincronizzazione non riuscita'); btn.disabled = false; });
+      return;
+    }
     if (e.target.closest('[data-save-ordine]')) {
       api('ordini/' + tr.dataset.id, { method: 'PATCH', body: JSON.stringify({ stato: tr.querySelector('[name=stato]').value, tracking: tr.querySelector('[name=tracking]').value }) })
         .then(function (r) { toast(r.emailInviata ? 'Salvato, email di spedizione inviata' : 'Salvato'); riepilogo(); show('ordini'); });

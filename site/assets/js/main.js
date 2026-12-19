@@ -120,9 +120,13 @@
       if (!form.checkValidity()) { form.reportValidity(); return; }
       var data = new FormData(form);
       var endpoint = (C.forms || {})[kind];
-      var ok = function () {
+      var ok = function (result) {
         form.reset();
-        if (msg) msg.textContent = form.dataset.ok || 'Grazie! Ti rispondiamo presto.';
+        if (msg) {
+          msg.textContent = kind === 'newsletter' && result && result.brevo_ok === false
+            ? 'Abbiamo ricevuto la tua email. L’iscrizione è in attesa di sincronizzazione.'
+            : (form.dataset.ok || 'Grazie! Ti rispondiamo presto.');
+        }
         var dl = form.dataset.download;
         if (dl && msg) {
           var a = document.createElement('a'); a.href = dl; a.className = 'btn btn-ink'; a.textContent = 'Scarica il PDF'; a.setAttribute('download', '');
@@ -134,7 +138,8 @@
       };
       if (endpoint) {
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-          .then(function (r) { if (r.ok) ok(); else throw 0; })
+          .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+          .then(function (result) { if (result.ok) ok(result); else throw 0; })
           .catch(function () { if (msg) msg.textContent = 'Qualcosa non ha funzionato: riprova o scrivici direttamente.'; });
       } else if (C.email) {
         var lines = []; data.forEach(function (v, k) { if (k !== 'privacy') lines.push(k + ': ' + v); });

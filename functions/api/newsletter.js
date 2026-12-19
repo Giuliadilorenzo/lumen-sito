@@ -61,7 +61,25 @@ export async function onRequestPost({ request, env }) {
   const tag = clean(b.fonte, 40) || 'newsletter';
   // risorse gratuite: ogni risorsa ha la sua lista Brevo, oltre alla newsletter
   const risorsa = tag.startsWith('risorsa-') ? RISORSE[tag.replace(/^risorsa-/, '')] : null;
+  // Prima salva localmente, così un errore temporaneo di Brevo non perde l'iscrizione.
+  let saved = false;
+  if (env.DB) {
+    try {
+      await env.DB.prepare('INSERT INTO iscritti (email, fonte, brevo_ok) VALUES (?, ?, 0) ON CONFLICT(email) DO UPDATE SET fonte = excluded.fonte, brevo_ok = 0')
+        .bind(email, fonte).run();
+      saved = true;
+    } catch { console.error('Lumen: impossibile salvare localmente l’iscrizione'); }
+  }
   const brevo = await brevoAddContact(env, email, { FONTE: tag }, risorsa && risorsa.lista ? [risorsa.lista] : []).catch(() => false);
+  if (!brevo && !saved) return json({ ok: false, errore: 'Non siamo riusciti a registrare la tua email. Riprova tra poco.' }, 503);
+  if (!brevo) {
+    console.error('Lumen: iscrizione salvata ma non sincronizzata con Brevo');
+    if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, subject: 'Iscrizione Lumen da sincronizzare', html: '<p>Una nuova iscrizione è stata salvata nel backoffice ma non è ancora presente in Brevo. Apri Iscritti per riprovare.</p>' }).catch(() => {});
+  }
+  if (saved && brevo) {
+    try { await env.DB.prepare('UPDATE iscritti SET brevo_ok = 1 WHERE email = ? AND fonte = ?').bind(email, fonte).run(); }
+    catch { console.error('Lumen: impossibile registrare lo stato di sincronizzazione dell’iscrizione'); }
+  }
   // e manda subito l'email con il link al PDF
   if (risorsa) {
     await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: (risorsa.html || emailRisorsa)(risorsa) }).catch(() => {});
@@ -74,9 +92,5 @@ export async function onRequestPost({ request, env }) {
       html: `<p>Ciao!</p><p>Benvenuta, benvenuto nel club Lumen. Ecco il tuo codice per il primo ordine su <a href="https://ehilumen.com/shop/">ehilumen.com</a>:</p><p style="font-size:22px;font-weight:800;letter-spacing:.06em">${codice}</p><p>Lo inserisci nella pagina di pagamento, alla voce «Aggiungi codice promozionale».</p><p>A presto,<br>Lumen ✦</p>`,
     }).catch(() => {});
   }
-  if (env.DB) {
-    await env.DB.prepare('INSERT INTO iscritti (email, fonte, brevo_ok) VALUES (?, ?, ?) ON CONFLICT(email) DO UPDATE SET brevo_ok = excluded.brevo_ok')
-      .bind(email, fonte, brevo ? 1 : 0).run();
-  }
-  return json({ ok: true });
+  return json({ ok: true, brevo_ok: brevo });
 }

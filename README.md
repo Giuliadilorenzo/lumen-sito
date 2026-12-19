@@ -85,7 +85,8 @@ e carica le modifiche su GitHub.
 - **Database:** Cloudflare D1 `lumen-db`, collegato al progetto Pages con il nome **`DB`**. Struttura in `db/schema.sql` (prodotti, ordini, richieste, iscritti).
 - **API** (cartella `functions/`):
   - `POST /api/newsletter` iscrive al database e alla lista Brevo
-  - `POST /api/richiesta` salva i moduli sposi e collab
+  - Anche se Brevo non è raggiungibile, i moduli salvano localmente i dati; il backoffice mostra lo stato e permette di riprovare la sincronizzazione senza inventare consensi.
+  - `POST /api/richiesta` salva ogni richiesta nel database, la sincronizza con la lista CRM Brevo dedicata (7 matrimonio, 8 pubblicazione, 9 servizi autori, 10 collaborazioni) e aggiunge alla lista Newsletter lumen (#3) solo chi sceglie il consenso marketing facoltativo; conserva testo e data del consenso nei dati della richiesta.
   - `POST /api/stripe-webhook` salva gli ordini pagati (evento `checkout.session.completed`)
   - `/api/admin/*` dati del backoffice, solo per utenti autorizzati
 - **Backoffice:** `/admin/`, protetto da **Cloudflare Access** (entri con la tua email e un codice). Le API admin verificano anche il token di Access.
@@ -97,7 +98,7 @@ e carica le modifiche su GitHub.
 | `ACCESS_TEAM_DOMAIN` | es. `nometeam.cloudflareaccess.com` | testo |
 | `ACCESS_AUD` | Application Audience (AUD) dell'app Access | testo |
 | `BREVO_API_KEY` | chiave API Brevo | **segreto** |
-| `BREVO_LIST_ID` | numero della lista newsletter | testo |
+| `BREVO_LIST_ID` | configurazione storica; lista Newsletter lumen verificata: #3 | testo |
 | `BREVO_SENDER` | email mittente verificata su Brevo | testo |
 | `NOTIFICHE_EMAIL` | dove ricevere gli avvisi di ordini e richieste | testo |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` del webhook Stripe | **segreto** |

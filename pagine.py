@@ -492,6 +492,7 @@ pubblica = f'''<section class="bg-ink"><div class="wrap split">
 <label class="field">A che punto sei<select name="fase"><option>Ho un’idea</option><option>Ho una bozza</option><option>Il contenuto è quasi pronto</option></select></label>
 <label class="field full">Raccontami il progetto<textarea name="idea" required placeholder="Di cosa parla, a chi si rivolge, perché proprio tu"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la proposta</button><p class="form-msg" role="status"></p></div>
 </form>
 </div></section>
@@ -611,6 +612,7 @@ autori = f'''<section class="bg-ink"><div class="wrap split">
 <label class="field">Budget pubblicitario mensile previsto<select name="budget"><option>Meno di 150 €</option><option>150-300 €</option><option>300-600 €</option><option>Oltre 600 €</option></select></label>
 <label class="field full">Raccontaci il libro<textarea name="note" placeholder="Genere, prezzo di copertina, a chi si rivolge, cosa hai già provato"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
 </form>
 </div></section>

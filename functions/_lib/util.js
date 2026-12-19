@@ -21,17 +21,34 @@ export function sameOrigin(request) {
 }
 
 // ---------------- Brevo ----------------
-export async function brevoAddContact(env, email, attributes = {}, extraLists = []) {
-  if (!env.BREVO_API_KEY || !env.BREVO_LIST_ID) return false;
+// Liste CRM distinte: non usare queste liste come destinatari di campagne.
+export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10 });
+export const BREVO_NEWSLETTER_LIST = 3;
+
+export async function brevoUpsertContact(env, email, attributes = {}, listIds = []) {
+  const ids = [...new Set(listIds.map(Number))];
+  if (!env.BREVO_API_KEY || !ids.length || ids.some(id => !Number.isInteger(id) || id <= 0)) return false;
   const r = await fetch('https://api.brevo.com/v3/contacts', {
     method: 'POST',
     headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ email, attributes, listIds: [Number(env.BREVO_LIST_ID), ...extraLists.map(Number)], updateEnabled: true }),
+    body: JSON.stringify({ email, attributes, listIds: ids, updateEnabled: true }),
   });
-  if (r.ok || r.status === 204) return true;
-  // se Brevo rifiuta un attributo (es. non ancora creato), iscrive comunque il contatto senza attributi
-  if (Object.keys(attributes).length) return brevoAddContact(env, email, {}, extraLists);
+  if (r.ok) return true;
+  // Se un attributo è assente in Brevo, prova senza attributi; non modificare mai il blocco email.
+  if (Object.keys(attributes).length && r.status === 400) return brevoUpsertContact(env, email, {}, ids);
   return false;
+}
+
+export async function brevoAddContact(env, email, attributes = {}, extraLists = []) {
+  return brevoUpsertContact(env, email, attributes, [BREVO_NEWSLETTER_LIST, ...extraLists]);
+}
+
+export async function brevoRequestContact(env, email, tipo, marketing = false) {
+  const listId = BREVO_REQUEST_LISTS[tipo];
+  if (!Number.isInteger(listId)) return false;
+  // L'assenza del consenso non cancella un'eventuale iscrizione precedente.
+  // Non si alterano gli eventuali blocchi/disiscrizioni del contatto.
+  return brevoUpsertContact(env, email, {}, [listId, ...(marketing ? [BREVO_NEWSLETTER_LIST] : [])]);
 }
 
 export async function brevoEmail(env, { to, name, subject, html }) {

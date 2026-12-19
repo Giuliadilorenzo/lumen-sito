@@ -319,6 +319,7 @@ matr = f'''<section class="wrap split">
 <label class="field">Cosa vi interessa<select name="interesse"><option>Agenda per il matrimonio</option><option>Libro o manuale per il matrimonio</option><option>Vorremmo saperne di più</option></select></label>
 <label class="field full">Cos’altro vi sarebbe utile?<textarea name="messaggio"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
 </form>
 </section>'''
@@ -370,7 +371,7 @@ legal = {
   ("Titolare del trattamento", "[NOME E COGNOME / DITTA], [INDIRIZZO], email [EMAIL]."),
   ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), dati d'ordine gestiti da Stripe per il pagamento e la spedizione, e, solo con il tuo consenso, dati di navigazione raccolti dal Meta Pixel."),
   ("Finalità e basi giuridiche", "Gestire ordini e richieste (esecuzione del contratto), inviare la newsletter (consenso), misurare le campagne pubblicitarie (consenso), adempiere agli obblighi di legge."),
-  ("Fornitori", "Stripe (pagamenti), Amazon (stampa e spedizione), [servizio newsletter], [servizio moduli], Meta Platforms (solo con consenso), Cloudflare (hosting)."),
+  ("Fornitori", "Stripe (pagamenti), Amazon (stampa e spedizione), Brevo (gestione contatti e invio email), Meta Platforms (solo con consenso), Cloudflare (hosting)."),
   ("Conservazione", "[Indicare i tempi per ogni tipo di dato.]"),
   ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a [EMAIL]. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
  "cookie": ("Cookie policy", [
