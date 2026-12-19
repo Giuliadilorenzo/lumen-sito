@@ -84,22 +84,12 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 </form>
 </div></section>'''
 
-st_home = f'''<section class="st-hero"><div class="wrap st-hero-in">
-<div class="stack" style="gap:22px">
-<p class="st-lab">lumen studio · marketing per chi vende online</p>
-<h1 class="h h-l">Più clienti per il tuo negozio online, <mark class="st-mark">senza sprecare budget.</mark></h1>
-<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Sono gli stessi strumenti che usiamo ogni giorno per lanciare e vendere i prodotti di Lumen, la nostra casa editrice.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
-</div>
-<div class="st-ui" aria-hidden="true">
-<span class="st-giant">ROAS</span>
-<div class="st-card"><span>Campagne Meta Ads</span><i class="st-sw on"></i></div>
-<div class="st-card st-in"><span>Google e Amazon Ads</span><i class="st-sw on"></i></div>
-<div class="st-card"><span>Budget mensile</span><b class="st-bar"><i></i></b><em>sotto controllo</em></div>
-<div class="st-card st-notif"><b>L</b><span>Nuova richiesta dal modulo<small>adesso</small></span></div>
-<span class="st-sticker">prima analisi gratuita</span>
-</div>
-</div></section>
+st_home = f'''<section class="hx3"><div class="wrap"><div class="hx3-box"><span class="hx3-giant" aria-hidden="true">ADS</span><div class="hx3-in">
+<p class="st-lab st-lab-l">lumen studio · marketing per chi vende online</p>
+<h1 class="h hx-h1">Più clienti per il tuo negozio online, <span class="hx3-u">senza sprecare budget.</span></h1>
+<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Gli stessi strumenti che usiamo ogni giorno per vendere i prodotti di Lumen, la nostra casa editrice.</p>
+<div class="hx-btns"><a class="btn btn-lime" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line hx-line-w" href="#servizi">Vedi i servizi</a></div>
+</div></div></div></section>
 
 <section class="st-points"><div class="wrap">
 <div><b>01</b><span>Partiamo dai numeri: margine, costo per cliente, obiettivo</span></div>

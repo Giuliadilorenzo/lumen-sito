@@ -899,3 +899,17 @@ body[data-page="landing"] .top { justify-content: center; }
 .studio .g-nero span{color:var(--paper)}
 .studio .mini-wrap{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .studio .st-aut span{color:var(--lime)!important}
+/* hero Studio: blocco cobalto (scelto 19/12) */
+.hx3{padding:24px 0 clamp(40px,5vw,64px)}
+.hx3-box{position:relative;overflow:hidden;background:var(--cobalto);color:#fff;border-radius:28px;padding:clamp(32px,6vw,80px)}
+.hx3-giant{position:absolute;right:-30px;bottom:-60px;font:900 clamp(220px,30vw,430px)/.8 "Big Shoulders",sans-serif;color:rgba(255,255,255,.10);pointer-events:none}
+.hx3-in{position:relative;max-width:820px}
+.hx-h1{font-size:clamp(42px,6.2vw,84px);line-height:1.02;margin:18px 0 22px}
+.hx3 .lead{color:#E4E8FF;max-width:34em;margin:0}
+.hx-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.st-lab-l{background:var(--lime);color:var(--ink)}
+.hx3-u{background:linear-gradient(transparent 80%,var(--rosa) 80%,var(--rosa) 94%,transparent 94%);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.studio .hx3 .btn-lime{background:var(--lime);color:var(--ink)}
+.studio .hx-line-w{color:#fff;border-color:#fff}
+.studio .hx-line-w:hover{color:#fff}
+@media(max-width:560px){.hx3 .wrap{padding-left:12px;padding-right:12px}.hx3-box{border-radius:22px}.hx3-giant{font-size:200px;bottom:-40px}}
