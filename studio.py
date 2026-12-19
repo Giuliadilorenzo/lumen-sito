@@ -13,14 +13,14 @@ def studio_page(path, title, desc, body):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#0E1330">
+<meta name="theme-color" content="#FBF1E6">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
-<a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<span>studio</span></a>
+<a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a>
 <nav class="st-nav" aria-label="Menu principale"><a href="/#servizi">Servizi</a><a href="/#settori">Per chi</a><a href="/autori/">Autori</a><a class="btn btn-ink" href="/#contatto">Contattaci</a></nav>
 </header>
 <main id="contenuto">
@@ -28,7 +28,7 @@ def studio_page(path, title, desc, body):
 </main>
 <footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#2B4BF2", label=False)}<span>studio</span></a><p style="margin:0">Ads, siti e newsletter per chi vende online.</p></div>
+<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Ads, siti e newsletter per chi vende online.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="/#servizi">Campagne Meta Ads</a></li><li><a href="/#servizi">Google e Amazon Ads</a></li><li><a href="/#servizi">Siti e landing page</a></li><li><a href="/#servizi">Newsletter e automazioni</a></li><li><a href="/autori/">Ads per autori</a></li></ul></div>
 <div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, la casa editrice</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
@@ -60,7 +60,7 @@ st_serv = [
 def st_card(c, i):
     cls, t, p, items = c
     li = "".join(f"<li>{x}</li>" for x in items)
-    return f'<article class="pk st-card {cls}"><span class="st-n">0{i}</span><h3>{t}</h3><p class="pk-per">{p}</p><ul class="pk-list">{li}</ul></article>'
+    return f'<article class="st-row"><span class="st-n">0{i}</span><div><h3>{t}</h3><p>{p}</p></div><ul>{li}</ul></article>'
 st_faq = [("Lavorate anche con attività piccole?", "Sì. Molti progetti partono da negozi online e attività con budget contenuti. Ti diciamo subito se il budget che hai in mente basta per avere risultati misurabili."),
           ("Quanto budget pubblicitario serve?", "Per un primo test significativo consigliamo almeno 300-600 € al mese di budget pubblicitario, pagato da te direttamente a Meta, Google o Amazon. Il nostro compenso è separato e definito prima di partire."),
           ("Garantite i risultati?", "No, e diffida di chi lo fa. Garantiamo un metodo, obiettivi misurabili concordati all’inizio e report chiari su cosa funziona e cosa no."),
@@ -84,26 +84,45 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 </form>
 </div></section>'''
 
-st_home = f'''<section class="bg-ink"><div class="wrap split">
+st_home = f'''<section class="st-hero"><div class="wrap st-hero-in">
 <div class="stack" style="gap:22px">
-<p class="lab" style="color:var(--lime);margin:0">Lumen Studio · marketing per chi vende online</p>
-<h1 class="h h-l">Più clienti per il tuo negozio online, senza sprecare budget.</h1>
-<p class="lead" style="color:#D8D3CC">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Sono gli stessi strumenti che usiamo ogni giorno per lanciare e vendere i prodotti di Lumen, la nostra casa editrice.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi" style="color:#FFF8F2;border-color:#FFF8F2">Vedi i servizi</a></div>
+<p class="st-lab">lumen studio · marketing per chi vende online</p>
+<h1 class="h h-l">Più clienti per il tuo negozio online, <mark class="st-mark">senza sprecare budget.</mark></h1>
+<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Sono gli stessi strumenti che usiamo ogni giorno per lanciare e vendere i prodotti di Lumen, la nostra casa editrice.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
 </div>
-<div class="aut-num">
+<div class="st-ui" aria-hidden="true">
+<span class="st-giant">ROAS</span>
+<div class="st-card"><span>Campagne Meta Ads</span><i class="st-sw on"></i></div>
+<div class="st-card st-in"><span>Google e Amazon Ads</span><i class="st-sw on"></i></div>
+<div class="st-card"><span>Budget mensile</span><b class="st-bar"><i></i></b><em>sotto controllo</em></div>
+<div class="st-card st-notif"><b>L</b><span>Nuova richiesta dal modulo<small>adesso</small></span></div>
+<span class="st-sticker">prima analisi gratuita</span>
+</div>
+</div></section>
+
+<section class="st-points"><div class="wrap">
 <div><b>01</b><span>Partiamo dai numeri: margine, costo per cliente, obiettivo</span></div>
 <div><b>02</b><span>Budget pubblicitario pagato da te, sempre sotto controllo</span></div>
 <div><b>03</b><span>Ads, sito ed email seguiti da un unico team</span></div>
 <div><b>04</b><span>Report chiari, senza gergo</span></div>
-</div>
 </div></section>
 
-<section class="wrap" id="servizi">
-<p class="lab" style="color:var(--cobalto);margin:0 0 10px">Servizi</p>
-<h2 class="h h-l" style="margin:0 0 12px">Tutto quello che serve per vendere online.</h2>
-<p class="muted" style="margin:0 0 30px;max-width:46em">Puoi scegliere un solo servizio o metterli insieme. Prezzi su preventivo, dopo una prima analisi gratuita del tuo progetto.</p>
-<div class="pk-grid st-grid">{"".join(st_card(c, i) for i, c in enumerate(st_serv, 1))}</div>
+<section class="st-dark" id="servizi"><div class="wrap">
+<p class="st-lab st-lab-rosa">servizi</p>
+<h2 class="h h-l" style="margin:14px 0 12px">Tutto quello che serve per vendere online.</h2>
+<p style="margin:0 0 34px;max-width:46em;color:#B9AFB3">Puoi scegliere un solo servizio o metterli insieme. Prezzi su preventivo, dopo una prima analisi gratuita del tuo progetto.</p>
+<div class="st-rows">{"".join(st_card(c, i) for i, c in enumerate(st_serv, 1))}</div>
+</div></section>
+
+<section class="wrap st-gloss-sec">
+<p class="st-lab">glossario minimo</p>
+<h2 class="h h-l" style="margin:14px 0 30px">Tre sigle, spiegate bene.</h2>
+<div class="st-gloss">
+<div class="g-rosa"><span>CPA</span><p>Quanto paghi per ogni cliente che arriva dalle ads. È il numero da cui partiamo.</p></div>
+<div class="g-nero"><span>ROAS</span><p>Quanti euro di vendite tornano per ogni euro speso in pubblicità.</p></div>
+<div class="g-blu"><span>CTR</span><p>Su cento persone che vedono l'annuncio, quante cliccano. Dice se il messaggio funziona.</p></div>
+</div>
 </section>
 
 <section class="bg-white" id="settori"><div class="wrap">
@@ -111,7 +130,7 @@ st_home = f'''<section class="bg-ink"><div class="wrap split">
 <div class="grid">
 <div class="step c-bianco"><h3>E-commerce</h3><p>Negozi online che vogliono più vendite a un costo sostenibile, su Meta, Google o Amazon.</p></div>
 <div class="step c-bianco"><h3>Attività e servizi</h3><p>Studi, professionisti e attività che cercano richieste di contatto qualificate.</p></div>
-<a class="step c-blu" href="/autori/" style="text-decoration:none"><h3>Autori ed editori</h3><p>Pacchetti a prezzo fisso per chi pubblica su Amazon KDP, da 390 €.</p><span style="font-weight:800;color:var(--lime)">Vedi i pacchetti →</span></a>
+<a class="step c-blu st-aut" href="/autori/" style="text-decoration:none"><h3>Autori ed editori</h3><p>Pacchetti a prezzo fisso per chi pubblica su Amazon KDP, da 390 €.</p><span style="font-weight:800;color:var(--lime)">Vedi i pacchetti →</span></a>
 </div>
 </div></section>
 
