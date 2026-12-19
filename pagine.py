@@ -206,18 +206,19 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 {recensioni_section()}{ugc_section()}<section class="sheet-sec" aria-labelledby="titolo-adesivi"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Il foglio adesivi</p><h2 class="h h-l" id="titolo-adesivi">Staccali. Spostali.<br>Fai un po’ di casino.</h2></div><button class="btn btn-ink" type="button" data-sheet-reset>Rimetti a posto</button></div>
 <div class="sheet" data-sheet>
-<img data-drag class="st" style="--x:6%;--y:10%;--r:-12deg;width:clamp(110px,14vw,170px)" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" draggable="false">
-<img data-drag class="st" style="--x:70%;--y:8%;--r:9deg;width:clamp(100px,12vw,150px)" src="/assets/brand/lumen-bollino-rosa.svg" alt="" draggable="false">
-<img data-drag class="st" style="--x:44%;--y:52%;--r:-4deg;width:clamp(96px,11vw,140px)" src="/assets/brand/lumen-micro-nero.svg" alt="" draggable="false">
-<img data-drag class="st" style="--x:22%;--y:58%;--r:6deg;width:clamp(200px,28vw,340px)" src="/assets/brand/lumen-wordmark-su-cobalto.svg" alt="" draggable="false">
-<img data-drag class="st" style="--x:82%;--y:60%;--r:-14deg;width:clamp(80px,9vw,120px)" src="/assets/brand/lumen-micro-cobalto.svg" alt="" draggable="false">
-<span data-drag class="st st-pill" style="--x:36%;--y:14%;--r:-6deg">carta, non app</span>
-<span data-drag class="st st-hand hand" style="--x:58%;--y:30%;--r:8deg">fatto a<br>più mani</span>
-<span data-drag class="st st-lime" style="--x:4%;--y:72%;--r:-3deg">#ehilumen</span>
-<span data-drag class="st st-tape" style="--x:60%;--y:78%;--r:4deg">KAKEBO · 2027</span>
-<span data-drag class="st st-star" style="--x:88%;--y:28%;--r:0deg">{spark("#2B4BF2", 64)}</span>
+<span data-drag class="st st-hand hand" style="--x:5%;--y:8%;--xm:5%;--ym:4%;--r:-7deg">ci penso<br>domani</span>
+<span data-drag class="st st-pill" style="--x:36%;--y:6%;--xm:6%;--ym:24%;--r:3deg">non è un no, è un non ora</span>
+<span data-drag class="st st-boll" style="--x:76%;--y:6%;--xm:64%;--ym:3%;--r:10deg">{bollino("#D6F27E", "<b>fatto</b><span>è meglio di</span><b>perfetto</b>", "bollino")}</span>
+<span data-drag class="st st-tape" style="--x:8%;--y:42%;--xm:4%;--ym:39%;--r:-3deg">MODALITÀ AEREO (MENTALE)</span>
+<span data-drag class="st st-boll" style="--x:54%;--y:34%;--xm:8%;--ym:51%;--r:-12deg">{bollino("#F7A8C8", "<b>zero</b><b>speso</b><span>oggi</span>", "bollino")}</span>
+<span data-drag class="st st-tab" style="--x:78%;--y:44%;--xm:56%;--ym:56%;--r:5deg">scadenza</span>
+<span data-drag class="st st-lime" style="--x:4%;--y:70%;--xm:62%;--ym:71%;--r:4deg">✓ fatto</span>
+<span data-drag class="st st-hand hand" style="--x:28%;--y:66%;--xm:5%;--ym:70%;--r:-4deg">ne avevo davvero<br>bisogno?</span>
+<span data-drag class="st st-ticket" style="--x:62%;--y:72%;--xm:5%;--ym:85%;--r:-6deg">risposta prevista entro<br>2-3 giorni lavorativi</span>
+<span data-drag class="st st-star" style="--x:90%;--y:30%;--xm:82%;--ym:25%;--r:0deg">{spark("#2B4BF2", 56)}</span>
+<img data-drag class="st" style="--x:88%;--y:80%;--xm:78%;--ym:85%;--r:-14deg;width:clamp(64px,7vw,90px)" src="/assets/brand/lumen-micro-cobalto.svg" alt="" draggable="false">
 </div>
-<p class="fine" style="margin-top:12px">Con il mouse o con il dito. Sul vero foglio adesivi è uguale, ma te lo porti a casa.</p>
+<p class="fine" style="margin-top:12px">Qui li sposti con il dito. Sul foglio vero fai lo stesso, ma su pc, agenda e borraccia.</p>
 </div></section>
 <section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">

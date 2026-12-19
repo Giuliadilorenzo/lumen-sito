@@ -634,7 +634,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .st-lime{background:var(--lime);color:var(--ink);font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(20px,2.4vw,30px);padding:10px 18px;border-radius:14px}
 .st-tape{background:repeating-linear-gradient(45deg,var(--cobalto) 0 12px,#3D5BFF 12px 24px);color:var(--latte);font-family:Gabarito,sans-serif;font-weight:800;letter-spacing:.12em;padding:10px 26px;font-size:clamp(13px,1.4vw,16px)}
 .st-star{display:block;line-height:0}
-@media (max-width:700px){.sheet{height:520px}.st-hand{font-size:24px}}
+.st-boll{display:block;line-height:1}.st-boll .bollino{width:clamp(96px,11vw,132px);height:clamp(96px,11vw,132px)}.st-boll .bollino-in{font-size:clamp(13px,1.45vw,17px);color:var(--ink)}.st-boll .bollino-in span{font-weight:600}
+.st-tab{background:var(--gomma);color:var(--ink);font-weight:800;font-size:clamp(14px,1.5vw,18px);padding:10px 22px 10px 16px;border-radius:4px 999px 999px 4px;box-shadow:inset 6px 0 0 var(--ink)}
+.st-ticket{background:var(--latte);color:var(--ink);border:2px dashed var(--ink);border-radius:10px;padding:10px 16px;font-weight:700;font-size:clamp(12px,1.25vw,15px);line-height:1.2}
+@media (max-width:700px){.st{left:var(--xm,var(--x));top:var(--ym,var(--y))}.st-boll .bollino{width:92px;height:92px}.st-ticket{font-size:12px;padding:8px 12px}.sheet{height:560px}.st-hand{font-size:22px}.st-pill{font-size:13px;padding:10px 14px}.st-tape{font-size:11px;padding:8px 16px}}
 /* esplosione di stelline */
 .spark-fx{position:fixed;pointer-events:none;z-index:95;translate:-50% -50%;animation:scoppio .7s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes scoppio{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(1) rotate(160deg);opacity:0}}
