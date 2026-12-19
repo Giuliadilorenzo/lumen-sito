@@ -277,13 +277,19 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
 
-for slug, name, color, text in [("adesivi", "adesivi", "var(--lime)", "Fogli di adesivi e sticker singoli firmati dai nostri creativi, per agende, laptop e borracce.")]:
-    body = f'''<section class="wrap center" style="padding-bottom:40px">
-<span class="lab">In arrivo</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">{name}</span></h1>
-<p class="lead">{text} Stiamo scegliendo artisti e carte: lascia la tua email e sarai tra i primi a vederle.</p>
-</section>''' + newsletter(f"avvisami quando escono le {name}", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
-    pages.append(page(f"/linee/{slug}/", f"{name.capitalize()} · lumen", text, body, "linea"))
+ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
+ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">
+<div class="stack">
+<span class="lab">In arrivo · Foglio 04</span>
+<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">adesivi</span></h1>
+<h2 class="h h-m" style="margin:0">Vita vera.</h2>
+<p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, pausa pranzo sacra e un “torno subito (forse)” da attaccare dove serve.</p>
+<p style="margin:0;font-size:17px">Un foglio A5 pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
+<a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
+</div>
+<figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
+</section>''' + newsletter("avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
+pages.append(page("/linee/adesivi/", "Adesivi · lumen", ad_text, ad_body, "linea"))
 
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">
