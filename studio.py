@@ -13,12 +13,12 @@ def studio_page(path, title, desc, body):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#0E1330">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
 </head>
-<body data-page="studio">
+<body data-page="studio" class="studio">
 <header class="wrap top st-top">
 <a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<span>studio</span></a>
 <nav class="st-nav" aria-label="Menu principale"><a href="/#servizi">Servizi</a><a href="/#settori">Per chi</a><a href="/autori/">Autori</a><a class="btn btn-ink" href="/#contatto">Contattaci</a></nav>
@@ -57,11 +57,10 @@ st_serv = [
     ("c-rosa", "Newsletter e automazioni", "Per vendere ancora a chi ti conosce già.",
      ["Impostazione della piattaforma email", "Sequenze di benvenuto e carrello abbandonato", "Newsletter periodiche", "Segmenti e report su aperture e vendite"]),
 ]
-def st_card(c):
+def st_card(c, i):
     cls, t, p, items = c
-    col = "#D6F27E" if cls == "c-blu" else "#2B4BF2"
-    li = "".join(f"<li>{spark(col, 12)} {x}</li>" for x in items)
-    return f'<article class="pk {cls}"><h3>{t}</h3><p class="pk-per">{p}</p><ul class="pk-list">{li}</ul></article>'
+    li = "".join(f"<li>{x}</li>" for x in items)
+    return f'<article class="pk st-card {cls}"><span class="st-n">0{i}</span><h3>{t}</h3><p class="pk-per">{p}</p><ul class="pk-list">{li}</ul></article>'
 st_faq = [("Lavorate anche con attività piccole?", "Sì. Molti progetti partono da negozi online e attività con budget contenuti. Ti diciamo subito se il budget che hai in mente basta per avere risultati misurabili."),
           ("Quanto budget pubblicitario serve?", "Per un primo test significativo consigliamo almeno 300-600 € al mese di budget pubblicitario, pagato da te direttamente a Meta, Google o Amazon. Il nostro compenso è separato e definito prima di partire."),
           ("Garantite i risultati?", "No, e diffida di chi lo fa. Garantiamo un metodo, obiettivi misurabili concordati all’inizio e report chiari su cosa funziona e cosa no."),
@@ -104,7 +103,7 @@ st_home = f'''<section class="bg-ink"><div class="wrap split">
 <p class="lab" style="color:var(--cobalto);margin:0 0 10px">Servizi</p>
 <h2 class="h h-l" style="margin:0 0 12px">Tutto quello che serve per vendere online.</h2>
 <p class="muted" style="margin:0 0 30px;max-width:46em">Puoi scegliere un solo servizio o metterli insieme. Prezzi su preventivo, dopo una prima analisi gratuita del tuo progetto.</p>
-<div class="pk-grid st-grid">{"".join(st_card(c) for c in st_serv)}</div>
+<div class="pk-grid st-grid">{"".join(st_card(c, i) for i, c in enumerate(st_serv, 1))}</div>
 </section>
 
 <section class="bg-white" id="settori"><div class="wrap">
