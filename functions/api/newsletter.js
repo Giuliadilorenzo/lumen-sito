@@ -8,7 +8,27 @@ const RISORSE = {
     lista: 4, // lista Brevo «Risorsa · Un mese di kakebo»: fa partire l'automazione dei 25 giorni
     file: 'https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf',
   },
+  'sfondi-telefono': {
+    oggetto: 'I tuoi sfondi Lumen ✦',
+    titolo: 'Sfondi per il telefono',
+    lista: null, // solo newsletter
+    file: 'https://ehilumen.com/risorse/file/sfondi/lumen-sfondi-gratis.zip',
+    html: emailSfondi,
+  },
 };
+
+function emailSfondi(r) {
+  const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#141414;max-width:560px;margin:0 auto;line-height:1.55;font-size:16px">
+<p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#2B4BF2;margin:0 0 6px">lumen ✦ risorse gratuite</p>
+<h1 style="font-size:30px;line-height:1.1;margin:0 0 16px">${r.titolo}</h1>
+<p>Ciao! Gli sfondi li hai già sbloccati sul sito. Te li lasciamo anche qui, nel caso vuoi riscaricarli più avanti.</p>
+<p style="margin:26px 0"><a href="${r.file}" style="${btn}">Scarica tutti gli sfondi</a></p>
+<p>Le frasi vengono dai nostri fogli adesivi: se ti piacciono sul telefono, prova ad attaccarle al pc.</p>
+<p>A presto,<br>Lumen ✦</p>
+<p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
+</div>`;
+}
 
 function emailRisorsa(r) {
   const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
@@ -44,7 +64,7 @@ export async function onRequestPost({ request, env }) {
   const brevo = await brevoAddContact(env, email, { FONTE: tag }, risorsa && risorsa.lista ? [risorsa.lista] : []).catch(() => false);
   // e manda subito l'email con il link al PDF
   if (risorsa) {
-    await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: emailRisorsa(risorsa) }).catch(() => {});
+    await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: (risorsa.html || emailRisorsa)(risorsa) }).catch(() => {});
   }
   // popup di benvenuto: manda il codice sconto, se è stato impostato su Cloudflare (CODICE_BENVENUTO)
   if (clean(b.fonte, 30) === 'popup' && env.CODICE_BENVENUTO) {

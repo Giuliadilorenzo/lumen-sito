@@ -799,3 +799,13 @@ body[data-page="landing"] .top { justify-content: center; }
 .sf-tile img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
 .sf-tile span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--ink);color:var(--latte);font-weight:800;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);white-space:nowrap}
 @media (max-width:760px){.sf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sf-lock{display:flex;flex-direction:column;gap:18px}
+.sf-lock.is-locked .sf-tile{pointer-events:none;cursor:default}
+.sf-lock.is-locked .sf-tile img{filter:saturate(.85)}
+.sf-lock.is-locked .sf-tile span{background:var(--latte);color:var(--ink);box-shadow:0 0 0 2px var(--ink)}
+.sf-lock.is-locked .sf-tile span::before{content:"🔒 "}
+.sf-lock.is-locked .sf-zip{display:none}
+.sf-lock:not(.is-locked) .sf-unlock{display:none}
+.sf-how{margin:0;max-width:720px}
+.sf-done{margin:0;padding:12px 18px;background:var(--lime);border-radius:var(--r-md);font-weight:600}
+.sf-lock.is-locked .sf-done{display:none}

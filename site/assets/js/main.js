@@ -95,6 +95,22 @@
   });
   document.querySelectorAll('[data-piva]').forEach(function (s) { s.textContent = C.piva ? 'P.IVA ' + C.piva : ''; });
 
+  // ---------- risorse da sbloccare con l'email (es. sfondi) ----------
+  function unlock(id) {
+    try { localStorage.setItem('lumen-unlock-' + id, '1'); } catch (e) {}
+    document.querySelectorAll('[data-locked="' + id + '"]').forEach(function (box) {
+      box.classList.remove('is-locked');
+      box.querySelectorAll('a[data-href]').forEach(function (a) {
+        a.href = a.getAttribute('data-href'); a.setAttribute('download', ''); a.removeAttribute('aria-disabled');
+      });
+    });
+  }
+  document.querySelectorAll('[data-locked]').forEach(function (box) {
+    var id = box.getAttribute('data-locked'), done = false;
+    try { done = localStorage.getItem('lumen-unlock-' + id) === '1'; } catch (e) {}
+    if (done) unlock(id);
+  });
+
   // ---------- moduli ----------
   document.querySelectorAll('form[data-form]').forEach(function (form) {
     var kind = form.getAttribute('data-form');
@@ -113,6 +129,7 @@
           a.style.marginTop = '12px'; msg.appendChild(document.createElement('br')); msg.appendChild(a);
           var f = document.createElement('a'); f.href = dl; f.setAttribute('download', ''); document.body.appendChild(f); f.click(); f.remove();
         }
+        if (form.dataset.unlock) unlock(form.dataset.unlock);
         track(kind === 'newsletter' ? 'CompleteRegistration' : 'Lead', { content_name: kind });
       };
       if (endpoint) {

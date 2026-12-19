@@ -131,15 +131,30 @@ SFONDI = [
 ]
 
 def sfondi_card():
-    tiles = "".join(f'''<a class="sf-tile" href="/risorse/file/sfondi/lumen-sfondo-{i}.jpg" download>
+    # Le anteprime si vedono sempre; i link si attivano solo dopo l'email (main.js, data-unlock).
+    tiles = "".join(f'''<a class="sf-tile" data-href="/risorse/file/sfondi/lumen-sfondo-{i}.jpg" aria-disabled="true">
 <img src="/assets/img/sfondi/{i}.webp" alt="Sfondo per telefono: {t}" width="360" height="640" loading="lazy"><span>scarica</span></a>''' for i, t in SFONDI)
     return f'''<article class="res-card sf-card" id="sfondi">
 <div class="stack" style="gap:12px">
 <p class="lab" style="margin:0;color:var(--cobalto)">Sfondi per il telefono · {len(SFONDI)} immagini · gratis</p>
 <h2 class="h h-m" style="margin:0">Gli adesivi, sul tuo telefono.</h2>
-<p style="margin:0">Le frasi dei nostri fogli adesivi diventano sfondi per la schermata di blocco, in alta risoluzione (2160x3840). Tocca quello che ti somiglia di più e salvalo. Dal telefono: tienilo premuto e scegli “Salva”.</p>
+<p style="margin:0">Le frasi dei nostri fogli adesivi diventano sfondi per la schermata di blocco, in alta risoluzione (2160x3840).</p>
+<div class="sf-lock is-locked" data-locked="sfondi">
+<p class="sf-done"><b>Sbloccati ✦</b> Tocca uno sfondo per salvarlo. Dal telefono: tienilo premuto e scegli “Salva immagine”.</p>
 <div class="sf-grid">{tiles}</div>
-<p style="margin:0"><a class="btn btn-line" href="/risorse/file/sfondi/lumen-sfondi-gratis.zip" download>Scaricali tutti (zip)</a></p>
+<div class="sf-unlock">
+<p class="sf-how"><b>Come si sbloccano:</b> lasci la tua email e gli sfondi si sbloccano subito, qui. Niente attese, niente email da cercare: tocchi quello che ti piace e lo salvi.</p>
+<form class="inline-form waitlist" data-form="newsletter" data-unlock="sfondi" data-ok="Sbloccati! Tocca uno sfondo per salvarlo. Dal telefono: tienilo premuto e scegli “Salva immagine”.">
+<input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="r-sfondi">La tua email</label>
+<input id="r-sfondi" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
+<button class="btn btn-blu" type="submit">Sblocca gli sfondi</button>
+<p class="form-msg" role="status" style="width:100%"></p>
+</form>
+<p class="fine" style="margin:0">Lasciando l’email ti iscrivi anche alla newsletter di Lumen (<a href="/privacy/">privacy</a>). Ti cancelli con un clic.</p>
+</div>
+<p class="sf-zip" style="margin:0"><a class="btn btn-line" data-href="/risorse/file/sfondi/lumen-sfondi-gratis.zip">Scaricali tutti (zip)</a></p>
+</div>
 </div></article>'''
 
 def risorsa_card(r):
@@ -156,13 +171,13 @@ def risorsa_card(r):
 <button class="btn btn-blu" type="submit">Scaricalo gratis</button>
 <p class="form-msg" role="status" style="width:100%"></p>
 </form>
-<p class="fine" style="margin:0">Lasciando l’email ti iscrivi alla newsletter di Lumen (<a href="/privacy/">privacy</a>). Ti cancelli con un clic.</p>
+<p class="fine" style="margin:0">Il PDF si scarica subito, qui. Lasciando l’email ti iscrivi anche alla newsletter di Lumen (<a href="/privacy/">privacy</a>). Ti cancelli con un clic.</p>
 </div></article>'''
 
 risorse_body = f'''<section class="wrap page-hero">
 <p class="lab" style="color:var(--cobalto)">Risorse gratuite</p>
 <h1 class="h h-xl">Da stampare<br>e da salvare,<br>gratis.</h1>
-<p class="lead" style="max-width:640px">Pagine pronte da stampare per iniziare con il kakebo e sfondi per il telefono con le frasi dei nostri adesivi. Scarichi, stampi, prendi una penna.</p>
+<p class="lead" style="max-width:640px">Pagine pronte da stampare per iniziare con il kakebo e sfondi per il telefono con le frasi dei nostri adesivi. Lasci l’email e le scarichi subito.</p>
 </section>
 <section class="wrap stack" style="padding-top:0;gap:28px">{sfondi_card()}{"".join(risorsa_card(r) for r in RISORSE)}
 <div class="res-more"><p class="hand" style="font-size:28px;color:var(--cobalto);margin:0">altre in arrivo ✦</p><p style="margin:0">Planner settimanale, lista dei desideri, budget per il matrimonio. Iscriviti e te le mandiamo appena escono.</p></div>
