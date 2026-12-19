@@ -789,3 +789,13 @@ body[data-page="landing"] .top { justify-content: center; }
 .lp-btn { align-self: flex-start; font-size: 18px; padding: 16px 30px; }
 .lp-mid { margin-top: 32px; display: flex; justify-content: center; }
 @media (max-width: 800px) { .lp-hero { gap: 12px; } .lp-btn { align-self: stretch; text-align: center; } }
+
+/* risorse: sfondi per il telefono */
+.sf-card{grid-template-columns:1fr}
+.sf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,20px);margin:12px 0 6px}
+.sf-tile{position:relative;display:block;border-radius:16px;overflow:hidden;box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink);transition:transform .15s ease;text-decoration:none}
+.sf-tile:nth-child(odd){transform:rotate(-1.5deg)}.sf-tile:nth-child(even){transform:rotate(1.5deg)}
+.sf-tile:hover{transform:rotate(0) translateY(-4px)}
+.sf-tile img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+.sf-tile span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:var(--ink);color:var(--latte);font-weight:800;font-size:13px;padding:5px 12px;border-radius:var(--r-pill);white-space:nowrap}
+@media (max-width:760px){.sf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

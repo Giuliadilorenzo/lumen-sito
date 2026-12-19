@@ -119,6 +119,29 @@ ARTICOLI = [
 ]
 
 # ---------------- pagina Risorse ----------------
+# Sfondi per il telefono: download diretto, senza email (arrivano dalle storie IG, devono essere immediati).
+# Per aggiungerne uno: JPG 2160x3840 in site/risorse/file/sfondi/, anteprima 360x640 in assets/img/sfondi/, voce qui sotto, rifai lo zip.
+SFONDI = [
+    ("01-batteria-sociale", "batteria sociale 12%"),
+    ("02-boh", "boh."),
+    ("03-ctrl-z", "ctrl+z sulla settimana"),
+    ("04-zero-speso", "zero speso"),
+    ("05-modalita-aereo", "modalità aereo (mentale)"),
+    ("06-bevi-poi-vedi", "bevi. poi vedi"),
+]
+
+def sfondi_card():
+    tiles = "".join(f'''<a class="sf-tile" href="/risorse/file/sfondi/lumen-sfondo-{i}.jpg" download>
+<img src="/assets/img/sfondi/{i}.webp" alt="Sfondo per telefono: {t}" width="360" height="640" loading="lazy"><span>scarica</span></a>''' for i, t in SFONDI)
+    return f'''<article class="res-card sf-card" id="sfondi">
+<div class="stack" style="gap:12px">
+<p class="lab" style="margin:0;color:var(--cobalto)">Sfondi per il telefono · {len(SFONDI)} immagini · gratis</p>
+<h2 class="h h-m" style="margin:0">Gli adesivi, sul tuo telefono.</h2>
+<p style="margin:0">Le frasi dei nostri fogli adesivi diventano sfondi per la schermata di blocco, in alta risoluzione (2160x3840). Tocca quello che ti somiglia di più e salvalo. Dal telefono: tienilo premuto e scegli “Salva”.</p>
+<div class="sf-grid">{tiles}</div>
+<p style="margin:0"><a class="btn btn-line" href="/risorse/file/sfondi/lumen-sfondi-gratis.zip" download>Scaricali tutti (zip)</a></p>
+</div></article>'''
+
 def risorsa_card(r):
     return f'''<article class="res-card">
 <div class="res-img">{bollino(r["colore"], "", "bollino res-shape")}<img src="{r["img"]}" alt="Anteprima di {r["titolo"]}" loading="lazy"></div>
@@ -138,17 +161,17 @@ def risorsa_card(r):
 
 risorse_body = f'''<section class="wrap page-hero">
 <p class="lab" style="color:var(--cobalto)">Risorse gratuite</p>
-<h1 class="h h-xl">Da stampare,<br>gratis.</h1>
-<p class="lead" style="max-width:640px">Pagine pronte da stampare per iniziare con il kakebo e con i nostri metodi. Lasci l’email, scarichi il PDF, prendi una penna.</p>
+<h1 class="h h-xl">Da stampare<br>e da salvare,<br>gratis.</h1>
+<p class="lead" style="max-width:640px">Pagine pronte da stampare per iniziare con il kakebo e sfondi per il telefono con le frasi dei nostri adesivi. Scarichi, stampi, prendi una penna.</p>
 </section>
-<section class="wrap" style="padding-top:0">{"".join(risorsa_card(r) for r in RISORSE)}
+<section class="wrap stack" style="padding-top:0;gap:28px">{sfondi_card()}{"".join(risorsa_card(r) for r in RISORSE)}
 <div class="res-more"><p class="hand" style="font-size:28px;color:var(--cobalto);margin:0">altre in arrivo ✦</p><p style="margin:0">Planner settimanale, lista dei desideri, budget per il matrimonio. Iscriviti e te le mandiamo appena escono.</p></div>
 </section>
 <section class="wrap"><div class="row-head"><h2 class="h h-l">Dal blog.</h2><a class="jump-link" href="/blog/">Tutti gli articoli</a></div>
 <div class="post-grid">{"".join(f'<a class="post-card" href="/blog/{a["slug"]}/"><img src="{a["img"]}" alt="" loading="lazy"><p class="lab">{a["min"]} min di lettura</p><h3 class="h h-s">{a["titolo"]}</h3></a>' for a in ARTICOLI)}</div></section>
 '''
-pages.append(page("/risorse/", "Risorse gratuite da stampare | Kakebo e planner | Lumen",
-                  "Scarica gratis Un mese di kakebo: il metodo giapponese dei conti di casa in 10 pagine A4 da stampare. Altre risorse Lumen in arrivo.",
+pages.append(page("/risorse/", "Risorse gratuite | Sfondi per il telefono e kakebo da stampare | Lumen",
+                  "Scarica gratis gli sfondi per il telefono di Lumen e Un mese di kakebo: il metodo giapponese dei conti di casa in 10 pagine A4 da stampare.",
                   risorse_body, "risorse"))
 
 # ---------------- Blog ----------------
