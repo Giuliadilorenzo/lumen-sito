@@ -890,3 +890,12 @@ body[data-page="landing"] .top { justify-content: center; }
 .studio .st-points{padding:0;border-bottom:1px solid #3A3235}
 .studio .st-hero h1{line-height:1.02}
 @media(max-width:560px){.st-sticker{width:80px;height:80px;font-size:11px;bottom:-26px;right:-4px}.st-notif{margin-right:40px}}
+/* v4.1: meno rosa (resta su logo, toggle, evidenziatore e link autori) */
+.studio .st-giant{color:var(--cobalto)}
+.studio .st-points b{color:var(--lime)}
+.studio .st-lab-rosa{background:var(--lime)}
+.studio .st-row .st-n{color:var(--paper)}
+.studio .g-rosa{background:var(--lime)}.studio .g-rosa span{color:var(--ink)}
+.studio .g-nero span{color:var(--paper)}
+.studio .mini-wrap{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.studio .st-aut span{color:var(--lime)!important}
