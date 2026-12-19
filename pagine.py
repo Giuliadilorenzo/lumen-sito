@@ -197,7 +197,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 <p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
 <h2 class="h h-l" id="titolo-pubblica">Hai un libro in testa? Facciamolo.</h2>
 <p class="lead" style="color:#D8D3CC">Lumen è anche una casa editrice moderna. Lavoro con creator, illustratori e autori che hanno una community e un’idea: un’agenda, un planner, un manuale, un diario guidato. Tu porti la voce, Lumen il resto.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="/pubblica-con-lumen/">Proponi il tuo progetto</a><a class="btn btn-line" href="/lancia-il-tuo-libro/" style="color:#FFF8F2;border-color:#FFF8F2">Hai già un libro? Ads per autori</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="/pubblica-con-lumen/">Proponi il tuo progetto</a><a class="btn btn-line" href="https://studio.ehilumen.com/autori/" style="color:#FFF8F2;border-color:#FFF8F2">Hai già un libro? Ads per autori</a></div>
 </div>
 <ol class="steps-mini">
 <li><b>01</b><span>Mi racconti l’idea e la tua community</span></li>
@@ -497,7 +497,7 @@ pubblica = f'''<section class="bg-ink"><div class="wrap split">
 </form>
 </div></section>
 
-<section class="wrap"><a class="hub-band" href="/lancia-il-tuo-libro/"><span class="lab" style="color:var(--lime)">Hai già pubblicato da solo?</span><b>Ti aiutiamo a vendere il tuo libro con Amazon Ads e Meta Ads.</b><span class="go">Scopri i servizi per autori →</span></a></section>
+<section class="wrap"><a class="hub-band" href="https://studio.ehilumen.com/autori/"><span class="lab" style="color:var(--lime)">Hai già pubblicato da solo?</span><b>Ti aiutiamo a vendere il tuo libro con Amazon Ads e Meta Ads.</b><span class="go">Scopri i servizi per autori →</span></a></section>
 
 <section class="wrap" style="max-width:900px">
 <h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
@@ -621,9 +621,7 @@ autori = f'''<section class="bg-ink"><div class="wrap split">
 <h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
 {aut_faq_html}
 </section>'''
-pages.append(page("/lancia-il-tuo-libro/", "Amazon Ads e Meta Ads per autori · Lumen Studio",
-                  "Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP: check della scheda, pacchetti chiari e report senza gergo. Da 390 €.",
-                  autori, "autori"))
+# La pagina Ads per autori ora vive su Lumen Studio (studio.py): /lancia-il-tuo-libro/ rimanda lì dal middleware.
 
 
 # ================= PER AUTORI E CREATOR (hub) =================
@@ -642,10 +640,10 @@ hub = f'''<section class="wrap center" style="padding-bottom:30px">
 <ul class="ticks"><li>{spark("#D6F27E", 14)} Per creator, illustratori, autori ed educatori</li><li>{spark("#D6F27E", 14)} Il tuo nome sul prodotto, accanto a Lumen</li><li>{spark("#D6F27E", 14)} Venduto su Lumen e su Amazon</li></ul>
 <span class="btn btn-lime">Proponi il tuo progetto</span>
 </a>
-<a class="hub-card c-blu" href="/lancia-il-tuo-libro/">
+<a class="hub-card c-blu" href="https://studio.ehilumen.com/autori/">
 <span class="lab" style="color:var(--lime)">Hai già pubblicato su Amazon</span>
 <h2>Ads per autori</h2>
-<p>Il tuo libro è uscito ma non vende come vorresti? Lo rendiamo visibile con Amazon Ads e Meta Ads, partendo dal conto di quanto puoi spendere.</p>
+<p>Il tuo libro è uscito ma non vende come vorresti? Lo rendiamo visibile con Amazon Ads e Meta Ads, partendo dal conto di quanto puoi spendere. Se ne occupa Lumen Studio, il nostro studio di marketing.</p>
 <ul class="ticks"><li>{spark("#D6F27E", 14)} Check della scheda Amazon da 90 €</li><li>{spark("#D6F27E", 14)} Pacchetti da 390 €, budget sempre sotto il tuo controllo</li><li>{spark("#D6F27E", 14)} Aperto a tutti gli autori KDP</li></ul>
 <span class="btn btn-lime">Vedi pacchetti e prezzi</span>
 </a>

@@ -21,6 +21,10 @@ export async function onRequest(context) {
     if (res.status !== 404) return res;
     return context.env.ASSETS.fetch(new Request(new URL('/studio/', url), context.request));
   }
+  // La vecchia pagina Ads per autori ora è su Lumen Studio.
+  if (url.hostname === PRINCIPALE && /^\/lancia-il-tuo-libro\/?$/.test(url.pathname)) {
+    return Response.redirect('https://' + STUDIO + '/autori/' + url.search, 301);
+  }
   // Sul dominio principale la cartella /studio/ rimanda al sito dello Studio.
   if (url.hostname === PRINCIPALE && url.pathname.startsWith('/studio/')) {
     return Response.redirect('https://' + STUDIO + url.pathname.slice(7) + url.search, 301);
