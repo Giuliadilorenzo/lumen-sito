@@ -2,7 +2,7 @@ import { json, clean } from '../../_lib/util.js';
 // Prodotti del catalogo: se mancano nel database vengono aggiunti al primo accesso al backoffice.
 const CATALOGO = [
   ['caso-chiuso', 'Caso Chiuso', 'giochi', 1399, '200 enigmi gialli per allenare la mente', '/assets/img/caso-chiuso-copertina.jpg', 'attivo'],
-  ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'in_arrivo'],
+  ['kakebo-2027', 'Kakebo 2027', 'agende', 1699, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'in_arrivo'],
 ];
 export async function onRequestGet({ env }) {
   await env.DB.batch(CATALOGO.map((r) => env.DB.prepare(

@@ -51,7 +51,7 @@ def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=F
 
 PRODUCTS = {
     "kakebo-2027": {
-        "name": "Kakebo 2027", "line": "agende", "price": 16.90,
+        "name": "Kakebo 2027", "line": "agende", "price": 16.99,
         # "in_arrivo" mostra la lista d'attesa; "attivo" mostra il pulsante Acquista (link Stripe in config.js)
         "stato": "attivo",
         "subtitle": "Il quaderno dei conti di casa",

@@ -373,7 +373,7 @@ kakebo = f'''<section class="wrap product-intro">
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
-                  "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,90 €.",
+                  "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,99 €.",
                   kakebo, "prodotto", "og-kakebo.jpg",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 
