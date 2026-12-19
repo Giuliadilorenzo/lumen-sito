@@ -84,12 +84,14 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 </form>
 </div></section>'''
 
-st_home = f'''<section class="hx3"><div class="wrap"><div class="hx3-box"><span class="hx3-giant" aria-hidden="true">ADS</span><div class="hx3-in">
-<p class="st-lab st-lab-l">lumen studio · marketing per chi vende online</p>
-<h1 class="h hx-h1">Più clienti per il tuo negozio online, <span class="hx3-u">senza sprecare budget.</span></h1>
+st_home = f'''<section class="hx3"><div class="wrap hd"><div class="hd-txt">
+<p class="st-lab">lumen studio · marketing per chi vende online</p>
+<h1 class="h hx-h1">Più clienti per il tuo negozio online, <span class="hd-b">senza sprecare budget.</span></h1>
 <p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Gli stessi strumenti che usiamo ogni giorno per vendere i prodotti di Lumen, la nostra casa editrice.</p>
-<div class="hx-btns"><a class="btn btn-lime" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line hx-line-w" href="#servizi">Vedi i servizi</a></div>
-</div></div></div></section>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
+</div>
+<aside class="hd-box"><span class="hx3-giant" aria-hidden="true">ADS</span><p class="hd-k">Cosa facciamo</p><ul><li>Meta Ads</li><li>Google Ads</li><li>Amazon Ads</li><li>Siti e landing page</li><li>Newsletter e automazioni</li></ul><a href="#servizi">Vedi i servizi →</a></aside>
+</div></section>
 
 <section class="st-points"><div class="wrap">
 <div><b>01</b><span>Partiamo dai numeri: margine, costo per cliente, obiettivo</span></div>

@@ -913,3 +913,18 @@ body[data-page="landing"] .top { justify-content: center; }
 .studio .hx-line-w{color:#fff;border-color:#fff}
 .studio .hx-line-w:hover{color:#fff}
 @media(max-width:560px){.hx3 .wrap{padding-left:12px;padding-right:12px}.hx3-box{border-radius:22px}.hx3-giant{font-size:200px;bottom:-40px}}
+/* hero Studio definitiva (19/12): titolo su carta, riquadro cobalto a lato */
+.hx3{padding:30px 0 clamp(44px,5vw,70px)}
+.hd{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:stretch}
+.hd-txt{padding:30px 0}
+.hd .lead{color:var(--ink-2);max-width:34em;margin:0}
+.hd-b{color:var(--cobalto)}
+.hd-box{position:relative;overflow:hidden;background:var(--cobalto);color:#fff;border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.hd-box .hx3-giant{color:rgba(255,255,255,.07)}
+.hd-k{position:relative;margin:0 0 14px;font-family:"Geist Mono",monospace;font-size:12px;color:rgba(255,255,255,.7)}
+.hd-box ul{position:relative;list-style:none;margin:0;padding:0;font-family:Gabarito,sans-serif;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.02em;display:grid}
+.hd-box li{padding:12px 0;border-top:1px solid rgba(255,255,255,.25)}
+.hd-box a{position:relative;margin-top:auto;padding-top:20px;color:var(--lime);font-weight:700;text-decoration:none}
+.hd-box a:hover{color:#fff}
+@media(max-width:900px){.hd{grid-template-columns:1fr}.hd-txt{padding:10px 0 0}.hd-box ul{font-size:22px}}
+@media(max-width:560px){.hx3 .wrap.hd{padding-left:var(--pad);padding-right:var(--pad)}}
