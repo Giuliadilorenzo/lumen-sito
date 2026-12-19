@@ -1,0 +1,172 @@
+# Lumen Studio: sito separato su studio.ehilumen.com.
+# Le pagine vengono scritte in site/studio/; functions/_middleware.js serve quella cartella
+# quando la visita arriva da studio.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
+STUDIO_DOMAIN = "https://studio.ehilumen.com"
+
+def studio_page(path, title, desc, body):
+    html = f'''<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{STUDIO_DOMAIN}{path}">
+<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta name="theme-color" content="#FBF1E6">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
+</head>
+<body data-page="studio" class="studio">
+<header class="wrap top st-top">
+<a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a>
+<nav class="st-nav" aria-label="Menu principale"><a href="/#servizi">Servizi</a><a href="/#settori">Per chi</a><a href="/autori/">Autori</a><a class="btn btn-ink" href="/#contatto">Contattaci</a></nav>
+</header>
+<main id="contenuto">
+{body}
+</main>
+<footer class="foot">
+<div class="wrap cols">
+<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Ads, siti e newsletter per chi vende online.</p></div>
+<div><h4>Servizi</h4><ul><li><a href="/#servizi">Campagne Meta Ads</a></li><li><a href="/#servizi">Google e Amazon Ads</a></li><li><a href="/#servizi">Siti e landing page</a></li><li><a href="/#servizi">Newsletter e automazioni</a></li><li><a href="/autori/">Ads per autori</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, la casa editrice</a></li></ul></div>
+<div><h4>Aiuto</h4><ul><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
+</div>
+<div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva></span></span></div>
+</footer>
+<div class="cookie" role="dialog" aria-label="Preferenze cookie">
+<p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="https://ehilumen.com/cookie/">Dettagli</a></p>
+<div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
+</div>
+<script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
+<script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
+</body>
+</html>'''
+    out = os.path.join(ROOT, "studio", path.strip("/"), "index.html")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    open(out, "w", encoding="utf-8").write(html)
+
+st_serv = [
+    ("c-blu", "Campagne Meta Ads", "Facebook e Instagram per portare vendite o contatti.",
+     ["Strategia, pubblico e messaggi da testare", "Creatività e testi delle inserzioni", "Pixel e conversioni impostati e verificati", "Ottimizzazione continua e report mensile"]),
+    ("c-lime", "Google e Amazon Ads", "Per farti trovare da chi sta già cercando quello che vendi.",
+     ["Ricerca delle parole chiave", "Campagne sulla rete di ricerca e Shopping", "Sponsored Products per chi vende su Amazon", "Controllo di costi e margini"]),
+    ("c-bianco", "Siti e landing page", "Pagine veloci e chiare, costruite per convertire.",
+     ["Landing per una campagna o un prodotto", "Siti vetrina e piccoli shop", "Testi, struttura e grafica", "Moduli, pixel e statistiche collegati"]),
+    ("c-rosa", "Newsletter e automazioni", "Per vendere ancora a chi ti conosce già.",
+     ["Impostazione della piattaforma email", "Sequenze di benvenuto e carrello abbandonato", "Newsletter periodiche", "Segmenti e report su aperture e vendite"]),
+]
+def st_card(c, i):
+    cls, t, p, items = c
+    li = "".join(f"<li>{x}</li>" for x in items)
+    return f'<article class="st-row"><span class="st-n">0{i}</span><div><h3>{t}</h3><p>{p}</p></div><ul>{li}</ul></article>'
+st_faq = [("Lavorate anche con attività piccole?", "Sì. Molti progetti partono da negozi online e attività con budget contenuti. Ti diciamo subito se il budget che hai in mente basta per avere risultati misurabili."),
+          ("Quanto budget pubblicitario serve?", "Per un primo test significativo consigliamo almeno 300-600 € al mese di budget pubblicitario, pagato da te direttamente a Meta, Google o Amazon. Il nostro compenso è separato e definito prima di partire."),
+          ("Garantite i risultati?", "No, e diffida di chi lo fa. Garantiamo un metodo, obiettivi misurabili concordati all’inizio e report chiari su cosa funziona e cosa no."),
+          ("Quanto dura un incarico?", "Per le campagne proponiamo un primo periodo di test di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarsi. Siti, landing e automazioni sono progetti a preventivo."),
+          ("Seguite anche autori e libri?", "Sì, con pacchetti a prezzo fisso per chi pubblica su Amazon KDP. Li trovi nella pagina Autori.")]
+st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
+st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:10px">Parliamo del tuo progetto.</h2>
+<p class="muted" style="margin:0 0 26px">Raccontaci cosa vendi e dove vuoi arrivare. Rispondiamo entro due giorni lavorativi con una prima analisi e una proposta.</p>
+<form class="form" data-form="studio" data-ok="Grazie! Abbiamo ricevuto la richiesta: ti rispondiamo entro due giorni lavorativi." novalidate>
+<input type="hidden" name="tipo" value="studio"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+<label class="field">Sito, negozio o link Amazon<input name="sito" required placeholder="https://"></label>
+<label class="field">Settore<select name="settore"><option>E-commerce</option><option>Attività o servizi</option><option>Autore o editore</option><option>Altro</option></select></label>
+<label class="field">Servizio che ti interessa<select name="servizio"><option>Campagne Meta Ads</option><option>Google o Amazon Ads</option><option>Sito o landing page</option><option>Newsletter e automazioni</option><option>Pacchetto per autori</option><option>Più servizi insieme</option><option>Non lo so ancora</option></select></label>
+<label class="field">Budget pubblicitario mensile previsto<select name="budget"><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non lo so ancora</option></select></label>
+<label class="field full">Raccontaci il progetto<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa vorresti ottenere"></textarea></label>
+<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="https://ehilumen.com/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
+</form>
+</div></section>'''
+
+st_home = f'''<section class="st-hero"><div class="wrap st-hero-in">
+<div class="stack" style="gap:22px">
+<p class="st-lab">lumen studio · marketing per chi vende online</p>
+<h1 class="h h-l">Più clienti per il tuo negozio online, <mark class="st-mark">senza sprecare budget.</mark></h1>
+<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Sono gli stessi strumenti che usiamo ogni giorno per lanciare e vendere i prodotti di Lumen, la nostra casa editrice.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
+</div>
+<div class="st-ui" aria-hidden="true">
+<span class="st-giant">ROAS</span>
+<div class="st-card"><span>Campagne Meta Ads</span><i class="st-sw on"></i></div>
+<div class="st-card st-in"><span>Google e Amazon Ads</span><i class="st-sw on"></i></div>
+<div class="st-card"><span>Budget mensile</span><b class="st-bar"><i></i></b><em>sotto controllo</em></div>
+<div class="st-card st-notif"><b>L</b><span>Nuova richiesta dal modulo<small>adesso</small></span></div>
+<span class="st-sticker">prima analisi gratuita</span>
+</div>
+</div></section>
+
+<section class="st-points"><div class="wrap">
+<div><b>01</b><span>Partiamo dai numeri: margine, costo per cliente, obiettivo</span></div>
+<div><b>02</b><span>Budget pubblicitario pagato da te, sempre sotto controllo</span></div>
+<div><b>03</b><span>Ads, sito ed email seguiti da un unico team</span></div>
+<div><b>04</b><span>Report chiari, senza gergo</span></div>
+</div></section>
+
+<section class="st-dark" id="servizi"><div class="wrap">
+<p class="st-lab st-lab-rosa">servizi</p>
+<h2 class="h h-l" style="margin:14px 0 12px">Tutto quello che serve per vendere online.</h2>
+<p style="margin:0 0 34px;max-width:46em;color:#B9AFB3">Puoi scegliere un solo servizio o metterli insieme. Prezzi su preventivo, dopo una prima analisi gratuita del tuo progetto.</p>
+<div class="st-rows">{"".join(st_card(c, i) for i, c in enumerate(st_serv, 1))}</div>
+</div></section>
+
+<section class="wrap st-gloss-sec">
+<p class="st-lab">glossario minimo</p>
+<h2 class="h h-l" style="margin:14px 0 30px">Tre sigle, spiegate bene.</h2>
+<div class="st-gloss">
+<div class="g-rosa"><span>CPA</span><p>Quanto paghi per ogni cliente che arriva dalle ads. È il numero da cui partiamo.</p></div>
+<div class="g-nero"><span>ROAS</span><p>Quanti euro di vendite tornano per ogni euro speso in pubblicità.</p></div>
+<div class="g-blu"><span>CTR</span><p>Su cento persone che vedono l'annuncio, quante cliccano. Dice se il messaggio funziona.</p></div>
+</div>
+</section>
+
+<section class="bg-white" id="settori"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Per chi lavoriamo.</h2>
+<div class="grid">
+<div class="step c-bianco"><h3>E-commerce</h3><p>Negozi online che vogliono più vendite a un costo sostenibile, su Meta, Google o Amazon.</p></div>
+<div class="step c-bianco"><h3>Attività e servizi</h3><p>Studi, professionisti e attività che cercano richieste di contatto qualificate.</p></div>
+<a class="step c-blu st-aut" href="/autori/" style="text-decoration:none"><h3>Autori ed editori</h3><p>Pacchetti a prezzo fisso per chi pubblica su Amazon KDP, da 390 €.</p><span style="font-weight:800;color:var(--lime)">Vedi i pacchetti →</span></a>
+</div>
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Come lavoriamo.</h2>
+<div class="timeline">
+<div><b>01</b><h3>Analisi</h3><p>Sito, prodotti, prezzi e numeri attuali. Capiamo dove si perdono clienti prima di spendere in pubblicità.</p></div>
+<div><b>02</b><h3>Piano</h3><p>Obiettivo, budget e canali, con il costo massimo per cliente che puoi permetterti.</p></div>
+<div><b>03</b><h3>Test</h3><p>Lanciamo poche campagne con messaggi diversi. Teniamo ciò che vende, spegniamo il resto.</p></div>
+<div><b>04</b><h3>Crescita</h3><p>Report mensile, nuove creatività e decisioni chiare su dove investire.</p></div>
+</div>
+</section>
+
+<section class="wrap split">
+<div class="stack">
+<p class="lab" style="color:var(--cobalto);margin:0">Lo facciamo prima su Lumen</p>
+<h2 class="h h-m">Il nostro shop è il primo banco di prova.</h2>
+<p class="lead" style="margin:0">Sito, schede prodotto, newsletter e campagne di Lumen li progettiamo e gestiamo noi. Ogni metodo che proponiamo lo abbiamo provato prima sui nostri prodotti.</p>
+</div>
+<a class="feature" href="https://ehilumen.com{K_URL}" style="flex:1 1 380px">
+<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
+<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Caso studio in corso</p><h3 class="h h-m">Kakebo 2027</h3><p>Lancio con Amazon Ads, Meta Ads e newsletter.</p><span class="go">Vedi il prodotto →</span></div>
+</a>
+</section>
+
+{st_form}
+
+<section class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
+{st_faq_html}
+</section>'''
+studio_page("/", "Lumen Studio · ads, siti e newsletter per e-commerce e attività online",
+            "Campagne Meta, Google e Amazon Ads, siti, landing page e newsletter per e-commerce e attività che vendono online.", st_home)
+
+# pagina autori: stessi pacchetti della pagina sul sito Lumen
+st_autori = autori.replace('<a href="/" style="color:inherit">Home</a> / <a href="/per-autori/" style="color:inherit">Per autori e creator</a> / Ads per autori', '<a href="/" style="color:inherit">Lumen Studio</a> / Autori')
+st_autori = st_autori.replace(f'href="{K_URL}"', f'href="https://ehilumen.com{K_URL}"').replace('href="/privacy/"', 'href="https://ehilumen.com/privacy/"')
+studio_page("/autori/", "Amazon Ads e Meta Ads per autori · Lumen Studio",
+            "Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP: check della scheda, pacchetti chiari e report senza gergo. Da 390 €.", st_autori)

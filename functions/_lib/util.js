@@ -22,7 +22,7 @@ export function sameOrigin(request) {
 
 // ---------------- Brevo ----------------
 // Liste CRM distinte: non usare queste liste come destinatari di campagne.
-export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10 });
+export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10, studio: null }); // studio: inserire l'ID della lista Brevo di Lumen Studio quando esiste
 export const BREVO_NEWSLETTER_LIST = 3;
 
 export async function brevoUpsertContact(env, email, attributes = {}, listIds = []) {

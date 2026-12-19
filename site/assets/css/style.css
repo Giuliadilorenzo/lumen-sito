@@ -809,3 +809,93 @@ body[data-page="landing"] .top { justify-content: center; }
 .sf-how{margin:0;max-width:720px}
 .sf-done{margin:0;padding:12px 18px;background:var(--lime);border-radius:var(--r-md);font-weight:600}
 .sf-lock.is-locked .sf-done{display:none}
+
+/* Lumen Studio */
+.st-top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.st-logo{display:inline-flex;align-items:baseline;gap:8px;text-decoration:none;color:inherit}
+.st-logo span{font-family:Gabarito,sans-serif;font-weight:700;font-size:20px;letter-spacing:-.01em;color:var(--cobalto)}
+.logo-foot.st-logo span{color:var(--lime)}
+.st-nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-weight:700}
+.st-nav a:not(.btn){text-decoration:none;color:var(--ink)}
+.st-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+/* Lumen Studio · v4: identità Lumen (Gabarito, rosa, cobalto, lime) con il linguaggio del brand Giulia Di Lorenzo
+   (interfaccia morbida con toggle, sigle giganti in Big Shoulders, etichette mono, evidenziatore storto). */
+@font-face{font-family:"Big Shoulders";src:url("/assets/fonts/BigShoulders.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("/assets/fonts/GeistMono.woff2") format("woff2");font-weight:600;font-display:swap}
+.studio{--paper:#FBF1E6;--ink:#1F1A1C;--nero:#1F1A1C;--line:#E8DDD2;--ink-2:#4A4145;--muted:#6A5F64;--rosa:#F7A8C8;--latte:#FBF1E6;background:var(--paper);color:var(--ink)}
+.studio .btn{border-radius:999px;box-shadow:none;min-height:50px;padding:14px 26px;font-size:16px}
+.studio .btn:hover{transform:translateY(-1px);box-shadow:none}.studio .btn:active{transform:none;box-shadow:none}
+.studio .btn-ink{background:var(--ink);color:var(--paper)}.studio .btn-ink:hover{color:var(--paper)}
+.studio .btn-line{border:2px solid var(--ink)}
+.studio .st-top{background:var(--paper)}
+.studio .st-logo{align-items:center;gap:10px}
+.studio .st-logo span{font-family:"Geist Mono",monospace;font-weight:600;font-size:13px;letter-spacing:.02em;color:inherit;border:0;padding:0;text-transform:none}
+.st-tg{width:34px;height:19px;border-radius:999px;background:var(--rosa);position:relative;flex:none;display:inline-block}
+.st-tg::after{content:"";position:absolute;right:2.5px;top:2.5px;width:14px;height:14px;border-radius:50%;background:var(--ink)}
+.st-lab{display:inline-block;margin:0;font-family:"Geist Mono",monospace;font-weight:600;font-size:12px;letter-spacing:.02em;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--paper);justify-self:start;align-self:start}
+.st-lab-rosa{background:var(--rosa);color:var(--ink)}
+.st-mark{background:var(--rosa);color:var(--ink);padding:0 .12em;border-radius:10px;display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.st-hero{padding:clamp(40px,6vw,80px) 0 clamp(50px,6vw,90px);overflow:hidden}
+.st-hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.st-hero .lead{color:var(--ink-2)}
+.st-ui{position:relative;display:grid;gap:10px;padding:40px 0 30px}
+.st-giant{position:absolute;right:-60px;top:-40px;font:900 clamp(150px,17vw,250px)/.8 "Big Shoulders",Impact,sans-serif;color:var(--rosa);letter-spacing:-.02em;z-index:0;pointer-events:none}
+.st-card{position:relative;z-index:1;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(31,26,28,.08);padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:600;font-size:15px;max-width:380px}
+.st-card.st-in{margin-left:32px}
+.st-card em{font-style:normal;font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted)}
+.st-sw{width:44px;height:24px;border-radius:999px;background:#DCD2CB;position:relative;flex:none}
+.st-sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff}
+.st-sw.on{background:var(--rosa)}.st-sw.on::after{left:23px;background:var(--ink)}
+.st-bar{flex:1;height:8px;border-radius:999px;background:#EDE4DC;position:relative;min-width:60px}
+.st-bar i{position:absolute;left:0;top:0;bottom:0;width:62%;border-radius:999px;background:var(--cobalto)}
+.st-notif{justify-content:flex-start;margin-left:56px;font-weight:500}
+.st-notif b{width:32px;height:32px;border-radius:50%;background:var(--cobalto);color:#fff;display:grid;place-items:center;font-family:Gabarito,sans-serif;flex:none}
+.st-notif small{display:block;font-family:"Geist Mono",monospace;font-size:11px;color:var(--muted)}
+.st-sticker{position:absolute;z-index:2;right:0;bottom:0;width:96px;height:96px;border-radius:50%;background:var(--lime);display:grid;place-items:center;text-align:center;font-weight:800;font-size:13px;line-height:1.1;padding:12px;transform:rotate(12deg)}
+.st-points{background:var(--ink);color:var(--paper)}
+.st-points .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
+.st-points div{display:flex;gap:14px;align-items:baseline;font-size:15px;line-height:1.4}
+.st-points b{font:900 34px/1 "Big Shoulders",sans-serif;color:var(--rosa)}
+.st-dark{background:var(--ink);color:var(--paper);padding:clamp(60px,7vw,100px) 0;border-top:1px solid #3A3235}
+.st-rows{border-top:1px solid #3A3235}
+.st-row{display:grid;grid-template-columns:110px 1fr 1.2fr;gap:32px;padding:30px 0;border-bottom:1px solid #3A3235;align-items:start}
+.st-row .st-n{font:900 76px/.8 "Big Shoulders",sans-serif;color:var(--rosa)}
+.st-row h3{margin:0 0 6px;font-family:Gabarito,sans-serif;font-size:28px;letter-spacing:-.02em}
+.st-row p{margin:0;color:#B9AFB3}
+.st-row ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+.st-row li{padding-left:22px;position:relative}
+.st-row li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-radius:999px;background:var(--lime)}
+.st-gloss-sec{padding-top:clamp(60px,7vw,100px);padding-bottom:clamp(30px,4vw,50px)}
+.st-gloss{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.st-gloss>div{position:relative;overflow:hidden;aspect-ratio:1/1;border-radius:24px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end}
+.st-gloss span{position:absolute;left:16px;top:10px;font:900 clamp(110px,12vw,170px)/.8 "Big Shoulders",sans-serif;letter-spacing:-.02em}
+.st-gloss p{margin:0;font-weight:600;font-size:17px;max-width:22ch;position:relative}
+.g-rosa{background:var(--rosa)}.g-rosa span{color:#fff}
+.g-nero{background:var(--ink);color:var(--paper)}.g-nero span{color:var(--rosa)}
+.g-blu{background:var(--cobalto);color:#fff}.g-blu span{color:var(--lime)}
+.studio .bg-white{background:transparent;border:0}
+.studio .step{border-radius:18px}
+.studio .step.c-bianco{background:#fff;box-shadow:0 6px 18px rgba(31,26,28,.08);border:0}
+.studio .st-aut{background:var(--ink);color:var(--paper)}
+.studio .st-aut span{color:var(--rosa)!important}
+.studio .timeline>div{border-top:2px solid var(--ink)}
+.studio .timeline b{font:900 56px/.9 "Big Shoulders",sans-serif;color:var(--cobalto)}
+.studio .lab{font-family:"Geist Mono",monospace;font-weight:600;text-transform:none;letter-spacing:.02em;font-size:13px}
+.studio .feature{background:#fff;box-shadow:0 6px 18px rgba(31,26,28,.08)}
+.studio .mini-wrap{background:var(--rosa)}
+.studio .field input,.studio .field textarea,.studio .field select{border:0;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--ink)}
+.studio .foot{background:var(--ink)}
+@media(max-width:900px){.st-hero-in{grid-template-columns:1fr}.st-points .wrap{grid-template-columns:1fr 1fr}.st-gloss{grid-template-columns:1fr}.st-gloss>div{aspect-ratio:auto;min-height:230px}.st-row{grid-template-columns:64px 1fr}.st-row ul{grid-column:2}.st-row .st-n{font-size:52px}.st-giant{right:-30px}}
+@media(max-width:560px){.st-points .wrap{grid-template-columns:1fr}.st-card.st-in,.st-notif{margin-left:16px}}
+.studio .st-points{padding:0;border-bottom:1px solid #3A3235}
+.studio .st-hero h1{line-height:1.02}
+@media(max-width:560px){.st-sticker{width:80px;height:80px;font-size:11px;bottom:-26px;right:-4px}.st-notif{margin-right:40px}}
+/* v4.1: meno rosa (resta su logo, toggle, evidenziatore e link autori) */
+.studio .st-giant{color:var(--cobalto)}
+.studio .st-points b{color:var(--lime)}
+.studio .st-lab-rosa{background:var(--lime)}
+.studio .st-row .st-n{color:var(--paper)}
+.studio .g-rosa{background:var(--lime)}.studio .g-rosa span{color:var(--ink)}
+.studio .g-nero span{color:var(--paper)}
+.studio .mini-wrap{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.studio .st-aut span{color:var(--lime)!important}
