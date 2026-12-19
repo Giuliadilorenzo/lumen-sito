@@ -3,7 +3,10 @@
 # quando la visita arriva da studio.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
 STUDIO_DOMAIN = "https://studio.ehilumen.com"
 
-def studio_page(path, title, desc, body):
+STUDIO_PAGES = []
+
+def studio_page(path, title, desc, body, extra=""):
+    STUDIO_PAGES.append(path)
     html = f'''<!doctype html>
 <html lang="it">
 <head>
@@ -17,7 +20,7 @@ def studio_page(path, title, desc, body):
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
-</head>
+{extra}</head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
 <a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a>
@@ -154,11 +157,30 @@ st_home = f'''<section class="hx3"><div class="wrap hd"><div class="hd-txt">
 <h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
 {st_faq_html}
 </section>'''
-studio_page("/", "Lumen Studio · ads, siti e newsletter per e-commerce e attività online",
-            "Campagne Meta, Google e Amazon Ads, siti, landing page e newsletter per e-commerce e attività che vendono online.", st_home)
+# Dati strutturati per Google: chi è lo Studio, cosa fa, domande frequenti.
+st_org_ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Lumen Studio",
+    "url": f"{STUDIO_DOMAIN}/", "logo": "https://ehilumen.com/assets/brand/apple-touch-icon.png",
+    "description": "Agenzia di marketing digitale: campagne Meta Ads, Google Ads e Amazon Ads, siti, landing page e newsletter per e-commerce e attività che vendono online.",
+    "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it",
+    "parentOrganization": {"@type": "Organization", "name": "Lumen", "url": "https://ehilumen.com/"},
+    "knowsAbout": ["Meta Ads", "Facebook Ads", "Instagram Ads", "Google Ads", "Amazon Ads", "Landing page", "Email marketing", "E-commerce"]}, ensure_ascii=False)
+st_faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in st_faq]}, ensure_ascii=False)
+studio_page("/", "Lumen Studio · Meta Ads, Google Ads e siti per e-commerce",
+            "Lumen Studio: campagne Meta Ads, Google Ads e Amazon Ads, siti, landing page e newsletter per e-commerce e attività che vendono online in Italia.", st_home,
+            f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
 
 # pagina autori: stessi pacchetti della pagina sul sito Lumen
 st_autori = autori.replace('<a href="/" style="color:inherit">Home</a> / <a href="/per-autori/" style="color:inherit">Per autori e creator</a> / Ads per autori', '<a href="/" style="color:inherit">Lumen Studio</a> / Autori')
 st_autori = st_autori.replace(f'href="{K_URL}"', f'href="https://ehilumen.com{K_URL}"').replace('href="/privacy/"', 'href="https://ehilumen.com/privacy/"')
 studio_page("/autori/", "Amazon Ads e Meta Ads per autori · Lumen Studio",
-            "Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP: check della scheda, pacchetti chiari e report senza gergo. Da 390 €.", st_autori)
+            "Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP: check della scheda, pacchetti chiari e report senza gergo. Da 390 €.", st_autori,
+            '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "Service", "name": "Amazon Ads e Meta Ads per autori",
+                "serviceType": "Pubblicità per libri self-publishing", "url": f"{STUDIO_DOMAIN}/autori/", "areaServed": {"@type": "Country", "name": "Italia"},
+                "provider": {"@type": "ProfessionalService", "name": "Lumen Studio", "url": f"{STUDIO_DOMAIN}/"},
+                "offers": {"@type": "Offer", "price": "390", "priceCurrency": "EUR"}}, ensure_ascii=False) + '</script>\n')
+
+# File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di studio.ehilumen.com da questa cartella.
+open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
+open(os.path.join(ROOT, "studio", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+    + "".join(f"<url><loc>{STUDIO_DOMAIN}{p}</loc></url>" for p in STUDIO_PAGES) + '</urlset>\n')

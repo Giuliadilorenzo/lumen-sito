@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /api/
+Sitemap: https://studio.ehilumen.com/sitemap.xml

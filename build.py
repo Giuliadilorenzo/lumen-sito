@@ -77,8 +77,12 @@ PRODUCTS = {
 def head(title, desc, path, og=None, extra=""):
     site_schema = ""
     if path == "/":
-        structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/"}
-        site_schema = f'<script type="application/ld+json">{json.dumps(structured_data)}</script>\n'
+        structured_data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Lumen", "url": f"{DOMAIN}/", "inLanguage": "it"}
+        org_data = {"@context": "https://schema.org", "@type": "Organization", "name": "Lumen", "alternateName": "Lumen Studio",
+                    "url": f"{DOMAIN}/", "logo": f"{DOMAIN}/assets/brand/apple-touch-icon.png",
+                    "description": "Casa editrice indipendente: Kakebo 2027, agende, libri di giochi e adesivi. Cose di carta, da scrivere, giocare, regalare."}
+        site_schema = (f'<script type="application/ld+json">{json.dumps(structured_data, ensure_ascii=False)}</script>\n'
+                       f'<script type="application/ld+json">{json.dumps(org_data, ensure_ascii=False)}</script>\n')
     if og is None:
         og = "og.jpg" if path == "/prodotti/caso-chiuso/" else "og-kakebo.jpg"
     og_image = f'<meta property="og:image" content="{DOMAIN}/assets/img/{og}">\n'
@@ -253,7 +257,11 @@ pdp = f'''<section class="wrap product-intro">
 <section class="wrap" style="padding-top:0"><a class="feature" href="/kakebo-2027/"><img src="/assets/img/kakebo-copertina.jpg" alt="Copertina del Kakebo 2027" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">La novità di Lumen</p><h2 class="h h-m">Kakebo 2027.</h2><p class="lead">Il quaderno giapponese dei conti di casa: due minuti al giorno per vedere dove vanno i tuoi soldi.</p><span class="go">Scopri il Kakebo →</span></div></a></section>
 <a href="#acquista" class="mobile-buy btn btn-blu">Vai alla sezione acquisto</a>
 ''' + newsletter("Novità su Caso Chiuso.", "Lascia la tua email per ricevere notizie sul libro e sui prossimi giochi di Lumen.")
-pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti, con tre livelli e soluzioni.", pdp, "prodotto"))
+cc_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Caso Chiuso", "brand": {"@type": "Brand", "name": "Lumen"},
+    "image": f"{DOMAIN}/assets/img/{P['cover']}", "description": P["desc"],
+    "offers": {"@type": "Offer", "price": f"{P['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{PRODUCT_URL}", "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
+pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | Lumen", "Caso Chiuso: 200 enigmi gialli per allenare la mente, con il caso finale di Villa Ferri. Libro di giochi di logica per adulti, con tre livelli e soluzioni.", pdp, "prodotto",
+                  extra=f'<script type="application/ld+json">{cc_ld}</script>\n'))
 
 # ---------------- LINEA GIOCHI ----------------
 giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
@@ -382,7 +390,7 @@ legal = {
   ("Cambiare idea", "Puoi modificare la tua scelta in qualsiasi momento dal link «Preferenze cookie» in fondo a ogni pagina.")])}
 for slug, (title, secs) in legal.items():
     body = f'<section class="wrap"><div class="prose"><h1 class="h h-l">{title.lower()}</h1>{NOTE}' + "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in secs) + "</div></section>"
-    pages.append(page(f"/{slug}/", f"{title} · lumen", f"{title} del sito lumen.", body, "legale"))
+    pages.append(page(f"/{slug}/", f"{title} · lumen", f"{title} di Lumen (ehilumen.com): come funzionano ordini, spedizioni, dati personali e cookie sul nostro sito.", body, "legale"))
 
 # ---------------- 404 ----------------
 page("/404", "Pagina non trovata · lumen", "Pagina non trovata.", '''<section class="wrap center" style="min-height:50vh;justify-content:center"><span class="hand" style="font-size:40px;color:var(--cobalto)">ops</span><h1 class="h h-l">questa pagina si è persa.</h1><a class="btn btn-ink" href="/">Torna alla home</a></section>''', "404")
