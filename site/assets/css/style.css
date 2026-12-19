@@ -850,3 +850,30 @@ body[data-page="landing"] .top { justify-content: center; }
 .studio .field input,.studio .field textarea,.studio .field select{border:1px solid #C9CCD6;border-radius:10px}
 .studio .field input:focus,.studio .field textarea:focus,.studio .field select:focus{border-color:var(--cobalto);outline:none;box-shadow:0 0 0 3px rgb(43 75 242 / 15%)}
 .studio .foot{background:var(--notte)}
+/* Lumen Studio, scelta 19/12: mix B (hero cobalto, servizi a righe) + D (fondo caldo, lime e nero) */
+.studio{background:#FBF8F1;--carta:#F1EEE6;--line:#E4DED2}
+.studio .st-top{background:#FBF8F1}
+.studio .st-logo span{color:var(--ink)}
+.studio .btn-ink{background:var(--ink)}
+.studio .bg-ink{background:var(--cobalto);background-image:none}
+.studio .bg-ink .lab{color:var(--lime)!important}
+.studio .bg-ink .lead{color:#E4E8FF!important}
+.studio .aut-num,.studio .aut-num>div{border-color:rgb(255 255 255 / 30%)}
+.studio .lab::before{border-radius:50%}
+.studio #servizi{max-width:none;background:var(--ink);color:#F2F0EA;padding-left:max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)));padding-right:max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)))}
+.studio #servizi .lab{color:var(--lime)!important}
+.studio #servizi .muted{color:#B9B6AE}
+.studio .st-grid{grid-template-columns:1fr;gap:0;border-top:1px solid #3A3A3A}
+.studio .st-card{display:grid;grid-template-columns:70px 1.1fr 1.3fr;grid-template-rows:auto 1fr;column-gap:32px;border:0;border-bottom:1px solid #3A3A3A;border-radius:0;padding:30px 0;background:transparent;color:#F2F0EA}
+.studio .st-n{grid-row:1/3;font-size:32px;font-family:Gabarito,sans-serif;color:var(--lime);letter-spacing:0;line-height:1}
+.studio .st-card h3{grid-column:2;font-size:28px}
+.studio .st-card .pk-per{grid-column:2;color:#B9B6AE}
+.studio .st-card .pk-list{grid-column:3;grid-row:1/3;border:0;padding:0;margin:0}
+.studio .st-card .pk-list li::before{background:var(--lime)}
+.studio .bg-white{background:#fff}
+.studio .step.c-blu{background:var(--cobalto)}
+.studio .feature{background:#fff;border:1px solid var(--line)}
+.studio .mini-wrap{background:var(--carta)}
+.studio .foot{background:var(--ink)}
+@media(max-width:800px){.studio .st-card{grid-template-columns:48px 1fr}.studio .st-card .pk-list{grid-column:2;grid-row:auto;margin-top:14px}}
+.studio .st-card.c-bianco{box-shadow:none}
