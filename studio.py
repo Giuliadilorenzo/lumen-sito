@@ -89,6 +89,7 @@ st_home = f'''<section class="hx3"><div class="wrap"><div class="hx3-box"><span 
 <h1 class="h hx-h1">Più clienti per il tuo negozio online, <span class="hx3-u">senza sprecare budget.</span></h1>
 <p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Gli stessi strumenti che usiamo ogni giorno per vendere i prodotti di Lumen, la nostra casa editrice.</p>
 <div class="hx-btns"><a class="btn btn-lime" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line hx-line-w" href="#servizi">Vedi i servizi</a></div>
+<p class="hx-ch">Meta Ads · Google Ads · Amazon Ads · Siti e landing · Newsletter</p>
 </div></div></div></section>
 
 <section class="st-points"><div class="wrap">

@@ -913,3 +913,10 @@ body[data-page="landing"] .top { justify-content: center; }
 .studio .hx-line-w{color:#fff;border-color:#fff}
 .studio .hx-line-w:hover{color:#fff}
 @media(max-width:560px){.hx3 .wrap{padding-left:12px;padding-right:12px}.hx3-box{border-radius:22px}.hx3-giant{font-size:200px;bottom:-40px}}
+/* hero Studio, un filo più professionale */
+.hx3-box{border-radius:20px}
+.hx3-giant{color:rgba(255,255,255,.06)}
+.hx-h1{font-size:clamp(40px,5.6vw,76px);letter-spacing:-.035em}
+.hx3-u{background:none;color:var(--lime)}
+.st-lab-l{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.hx-ch{margin:34px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.22);font-family:"Geist Mono",monospace;font-size:12.5px;letter-spacing:.02em;color:rgba(255,255,255,.75)}
