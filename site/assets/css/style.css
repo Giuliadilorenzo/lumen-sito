@@ -725,7 +725,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .korea-shape{position:absolute;inset:0;width:100%;height:100%;transform:rotate(calc(var(--sy,0) * -.06deg))}
 .korea-q{position:relative;font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(90px,12vw,150px);color:var(--lime);line-height:1}
 .korea-note{position:absolute;bottom:4%;right:-2%;font-size:26px;color:var(--cobalto);background:var(--gomma);padding:4px 14px;border-radius:12px;transform:rotate(-6deg)}
-@media (max-width:980px){.drop-grid{grid-template-columns:1fr}}
+.drop-adesivi{grid-column:1/-1;grid-template-columns:minmax(200px,300px) 1fr;align-items:center}.ades-art{display:block;rotate:-2deg}.ades-art img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 2px var(--ink)}
+@media (max-width:980px){.drop-grid{grid-template-columns:1fr}.drop-adesivi{grid-template-columns:1fr}.ades-art{max-width:260px;margin:0 auto}}
 @media (max-width:640px){.drop-ab{grid-template-columns:1fr}.flip{width:min(240px,70%)}}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}}
 .drop-hint{position:relative;z-index:2;font-size:22px;margin-top:14px}

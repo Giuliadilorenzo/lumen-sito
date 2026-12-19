@@ -48,7 +48,8 @@ def tcard(href, title, text, bg, art, cat="arrivo"):
 <div class="prow"><a class="btn btn-line pbtn" href="{href}">Avvisami al lancio</a></div>
 </article>'''
 
-def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "#D6F27E", spark("#141414", 56), "arrivo diari")
+def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "#F7A8C8", spark("#141414", 56), "arrivo diari")
+def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Adesivi · Vita vera", "13 adesivi per pc, agenda e borraccia.", "#D6F27E", '<img src="/assets/img/adesivi/boh.webp" alt="" style="width:62%;rotate:-6deg">', "arrivo adesivi")
 def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", "#2B4BF2", '<span class="hand" style="font-size:64px;color:#F7A8C8">sì.</span>', "arrivo matrimonio")
 
 # ---------- recensioni e foto dei clienti: le sezioni compaiono solo quando qui c'è qualcosa ----------
@@ -80,7 +81,7 @@ EDIZIONI = [("vinile", "Vinile"), ("cassetta", "Cassetta"), ("biglietto", "Bigli
 def drops_section():
     tiles = "".join(f'<button type="button" class="ed-tile{" on" if k == 0 else ""}" data-ed="{e}" aria-pressed="{"true" if k == 0 else "false"}"><img src="/assets/img/drop/agenda-lato-{e}-a.jpg" alt="" loading="lazy"><span>{n}</span></button>' for k, (e, n) in enumerate(EDIZIONI))
     return f'''<section class="drops" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Settimana prossima</p><h2 class="h h-l" id="titolo-drop">Due nuovi drop.</h2></div>
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">In arrivo</p><h2 class="h h-l" id="titolo-drop">Tre nuovi drop.</h2></div>
 </div>
 <div class="drop-grid">
 <article class="drop-card drop-ab">
@@ -111,6 +112,16 @@ def drops_section():
 {signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il Planner Korea.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-planner-korea"><input type="text" name="website"', 1)}
 </div>
 </article>
+<article class="drop-card drop-adesivi">
+<a class="ades-art" href="/linee/adesivi/"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, boh., ctrl Z, torno subito (forse) e altri" width="900" height="1279" loading="lazy"></a>
+<div class="stack" style="gap:14px">
+<p class="lab" style="margin:0;color:var(--cobalto)">Drop 03 · foglio adesivi</p>
+<h3 class="h h-m" style="margin:0">Vita vera</h3>
+<p style="margin:0">Tredici adesivi per pc, agenda e borraccia: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, “torno subito (forse)”. Su pellicola rimovibile, per staccarli senza rovinare niente.</p>
+<a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>
+{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il foglio Vita vera.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-adesivi-vita-vera"><input type="text" name="website"', 1)}
+</div>
+</article>
 </div></div></section>'''
 
 home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop-hero wrap">
@@ -137,7 +148,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
-<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
@@ -376,7 +387,7 @@ shop = f'''<section class="wrap product-intro">
 <span class="sb-note hand">pochi pezzi, fatti bene ✦</span>
 </div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
-<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 

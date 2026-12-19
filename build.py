@@ -110,7 +110,7 @@ def header(path):
     if path.startswith("/kakebo-2027/"):
         bar = '<a class="bar" href="https://www.amazon.it/dp/B0HWFBJ1S6" target="_blank" rel="noopener">Il Kakebo 2027 si acquista su Amazon · spedito da Amazon</a>'
     else:
-        bar = '<a class="bar" href="/#drop">Settimana prossima: 2 nuovi drop · avvisami</a>'
+        bar = '<a class="bar" href="/#drop">In arrivo: 3 nuovi drop · avvisami</a>'
     return f'''{bar}
 <header class="wrap top">
 <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
@@ -284,7 +284,7 @@ ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items
 <h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">adesivi</span></h1>
 <h2 class="h h-m" style="margin:0">Vita vera.</h2>
 <p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, pausa pranzo sacra e un “torno subito (forse)” da attaccare dove serve.</p>
-<p style="margin:0;font-size:17px">Un foglio A5 pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
+<p style="margin:0;font-size:17px">Un foglio A5 su pellicola rimovibile, pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
 <a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
 </div>
 <figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
