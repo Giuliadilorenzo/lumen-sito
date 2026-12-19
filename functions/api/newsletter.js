@@ -11,7 +11,7 @@ const RISORSE = {
   'sfondi-telefono': {
     oggetto: 'I tuoi sfondi Lumen ✦',
     titolo: 'Sfondi per il telefono',
-    lista: null, // solo newsletter
+    lista: 11, // lista Brevo «Risorsa · Sfondi telefono»: fa partire la sequenza di benvenuto
     file: 'https://ehilumen.com/risorse/file/sfondi/lumen-sfondi-gratis.zip',
     html: emailSfondi,
   },
