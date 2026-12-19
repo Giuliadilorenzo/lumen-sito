@@ -156,7 +156,7 @@ FOOTER = f'''<footer class="foot">
 <div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Pagamenti sicuri con Stripe</span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
-<p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
+<p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
@@ -380,12 +380,13 @@ legal = {
  "privacy": ("Privacy policy", [
   ("Titolare del trattamento", "[NOME E COGNOME / DITTA], [INDIRIZZO], email [EMAIL]."),
   ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), dati d'ordine gestiti da Stripe per il pagamento e la spedizione, e, solo con il tuo consenso, dati di navigazione raccolti dal Meta Pixel."),
-  ("Finalità e basi giuridiche", "Gestire ordini e richieste (esecuzione del contratto), inviare la newsletter (consenso), misurare le campagne pubblicitarie (consenso), adempiere agli obblighi di legge."),
-  ("Fornitori", "Stripe (pagamenti), Amazon (stampa e spedizione), Brevo (gestione contatti e invio email), Meta Platforms (solo con consenso), Cloudflare (hosting)."),
+  ("Finalità e basi giuridiche", "Gestire ordini e richieste (esecuzione del contratto), inviare la newsletter (consenso), misurare le visite al sito e le campagne pubblicitarie (consenso), adempiere agli obblighi di legge."),
+  ("Fornitori", "Stripe (pagamenti), Amazon (stampa e spedizione), Brevo (gestione contatti e invio email), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting)."),
   ("Conservazione", "[Indicare i tempi per ogni tipo di dato.]"),
   ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a [EMAIL]. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
  "cookie": ("Cookie policy", [
   ("Cookie tecnici", "Il sito usa solo la memoria del browser per ricordare la tua scelta sui cookie. Non servono consenso."),
+  ("Cookie di statistica", "Solo se accetti, carichiamo Google Analytics 4 per sapere quante persone visitano il sito, da dove arrivano e quali pagine leggono. I dati pubblicitari restano disattivati (Consent Mode di Google)."),
   ("Cookie di marketing", "Solo se accetti, carichiamo il Meta Pixel per misurare l'efficacia delle nostre campagne su Facebook e Instagram."),
   ("Font e risorse", "I caratteri tipografici sono ospitati sul nostro sito: nessuna richiesta a servizi esterni per i font."),
   ("Cambiare idea", "Puoi modificare la tua scelta in qualsiasi momento dal link «Preferenze cookie» in fondo a ogni pagina.")])}

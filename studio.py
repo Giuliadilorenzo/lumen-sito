@@ -39,7 +39,7 @@ def studio_page(path, title, desc, body, extra=""):
 <div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva></span></span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
-<p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di marketing per misurare le nostre campagne. <a href="https://ehilumen.com/cookie/">Dettagli</a></p>
+<p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="https://ehilumen.com/cookie/">Dettagli</a></p>
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>

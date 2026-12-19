@@ -11,21 +11,43 @@
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', C.metaPixelId);
     fbq('track', 'PageView');
-    document.dispatchEvent(new Event('lumen:pixel'));
   }
-  function track(ev, data) { if (window.fbq) fbq('track', ev, data || {}); }
+  // Google Analytics 4: si carica SOLO dopo il consenso (Consent Mode v2: pubblicità negata, solo statistiche).
+  function loadGA() {
+    if (!C.ga4Id || window.gtag) return;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+    gtag('js', new Date());
+    gtag('config', C.ga4Id);
+    var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + C.ga4Id;
+    document.head.appendChild(s);
+  }
+  function loadAll() { loadGA(); loadPixel(); document.dispatchEvent(new Event('lumen:pixel')); }
+  // Stessi eventi del pixel, con i nomi standard di GA4.
+  var GA_EVENTS = { InitiateCheckout: 'begin_checkout', ViewContent: 'view_item', Purchase: 'purchase', Lead: 'generate_lead', CompleteRegistration: 'sign_up', AddToCart: 'add_to_cart' };
+  function track(ev, data) {
+    data = data || {};
+    if (window.fbq) fbq('track', ev, data);
+    if (window.gtag && GA_EVENTS[ev]) {
+      var g = { currency: data.currency, value: data.value };
+      if (data.content_ids) g.items = data.content_ids.map(function (id) { return { item_id: id }; });
+      if (data.content_name) g.form = data.content_name;
+      gtag('event', GA_EVENTS[ev], g);
+    }
+  }
   window.lumenTrack = track;
 
   var banner = document.querySelector('.cookie');
   if (banner) {
     var c = getConsent();
-    if (c === 'si') loadPixel();
-    else if (c !== 'no' && C.metaPixelId) banner.classList.add('show');
+    if (c === 'si') loadAll();
+    else if (c !== 'no' && (C.metaPixelId || C.ga4Id)) banner.classList.add('show');
     banner.addEventListener('click', function (e) {
       var b = e.target.closest('[data-consent]'); if (!b) return;
       var v = b.getAttribute('data-consent'); setConsent(v);
       banner.classList.remove('show');
-      if (v === 'si') loadPixel();
+      if (v === 'si') loadAll();
     });
   }
   document.querySelectorAll('[data-open-cookie]').forEach(function (a) {
@@ -76,13 +98,13 @@
   var vc = document.querySelector('[data-view-content]');
   if (vc) {
     var send = function () { track('ViewContent', { content_ids: [vc.dataset.viewContent], value: parseFloat(vc.dataset.price || 0), currency: 'EUR' }); };
-    if (window.fbq) send(); else document.addEventListener('lumen:pixel', send, { once: true });
+    if (window.fbq || window.gtag) send(); else document.addEventListener('lumen:pixel', send, { once: true });
   }
   if (document.body.dataset.page === 'grazie') {
     var p = new URLSearchParams(location.search).get('p');
     var price = { 'caso-chiuso': 13.99 }[p];
     var buy = function () { track('Purchase', { content_ids: [p], value: price || 0, currency: 'EUR' }); };
-    if (window.fbq) buy(); else document.addEventListener('lumen:pixel', buy, { once: true });
+    if (window.fbq || window.gtag) buy(); else document.addEventListener('lumen:pixel', buy, { once: true });
   }
 
   // ---------- contatti nel footer ----------

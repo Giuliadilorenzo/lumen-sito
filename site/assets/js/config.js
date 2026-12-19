@@ -48,5 +48,7 @@ window.LUMEN = {
   benvenuto: { attivo: false, dopoSecondi: 15 },
 
   // Meta Pixel: si attiva SOLO dopo il consenso ai cookie di marketing.
-  metaPixelId: "1525568139508109"
+  metaPixelId: "1525568139508109",
+  // Google Analytics 4 (ID misurazione G-...): anche questo si attiva SOLO dopo il consenso ai cookie.
+  ga4Id: "G-2HTN9S6VWX"
 };
