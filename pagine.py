@@ -243,7 +243,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 <div>{bollino("#2B4BF2", spark("#FFF8F2", 22), "bollino", 58)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
 <div>{bollino("#F7A8C8", spark("#2B4BF2", 22), "bollino", 58)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
 <div>{bollino("#D6F27E", spark("#141414", 22), "bollino", 58)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
-<div>{bollino("#141414", spark("#D6F27E", 22), "bollino", 58)}<h3>Da regalare</h3><p>Spedizione diretta a chi vuoi, dal sito.</p></div>
+<div>{bollino("#141414", spark("#D6F27E", 22), "bollino", 58)}<h3>Da regalare</h3><p>Puoi indicare il destinatario direttamente su Amazon.</p></div>
 </div>
 </div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
@@ -373,7 +373,7 @@ kakebo = f'''<section class="wrap product-intro">
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
-                  "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,99 €.",
+                  "Kakebo 2027 di Lumen: il metodo giapponese per risparmiare. 196 pagine a colori, un piano per ogni mese, 4 categorie e 4 domande. 16,90 €.",
                   kakebo, "prodotto", "og-kakebo.jpg",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 

@@ -7,7 +7,6 @@ import os, json, datetime, hashlib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 DOMAIN = "https://ehilumen.com"
-FREE_SHIPPING_DRAFT = 39
 
 def ver(rel):
     """Versione del file per forzare il browser a scaricare quella nuova dopo una modifica."""
@@ -51,7 +50,7 @@ def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=F
 
 PRODUCTS = {
     "kakebo-2027": {
-        "name": "Kakebo 2027", "line": "agende", "price": 16.99,
+        "name": "Kakebo 2027", "line": "agende", "price": 16.90,
         # "in_arrivo" mostra la lista d'attesa; "attivo" mostra il pulsante Acquista (link Stripe in config.js)
         "stato": "attivo",
         "subtitle": "Il quaderno dei conti di casa",
@@ -153,7 +152,7 @@ FOOTER = f'''<footer class="foot">
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
-<div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Pagamenti sicuri con Stripe</span></div>
+<div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Libri Lumen disponibili su Amazon</span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
@@ -361,30 +360,28 @@ grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:
 pages.append(page("/grazie/", "Grazie per il tuo ordine · lumen", "Conferma d'ordine lumen.", grazie, "grazie"))
 
 # ---------------- PAGINE LEGALI (bozze da completare e far verificare) ----------------
-NOTE = '<p class="todo" style="padding:12px 14px;border-radius:12px">Bozza da completare e far verificare da un professionista prima della pubblicazione. Le parti tra parentesi quadre vanno sostituite.</p>'
+NOTE_PRIVACY = '<p class="todo" style="padding:12px 14px;border-radius:12px">Informativa in aggiornamento: restano da confermare i dati completi del titolare del trattamento e i criteri di conservazione. Per richieste sui tuoi dati scrivi a ciao@ehilumen.com.</p>'
 legal = {
  "termini-di-vendita": ("Termini di vendita", [
-  ("Chi vende", "Il venditore è [NOME E COGNOME / DITTA], con sede in [INDIRIZZO], P.IVA [NUMERO], email [EMAIL]."),
-  ("Prodotti e prezzi", "I prezzi sono in euro e comprendono l'IVA. Le caratteristiche di ogni prodotto sono descritte nella relativa scheda."),
-  ("Ordine e pagamento", "L'ordine si conclude con il pagamento tramite Stripe. Al termine ricevi un'email di conferma. [Indicare i metodi di pagamento accettati.]"),
-  ("Consegna", "I prodotti vengono stampati su richiesta e spediti tramite Amazon o direttamente da noi all'indirizzo indicato. Tempi indicativi: [X-Y] giorni lavorativi. [Indicare paesi serviti e costi di spedizione.]"),
-  ("Diritto di recesso", "Puoi recedere dall'acquisto entro 14 giorni dalla consegna, senza indicarne il motivo, scrivendo a [EMAIL]. [Indicare chi sostiene le spese di restituzione e i tempi di rimborso.] Il recesso non si applica ai prodotti personalizzati, come gli articoli della linea matrimonio realizzati su misura."),
-  ("Garanzia legale", "Tutti i prodotti sono coperti dalla garanzia legale di conformità prevista dal Codice del Consumo."),
-  ("Legge applicabile", "[Da completare con il professionista.]")]),
+  ("Come si acquista", "Al momento ehilumen.com presenta i prodotti Lumen e rimanda alle rispettive schede su Amazon.it. Sul nostro sito non è possibile concludere ordini né effettuare pagamenti."),
+  ("Venditore e condizioni", "Prima di acquistare, verifica sulla scheda Amazon il venditore e le condizioni applicabili al tuo ordine. L'acquisto si conclude su Amazon."),
+  ("Prodotti e prezzi", "Le schede Lumen descrivono i prodotti e indicano un prezzo di riferimento. Il prezzo definitivo, la disponibilità e le eventuali promozioni sono quelli mostrati su Amazon al momento dell'acquisto."),
+  ("Ordine e pagamento", "Completa l'ordine su Amazon con i metodi di pagamento disponibili al checkout. La conferma dell'ordine e gli aggiornamenti sulla consegna sono forniti tramite Amazon."),
+  ("Consegna, resi e assistenza", "Consulta le informazioni su spedizione, resi e rimborsi prima di confermare l'ordine su Amazon. Per un ordine già effettuato, apri la sezione I miei ordini del tuo account Amazon e segui le opzioni di assistenza disponibili."),
+  ("Contatti Lumen", "Per informazioni sui prodotti, sui progetti editoriali e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "spedizioni-e-resi": ("Spedizioni e resi", [
-  ("Spedizione gratuita in programma", f"Stiamo valutando la spedizione gratuita a partire da {FREE_SHIPPING_DRAFT} € di prodotti. La soglia è provvisoria e le condizioni saranno confermate prima di attivare l'offerta."),
-  ("Come spediamo", "I libri vengono stampati su richiesta e spediti tramite Amazon all'indirizzo che inserisci al pagamento. Alcuni prodotti possono essere spediti direttamente da noi, con il nostro imballaggio."),
-  ("Tempi e costi", "Italia: [X-Y] giorni lavorativi, [costo]. Altri paesi: [da definire]."),
-  ("Regalo", "Puoi far arrivare il prodotto direttamente a un'altra persona: inserisci il suo indirizzo come indirizzo di spedizione."),
-  ("Resi", "Hai 14 giorni dalla consegna per cambiare idea: scrivici a [EMAIL] e ti spieghiamo come restituire il prodotto. [Indicare spese di reso e tempi di rimborso.]"),
-  ("Prodotto danneggiato", "Se il prodotto arriva rovinato, mandaci una foto entro [X] giorni e lo sostituiamo.")]),
+  ("Dove acquistare", "I libri Lumen sono disponibili su Amazon.it. Per ora non gestiamo spedizioni o ordini direttamente su ehilumen.com."),
+  ("Tempi e costi di consegna", "Amazon mostra le date stimate di consegna, i costi e le opzioni disponibili per l'indirizzo selezionato. Controlla il riepilogo prima di confermare l'ordine: non è attiva alcuna soglia di spedizione gratuita offerta da Lumen."),
+  ("Un regalo", "Puoi indicare su Amazon l'indirizzo della persona a cui vuoi regalare il libro, secondo le opzioni disponibili al momento dell'acquisto."),
+  ("Resi, rimborsi e prodotti danneggiati", "Se hai ricevuto un articolo errato o danneggiato o vuoi richiedere un reso, accedi a I miei ordini su Amazon e consulta le opzioni e le condizioni riferite al tuo acquisto."),
+  ("Domande sui prodotti", "Per informazioni sui libri e sulle novità Lumen, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "privacy": ("Privacy policy", [
-  ("Titolare del trattamento", "[NOME E COGNOME / DITTA], [INDIRIZZO], email [EMAIL]."),
-  ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), dati d'ordine gestiti da Stripe per il pagamento e la spedizione, e, solo con il tuo consenso, dati di navigazione raccolti dal Meta Pixel."),
-  ("Finalità e basi giuridiche", "Gestire ordini e richieste (esecuzione del contratto), inviare la newsletter (consenso), misurare le visite al sito e le campagne pubblicitarie (consenso), adempiere agli obblighi di legge."),
-  ("Fornitori", "Stripe (pagamenti), Amazon (stampa e spedizione), Brevo (gestione contatti e invio email), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting)."),
-  ("Conservazione", "[Indicare i tempi per ogni tipo di dato.]"),
-  ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a [EMAIL]. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
+  ("Titolare del trattamento", "Per informazioni sul trattamento dei dati personali sul sito Lumen, scrivi a ciao@ehilumen.com."),
+  ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), le preferenze che esprimi e, solo con il tuo consenso, dati di navigazione raccolti da Google Analytics e Meta Pixel. Gli acquisti avvengono su Amazon: il sito Lumen non raccoglie dati di pagamento."),
+  ("Finalità e basi giuridiche", "Rispondere alle richieste (misure precontrattuali o gestione della richiesta), inviare newsletter e comunicazioni commerciali solo con il consenso, misurare le visite al sito e le campagne pubblicitarie con il consenso, adempiere agli obblighi di legge."),
+  ("Fornitori", "Brevo (gestione contatti e invio email), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting e database). Acquistando su Amazon, i dati dell'ordine e del pagamento vengono gestiti secondo le informative di Amazon."),
+  ("Conservazione", "I criteri di conservazione sono in fase di conferma. Puoi contattarci a ciao@ehilumen.com per informazioni e per esercitare i tuoi diritti."),
+  ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a ciao@ehilumen.com. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
  "cookie": ("Cookie policy", [
   ("Cookie tecnici", "Il sito usa solo la memoria del browser per ricordare la tua scelta sui cookie. Non servono consenso."),
   ("Cookie di statistica", "Solo se accetti, carichiamo Google Analytics 4 per sapere quante persone visitano il sito, da dove arrivano e quali pagine leggono. I dati pubblicitari restano disattivati (Consent Mode di Google)."),
@@ -392,7 +389,7 @@ legal = {
   ("Font e risorse", "I caratteri tipografici sono ospitati sul nostro sito: nessuna richiesta a servizi esterni per i font."),
   ("Cambiare idea", "Puoi modificare la tua scelta in qualsiasi momento dal link «Preferenze cookie» in fondo a ogni pagina.")])}
 for slug, (title, secs) in legal.items():
-    body = f'<section class="wrap"><div class="prose"><h1 class="h h-l">{title.lower()}</h1>{NOTE}' + "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in secs) + "</div></section>"
+    body = f'<section class="wrap"><div class="prose"><h1 class="h h-l">{title.lower()}</h1>{NOTE_PRIVACY if slug == "privacy" else ""}' + "".join(f"<h2>{h}</h2><p>{t}</p>" for h, t in secs) + "</div></section>"
     pages.append(page(f"/{slug}/", f"{title} · lumen", f"{title} di Lumen (ehilumen.com): come funzionano ordini, spedizioni, dati personali e cookie sul nostro sito.", body, "legale"))
 
 # ---------------- 404 ----------------

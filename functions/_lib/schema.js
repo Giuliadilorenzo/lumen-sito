@@ -15,7 +15,7 @@ const COLONNE_PRODOTTI = [
 // Prodotti che hanno già una pagina scritta a mano nel sito.
 export const CATALOGO = [
   ['caso-chiuso', 'Caso Chiuso', 'giochi', 1399, '200 enigmi gialli per allenare la mente', '/assets/img/caso-chiuso-copertina.jpg', 'attivo', '/prodotti/caso-chiuso/', 2],
-  ['kakebo-2027', 'Kakebo 2027', 'agende', 1699, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
+  ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
 ];
 
 let pronto = null;
@@ -48,6 +48,14 @@ async function aggiorna(db) {
     await db.batch([
       db.prepare("UPDATE prodotti SET stato = 'attivo' WHERE id = 'kakebo-2027' AND stato = 'in_arrivo'"),
       db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_kakebo_attivo', datetime('now'))"),
+    ]);
+  }
+  // Allinea una volta il vecchio prezzo di riferimento al prezzo Amazon, senza sovrascrivere modifiche successive.
+  const prezzoAllineato = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_kakebo_prezzo_1690'").first();
+  if (!prezzoAllineato) {
+    await db.batch([
+      db.prepare("UPDATE prodotti SET prezzo_cent = 1690 WHERE id = 'kakebo-2027' AND prezzo_cent = 1699"),
+      db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_kakebo_prezzo_1690', datetime('now'))"),
     ]);
   }
 }
