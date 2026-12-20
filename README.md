@@ -106,7 +106,7 @@ e carica le modifiche su GitHub.
 Dopo aver cambiato le variabili serve un nuovo deploy (basta un push o "Retry deployment").
 
 ### Webhook Stripe
-Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/api/stripe-webhook`, evento `checkout.session.completed`. Copia il segreto `whsec_...` in `STRIPE_WEBHOOK_SECRET`. Nel backoffice, scheda Prodotti, inserisci l'ID del Payment Link (`plink_...`) per collegare gli ordini al prodotto.
+Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/api/stripe-webhook`, eventi `checkout.session.completed` e `checkout.session.async_payment_succeeded`. Copia il segreto `whsec_...` in `STRIPE_WEBHOOK_SECRET`. Nel backoffice, scheda Prodotti, inserisci l'ID del Payment Link (`plink_...`) per collegare gli ordini al prodotto.
 
 ## Dominio
 
@@ -121,13 +121,14 @@ Il carrello vive nel browser; al pagamento `functions/api/checkout.js` ricalcola
 
 | Variabile (Cloudflare → lumen-sito → Variabili e segreti) | Cosa | Tipo |
 |---|---|---|
-| `STRIPE_SECRET_KEY` | chiave segreta Stripe (`sk_live_…` o `sk_test_…`) | segreto |
+| `STRIPE_SECRET_KEY` | chiave Stripe live, preferibilmente con permessi limitati | segreto |
+| `DIRECT_CHECKOUT_ENABLED` | `true` solo quando vendite, scorte e spedizioni sono pronte; altrimenti il checkout server resta disabilitato | testo |
 | `STRIPE_WEBHOOK_SECRET` | firma del webhook `checkout.session.completed` | segreto |
 | `SPEDIZIONE_CENT` | costo spedizione in centesimi (es. `490`); se manca, nessun costo | testo |
 | `SPEDIZIONE_GRATIS_DA_CENT` | soglia spedizione gratuita (es. `3900`) | testo |
 | `CODICE_BENVENUTO` | codice promozionale creato in Stripe (es. `BENVENUTO10`), inviato da chi si iscrive dal popup | testo |
 
-Poi in `site/assets/js/config.js`: `checkout: true` (mostra il carrello), `spedizioneGratisDa: 39` (barra nel carrello),
+Solo al lancio delle vendite dirette, imposta anche `DIRECT_CHECKOUT_ENABLED=true` su Cloudflare e poi in `site/assets/js/config.js`: `checkout: true` (mostra il carrello), `spedizioneGratisDa: 39` (barra nel carrello),
 `benvenuto.attivo: true` (popup). Anteprime senza attivare nulla: `?anteprima=carrello`, `?anteprima=popup`.
 
 ## Recensioni e foto dei clienti

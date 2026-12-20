@@ -1,12 +1,13 @@
 // Riceve da Stripe la conferma di pagamento e salva l'ordine.
 // Variabile richiesta: STRIPE_WEBHOOK_SECRET (whsec_...).
 import { json, brevoEmail, brevoAddContact, esc } from '../_lib/util.js';
+import { ensureSchema } from '../_lib/schema.js';
 
 async function verify(body, header, secret) {
   if (!header || !secret) return false;
   const parts = Object.fromEntries(header.split(',').map((p) => p.split('=')));
   const t = parts.t, v1 = header.split(',').filter((p) => p.startsWith('v1=')).map((p) => p.slice(3));
-  if (!t || !v1.length || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
+  if (!t || !v1.length || !Number.isFinite(Number(t)) || Math.abs(Date.now() / 1000 - Number(t)) > 300) return false;
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${t}.${body}`));
   const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -16,9 +17,12 @@ async function verify(body, header, secret) {
 export async function onRequestPost({ request, env }) {
   const body = await request.text();
   if (!(await verify(body, request.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET))) return json({ ok: false }, 400);
-  const ev = JSON.parse(body);
-  if (ev.type !== 'checkout.session.completed') return json({ ok: true, ignorato: ev.type });
-  const s = ev.data.object;
+  let ev; try { ev = JSON.parse(body); } catch { return json({ ok: false }, 400); }
+  if (!['checkout.session.completed', 'checkout.session.async_payment_succeeded'].includes(ev.type)) return json({ ok: true, ignorato: ev.type });
+  const s = ev.data && ev.data.object;
+  if (!s || ev.livemode !== true || s.livemode !== true || s.mode !== 'payment' || !['paid', 'no_payment_required'].includes(s.payment_status)) return json({ ok: true, ignorato: 'non pagato o non live' });
+  if (!env.DB) return json({ ok: false }, 503);
+  await ensureSchema(env);
   const cd = s.customer_details || {};
   const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   let prodotto = null;
@@ -35,12 +39,16 @@ export async function onRequestPost({ request, env }) {
     }
     if (righe.length) prodotto = { id: righe[0].id, nome: righe.map((r) => `${r.qty}× ${r.nome}`).join(', ') };
   }
+  // Non registrare sessioni Stripe estranee al catalogo Lumen.
+  if (!prodotto) return json({ ok: true, ignorato: 'sessione non associata a Lumen' });
   const nota = righe.length ? 'Carrello: ' + righe.map((r) => `${r.qty}× ${r.nome}`).join(', ') : null;
   if (env.DB) {
     const ins = await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo, note)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(s.id, prodotto ? prodotto.id : null, s.amount_total, s.currency, ship.name || cd.name || '', cd.email || '', cd.phone || '', JSON.stringify(ship.address || cd.address || {}), nota)
       .run();
+    // Evita anche le email duplicate in caso di consegna ripetuta del webhook.
+    if (!ins.meta || !ins.meta.changes) return json({ ok: true, duplicato: true });
     // Scorte: scala le quantità vendute (solo prodotti con scorte limitate, mai sotto zero)
     const venduti = righe.length ? righe : (prodotto ? [{ id: prodotto.id, qty: 1 }] : []);
     if (ins.meta && ins.meta.changes && venduti.length) {

@@ -5,7 +5,7 @@ import { json, clean, sameOrigin } from '../../_lib/util.js';
 async function stripe(env, path, method = 'GET', form = null) {
   const r = await fetch('https://api.stripe.com/v1/' + path, {
     method,
-    headers: { Authorization: `Bearer ${String(env.STRIPE_SECRET_KEY).trim()}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: `Bearer ${String(env.STRIPE_SECRET_KEY).trim()}`, 'Content-Type': 'application/x-www-form-urlencoded', 'Stripe-Version': '2025-08-27.basil' },
     body: form ? form.toString() : undefined,
   });
   const d = await r.json().catch(() => ({}));

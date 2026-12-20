@@ -1,13 +1,14 @@
 // Crea il pagamento Stripe per il carrello.
 // I prezzi arrivano sempre dal database (tabella prodotti), mai dal browser.
-// Variabili: STRIPE_SECRET_KEY (segreto, sk_live_... o sk_test_...),
+// Variabili: STRIPE_SECRET_KEY (segreto, chiave Stripe con permessi limitati),
+// DIRECT_CHECKOUT_ENABLED (true solo quando le vendite dirette sono pronte),
 // opzionali SPEDIZIONE_CENT (costo spedizione, es. 490) e SPEDIZIONE_GRATIS_DA_CENT (es. 3900).
 import { json, sameOrigin } from '../_lib/util.js';
 import { ensureSchema } from '../_lib/schema.js';
 
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);
-  if (!env.STRIPE_SECRET_KEY) return json({ ok: false, errore: 'I pagamenti online non sono ancora attivi. Riprova tra poco!' }, 503);
+  if (String(env.DIRECT_CHECKOUT_ENABLED || '').trim().toLowerCase() !== 'true' || !env.STRIPE_SECRET_KEY || !env.STRIPE_WEBHOOK_SECRET) return json({ ok: false, errore: 'I pagamenti online non sono ancora attivi. Riprova tra poco!' }, 503);
   if (!env.DB) return json({ ok: false, errore: 'Negozio non disponibile.' }, 500);
   let body; try { body = await request.json(); } catch { return json({ ok: false }, 400); }
   const wanted = (Array.isArray(body.items) ? body.items : []).slice(0, 20)
