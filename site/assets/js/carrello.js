@@ -67,7 +67,8 @@
     track('AddToCart', { content_ids: [id], value: parseFloat(el.getAttribute('data-price')), currency: 'EUR' });
   }
 
-  document.querySelectorAll('[data-add]').forEach(function (el) {
+  function setup(el) {
+    if (el.dataset.cartReady) return; el.dataset.cartReady = '1';
     if (CHECKOUT) {
       el.addEventListener('click', function (e) { e.preventDefault(); add(el); });
     } else {
@@ -77,7 +78,10 @@
       el.textContent = amz ? 'Acquista' : (el.getAttribute('data-fallback-label') || 'Avvisami quando è acquistabile');
       if (amz) { el.target = '_blank'; el.rel = 'noopener'; el.setAttribute('aria-label', 'Acquista ' + el.getAttribute('data-name') + ' su Amazon (si apre in una nuova scheda)'); }
     }
-  });
+  }
+  document.querySelectorAll('[data-add]').forEach(setup);
+  // usato da shop-live.js per i prodotti aggiunti dal backoffice
+  window.LumenCart = { setup: setup, checkout: CHECKOUT };
   if (cartBtn) cartBtn.addEventListener('click', open);
   if (drawer) {
     drawer.addEventListener('click', function (e) {

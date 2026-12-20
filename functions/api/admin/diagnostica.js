@@ -13,6 +13,7 @@ export async function onRequestGet({ env }) {
       BREVO_SENDER: env.BREVO_SENDER || null,
       NOTIFICHE_EMAIL: env.NOTIFICHE_EMAIL || null,
       STRIPE_WEBHOOK_SECRET: !!env.STRIPE_WEBHOOK_SECRET,
+      STRIPE_SECRET_KEY: !!env.STRIPE_SECRET_KEY,
     },
   };
   if (env.BREVO_API_KEY) {

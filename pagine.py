@@ -31,7 +31,7 @@ def pcard(pid):
     p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
     badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid == "kakebo-2027" else ""
     btn = add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello") if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
-    return f'''<article class="pcard" data-cat="{p["line"]}{"" if live else " arrivo"}">
+    return f'''<article class="pcard" data-pid="{pid}" data-cat="{p["line"]}{"" if live else " arrivo"}">
 <a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino(BG[pid], "", "bollino pimg-shape")}{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
@@ -390,6 +390,8 @@ shop = f'''<section class="wrap product-intro">
 <div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
+# Cornice per le schede dei prodotti creati dal backoffice (functions/p/[id].js ci inserisce il prodotto). Non va nella sitemap.
+page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
 
 # ================= AGENDE E PLANNER =================
 agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-agende">

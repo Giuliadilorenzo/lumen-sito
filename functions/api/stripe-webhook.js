@@ -37,10 +37,15 @@ export async function onRequestPost({ request, env }) {
   }
   const nota = righe.length ? 'Carrello: ' + righe.map((r) => `${r.qty}× ${r.nome}`).join(', ') : null;
   if (env.DB) {
-    await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo, note)
+    const ins = await env.DB.prepare(`INSERT OR IGNORE INTO ordini (stripe_session, prodotto_id, importo_cent, valuta, cliente_nome, cliente_email, telefono, indirizzo, note)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(s.id, prodotto ? prodotto.id : null, s.amount_total, s.currency, ship.name || cd.name || '', cd.email || '', cd.phone || '', JSON.stringify(ship.address || cd.address || {}), nota)
       .run();
+    // Scorte: scala le quantità vendute (solo prodotti con scorte limitate, mai sotto zero)
+    const venduti = righe.length ? righe : (prodotto ? [{ id: prodotto.id, qty: 1 }] : []);
+    if (ins.meta && ins.meta.changes && venduti.length) {
+      await env.DB.batch(venduti.map((r) => env.DB.prepare('UPDATE prodotti SET scorte = MAX(0, scorte - ?) WHERE id = ? AND scorte IS NOT NULL').bind(r.qty, r.id))).catch(() => {});
+    }
   }
   if (cd.email) {
     await brevoEmail(env, {

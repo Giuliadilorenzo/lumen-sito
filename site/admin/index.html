@@ -6,54 +6,33 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Backoffice · lumen</title>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css">
-<style>
-body{background:#F6F1EA}
-.adm-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:20px;padding-bottom:20px}
-.kpis{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:8px 0 28px}
-.kpi{background:#fff;border-radius:20px;padding:18px 20px;border:1px solid var(--line)}
-.kpi b{display:block;font-family:Gabarito,sans-serif;font-size:36px;letter-spacing:-.03em;line-height:1.1}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.tabs button{font:inherit;font-weight:700;border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;min-height:44px}
-.tabs button[aria-selected="true"]{background:var(--ink);color:var(--latte)}
-.panel{background:#fff;border-radius:22px;border:1px solid var(--line);padding:8px 8px 14px;overflow-x:auto}
-table.t{width:100%;border-collapse:collapse;font-size:15px;min-width:760px}
-.t th{text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:12px 12px;border-bottom:1px solid var(--line)}
-.t td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
-.t tr:last-child td{border-bottom:0}
-.t select,.t input{font:inherit;font-size:14px;padding:8px 10px;border:1.5px solid #CFC6B8;border-radius:10px;background:#fff;min-height:40px}
-.t input{width:150px}
-.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:#EEE7DC}
-.p-ricevuto,.p-nuova{background:var(--gomma)}.p-in_lavorazione,.p-in_corso{background:var(--lime)}.p-spedito{background:#D9E0FF}.p-consegnato,.p-chiusa{background:#E3E0DA}.p-annullato,.p-rimborsato{background:#FFD7C7}
-.small{font-size:13px;color:var(--muted)}
-.mini{min-height:40px;padding:8px 14px;font-size:14px}
-.empty{padding:28px 16px;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--latte);padding:12px 20px;border-radius:999px;font-weight:700;display:none}
-.toast.show{display:block}
-</style>
+<link rel="stylesheet" href="/assets/css/admin.css?v=2">
 </head>
 <body>
-<header class="wrap adm-top">
-<a class="logo" href="/" aria-label="Vai al sito"><span class="wm">lumen</span><svg width="16" height="16" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg></a>
-<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="hand" style="font-size:30px;color:var(--cobalto)">backoffice</span><span class="small" id="utente"></span><a class="small" href="/cdn-cgi/access/logout">Esci</a></div>
+<header class="topbar">
+<button class="tb-menu" type="button" data-nav-toggle aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="tb-logo" href="#/" aria-label="Home del backoffice"><span>lumen</span><svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#D6F27E"/></svg><em>admin</em></a>
+<label class="tb-search"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Cerca</span><input type="search" id="cerca" placeholder="Cerca ordini, clienti, prodotti" autocomplete="off"></label>
+<div class="tb-user"><span class="avatar" id="avatar">G</span><span id="utente" class="tb-mail"></span><a href="/cdn-cgi/access/logout">Esci</a></div>
 </header>
-<main class="wrap" style="padding-bottom:60px">
-<div class="kpis" aria-live="polite">
-<div class="kpi"><span class="small">Ordini nuovi</span><b id="k-nuovi">–</b></div>
-<div class="kpi"><span class="small">Da spedire</span><b id="k-spedire">–</b></div>
-<div class="kpi"><span class="small">Incassato questo mese</span><b id="k-incasso">–</b></div>
-<div class="kpi"><span class="small">Richieste nuove</span><b id="k-richieste">–</b></div>
-<div class="kpi"><span class="small">Iscritti newsletter</span><b id="k-iscritti">–</b></div>
+<div class="layout">
+<nav class="side" aria-label="Sezioni del backoffice">
+<a href="#/" data-nav="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#/ordini" data-nav="ordini"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12l-1 14H5zM7 7h6M7 10h6"/></svg>Ordini<b class="badge" id="b-ordini" hidden></b></a>
+<a href="#/prodotti" data-nav="prodotti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5 17 6v8l-7 3.5L3 14V6zM3 6l7 3.5L17 6M10 9.5v8"/></svg>Prodotti</a>
+<a href="#/clienti" data-nav="clienti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5"/></svg>Clienti</a>
+<a href="#/sconti" data-nav="sconti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h7l7 7-7 7-7-7z"/><circle cx="7" cy="7" r="1.3"/></svg>Sconti</a>
+<p class="side-lab">Contatti</p>
+<a href="#/richieste" data-nav="richieste"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14v10H8l-4 3v-3H3z"/></svg>Richieste<b class="badge" id="b-richieste" hidden></b></a>
+<a href="#/iscritti" data-nav="iscritti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v10H3zM3 5l7 6 7-6"/></svg>Newsletter</a>
+<p class="side-lab">Negozio</p>
+<a href="/shop/" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 8h12l-1 9H5zM7 8V6a3 3 0 0 1 6 0v2"/></svg>Vedi lo shop ↗</a>
+<a href="#/impostazioni" data-nav="impostazioni" class="side-bottom"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8"/></svg>Impostazioni</a>
+</nav>
+<main class="main" id="main" tabindex="-1"><p class="empty">Caricamento…</p></main>
 </div>
-<div class="tabs" role="tablist">
-<button role="tab" aria-selected="true" data-tab="ordini">Ordini</button>
-<button role="tab" aria-selected="false" data-tab="richieste">Richieste</button>
-<button role="tab" aria-selected="false" data-tab="iscritti">Iscritti</button>
-<button role="tab" aria-selected="false" data-tab="prodotti">Prodotti</button>
-</div>
-<section class="panel" id="panel" style="padding-top:8px"><p class="empty">Caricamento…</p></section>
-</main>
-<div class="toast" id="toast" role="status"></div>
-<script src="/assets/js/admin.js?v=78c42f28"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/admin.js?v=2"></script>
 </body>
 </html>

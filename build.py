@@ -165,6 +165,7 @@ FOOTER = f'''<footer class="foot">
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 <script src="/assets/js/v3.js?v={ver("assets/js/v3.js")}" defer></script>
 <script src="/assets/js/carrello.js?v={ver("assets/js/carrello.js")}"></script>
+<script src="/assets/js/shop-live.js?v={ver("assets/js/shop-live.js")}" defer></script>
 </body>
 </html>'''
 
