@@ -36,7 +36,7 @@ def studio_page(path, title, desc, body, extra=""):
 <div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, la casa editrice</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
-<div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva></span></span></div>
+<div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva>P.IVA 04611870983</span></span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="https://ehilumen.com/cookie/">Dettagli</a></p>

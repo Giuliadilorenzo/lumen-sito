@@ -152,7 +152,7 @@ FOOTER = f'''<footer class="foot">
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
-<div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva></span></span><span>Libri Lumen disponibili su Amazon</span></div>
+<div class="wrap legal"><span>© {datetime.date.today().year} lumen · <span data-piva>P.IVA 04611870983</span></span><span>Libri Lumen disponibili su Amazon</span></div>
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
@@ -360,7 +360,7 @@ grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:
 pages.append(page("/grazie/", "Grazie per il tuo ordine · lumen", "Conferma d'ordine lumen.", grazie, "grazie"))
 
 # ---------------- PAGINE LEGALI (bozze da completare e far verificare) ----------------
-NOTE_PRIVACY = '<p class="todo" style="padding:12px 14px;border-radius:12px">Informativa in aggiornamento: restano da confermare i dati completi del titolare del trattamento e i criteri di conservazione. Per richieste sui tuoi dati scrivi a ciao@ehilumen.com.</p>'
+NOTE_PRIVACY = '<p class="todo" style="padding:12px 14px;border-radius:12px">Per informazioni sul trattamento e sui dati identificativi del titolare, scrivi a ciao@ehilumen.com.</p>'
 legal = {
  "termini-di-vendita": ("Termini di vendita", [
   ("Come si acquista", "Al momento ehilumen.com presenta i prodotti Lumen e rimanda alle rispettive schede su Amazon.it. Sul nostro sito non è possibile concludere ordini né effettuare pagamenti."),
@@ -368,7 +368,7 @@ legal = {
   ("Prodotti e prezzi", "Le schede Lumen descrivono i prodotti e indicano un prezzo di riferimento. Il prezzo definitivo, la disponibilità e le eventuali promozioni sono quelli mostrati su Amazon al momento dell'acquisto."),
   ("Ordine e pagamento", "Completa l'ordine su Amazon con i metodi di pagamento disponibili al checkout. La conferma dell'ordine e gli aggiornamenti sulla consegna sono forniti tramite Amazon."),
   ("Consegna, resi e assistenza", "Consulta le informazioni su spedizione, resi e rimborsi prima di confermare l'ordine su Amazon. Per un ordine già effettuato, apri la sezione I miei ordini del tuo account Amazon e segui le opzioni di assistenza disponibili."),
-  ("Contatti Lumen", "Per informazioni sui prodotti, sui progetti editoriali e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
+  ("Contatti Lumen", "Lumen — P. IVA 04611870983. Per informazioni sui prodotti, sui progetti editoriali e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "spedizioni-e-resi": ("Spedizioni e resi", [
   ("Dove acquistare", "I libri Lumen sono disponibili su Amazon.it. Per ora non gestiamo spedizioni o ordini direttamente su ehilumen.com."),
   ("Tempi e costi di consegna", "Amazon mostra le date stimate di consegna, i costi e le opzioni disponibili per l'indirizzo selezionato. Controlla il riepilogo prima di confermare l'ordine: non è attiva alcuna soglia di spedizione gratuita offerta da Lumen."),
@@ -376,11 +376,11 @@ legal = {
   ("Resi, rimborsi e prodotti danneggiati", "Se hai ricevuto un articolo errato o danneggiato o vuoi richiedere un reso, accedi a I miei ordini su Amazon e consulta le opzioni e le condizioni riferite al tuo acquisto."),
   ("Domande sui prodotti", "Per informazioni sui libri e sulle novità Lumen, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "privacy": ("Privacy policy", [
-  ("Titolare del trattamento", "Per informazioni sul trattamento dei dati personali sul sito Lumen, scrivi a ciao@ehilumen.com."),
+  ("Titolare del trattamento", "Lumen — P. IVA 04611870983. Contatto per la privacy: ciao@ehilumen.com."),
   ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), le preferenze che esprimi e, solo con il tuo consenso, dati di navigazione raccolti da Google Analytics e Meta Pixel. Gli acquisti avvengono su Amazon: il sito Lumen non raccoglie dati di pagamento."),
   ("Finalità e basi giuridiche", "Rispondere alle richieste (misure precontrattuali o gestione della richiesta), inviare newsletter e comunicazioni commerciali solo con il consenso, misurare le visite al sito e le campagne pubblicitarie con il consenso, adempiere agli obblighi di legge."),
   ("Fornitori", "Brevo (gestione contatti e invio email), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting e database). Acquistando su Amazon, i dati dell'ordine e del pagamento vengono gestiti secondo le informative di Amazon."),
-  ("Conservazione", "I criteri di conservazione sono in fase di conferma. Puoi contattarci a ciao@ehilumen.com per informazioni e per esercitare i tuoi diritti."),
+  ("Conservazione", "I contatti della newsletter vengono conservati fino alla revoca del consenso, fatta salva la conservazione dei dati strettamente necessari per rispettare la revoca e gli obblighi applicabili. I dati delle richieste vengono conservati per il tempo necessario a gestirle e a rispettare gli obblighi applicabili."),
   ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a ciao@ehilumen.com. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
  "cookie": ("Cookie policy", [
   ("Cookie tecnici", "Il sito usa solo la memoria del browser per ricordare la tua scelta sui cookie. Non servono consenso."),

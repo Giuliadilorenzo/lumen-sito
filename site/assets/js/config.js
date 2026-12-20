@@ -5,7 +5,7 @@
    ============================================================ */
 window.LUMEN = {
   email: "ciao@ehilumen.com", // (contatti, sposi, collab)
-  piva: "",                  // es. "IT01234567890"
+  piva: "04611870983",        // Partita IVA Lumen
   instagram: "https://www.instagram.com/ehilumen/",           // es. "https://instagram.com/lumen"
   facebook: "https://www.facebook.com/profile.php?id=61597402634166",
   tiktok: "",                // es. "https://tiktok.com/@lumen"
@@ -38,7 +38,7 @@ window.LUMEN = {
     studio: "/api/richiesta"
   },
 
-  // Carrello: diventa true quando su Cloudflare c'è la chiave STRIPE_SECRET_KEY.
+  // Carrello: resta false finché le vendite dirette non sono pronte e autorizzate.
   // Per vederlo in anteprima prima: apri il sito con ?anteprima=carrello
   checkout: false,
   // Soglia della spedizione gratuita mostrata nel carrello (null = non mostrarla)
