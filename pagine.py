@@ -249,7 +249,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
 pages.append(page("/", "Lumen | Kakebo 2027, agende, libri e una casa editrice per creator",
                   "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri, ed è una casa editrice per creator. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
-                  home, "home"))
+                  home, "home", extra='<style>@media (max-width:600px){.hero3 .drop-hero{padding-top:12px;gap:18px}.hero3 .hero-bollino{min-height:0;padding:16px 0}.hero3 .book{width:min(220px,54vw)}.hero3 .hero-bollino .hero-shape{width:min(330px,90%)}.hero3 .drop-copy{gap:12px}.hero3 .drop-copy h1{font-size:clamp(42px,12.5vw,60px)}} </style>'))
 
 # ================= KAKEBO 2027 =================
 inside = [("Un piano per ogni mese", "entrate, spese fisse e obiettivo di risparmio, prima di cominciare"),
