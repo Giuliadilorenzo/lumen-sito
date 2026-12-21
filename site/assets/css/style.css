@@ -1124,8 +1124,8 @@ body:not(.studio) .sh-hero .facts span{background:#2E3259}
 body:not(.studio) .c-blu{background:var(--lilla);color:var(--ink)}
 body:not(.studio) .c-blu .lab{color:var(--cobalto)!important}
 body:not(.studio) .cats-nav a.c-blu,body:not(.studio) .cats-nav a.c-blu:hover{color:var(--ink)}
-body:not(.studio) .moments a[style*="#2B4BF2"]{--bg:#DCE3FD!important;--fg:var(--ink)!important}
-body:not(.studio) .moments a[style*="#141414"]{--bg:var(--notte)!important}
+body:not(.studio) .moments a[style*="--bg:#2B4BF2"]{--bg:#DCE3FD!important;--fg:var(--ink)!important}
+body:not(.studio) .moments a[style*="--bg:#141414"]{--bg:var(--notte)!important}
 /* nastri: più sottili e meno inclinati */
 body:not(.studio) .tape{background:var(--notte);padding:13px 0;transform:rotate(-.6deg)}
 body:not(.studio) .tapes .tape-2{background:var(--lime);transform:rotate(1.4deg)}
@@ -1305,3 +1305,7 @@ body:not(.studio) .tapes-1 .tape-in>span:not(.bollino),body:not(.studio) .tapes-
 body:not(.studio) .sf-tile{box-shadow:0 0 0 1.5px var(--line),0 14px 28px rgb(60 40 20 / 10%)}
 body:not(.studio) .sf-tile span{background:var(--notte)}
 body:not(.studio) .sf-lock.is-locked .sf-tile span{background:#fff;color:var(--notte);box-shadow:0 4px 10px rgb(60 40 20 / 12%)}
+
+body:not(.studio) .sh-hero .facts span:first-child{background:var(--lime);color:var(--ink)}
+body:not(.studio) .tapes-shop .tape{transform:none;padding:10px 0}
+body:not(.studio) .tapes-shop .tape-in>span:not(.bollino),body:not(.studio) .tapes-shop .tape-copy>span:not(.bollino){font-size:clamp(16px,1.6vw,20px);font-weight:700;padding:0 18px}
