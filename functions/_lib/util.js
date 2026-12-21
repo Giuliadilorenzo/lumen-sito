@@ -22,8 +22,9 @@ export function sameOrigin(request) {
 
 // ---------------- Brevo ----------------
 // Liste CRM distinte: non usare queste liste come destinatari di campagne.
-export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10, studio: null, ambassador: null, illustratori: null }); // studio, ambassador e illustratori: inserire l'ID della lista Brevo quando esiste
+export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10, studio: 14, ambassador: 15, illustratori: 16 });
 export const BREVO_NEWSLETTER_LIST = 3;
+export const BREVO_CLIENTI_DESK_LIST = 21; // chi ha comprato Creator Desk
 
 export async function brevoUpsertContact(env, email, attributes = {}, listIds = []) {
   const ids = [...new Set(listIds.map(Number))];

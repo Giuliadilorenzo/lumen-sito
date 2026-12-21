@@ -1,8 +1,9 @@
-import { json, clean, isEmail, sameOrigin, brevoAddContact } from '../../_lib/util.js';
+import { json, clean, isEmail, sameOrigin, brevoUpsertContact } from '../../_lib/util.js';
+import { listeDaRiprovare, segnaSincronizzato } from '../../_lib/iscrizioni.js';
 export async function onRequestGet({ env, request }) {
   const { results } = await env.DB.prepare('SELECT * FROM iscritti ORDER BY creato_il DESC').all();
   if (new URL(request.url).searchParams.get('formato') === 'csv') {
-    const csv = 'email,fonte,brevo,data\n' + results.map((r) => [r.email, r.fonte, r.brevo_ok, r.creato_il].map((x) => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+    const csv = 'email,fonte,newsletter,liste_brevo,brevo,data\n' + results.map((r) => [r.email, r.fonte, r.newsletter ? 'si' : 'no', r.liste, r.brevo_ok, r.creato_il].map((x) => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
     return new Response(csv, { headers: { 'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="iscritti-lumen.csv"' } });
   }
   return json({ iscritti: results });
@@ -16,12 +17,12 @@ export async function onRequestPost({ env, request }) {
   try { b = await request.json(); } catch { return json({ ok: false }, 400); }
   const email = clean(b.email, 200).toLowerCase();
   if (!isEmail(email)) return json({ ok: false }, 400);
-  const row = await env.DB.prepare('SELECT email, fonte, brevo_ok FROM iscritti WHERE email = ?').bind(email).first();
+  const row = await env.DB.prepare('SELECT email, fonte, brevo_ok, liste FROM iscritti WHERE email = ?').bind(email).first();
   if (!row) return json({ ok: false }, 404);
   if (row.brevo_ok) return json({ ok: true });
   const part = (row.fonte || '').split(' · ')[0];
   const tag = part && !/^https?:\/\//i.test(part) ? clean(part, 40) : 'newsletter';
-  const brevo = await brevoAddContact(env, email, { FONTE: tag }, tag === 'risorsa-un-mese-di-kakebo' ? [4] : []).catch(() => false);
-  if (brevo) await env.DB.prepare('UPDATE iscritti SET brevo_ok = 1 WHERE email = ? AND fonte IS ?').bind(email, row.fonte).run();
+  const brevo = await brevoUpsertContact(env, email, { FONTE: tag }, listeDaRiprovare(row)).catch(() => false);
+  if (brevo) await segnaSincronizzato(env, email);
   return json({ ok: brevo }, brevo ? 200 : 502);
 }

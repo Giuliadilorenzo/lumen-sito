@@ -1,4 +1,4 @@
-import {brevoEmail,json} from './util.js'
+import {brevoEmail,brevoUpsertContact,BREVO_CLIENTI_DESK_LIST,json} from './util.js'
 import {ensureSchema} from './schema.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
 export const studio='https://studio.ehilumen.com'
@@ -16,7 +16,11 @@ export async function deliver(s,env){
  await setup(db)
  const nuova=await db.prepare('INSERT OR IGNORE INTO desk_sales(session,token,version,email,created) VALUES(?,?,?,?,?)').bind(id,crypto.randomUUID(),version,email,Date.now()).run()
  // Una sola volta per ordine (webhook e pagina di conferma possono arrivare entrambi).
- if(nuova.meta?.changes)await capiPurchase(s,env).catch(()=>{})
+ if(nuova.meta?.changes){
+  await capiPurchase(s,env).catch(()=>{})
+  // Lista clienti, non promozionale: nessuna iscrizione alla newsletter.
+  if(!await brevoUpsertContact(env,email,{},[BREVO_CLIENTI_DESK_LIST]).catch(()=>false))console.error('Creator Desk: cliente non aggiunto alla lista Brevo')
+ }
  const sale=await db.prepare('SELECT * FROM desk_sales WHERE session=?').bind(id).first()
  await ensureSchema(env)
  await db.prepare("INSERT OR IGNORE INTO ordini(stripe_session,prodotto_id,importo_cent,valuta,cliente_nome,cliente_email,note) VALUES(?,'creator-desk',2970,'eur',?,?,'Creator Desk 1.0 • digitale • 1 licenza')").bind(id,s.customer_details.name||'',email).run()

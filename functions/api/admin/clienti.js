@@ -8,7 +8,7 @@ export async function onRequestGet({ env }) {
            SUM(CASE WHEN o.stato NOT IN ('annullato','rimborsato') THEN o.importo_cent ELSE 0 END) AS speso_cent,
            MIN(o.creato_il) AS primo, MAX(o.creato_il) AS ultimo,
            (SELECT indirizzo FROM ordini x WHERE lower(x.cliente_email) = lower(o.cliente_email) ORDER BY x.creato_il DESC LIMIT 1) AS indirizzo,
-           EXISTS (SELECT 1 FROM iscritti i WHERE i.email = lower(o.cliente_email)) AS iscritto
+           EXISTS (SELECT 1 FROM iscritti i WHERE i.email = lower(o.cliente_email) AND i.newsletter = 1) AS iscritto
     FROM ordini o
     WHERE o.cliente_email IS NOT NULL AND o.cliente_email <> ''
     GROUP BY lower(o.cliente_email)

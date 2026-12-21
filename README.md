@@ -42,7 +42,7 @@ Finché il link è vuoto il pulsante mostra «Disponibile a breve».
 
 ## 3. Moduli e newsletter
 
-In `config.js` → `forms` metti l'indirizzo di invio di un servizio di moduli (Formspree, Basin, o il modulo di Brevo per la newsletter). Se lasci vuoto e compili `email`, il modulo apre l'app di posta con il messaggio già scritto.
+Ogni modulo salva nel backoffice (tabelle `richieste` o `iscritti`) e poi iscrive alla sua lista Brevo. Le liste delle richieste sono in `functions/_lib/util.js`, quelle d’attesa in `functions/_lib/iscrizioni.js`, quelle delle risorse in `functions/api/newsletter.js`.
 
 ## 4. Meta Pixel
 

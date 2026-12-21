@@ -203,28 +203,32 @@ def page(path, title, desc, body, key="", og=None, extra=""):
     open(out, "w", encoding="utf-8").write(html)
     return path
 
-def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop."):
+OPTIN = '<label class="optin"><input type="checkbox" name="marketing" value="si"> Voglio anche la newsletter di Lumen, con novità e offerte. È facoltativa.</label>'
+def fonte_attesa(a): return f'<input type="hidden" name="fonte" value="{a}">' if a else ''
+
+def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", attesa=""):
+    """Sezione newsletter. Con attesa="id" (vedi LISTE_ATTESA) il modulo iscrive solo a quella lista d'attesa."""
     return f'''<section class="bg-blu newsletter" id="novita">{bollino("#F7A8C8", "", "bollino nl-deco nl-d1")}{bollino("#D6F27E", "", "bollino nl-deco nl-d2")}<div class="wrap center" style="max-width:820px">
 {bollino("#F7A8C8", spark("#2B4BF2", 34), "bollino bollino-nl", 84)}
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
-<form class="inline-form" data-form="newsletter" data-ok="{ok}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<form class="inline-form" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="nl-email">La tua email</label>
 <input id="nl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
-<button class="btn btn-lime" type="submit">{button}</button>
+<button class="btn btn-lime" type="submit">{button}</button>{OPTIN if attesa else ""}
 <p class="form-msg" role="status" style="width:100%"></p>
 </form>
 <p style="margin:0;font-size:13px;opacity:.85">Iscrivendoti accetti la <a href="/privacy/" style="color:inherit">privacy policy</a>. Puoi cancellarti quando vuoi.</p>
 </div></section>'''
 
 _nid = [0]
-def signup(button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", cls="btn-blu"):
+def signup(button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", cls="btn-blu", attesa=""):
     """Modulo email compatto (lista d'attesa o newsletter): va a /api/newsletter e alla lista Brevo."""
     _nid[0] += 1; i = f"em-{_nid[0]}"
-    return f'''<form class="inline-form waitlist" data-form="newsletter" data-ok="{ok}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    return f'''<form class="inline-form waitlist" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="{i}">La tua email</label>
 <input id="{i}" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
-<button class="btn {cls}" type="submit">{button}</button>
+<button class="btn {cls}" type="submit">{button}</button>{OPTIN if attesa else ""}
 <p class="form-msg" role="status" style="width:100%"></p>
 </form>
 <p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Niente spam, ti cancelli con un clic.</p>'''
@@ -326,7 +330,7 @@ ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items
 <a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
 </div>
 <figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
-</section>''' + newsletter("avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.")
+</section>''' + newsletter("avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.", attesa="linea-adesivi")
 pages.append(page("/linee/adesivi/", "Adesivi · lumen", ad_text, ad_body, "linea"))
 
 # ---------------- MATRIMONIO ----------------

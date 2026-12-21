@@ -37,6 +37,10 @@ async function aggiorna(db) {
   }
   const ord = new Set((await db.prepare('PRAGMA table_info(ordini)').all()).results.map((r) => r.name));
   if (!ord.has('nota_interna')) await db.prepare('ALTER TABLE ordini ADD COLUMN nota_interna TEXT').run();
+  // newsletter = 0 per chi ha chiesto solo un avviso o la challenge; liste = ID delle liste Brevo.
+  const isc = new Set((await db.prepare('PRAGMA table_info(iscritti)').all()).results.map((r) => r.name));
+  if (!isc.has('newsletter')) await db.prepare('ALTER TABLE iscritti ADD COLUMN newsletter INTEGER NOT NULL DEFAULT 1').run();
+  if (!isc.has('liste')) await db.prepare('ALTER TABLE iscritti ADD COLUMN liste TEXT').run();
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS media (
       id TEXT PRIMARY KEY, tipo TEXT NOT NULL, dati BLOB NOT NULL, nome TEXT, peso INTEGER,

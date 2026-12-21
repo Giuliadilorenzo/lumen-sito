@@ -1,4 +1,5 @@
-import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, BREVO_REQUEST_LISTS, esc } from '../_lib/util.js';
+import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, BREVO_REQUEST_LISTS, BREVO_NEWSLETTER_LIST, esc } from '../_lib/util.js';
+import { iscrivi } from '../_lib/iscrizioni.js';
 
 const CONSENSO_TESTO = 'Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.';
 
@@ -30,6 +31,8 @@ export async function onRequestPost({ request, env }) {
   const id = result.meta.last_row_id;
   const brevo = await brevoRequestContact(env, email, tipo, marketing).catch(() => false);
   dati.brevo_ok = brevo;
+  // Con il consenso marketing la persona compare anche tra gli iscritti alla newsletter.
+  if (marketing) await iscrivi(env, { email, fonte: `modulo-${tipo}`, tag: `modulo-${tipo}`, liste: [BREVO_NEWSLETTER_LIST] });
   try {
     await env.DB.prepare('UPDATE richieste SET dati = ? WHERE id = ?').bind(JSON.stringify(dati), id).run();
   } catch {

@@ -486,7 +486,7 @@
   // =====================================================================
   function vRichieste() {
     return api('richieste').then(function (r) {
-      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: sposi, proposte di pubblicazione, autori, collaborazioni.</p><div class="card">' +
+      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: Lumen Studio, ambassador, illustratori, sposi.</p><div class="card">' +
         (!r.richieste.length ? emptyBox('Nessuna richiesta per ora', 'Qui arrivano i moduli compilati sul sito.') :
           '<div class="tbl-wrap"><table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Brevo</th><th>Stato</th></tr></thead><tbody>' +
           r.richieste.map(function (q) {
@@ -505,12 +505,14 @@
       });
     });
   }
+  var LISTE = { 3: 'Newsletter', 4: 'Un mese di kakebo', 11: 'Sfondi telefono', 12: 'Challenge gennaio', 13: 'Calcolatore Reel', 17: 'Avvisami Lato A / Lato B', 18: 'Avvisami Corea', 19: 'Avvisami adesivi', 20: 'Avvisami diari' };
+  function nomiListe(i) { return (i.liste || (i.newsletter ? '3' : '')).split(',').filter(Boolean).map(function (n) { return '<span class="pill' + (n === '3' ? ' lime' : '') + '">' + esc(LISTE[n] || 'Lista ' + n) + '</span>'; }).join(' '); }
   function vIscritti() {
     return api('iscritti').then(function (r) {
-      main.innerHTML = header('Newsletter', '<a class="btn" href="' + '/api/admin/iscritti?formato=csv' + '">Scarica CSV</a>') + '<p class="sub">' + r.iscritti.length + ' iscritti. Le email partono da Brevo.</p><div class="card">' +
+      main.innerHTML = header('Newsletter', '<a class="btn" href="' + '/api/admin/iscritti?formato=csv' + '">Scarica CSV</a>') + '<p class="sub">' + r.iscritti.filter(function (i) { return i.newsletter; }).length + ' iscritti alla newsletter, ' + r.iscritti.length + ' contatti in tutto con liste d’attesa e challenge. Le email partono da Brevo.</p><div class="card">' +
         (!r.iscritti.length ? emptyBox('Nessun iscritto ancora', '') :
-          '<div class="filterbar"><input type="search" id="q" placeholder="Cerca email" aria-label="Cerca iscritti"></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Brevo</th><th>Data</th></tr></thead><tbody>' +
-          r.iscritti.map(function (i) { return '<tr data-e="' + esc(i.email) + '"><td><b>' + esc(i.email) + '</b></td><td class="muted small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + (i.brevo_ok ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td class="muted">' + giorno(i.creato_il) + '</td></tr>'; }).join('') + '</tbody></table></div>') + '</div>';
+          '<div class="filterbar"><input type="search" id="q" placeholder="Cerca email" aria-label="Cerca iscritti"></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Liste</th><th>Brevo</th><th>Data</th></tr></thead><tbody>' +
+          r.iscritti.map(function (i) { return '<tr data-e="' + esc(i.email) + '"><td><b>' + esc(i.email) + '</b></td><td class="muted small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + nomiListe(i) + '</td><td>' + (i.brevo_ok ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td class="muted">' + giorno(i.creato_il) + '</td></tr>'; }).join('') + '</tbody></table></div>') + '</div>';
       var q = $('#q'); if (q) q.addEventListener('input', function () { var t = q.value.trim().toLowerCase(); $$('tr[data-e]').forEach(function (tr) { tr.hidden = !!t && tr.dataset.e.indexOf(t) < 0; }); });
       main.addEventListener('click', function (e) {
         var b = e.target.closest('[data-sync-iscritto]'); if (!b) return; b.disabled = true;

@@ -313,6 +313,9 @@ details p{margin:10px 0 0;color:var(--ink-2)}
 .fine{margin:0;font-size:13px;color:var(--muted)}
 .fine a{color:inherit}
 .waitlist{justify-content:flex-start}
+.optin{flex:1 1 100%;display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;text-align:left;cursor:pointer}
+.inline-form .optin input{flex:none;width:18px;height:18px;min-width:0;padding:0;margin:1px 0 0;border-radius:4px;accent-color:var(--cobalto)}
+.newsletter .optin{justify-content:center}
 .waitlist input{border:1.5px solid var(--ink)!important;background:#fff!important}
 .newsletter .waitlist,.newsletter .inline-form{justify-content:center}
 .facts{display:flex;flex-wrap:wrap;gap:8px}

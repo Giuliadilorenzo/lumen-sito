@@ -7,7 +7,7 @@ export async function onRequestGet({ env, data }) {
     q("SELECT COUNT(*) n FROM ordini WHERE stato='ricevuto'"),
     q("SELECT COUNT(*) n FROM ordini WHERE stato IN ('ricevuto','in_lavorazione')"),
     q("SELECT COUNT(*) n FROM richieste WHERE stato='nuova'"),
-    q('SELECT COUNT(*) n FROM iscritti'),
+    q('SELECT COUNT(*) n FROM iscritti WHERE newsletter = 1'),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','start of month')`),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now')`),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','-6 days')`),

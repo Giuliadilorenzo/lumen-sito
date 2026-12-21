@@ -44,6 +44,8 @@ CREATE TABLE IF NOT EXISTS iscritti (
   email TEXT PRIMARY KEY,
   fonte TEXT,                          -- pagina da cui si è iscritto
   brevo_ok INTEGER DEFAULT 0,
+  newsletter INTEGER NOT NULL DEFAULT 1, -- 0 = solo avviso o challenge
+  liste TEXT,                          -- ID delle liste Brevo, separati da virgola
   creato_il TEXT NOT NULL DEFAULT (datetime('now'))
 );
 

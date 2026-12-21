@@ -81,7 +81,7 @@ def ugc_section():
 LAB = PRODUCTS["lato-a-lato-b"]; COR = PRODUCTS["uno-due-tre-corea"]
 def avvisami(pid, fonte, ok):
     """Lista d'attesa che sparisce da sola quando in config.js c'è il link Amazon del prodotto."""
-    return f'<div data-finche-amazon="{pid}">' + signup("Avvisami all’uscita", ok).replace('<input type="text" name="website"', f'<input type="hidden" name="fonte" value="{fonte}"><input type="text" name="website"', 1) + '</div>'
+    return f'<div data-finche-amazon="{pid}">' + signup("Avvisami all’uscita", ok, attesa=fonte) + '</div>'
 def compra(pid, cls="btn btn-blu"):
     return add_btn(pid, cls, "Acquista · " + eur(PRODUCTS[pid]["price"]), URLS[pid], "Su Amazon a breve")
 def drops_section():
@@ -126,7 +126,7 @@ def drops_section():
 <h3 class="h h-m" style="margin:0">Vita vera</h3>
 <p style="margin:0">Tredici adesivi per pc, agenda e borraccia: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, “torno subito (forse)”. Su pellicola rimovibile, per staccarli senza rovinare niente.</p>
 <a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>
-{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il foglio Vita vera.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-adesivi-vita-vera"><input type="text" name="website"', 1)}
+{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il foglio Vita vera.", attesa="drop-adesivi-vita-vera")}
 </div>
 </article>
 </div></div></section>'''
@@ -591,7 +591,7 @@ diari = f'''<section class="wrap center" style="padding-bottom:40px">
 <p class="lead">Diari di viaggio, scrapbook e album da riempire di biglietti, foto, mappe e ricordi. Pagine con spazio per incollare, scrivere e disegnare. Sto scegliendo carte e artisti: lascia la tua email e sarai tra i primi a vederli.</p>
 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><span class="chip">Diari di viaggio</span><span class="chip">Scrapbook</span><span class="chip">Album dei ricordi</span><span class="chip">Quaderni da collage</span></div>
 </section>
-<section class="wrap" style="padding-top:0;max-width:760px">{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 100vw, 760px")}</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.")
+<section class="wrap" style="padding-top:0;max-width:760px">{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 100vw, 760px")}</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.", attesa="linea-diari")
 pages.append(page("/linee/diari/", "Diari di viaggio e scrapbook · in arrivo | Lumen", "Diari di viaggio, scrapbook e album dei ricordi Lumen: in arrivo. Iscriviti per vederli per primo.", diari, "linea"))
 
 # ================= SEZIONE CREATOR (scelta) =================

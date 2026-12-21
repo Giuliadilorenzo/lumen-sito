@@ -1,4 +1,5 @@
-import { json, readBody, clean, isEmail, sameOrigin, brevoAddContact, brevoEmail, esc } from '../_lib/util.js';
+import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, BREVO_NEWSLETTER_LIST, esc } from '../_lib/util.js';
+import { iscrivi, LISTE_ATTESA } from '../_lib/iscrizioni.js';
 
 // Risorse gratuite: id (come in contenuti.py, senza "risorsa-") → email da mandare
 const RISORSE = {
@@ -83,25 +84,17 @@ export async function onRequestPost({ request, env }) {
   const fonte = clean((b.fonte ? b.fonte + ' · ' : '') + (request.headers.get('referer') || ''), 300);
   const tag = clean(b.fonte, 40) || 'newsletter';
   // risorse gratuite: ogni risorsa ha la sua lista Brevo, oltre alla newsletter
-  const risorsa = tag.startsWith('risorsa-') ? RISORSE[tag.replace(/^risorsa-/, '')] : null;
+  const risorsa = tag.startsWith('risorsa-') && Object.hasOwn(RISORSE, tag.slice(8)) ? RISORSE[tag.slice(8)] : null;
+  // liste d'attesa: solo la lista dell'uscita, la newsletter se la persona spunta la casella
+  const attesa = Object.hasOwn(LISTE_ATTESA, tag) ? LISTE_ATTESA[tag] : null;
+  const liste = attesa ? [attesa, ...(b.marketing === 'si' ? [BREVO_NEWSLETTER_LIST] : [])]
+    : [BREVO_NEWSLETTER_LIST, ...(risorsa && risorsa.lista ? [risorsa.lista] : [])];
   // Prima salva localmente, così un errore temporaneo di Brevo non perde l'iscrizione.
-  let saved = false;
-  if (env.DB) {
-    try {
-      await env.DB.prepare('INSERT INTO iscritti (email, fonte, brevo_ok) VALUES (?, ?, 0) ON CONFLICT(email) DO UPDATE SET fonte = excluded.fonte, brevo_ok = 0')
-        .bind(email, fonte).run();
-      saved = true;
-    } catch { console.error('Lumen: impossibile salvare localmente l’iscrizione'); }
-  }
-  const brevo = await brevoAddContact(env, email, { FONTE: tag }, risorsa && risorsa.lista ? [risorsa.lista] : []).catch(() => false);
+  const { saved, brevo } = await iscrivi(env, { email, fonte, tag, liste });
   if (!brevo && !saved) return json({ ok: false, errore: 'Non siamo riusciti a registrare la tua email. Riprova tra poco.' }, 503);
   if (!brevo) {
     console.error('Lumen: iscrizione salvata ma non sincronizzata con Brevo');
     if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, subject: 'Iscrizione Lumen da sincronizzare', html: '<p>Una nuova iscrizione è stata salvata nel backoffice ma non è ancora presente in Brevo. Apri Iscritti per riprovare.</p>' }).catch(() => {});
-  }
-  if (saved && brevo) {
-    try { await env.DB.prepare('UPDATE iscritti SET brevo_ok = 1 WHERE email = ? AND fonte = ?').bind(email, fonte).run(); }
-    catch { console.error('Lumen: impossibile registrare lo stato di sincronizzazione dell’iscrizione'); }
   }
   // e manda subito l'email con il link al PDF
   if (risorsa) {
