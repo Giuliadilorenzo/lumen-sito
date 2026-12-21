@@ -599,7 +599,9 @@ ill_formati_html = "".join(f'<div class="ill-f {c}"><svg viewBox="0 0 100 130" a
 ill_faq = [("Devo avere già pubblicato qualcosa?", "No. Ci interessa il tuo segno: bastano un portfolio, un profilo o una cartella con i tuoi lavori."),
            ("Devo preparare dei disegni apposta per candidarmi?", "No. Mandaci lavori che hai già fatto e due righe su cosa ti piacerebbe creare."),
            ("Che tecnica devo usare?", "Quella che ti viene meglio: digitale, acquerello, collage, penna. L’importante è che possa diventare un file per la stampa, e su questo ti aiutiamo noi."),
-           ("Come funzionano condizioni, diritti e compenso?", "Li definiamo insieme, progetto per progetto, e li mettiamo per iscritto prima di iniziare a disegnare."),
+           ("Come vengo pagata o pagato?", "Con una percentuale su ogni copia venduta: il 30% di quanto Lumen incassa se illustri un nostro prodotto, il 40% se l’agenda nasce da una tua idea. Per incasso intendiamo quello che resta dopo IVA, stampa e costi del canale di vendita. La pubblicità la paghiamo noi. Non sono previsti anticipi né compensi fissi: il guadagno dipende dalle vendite. Ogni sei mesi ricevi il rendiconto."),
+           ("I disegni restano miei?", "Sì. Ci dai l’esclusiva solo per quel prodotto e per promuoverlo, per 3 anni. Puoi mostrarli nel tuo portfolio e vendere gli originali e le stampe d’arte."),
+           ("Devo pagare qualcosa?", "No. Impaginazione, pubblicazione e promozione sono a carico di Lumen, e non devi comprare copie."),
            ("Pubblicate anche libri scritti da altri?", "No, al momento non riceviamo manoscritti. Con questa open call cerchiamo chi disegna, per creare insieme agende, diari, scrapbook e planner.")]
 ill_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in ill_faq)
 ill_colori = "".join(f'<button type="button" data-colore="{c}" aria-label="Penna {n}" aria-pressed="{"true" if i == 0 else "false"}" style="--c:{c}"></button>' for i, (c, n) in enumerate([("#2B4BF2", "blu"), ("#F28DB5", "rosa"), ("#A9CC3C", "verde"), ("#1E2140", "scura")]))
@@ -639,7 +641,7 @@ illustratori = f'''<section class="amb-hero"><div class="wrap split">
 <div class="timeline">
 <div><b>01</b><h3>Ti candidi</h3><p>Portfolio e due righe su cosa vorresti creare. Niente disegni fatti apposta.</p></div>
 <div><b>02</b><h3>Ci conosciamo</h3><p>Se il tuo stile è adatto a una prossima uscita, ti scriviamo e scegliamo insieme il formato.</p></div>
-<div><b>03</b><h3>Mettiamo tutto per iscritto</h3><p>Condizioni, tempi e uso delle illustrazioni, prima di iniziare a disegnare.</p></div>
+<div><b>03</b><h3>Mettiamo tutto per iscritto</h3><p>Percentuale, tempi e uso delle illustrazioni, prima di iniziare a disegnare. I disegni restano tuoi.</p></div>
 <div><b>04</b><h3>Nasce il prodotto</h3><p>Tu disegni, noi impaginiamo e prepariamo la stampa. In copertina c’è anche il tuo nome.</p></div>
 </div>
 </section>
