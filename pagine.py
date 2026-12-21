@@ -600,7 +600,7 @@ pub_faq = [("Chi può proporre un progetto?", "Creator, illustratori, autori, ed
            ("Devo avere già il contenuto pronto?", "No. Puoi arrivare con un’idea, una bozza o un progetto quasi finito: lo sviluppiamo insieme dal punto in cui sei."),
            ("Come funzionano compenso e diritti?", "Ogni progetto è diverso, quindi definiamo insieme un accordo scritto e trasparente prima di iniziare. Il tuo nome resta sul prodotto, accanto a quello di Lumen."),
            ("Dove verrà venduto?", "Sullo shop di Lumen e su Amazon, con stampa su richiesta: niente magazzino da riempire. Lo lanciamo insieme con contenuti, newsletter e campagne."),
-           ("Sono un’illustratrice, posso collaborare anche senza un libro mio?", "Sì: cerco anche illustratrici, illustratori e designer per copertine, agende e adesivi. Usa lo stesso modulo e scegli «Collaborazione grafica».")]
+           ("Sono un’illustratrice, posso collaborare anche senza un libro mio?", "Sì: cerco anche illustratrici, illustratori e designer per copertine, agende e adesivi. C’è una <a href=\"/illustratori/\">open call dedicata</a>.")]
 pub_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pub_faq)
 pubblica = f'''<section class="bg-ink"><div class="wrap split">
 <div class="stack" style="gap:24px">
@@ -798,8 +798,7 @@ autori = f'''<section class="bg-ink"><div class="wrap split">
 
 
 # ================= SEZIONE CREATOR (scelta) =================
-# Dicembre 2026: sostituisce /per-autori/ (301 in _redirects). La pagina per illustratori è da fare:
-# fino ad allora la terza scheda porta al modulo di Pubblica con Lumen, che ha già «Collaborazione grafica».
+# Dicembre 2026: sostituisce /per-autori/ (301 in _redirects).
 cr_timbri = "".join(f'<span class="on">{bollino("#F7A8C8", spark("#2B4BF2", 18), "bollino", 46)}</span>' if i < 3 else "<span></span>" for i in range(5))
 creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
 <p class="lab" style="color:var(--cobalto);margin:0">Lumen per creator</p>
@@ -823,18 +822,104 @@ creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
 <p>Hai un’idea e una community. La trasformiamo insieme in un libro, un’agenda o un planner con il tuo nome in copertina.</p>
 <span class="btn btn-blu">Proponi il tuo progetto</span>
 </a>
-<a class="cr-card cr-lime" href="/pubblica-con-lumen/#proposta">
+<a class="cr-card cr-lime" href="/illustratori/">
 <div class="cr-art" aria-hidden="true"><div class="cr-foglio"><svg viewBox="0 0 150 190" fill="none" stroke="#2B4BF2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M75 172c-3-28-2-48 1-70"/><path d="M75 140c-16-3-27-13-30-28 16 0 27 9 30 28ZM76 126c13-3 22-11 25-24-14 0-23 8-25 24Z"/><path d="M76 74c-9-22-1-38 9-38 11 0 13 17-2 34 17-13 33-9 33 2 0 12-18 14-35 8 14 11 15 27 4 30-11 3-17-12-13-29-9 15-25 19-30 9-5-11 11-20 29-17-19-7-27-22-17-29 9-6 21 9 22 30Z"/></svg></div></div>
 <p class="lab">Disegni</p>
 <h2>Illustra un prodotto Lumen</h2>
-<p>Cerchiamo illustratrici e illustratori per le prossime uscite: copertine, agende, adesivi. La pagina dedicata è in arrivo, intanto puoi già scriverci.</p>
-<span class="btn btn-blu">Presentati dal modulo</span>
+<p>Open call per illustratrici e illustratori: un’agenda, un diario, uno scrapbook o un planner, con i tuoi disegni e il tuo nome.</p>
+<span class="btn btn-blu">Vai alla open call</span>
 </a>
 </div>
 </section>'''
 pages.append(page("/creator/", "Sei creator? Ambassador, autori e illustratori | Lumen",
                   "Tre modi per collaborare con Lumen: diventa ambassador, pubblica il tuo libro o la tua agenda, illustra uno dei prossimi prodotti di carta.",
                   creator, "creator"))
+
+# ================= OPEN CALL ILLUSTRATORI =================
+# Dicembre 2026. Compensi, diritti e scadenze NON sono decisi: la pagina dice solo che si definiscono insieme prima di iniziare.
+# Le candidature arrivano in admin → Richieste con tipo "illustratori".
+ILL_FORMATI = [("Agenda", "Dodici mesi, settimane, giorni. Tu dai un mondo a tutto l’anno.", "c-rosa",
+                '<path d="M14 26h72M14 44h72M14 62h72M14 80h72M14 98h72M38 26v90M62 26v90"/>'),
+               ("Diario", "Pagine libere e pagine guidate, da riempire una sera alla volta.", "c-lilla",
+                '<path d="M16 34h68M16 50h68M16 66h68M16 82h68M16 98h40"/>'),
+               ("Scrapbook", "Cornici, angoli e spazi vuoti per foto, biglietti e ricordi.", "c-lime",
+                '<path d="M16 26h36v30H16zM60 34h26v36H60zM22 70h30v40H22zM62 84h24v24H62z"/>'),
+               ("Planner settimanale", "Una settimana per pagina, da staccare o da girare.", "c-bianco",
+                '<path d="M14 26h34v20H14zM54 26h32v20H54zM14 52h34v20H14zM54 52h32v20H54zM14 78h34v20H14zM54 78h32v20H54zM14 106h72"/>')]
+ill_formati_html = "".join(f'<div class="ill-f {c}"><svg viewBox="0 0 100 130" aria-hidden="true"><rect x="3" y="3" width="94" height="124" rx="5" fill="#fff"/><g fill="none" stroke="#2B4BF2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{d}</g></svg><div><h3>{n}</h3><p>{t}</p></div></div>' for n, t, c, d in ILL_FORMATI)
+ill_faq = [("Devo avere già pubblicato qualcosa?", "No. Ci interessa il tuo segno: bastano un portfolio, un profilo o una cartella con i tuoi lavori."),
+           ("Devo preparare dei disegni apposta per candidarmi?", "No. Mandaci lavori che hai già fatto e due righe su cosa ti piacerebbe creare."),
+           ("Che tecnica devo usare?", "Quella che ti viene meglio: digitale, acquerello, collage, penna. L’importante è che possa diventare un file per la stampa, e su questo ti aiutiamo noi."),
+           ("Come funzionano condizioni, diritti e compenso?", "Li definiamo insieme, progetto per progetto, e li mettiamo per iscritto prima di iniziare a disegnare."),
+           ("È la stessa cosa di «Pubblica con Lumen»?", 'No. Qui il prodotto nasce insieme: noi portiamo formato e struttura, tu le illustrazioni e il tuo mondo. Se invece hai scritto un libro e cerchi una casa editrice, la pagina giusta è <a href="/pubblica-con-lumen/">Pubblica con Lumen</a>.')]
+ill_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in ill_faq)
+ill_colori = "".join(f'<button type="button" data-colore="{c}" aria-label="Penna {n}" aria-pressed="{"true" if i == 0 else "false"}" style="--c:{c}"></button>' for i, (c, n) in enumerate([("#2B4BF2", "blu"), ("#F28DB5", "rosa"), ("#A9CC3C", "verde"), ("#1E2140", "scura")]))
+illustratori = f'''<section class="amb-hero"><div class="wrap split">
+<div class="stack" style="gap:22px">
+<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/creator/" style="color:inherit">Creator</a> / Open call illustratori</p>
+<p class="lab" style="color:var(--cobalto);margin:0">Open call per illustratrici e illustratori</p>
+<h1 class="h h-l">Questa copertina è bianca apposta. <span class="hand amb-hand">la prossima la disegni tu?</span></h1>
+<p class="lead">Cerchiamo chi ha voglia di illustrare un’agenda, un diario, uno scrapbook o un planner, oppure di creare il proprio, in collaborazione con Lumen.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-blu" href="#candidati">Candidati</a><a class="btn btn-line" href="#come">Come funziona</a></div>
+</div>
+<div class="ill-banco" data-disegna>
+<div class="ill-cover"><span class="ill-dorso" aria-hidden="true"></span>
+<svg class="ill-traccia" viewBox="0 0 300 400" aria-hidden="true" fill="none" stroke="#2B4BF2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"><path d="M150 330c-6-50-4-88 2-130M150 268c-30-6-50-24-56-52 30 0 50 17 56 52ZM152 240c24-6 40-20 46-45-26 0-42 15-46 45Z"/><path d="M152 146c-17-41-2-71 17-71 20 0 24 32-4 63 32-24 61-17 61 4 0 22-33 26-65 15 26 20 28 50 7 56-20 5-31-23-24-54-17 28-46 35-56 17-9-20 19-37 54-32-35-13-50-41-31-54 17-11 39 17 41 56Z"/></svg>
+<canvas width="600" height="800" aria-label="Copertina bianca su cui disegnare con il dito o con il mouse"></canvas>
+<span class="ill-firma"><b class="wm">lumen</b><span class="hand">× il tuo nome</span></span></div>
+<div class="ill-penne">{ill_colori}<button type="button" class="ill-via" data-pulisci>Foglio nuovo</button></div>
+<p class="hand ill-prova">prova, si disegna davvero</p>
+</div>
+</div></section>
+
+<section class="wrap" id="formati">
+<div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">I formati</p><h2 class="h h-l">Su cosa vuoi disegnare?</h2></div><p class="muted" style="margin:0;max-width:360px">Hai in mente un altro oggetto di carta? Scrivicelo, partiamo anche da lì.</p></div>
+<div class="ill-formati">{ill_formati_html}</div>
+</section>
+
+<section class="bg-white"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Due modi per farlo insieme.</h2>
+<div class="ill-modi">
+<div><span class="hand">uno</span><h3>Illustri un prodotto Lumen</h3><p>La struttura la progettiamo noi: pagine, calendario, testi. Tu la vesti, dalla copertina ai dettagli interni.</p></div>
+<div><span class="hand">due</span><h3>Crei la tua agenda</h3><p>L’idea parte da te: un tema, un personaggio, un modo di organizzare le giornate. Noi ti aiutiamo a farla diventare un prodotto vero.</p></div>
+</div>
+</div></section>
+
+<section class="wrap" id="come">
+<h2 class="h h-l" style="margin-bottom:28px">Come funziona.</h2>
+<div class="timeline">
+<div><b>01</b><h3>Ti candidi</h3><p>Portfolio e due righe su cosa vorresti creare. Niente disegni fatti apposta.</p></div>
+<div><b>02</b><h3>Ci conosciamo</h3><p>Se il tuo stile è adatto a una prossima uscita, ti scriviamo e scegliamo insieme il formato.</p></div>
+<div><b>03</b><h3>Mettiamo tutto per iscritto</h3><p>Condizioni, tempi e uso delle illustrazioni, prima di iniziare a disegnare.</p></div>
+<div><b>04</b><h3>Nasce il prodotto</h3><p>Tu disegni, noi impaginiamo e prepariamo la stampa. In copertina c’è anche il tuo nome.</p></div>
+</div>
+</section>
+
+<section class="mini-wrap" id="candidati"><div class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:10px">Facci vedere cosa disegni.</h2>
+<p class="muted" style="margin:0 0 26px">Bastano un link ai tuoi lavori e poche righe.</p>
+<form class="form" data-form="illustratori" data-ok="Grazie! Abbiamo ricevuto la tua candidatura: guardiamo i tuoi lavori e ti scriviamo." novalidate>
+<input type="hidden" name="tipo" value="illustratori"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="field">Nome e cognome (o nome d’arte)<input name="nome" required autocomplete="name"></label>
+<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+<label class="field">Portfolio, sito o cartella con i lavori<input name="portfolio" required placeholder="https:// oppure @tuonome"></label>
+<label class="field">Instagram o altro profilo (facoltativo)<input name="profilo" placeholder="@tuonome"></label>
+<label class="field">Cosa ti piacerebbe creare<select name="prodotto"><option>Agenda</option><option>Diario</option><option>Scrapbook</option><option>Planner settimanale</option><option>Altro</option><option>Non lo so ancora</option></select></label>
+<label class="field">Da dove partiamo<select name="modo"><option>Vorrei illustrare un prodotto Lumen</option><option>Ho un’idea per una mia agenda</option><option>Mi vanno bene entrambi</option></select></label>
+<label class="field full">Raccontaci il tuo stile o la tua idea<textarea name="idea" required placeholder="Cosa ti piace disegnare, con che tecnica, che mondo vorresti portare su carta"></textarea></label>
+<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la candidatura</button><p class="form-msg" role="status"></p></div>
+</form>
+</div></section>
+
+<section class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
+{ill_faq_html}
+</section>'''
+pages.append(page("/illustratori/", "Open call illustratori · disegna un’agenda con Lumen",
+                  "Open call per illustratrici e illustratori: illustra un’agenda, un diario, uno scrapbook o un planner, oppure crea il tuo in collaborazione con Lumen.",
+                  illustratori, "illustratori"))
 
 # ================= PROGRAMMA AMBASSADOR · LA TESSERA LUMEN =================
 # Dicembre 2026: programma evergreen, niente compensi in denaro. Ogni contenuto approvato vale un timbro; i timbri sbloccano premi fissi.

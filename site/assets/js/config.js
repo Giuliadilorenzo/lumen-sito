@@ -39,7 +39,8 @@ window.LUMEN = {
     pubblica: "/api/richiesta",
     autori: "/api/richiesta",
     studio: "/api/richiesta",
-    ambassador: "/api/richiesta"
+    ambassador: "/api/richiesta",
+    illustratori: "/api/richiesta"
   },
 
   // Carrello: resta false finché le vendite dirette non sono pronte e autorizzate.

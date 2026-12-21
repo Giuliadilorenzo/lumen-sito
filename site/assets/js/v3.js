@@ -111,3 +111,27 @@
   });
   mostra(0);
 })();
+
+/* Open call illustratori: la copertina bianca su cui si disegna davvero */
+(function () {
+  var box = document.querySelector('[data-disegna]');
+  if (!box) return;
+  var cv = box.querySelector('canvas'), ctx = cv.getContext('2d'), colore = '#2B4BF2', ultimo = null;
+  ctx.lineWidth = 9; ctx.lineCap = ctx.lineJoin = 'round';
+  // offsetX/offsetY tengono conto della rotazione della copertina
+  function punto(e) { return { x: e.offsetX * cv.width / cv.offsetWidth, y: e.offsetY * cv.height / cv.offsetHeight }; }
+  function tratto(a, b) { ctx.strokeStyle = colore; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button) return;
+    cv.setPointerCapture(e.pointerId); box.classList.add('via'); ultimo = punto(e); tratto(ultimo, ultimo);
+  });
+  cv.addEventListener('pointermove', function (e) { if (!ultimo) return; var p = punto(e); tratto(ultimo, p); ultimo = p; });
+  ['pointerup', 'pointercancel'].forEach(function (t) { cv.addEventListener(t, function () { ultimo = null; }); });
+  box.querySelectorAll('[data-colore]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      colore = b.dataset.colore;
+      box.querySelectorAll('[data-colore]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    });
+  });
+  box.querySelector('[data-pulisci]').addEventListener('click', function () { ctx.clearRect(0, 0, cv.width, cv.height); box.classList.remove('via'); });
+})();
