@@ -19,7 +19,10 @@ window.LUMEN = {
   // Link Amazon: finché il carrello è spento (checkout: false) tutti i pulsanti "Acquista" portano qui.
   amazon: {
     "caso-chiuso": "https://www.amazon.it/dp/B0HW9FXXVY",
-    "kakebo-2027": "https://www.amazon.it/dp/B0HWFBJ1S6"
+    "kakebo-2027": "https://www.amazon.it/dp/B0HWFBJ1S6",
+    // Nuove uscite: incolla il link quando Amazon le approva. Finché è vuoto il pulsante dice "Su Amazon a breve".
+    "lato-a-lato-b": "",
+    "uno-due-tre-corea": ""
   },
   // Tag Amazon Attribution (Amazon Ads → Misurazione → Amazon Attribution), usati dalla landing delle ads.
   // Incolla qui l'URL completo del tag. Se è vuoto la landing usa il link Amazon normale.

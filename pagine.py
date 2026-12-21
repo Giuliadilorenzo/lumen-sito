@@ -16,8 +16,9 @@ def kakebo_cta():
 DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i style="--c:#F7A8C8">O</i><i style="--c:#D6F27E">C</i><i style="--c:#FF7A45">E</i></span>'
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
-URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/"}
-BG = {"kakebo-2027": "#F7A8C8", "caso-chiuso": "#141414"}
+URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/", "lato-a-lato-b": "/prodotti/lato-a-lato-b/", "uno-due-tre-corea": "/prodotti/uno-due-tre-corea/"}
+BG = {"kakebo-2027": "#F7A8C8", "caso-chiuso": "#141414", "lato-a-lato-b": "#D6F27E", "uno-due-tre-corea": "#2B4BF2"}
+NUOVE = ("lato-a-lato-b", "uno-due-tre-corea")   # appena uscite: finché il link Amazon è vuoto il pulsante dice "Su Amazon a breve"
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 
 def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None, fallback_label="Scopri come acquistarlo"):
@@ -29,8 +30,8 @@ def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None,
 
 def pcard(pid):
     p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
-    badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid == "kakebo-2027" else ""
-    btn = add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello") if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
+    badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid in NUOVE else ""
+    btn = (add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello", URLS[pid], "Su Amazon a breve") if pid in NUOVE else add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello")) if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-pid="{pid}" data-cat="{p["line"]}{"" if live else " arrivo"}">
 <a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino(BG[pid], "", "bollino pimg-shape")}{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
@@ -76,12 +77,16 @@ def ugc_section():
     return f'''<section class="bg-rosa"><div class="wrap"><div class="row-head"><div class="stack" style="gap:8px"><h2 class="h h-l">Lumen, a casa vostra.</h2><p style="margin:0;font-size:19px">Fotografa il tuo quaderno e taggaci con {HASHTAG}.</p></div></div><div class="ugc-grid">{tiles}</div></div></section>'''
 
 # ================= HOME =================
-# ---------- prossimi drop (home) ----------
-EDIZIONI = [("vinile", "Vinile"), ("cassetta", "Cassetta"), ("biglietto", "Biglietto"), ("carta", "Carta"), ("lettera", "Lettera")]
+# ---------- appena uscite (home) ----------
+LAB = PRODUCTS["lato-a-lato-b"]; COR = PRODUCTS["uno-due-tre-corea"]
+def avvisami(pid, fonte, ok):
+    """Lista d'attesa che sparisce da sola quando in config.js c'è il link Amazon del prodotto."""
+    return f'<div data-finche-amazon="{pid}">' + signup("Avvisami all’uscita", ok).replace('<input type="text" name="website"', f'<input type="hidden" name="fonte" value="{fonte}"><input type="text" name="website"', 1) + '</div>'
+def compra(pid, cls="btn btn-blu"):
+    return add_btn(pid, cls, "Acquista · " + eur(PRODUCTS[pid]["price"]), URLS[pid], "Su Amazon a breve")
 def drops_section():
-    tiles = "".join(f'<button type="button" class="ed-tile{" on" if k == 0 else ""}" data-ed="{e}" aria-pressed="{"true" if k == 0 else "false"}"><img src="/assets/img/drop/agenda-lato-{e}-a.jpg" alt="" loading="lazy"><span>{n}</span></button>' for k, (e, n) in enumerate(EDIZIONI))
     return f'''<section class="drops" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">In arrivo</p><h2 class="h h-l" id="titolo-drop">Tre nuovi drop.</h2></div>
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div>
 </div>
 <div class="drop-grid">
 <article class="drop-card drop-ab">
@@ -94,28 +99,30 @@ def drops_section():
 <p class="hand drop-hint">psst: toccala per girarla ↻</p>
 </div>
 <div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">Drop 01 · agenda non datata</p>
-<h3 class="h h-m" style="margin:0">Lato A / Lato B</h3>
-<p style="margin:0">Un’agenda a due facciate. Da un lato <b>le cose da fare</b>: mesi, 52 settimane, scadenze e liste. Girala e dall’altro c’è <b>le cose da vivere</b>: posti da provare, i sì che hai detto, outfit e occasioni, desideri senza scadenza.</p>
-<p class="lab" style="margin:6px 0 0">5 edizioni · scegli la tua</p>
-<div class="ed-tiles" role="group" aria-label="Edizioni">{tiles}</div>
-<button type="button" class="btn btn-line flip-btn" data-flip-btn>Gira l’agenda ↻</button>
-{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena Lato A / Lato B è disponibile.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-lato-ab"><input type="text" name="website"', 1)}
+<p class="lab" style="margin:0;color:var(--cobalto)">Agenda non datata · edizione Vinile</p>
+<h3 class="h h-m" style="margin:0"><a href="{URLS["lato-a-lato-b"]}">Lato A / Lato B</a></h3>
+<p style="margin:0">Un’agenda a due facciate. Da un lato <b>le cose da fare</b>: mesi, 52 settimane, scadenze e liste. Girala e dall’altro ci sono <b>le cose da vivere</b>: posti da provare, i sì che hai detto, outfit e occasioni, desideri senza scadenza.</p>
+<div class="facts"><span>{eur(LAB["price"])}</span><span>208 pagine</span><span>14 × 21,6 cm</span></div>
+<div class="drop-actions">{compra("lato-a-lato-b")}<button type="button" class="btn btn-line flip-btn" data-flip-btn>Gira l’agenda ↻</button></div>
+<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>
+{avvisami("lato-a-lato-b", "drop-lato-ab", "Fatto! Ti scrivo appena Lato A / Lato B è su Amazon.")}
 </div>
 </article>
 <article class="drop-card drop-korea">
-<div class="korea-art">{bollino("#2B4BF2", "", "bollino korea-shape")}<span class="korea-q">?</span><span class="hand korea-note">svelato a breve</span></div>
+<a class="korea-cover" href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="Copertina di Uno, due, tre, Corea!: diario di viaggio di Lumen" width="700" height="1081" loading="lazy"></a>
 <div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">Drop 02 · planner</p>
-<h3 class="h h-m" style="margin:0">Planner Korea</h3>
-<p style="margin:0">Il secondo drop per ora ha solo un nome. Le pagine le mostriamo qui, e a chi è in lista, prima che a tutti.</p>
-{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il Planner Korea.").replace('<input type="text" name="website"', '<input type="hidden" name="fonte" value="drop-planner-korea"><input type="text" name="website"', 1)}
+<p class="lab" style="margin:0;color:var(--cobalto)">Diario di viaggio</p>
+<h3 class="h h-m" style="margin:0"><a href="{URLS["uno-due-tre-corea"]}">Uno, due, tre, Corea!</a></h3>
+<p style="margin:0">Per chi parte per la Corea, o la sogna da anni. Trenta giorni su doppia pagina, con lo spazio per i quattro scatti della cabina foto e il cerchio per il timbro di ogni posto.</p>
+<div class="facts"><span>{eur(COR["price"])}</span><span>128 pagine</span></div>
+<div class="drop-actions">{compra("uno-due-tre-corea")}</div>
+{avvisami("uno-due-tre-corea", "drop-planner-korea", "Fatto! Ti scrivo appena il diario è su Amazon.")}
 </div>
 </article>
 <article class="drop-card drop-adesivi">
 <a class="ades-art" href="/linee/adesivi/"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, boh., ctrl Z, torno subito (forse) e altri" width="900" height="1279" loading="lazy"></a>
 <div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">Drop 03 · foglio adesivi</p>
+<p class="lab" style="margin:0;color:var(--cobalto)">In arrivo · foglio adesivi</p>
 <h3 class="h h-m" style="margin:0">Vita vera</h3>
 <p style="margin:0">Tredici adesivi per pc, agenda e borraccia: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, “torno subito (forse)”. Su pellicola rimovibile, per staccarli senza rovinare niente.</p>
 <a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>
@@ -148,7 +155,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
-<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
@@ -387,11 +394,78 @@ shop = f'''<section class="wrap product-intro">
 <span class="sb-note hand">pochi pezzi, fatti bene ✦</span>
 </div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
-<div class="shop-grid">{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>{recensioni_section()}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 # Cornice per le schede dei prodotti creati dal backoffice (functions/p/[id].js ci inserisce il prodotto). Non va nella sitemap.
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
+
+# ================= PAGINE PRODOTTO DELLE NUOVE USCITE =================
+def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq, title, desc_meta):
+    p = PRODUCTS[pid]; url = URLS[pid]
+    specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p["specs"])
+    pts = "".join(f"<li>{x}</li>" for x in points)
+    shots = "".join(f'<img src="/assets/img/{f}" alt="{a}" loading="lazy">' for f, a in pages_imgs)
+    faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    body = f'''<section class="wrap product-intro">
+<p class="crumb"><a href="/">Home</a> / <a href="/linee/agende/">Agende e planner</a> / {p["name"]}</p>
+<div class="pdp" data-view-content="{pid}" data-price="{p["price"]}">
+<div class="product-cover"><img src="/assets/img/{p["cover"]}" alt="{alt_cover}" width="{cw}" height="{ch}" fetchpriority="high"></div>
+<div class="buy">
+<p class="lab">{lab}</p>
+<h1 class="h h-l">{p["name"]}</h1>
+<p class="lead">{lead}</p>
+<ul class="product-points">{pts}</ul>
+<div class="price">{eur(p["price"])} <span>IVA inclusa</span></div>
+<div class="purchase" id="acquista">
+{add_btn(pid, "btn btn-blu", "Acquista · " + eur(p["price"]), "#avvisami", "Su Amazon a breve")}
+<div id="avvisami">{avvisami(pid, "pdp-" + pid, "Fatto! Ti scrivo appena è su Amazon.")}</div>
+<p class="fine" style="margin:0">Stampato su richiesta e spedito da Amazon.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="wrap product-details">
+<h2 class="h h-m">Dentro.</h2>
+<div class="page-shots">{shots}</div>
+<div class="details-grid">
+<table class="specs"><tbody>{specs}</tbody></table>
+<div><p class="lead" style="margin-top:0">{p["desc"]}</p>{faqs}</div>
+</div>
+</section>''' + newsletter()
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": "Lumen"},
+        "image": f"{DOMAIN}/assets/img/{p['cover']}", "description": p["desc"],
+        "offers": {"@type": "Offer", "price": f"{p['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{url}", "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)
+    pages.append(page(url, title, desc_meta, body, "prodotto", og=p["cover"], extra=f'<script type="application/ld+json">{ld}</script>\n'))
+
+nuova_pdp("lato-a-lato-b", "Agende e planner", "Lumen Agende · edizione Vinile",
+    "Un’agenda con due copertine e due inizi. Da un lato le cose da fare, dall’altro le cose da vivere: quando vuoi cambiare lato, giri l’agenda.",
+    ["Lato A: 12 mesi e 52 settimane, ognuna su doppia pagina, più scadenze, liste e appunti",
+     "Lato B: posti da provare con il voto in ciliegie, serate da ricordare, i sì che hai detto, outfit e desideri",
+     "Non datata: inizi quando vuoi"],
+    "Copertina di Lato A / Lato B, edizione Vinile: un disco nero con etichetta lime su fondo rosa", 700, 1113,
+    [("drop/lato-ab-pag-mese.jpg", "Lato A: la doppia pagina del mese, con l’intenzione e i giorni da 1 a 31"),
+     ("drop/lato-ab-pag-settimana.jpg", "Lato A: la settimana su doppia pagina, con energia del giorno e tracker di acqua, sport e nanna"),
+     ("drop/lato-ab-pag-lato-b.jpg", "Lato B: le pagine Outfit e occasioni e Desideri senza scadenza")],
+    [("Come funziona il lato B?", "Il lato B parte dal retro: giri l’agenda e trovi la sua copertina e il suo inizio. Le pagine dei due lati si incontrano a metà."),
+     ("È datata?", "No. Scrivi tu le date: le 52 settimane seguono il ritmo 4, 4 e 5 settimane al mese, quindi puoi iniziare in qualunque momento."),
+     ("Posso regalarla?", "Sì: su Amazon puoi spedirla direttamente all’indirizzo di chi la riceve.")],
+    "Lato A / Lato B · agenda non datata a due facciate | Lumen",
+    "Lato A / Lato B, agenda non datata a due facciate di Lumen: da un lato le cose da fare, dall’altro le cose da vivere. 208 pagine, 14 × 21,6 cm, edizione Vinile.")
+
+nuova_pdp("uno-due-tre-corea", "Agende e planner", "Lumen Diari · diario di viaggio",
+    "Il diario per chi parte per la Corea, o la sogna da anni. Da compilare giorno per giorno, con washi tape, sticker, scontrini e biglietti.",
+    ["Prima di partire: date, valigia, kit tech, budget, posti da non perdere e le prime parole in coreano",
+     "30 giorni su doppia pagina, con lo spazio per la striscia dei quattro scatti e il timbro del giorno",
+     "Pagine per foto, beauty, shopping e tech, il viaggio in 10 voti e i biglietti da incollare"],
+    "Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen", 700, 1081,
+    [("corea/corea-pag-giorno.jpg", "La doppia pagina di un giorno: il momento più bello, shopping, beauty, cibo, i quattro scatti e il timbro"),
+     ("corea/corea-pag-timbri.jpg", "La mappa dei timbri: dodici cerchi da timbrare per palazzo, hanok, tempio, mercato e altri posti")],
+    [("Serve sapere il coreano?", "No: il diario è tutto in italiano. Il coreano compare nei titoli delle sezioni e nelle prime parole da imparare."),
+     ("Cos’è la mappa dei timbri?", "Quattro pagine con 48 cerchi, uno per ogni posto da visitare: palazzi, hanok, mercati, mostre. Molti luoghi in Corea hanno un timbro per i visitatori, e il cerchio è lì per quello."),
+     ("Posso regalarlo?", "Sì: su Amazon puoi spedirlo direttamente all’indirizzo di chi parte.")],
+    "Uno, due, tre, Corea! · diario di viaggio per la Corea | Lumen",
+    "Uno, due, tre, Corea!, il diario di viaggio di Lumen per la Corea del Sud: prima di partire, 30 giorni su doppia pagina, quattro scatti e timbri. 128 pagine a colori.")
 
 # ================= AGENDE E PLANNER =================
 agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-agende">
@@ -403,6 +477,8 @@ agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-a
 </div>
 <div class="hero-art photo-art">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, con una mano che tiene la penna", sizes="(max-width: 800px) 100vw, 45vw", eager=True)}{bollino("#D6F27E", spark("#141414", 18) + "<b>novità</b>", "bollino sticker s2")}</div>
 </section>
+<section class="wrap" style="padding-top:0"><div class="row-head"><h2 class="h h-m">Le agende di Lumen.</h2></div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}</div></section>
 <section class="wrap" id="prossimi" style="padding-top:0">
 <div class="row-head"><h2 class="h h-m">Prossimamente.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">ci sto lavorando ✿</span></div>
 <div class="grid">

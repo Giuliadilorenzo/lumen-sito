@@ -16,6 +16,8 @@ const COLONNE_PRODOTTI = [
 export const CATALOGO = [
   ['caso-chiuso', 'Caso Chiuso', 'giochi', 1399, '200 enigmi gialli per allenare la mente', '/assets/img/caso-chiuso-copertina.jpg', 'attivo', '/prodotti/caso-chiuso/', 2],
   ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
+  ['lato-a-lato-b', 'Lato A / Lato B', 'agende', 1699, 'Agenda non datata a due facciate · edizione Vinile', '/assets/img/drop/agenda-lato-vinile-a.jpg', 'attivo', '/prodotti/lato-a-lato-b/', 0],
+  ['uno-due-tre-corea', 'Uno, due, tre, Corea!', 'agende', 1399, 'Diario di viaggio per la Corea del Sud', '/assets/img/corea/corea-copertina.jpg', 'attivo', '/prodotti/uno-due-tre-corea/', 0],
 ];
 
 let pronto = null;

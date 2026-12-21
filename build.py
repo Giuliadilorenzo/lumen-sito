@@ -70,7 +70,26 @@ PRODUCTS = {
                  "casseforti, interrogatori, messaggi cifrati, crucipuzzle e labirinti. Alla fine, il caso di Villa Ferri."),
         "specs": [("Formato", "21,6 × 27,9 cm, brossura"), ("Pagine", "246"), ("Giochi", "200 più il caso finale"),
                   ("Difficoltà", "tre livelli, con tutte le soluzioni"), ("Per chi", "per adulti, da soli o in compagnia")],
-    }
+    },
+    "lato-a-lato-b": {
+        "name": "Lato A / Lato B", "line": "agende", "price": 16.99,
+        "subtitle": "Agenda non datata a due facciate · edizione Vinile",
+        "cover": "drop/agenda-lato-vinile-a.jpg",
+        "desc": ("Un’agenda con due copertine e due inizi. Da un lato le cose da fare, dall’altro le cose da vivere: "
+                 "quando vuoi cambiare lato, giri l’agenda. Non è datata, quindi parte quando la apri."),
+        "specs": [("Formato", "14 × 21,6 cm, brossura"), ("Pagine", "208, a colori"), ("Periodo", "non datata: 12 mesi e 52 settimane da quando inizi"),
+                  ("Lato A", "mesi, settimane su doppia pagina, scadenze, liste"), ("Lato B", "posti da provare, serate, i sì, outfit, desideri")],
+    },
+    "uno-due-tre-corea": {
+        "name": "Uno, due, tre, Corea!", "line": "agende", "price": 13.99,
+        "subtitle": "Diario di viaggio per la Corea del Sud",
+        "cover": "corea/corea-copertina.jpg",
+        "desc": ("Il diario per chi parte per la Corea, o la sogna da anni. Si prepara il viaggio, poi ogni giornata ha la sua doppia pagina: "
+                 "dove sei stata, cosa hai comprato, cosa hai provato sulla pelle, cosa hai mangiato, con lo spazio per la striscia "
+                 "da quattro scatti e il cerchio per il timbro del posto."),
+        "specs": [("Formato", "14 × 21,6 cm, brossura"), ("Pagine", "128, a colori"), ("Giorni", "30, ognuno su doppia pagina"),
+                  ("Dentro", "prima di partire, mappa dei timbri, foto, beauty, shopping e tech, voti, biglietti"), ("Per chi", "chi viaggia in Corea o ama la K-culture")],
+    },
 }
 
 def head(title, desc, path, og=None, extra=""):
@@ -118,7 +137,7 @@ def header(path):
     elif path.startswith("/kakebo-2027/"):
         bar = '<a class="bar" href="https://www.amazon.it/dp/B0HWFBJ1S6" target="_blank" rel="noopener">Il Kakebo 2027 si acquista su Amazon · spedito da Amazon</a>'
     else:
-        bar = '<a class="bar" href="/#drop">In arrivo: 3 nuovi drop · avvisami</a>'
+        bar = '<a class="bar" href="/#drop">Appena uscite: Lato A / Lato B e Uno, due, tre, Corea!</a>'
     return f'''{bar}
 <header class="wrap top">
 <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>

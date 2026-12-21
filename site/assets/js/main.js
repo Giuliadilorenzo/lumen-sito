@@ -79,6 +79,10 @@
     var direct = (C.stripe || {})[a.getAttribute('data-amazon')];
     if (link && direct) { a.href = link; a.hidden = false; }
   });
+  // Liste d'attesa delle nuove uscite: spariscono quando in config.js c'è il link Amazon del prodotto.
+  document.querySelectorAll('[data-finche-amazon]').forEach(function (el) {
+    if ((C.amazon || {})[el.getAttribute('data-finche-amazon')]) el.hidden = true;
+  });
   // ---------- uscite verso Amazon ----------
   // Landing ads: il pulsante usa il tag Amazon Attribution se c'è.
   document.querySelectorAll('[data-amz-go]').forEach(function (a) {
