@@ -48,7 +48,7 @@ window.LUMEN = {
   checkout: false,
   // Soglia della spedizione gratuita mostrata nel carrello (null = non mostrarla)
   spedizioneGratisDa: null,
-  // Popup 10% di benvenuto: attivalo quando il codice esiste su Stripe e su Cloudflare (CODICE_BENVENUTO).
+  // Popup di benvenuto: regala gli sfondi per il telefono in cambio dell’email. attivo: true per accenderlo.
   // Per vederlo in anteprima: ?anteprima=popup
   benvenuto: { attivo: false, dopoSecondi: 15 },
 

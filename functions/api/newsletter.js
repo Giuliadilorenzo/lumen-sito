@@ -1,4 +1,4 @@
-import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, BREVO_NEWSLETTER_LIST, esc } from '../_lib/util.js';
+import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, BREVO_NEWSLETTER_LIST } from '../_lib/util.js';
 import { iscrivi, LISTE_ATTESA } from '../_lib/iscrizioni.js';
 
 // Risorse gratuite: id (come in contenuti.py, senza "risorsa-") → email da mandare
@@ -99,14 +99,6 @@ export async function onRequestPost({ request, env }) {
   // e manda subito l'email con il link al PDF
   if (risorsa) {
     await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: (risorsa.html || emailRisorsa)(risorsa) }).catch(() => {});
-  }
-  // popup di benvenuto: manda il codice sconto, se è stato impostato su Cloudflare (CODICE_BENVENUTO)
-  if (clean(b.fonte, 30) === 'popup' && env.CODICE_BENVENUTO) {
-    const codice = esc(String(env.CODICE_BENVENUTO).trim());
-    await brevoEmail(env, {
-      to: email, subject: 'Il tuo codice di benvenuto ✦',
-      html: `<p>Ciao!</p><p>Benvenuta, benvenuto nel club Lumen. Ecco il tuo codice per il primo ordine su <a href="https://ehilumen.com/shop/">ehilumen.com</a>:</p><p style="font-size:22px;font-weight:800;letter-spacing:.06em">${codice}</p><p>Lo inserisci nella pagina di pagamento, alla voce «Aggiungi codice promozionale».</p><p>A presto,<br>Lumen ✦</p>`,
-    }).catch(() => {});
   }
   return json({ ok: true, brevo_ok: brevo });
 }

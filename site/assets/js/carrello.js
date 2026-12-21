@@ -124,7 +124,7 @@
   // ---------- popup di benvenuto ----------
   var pop = document.querySelector('.welcome');
   var popOn = (C.benvenuto && C.benvenuto.attivo) || store('lumen-anteprima-popup') === '1';
-  if (pop && popOn && !store('lumen-benvenuto') && !/^\/(admin|grazie)/.test(location.pathname)) {
+  if (pop && popOn && !store('lumen-benvenuto') && !/^\/(admin|grazie|risorse|kakebo-2027\/inizia)/.test(location.pathname)) {
     var shown = false;
     var show = function () { if (shown) return; shown = true; pop.hidden = false; requestAnimationFrame(function () { pop.classList.add('show'); }); };
     setTimeout(show, (C.benvenuto && C.benvenuto.dopoSecondi || 15) * 1000);

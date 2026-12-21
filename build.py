@@ -161,13 +161,14 @@ DRAWER = '''<div class="drawer" hidden><aside class="drawer-panel" role="dialog"
 
 WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-t">
 <button class="welcome-x" type="button" data-welcome-close aria-label="Chiudi">×</button>
+<div class="welcome-art" aria-hidden="true"><img src="/assets/img/sfondi/01-batteria-sociale.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/05-modalita-aereo.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/04-zero-speso.webp" alt="" width="360" height="640" loading="lazy"></div>
 <p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
-<h2 class="h h-m" id="welcome-t">10% di sconto sul primo ordine.</h2>
-<p style="margin:0">Iscriviti al club Lumen: ti mandiamo subito il codice via email, più anteprime e lanci prima di tutti.</p>
-<form class="inline-form waitlist" data-form="newsletter" data-ok="Fatto! Controlla la tua email: il codice è in arrivo."><input type="hidden" name="fonte" value="popup"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<h2 class="h h-m" id="welcome-t">6 sfondi per il telefono, gratis.</h2>
+<p style="margin:0">Le frasi dei nostri adesivi, per la schermata di blocco. Lasci la tua email e li apri subito.</p>
+<form class="inline-form waitlist" data-form="newsletter" data-unlock="sfondi" data-download="/risorse/#sfondi" data-download-label="Apri gli sfondi" data-no-autodownload data-ok="Sbloccati! Ti mandiamo anche il link via email."><input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="w-email">La tua email</label><input id="w-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
-<button class="btn btn-blu" type="submit">Voglio il codice</button><p class="form-msg" role="status" style="width:100%"></p></form>
-<p class="fine">Iscrivendoti accetti la <a href="/privacy/">privacy policy</a>. Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
+<button class="btn btn-blu" type="submit">Voglio gli sfondi</button><p class="form-msg" role="status" style="width:100%"></p></form>
+<p class="fine">Lasciando l’email ti iscrivi anche alla newsletter di Lumen (<a href="/privacy/">privacy</a>). Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
 </div></div>'''
 
 FOOTER = f'''<footer class="foot">
