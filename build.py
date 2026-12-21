@@ -40,7 +40,8 @@ def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
 FOTO = {"foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
-        "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175)}
+        "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175),
+        **{n: (1100, 1375) for n in ("foto-corea-caffe", "foto-corea-giorno", "foto-corea-passaporto", "foto-lato-a-settimana", "foto-lato-a-croissant", "foto-lato-a-scrivania", "foto-lato-b-serate", "foto-lato-b-divano")}}
 def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=False):
     w, h = FOTO[name]
     small = 800 if w > h else 600

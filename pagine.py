@@ -154,16 +154,16 @@ def quiz_section():
 </div></div></section>'''
 
 # ---------- home: una settimana con Lumen ----------
-SETT = [("lunedì", "i conti", "kakebo-pag-esempio.jpg", "674", "1018", "Una giornata nel Kakebo 2027: le spese della giornata con il pallino della categoria", "spesa al mercato 23,40 €… ok, ci sta", K_URL, "Kakebo 2027"),
-        ("venerdì", "le serate", "drop/lato-ab-pag-settimana.jpg", "1400", "1082", "La settimana su doppia pagina di Lato A / Lato B", "aperitivo con Marta: detto sì ✓", URLS["lato-a-lato-b"], "Lato A / Lato B"),
-        ("giorno 3", "il viaggio", "corea/corea-pag-giorno.jpg", "1400", "1082", "Un giorno del diario Uno, due, tre, Corea!: il momento più bello, i quattro scatti e il timbro del giorno", "Seongsu, cabina foto ×4, timbro preso!", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
+SETT = [("lunedì", "i conti", "foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del Kakebo 2027, con un caffè e un evidenziatore lime", "spesa al mercato 23,40 €… ok, ci sta", K_URL, "Kakebo 2027"),
+        ("venerdì", "le serate", "foto-lato-a-settimana", "La settimana di Lato A / Lato B compilata a mano, con una tazza di caffè sul tavolo", "aperitivo con Marta: detto sì ✓", URLS["lato-a-lato-b"], "Lato A / Lato B"),
+        ("giorno 1", "il viaggio", "foto-corea-giorno", "Il primo giorno del diario Uno, due, tre, Corea! compilato, con le foto della cabina e il timbro di Bukchon", "Hongdae, cabina foto ×4, timbro preso!", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
 def settimana_section():
-    cards = "".join(f'''<figure class="wk-card wk-{i}"><a href="{u}" class="wk-page"><img src="/assets/img/{f}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>
+    cards = "".join(f'''<figure class="wk-card wk-{i}"><a href="{u}" class="wk-page">{foto(f, alt, sizes="(max-width: 800px) 100vw, 33vw")}</a>
 <span class="wk-note hand" aria-hidden="true">{nota}</span>
 <figcaption><span class="lab">{g}</span><b>{tema}</b><a class="jump-link" href="{u}">{nome}</a></figcaption></figure>'''
-                    for i, (g, tema, f, w, h, alt, nota, u, nome) in enumerate(SETT))
+                    for i, (g, tema, f, alt, nota, u, nome) in enumerate(SETT))
     return f'''<section class="wk-sec" aria-labelledby="titolo-sett"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna tua</span></div>
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna vera</span></div>
 <div class="wk-grid">{cards}</div></div></section>'''
 home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap h4-grid">
 <div class="h4-copy stack">
@@ -179,8 +179,8 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 </div>
 <div class="h4-board" aria-label="Le agende di Lumen sul tavolino di un bar">
 <figure class="h4-photo">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, accanto a un matcha freddo e agli occhiali da sole", sizes="(max-width: 800px) 70vw, 34vw", eager=True)}<span class="h4-tape t1" aria-hidden="true"></span></figure>
-<a class="h4-cover c-ab" href="{URLS["lato-a-lato-b"]}"><img src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="Copertina di Lato A / Lato B, agenda a due facciate di Lumen" width="700" height="1114"><span class="h4-tape t2" aria-hidden="true"></span></a>
-<a class="h4-cover c-kr" href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen" width="700" height="1081"><span class="h4-tape t3" aria-hidden="true"></span></a>
+<a class="h4-cover c-ab" href="{URLS["lato-a-lato-b"]}">{foto("foto-lato-a-croissant", "Lato A / Lato B su un tavolino di marmo, con croissant e caffè", sizes="(max-width: 800px) 40vw, 18vw", eager=True)}<span class="h4-tape t2" aria-hidden="true"></span></a>
+<a class="h4-cover c-kr" href="{URLS["uno-due-tre-corea"]}">{foto("foto-corea-passaporto", "Uno, due, tre, Corea! accanto a un passaporto e al nastro washi", sizes="(max-width: 800px) 40vw, 18vw", eager=True)}<span class="h4-tape t3" aria-hidden="true"></span></a>
 <span class="h4-note n1 hand" aria-hidden="true">i conti, al bar ↓</span>
 <span class="h4-note n2 hand" aria-hidden="true">da fare / da vivere</span>
 <span class="h4-note n3 hand" aria-hidden="true">prossima fermata: Seoul</span>
@@ -203,7 +203,7 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
 <div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
 <div class="mosaic">
-{foto("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del kakebo, con un caffè e un evidenziatore lime", sizes="(max-width: 800px) 50vw, 50vw")}
+{foto("foto-lato-b-divano", "Il Lato B di Lato A / Lato B, blu con il disco rosa, su una coperta di lino accanto a un evidenziatore", sizes="(max-width: 800px) 50vw, 50vw")}
 {foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 50vw")}
 </div>
 </section>
@@ -438,8 +438,8 @@ MOMENTI = [("#per-i-soldi", "per i soldi", "Kakebo 2027", "#2B4BF2", "#FFF8F2"),
            (URLS["uno-due-tre-corea"], "per i viaggi", "Uno, due, tre, Corea!", "#E2DCF7", "#141414"), (URLS["caso-chiuso"], "per giocare", "Caso Chiuso", "#F3C52E", "#141414"),
            ("#regalo", "da regalare", "idee regalo", "#D6F27E", "#141414"), ("#tutto", "in arrivo", "adesivi, diari, sposi", "#141414", "#FFF8F2")]
 ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
-          (URLS["lato-a-lato-b"], "girala: dall’altra parte c’è il weekend", "Lato A / Lato B", None, "/assets/img/drop/agenda-lato-vinile-b.jpg"),
-          (URLS["uno-due-tre-corea"], "trenta giorni, trenta timbri", "Uno, due, tre, Corea!", None, "/assets/img/corea/corea-pag-timbri.jpg"),
+          (URLS["lato-a-lato-b"], "girala: dall’altra parte ci sono le serate da ricordare", "Lato A / Lato B", "foto-lato-b-serate", None),
+          (URLS["uno-due-tre-corea"], "trenta giorni, trenta timbri", "Uno, due, tre, Corea!", "foto-corea-caffe", None),
           (URLS["caso-chiuso"], "200 enigmi, una penna, nessun indizio gratis", "Caso Chiuso", None, "/assets/img/" + CC["cover"])]
 def ispira_tile(u, frase, nome, ft, img):
     pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
@@ -485,12 +485,14 @@ pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i 
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
 
 # ================= PAGINE PRODOTTO DELLE NUOVE USCITE =================
-def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq, title, desc_meta):
+def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq, title, desc_meta, dal_vivo=()):
     p = PRODUCTS[pid]; url = URLS[pid]
     specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p["specs"])
     pts = "".join(f"<li>{x}</li>" for x in points)
     shots = "".join(f'<img src="/assets/img/{f}" alt="{a}" loading="lazy">' for f, a in pages_imgs)
     faqs = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
+    vivo = ('<section class="wrap shelf dal-vivo" aria-labelledby="t-vivo"><div class="row-head"><h2 class="h h-m" id="t-vivo">Dal vivo.</h2><span class="hand" style="font-size:26px;color:var(--cobalto)">scorri →</span></div><div class="rail rail-isp">'
+            + "".join(f'<figure class="isp-img vivo">{foto(f, a, sizes="(max-width: 800px) 70vw, 25vw")}</figure>' for f, a in dal_vivo) + '</div></section>') if dal_vivo else ""
     body = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/agende/">Agende e planner</a> / {p["name"]}</p>
 <div class="pdp" data-view-content="{pid}" data-price="{p["price"]}">
@@ -509,6 +511,7 @@ def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq,
 </div>
 </div>
 </section>
+{vivo}
 <section class="wrap product-details">
 <h2 class="h h-m">Dentro.</h2>
 <div class="page-shots">{shots}</div>
@@ -535,7 +538,12 @@ nuova_pdp("lato-a-lato-b", "Agende e planner", "Lumen Agende · edizione Vinile"
      ("È datata?", "No. Scrivi tu le date: le 52 settimane seguono il ritmo 4, 4 e 5 settimane al mese, quindi puoi iniziare in qualunque momento."),
      ("Posso regalarla?", "Sì: su Amazon puoi spedirla direttamente all’indirizzo di chi la riceve.")],
     "Lato A / Lato B · agenda non datata a due facciate | Lumen",
-    "Lato A / Lato B, agenda non datata a due facciate di Lumen: da un lato le cose da fare, dall’altro le cose da vivere. 208 pagine, 14 × 21,6 cm, edizione Vinile.")
+    "Lato A / Lato B, agenda non datata a due facciate di Lumen: da un lato le cose da fare, dall’altro le cose da vivere. 208 pagine, 14 × 21,6 cm, edizione Vinile.",
+    [("foto-lato-a-scrivania", "Lato A / Lato B tenuta in mano su una scrivania di legno, con caffè ed evidenziatore"),
+     ("foto-lato-a-settimana", "La settimana del Lato A compilata a mano"),
+     ("foto-lato-b-divano", "Il Lato B, blu con il disco rosa, su una coperta di lino"),
+     ("foto-lato-b-serate", "Le pagine Serate da ricordare del Lato B, compilate con foto e scontrini"),
+     ("foto-lato-a-croissant", "Lato A / Lato B su un tavolino di marmo, con croissant e caffè")])
 
 nuova_pdp("uno-due-tre-corea", "Agende e planner", "Lumen Diari · diario di viaggio",
     "Il diario per chi parte per la Corea, o la sogna da anni. Da compilare giorno per giorno, con washi tape, sticker, scontrini e biglietti.",
@@ -549,7 +557,10 @@ nuova_pdp("uno-due-tre-corea", "Agende e planner", "Lumen Diari · diario di via
      ("Cos’è la mappa dei timbri?", "Quattro pagine con 48 cerchi, uno per ogni posto da visitare: palazzi, hanok, mercati, mostre. Molti luoghi in Corea hanno un timbro per i visitatori, e il cerchio è lì per quello."),
      ("Posso regalarlo?", "Sì: su Amazon puoi spedirlo direttamente all’indirizzo di chi parte.")],
     "Uno, due, tre, Corea! · diario di viaggio per la Corea | Lumen",
-    "Uno, due, tre, Corea!, il diario di viaggio di Lumen per la Corea del Sud: prima di partire, 30 giorni su doppia pagina, quattro scatti e timbri. 128 pagine a colori.")
+    "Uno, due, tre, Corea!, il diario di viaggio di Lumen per la Corea del Sud: prima di partire, 30 giorni su doppia pagina, quattro scatti e timbri. 128 pagine a colori.",
+    [("foto-corea-caffe", "Uno, due, tre, Corea! tenuto in mano su un tavolo di legno, con un caffè freddo"),
+     ("foto-corea-giorno", "Il primo giorno del diario compilato, con le foto della cabina e il timbro di Bukchon"),
+     ("foto-corea-passaporto", "Il diario accanto a un passaporto e al nastro washi")])
 
 # ================= AGENDE E PLANNER =================
 agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-agende">

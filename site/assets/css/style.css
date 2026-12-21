@@ -1082,3 +1082,16 @@ body[data-page="landing"] .top { justify-content: center; }
 .shop-faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
 @media (max-width:800px){.shop-faq{grid-template-columns:1fr}}
 .shop-top+.shelf,.tapes-shop+.shop-top{margin-top:0}
+
+/* ---------- foto ambientate delle agende (dicembre 2026) ---------- */
+.h4-cover{background:#fff;padding:7px 7px 24px;box-shadow:0 16px 34px rgb(20 20 20 / 22%)}
+.h4-cover img{border-radius:0;box-shadow:none;aspect-ratio:4/5;object-fit:cover}
+.h4-cover.c-ab{width:31%;bottom:-2%}
+.h4-cover.c-kr{width:32%;top:22%}
+@media (max-width:800px){.h4-cover{padding:4px 4px 14px}}
+.wk-grid{grid-template-columns:repeat(3,1fr)}
+.wk-page img{aspect-ratio:4/5;object-fit:cover;border-radius:2px}
+@media (max-width:800px){.wk-grid{grid-template-columns:1fr}.wk-0 .wk-page{max-width:none}}
+.vivo{margin:0}
+.dal-vivo .row-head{align-items:center}
+.h4-photo img{border-radius:0}
