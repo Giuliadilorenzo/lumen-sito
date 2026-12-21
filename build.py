@@ -196,6 +196,8 @@ def page(path, title, desc, body, key="", og=None, extra=""):
     html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + (_re.sub(r'<div class="welcome" hidden>.*?(?=<script src="/assets/js/main)', '', FOOTER, flags=_re.S) if key == 'gennaio' else FOOTER)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
+    # versione soft: i bollini disegnati in linea prendono i pastelli più chiari (come le variabili in style.css)
+    html = html.replace('fill="#F7A8C8"', 'fill="#F6BFD3"').replace('fill="#D6F27E"', 'fill="#E4F3AE"')
     open(out, "w", encoding="utf-8").write(html)
     return path
 
