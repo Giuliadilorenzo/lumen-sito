@@ -456,7 +456,7 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <nav class="moments" aria-label="Scegli per momento">{"".join(f'<a href="{h}" style="--bg:{bg};--fg:{fg}"><i class="hand">{a}</i><b>{b}</b></a>' for h, a, b, bg, fg in MOMENTI)}</nav>
 </section>
 <section class="wrap shelf shelf-hero" id="per-i-soldi" aria-labelledby="t-soldi"><div class="sh-hero">
-<a class="sh-hero-img" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 40vw")}</a>
+<a class="sh-hero-img" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 40vw", eager=True)}</a>
 <div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--lime)">Da dove iniziare</p><h2 class="h h-l" id="t-soldi">Kakebo 2027.</h2>
 <p class="lead" style="color:#D8D3CC">Il quaderno giapponese dei conti di casa. Due minuti la sera, un anno intero su carta.</p>
 <div class="facts"><span>{eur(K["price"])}</span><span>196 pagine a colori</span><span>15,2 × 22,9 cm</span></div>
