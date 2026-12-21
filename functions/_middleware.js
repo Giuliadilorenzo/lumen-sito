@@ -16,14 +16,15 @@ export async function onRequest(context) {
   if (url.hostname === STUDIO) {
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
     if (url.pathname.startsWith('/studio/')) { url.pathname = url.pathname.slice(7); return Response.redirect(url.toString(), 301); }
+    if (/^\/autori\/?$/.test(url.pathname)) return Response.redirect('https://' + STUDIO + '/' + url.search, 302);
     const asset = new URL(url); asset.pathname = '/studio' + url.pathname;
     const res = await context.env.ASSETS.fetch(new Request(asset, context.request));
     if (res.status !== 404) return res;
     return context.env.ASSETS.fetch(new Request(new URL('/studio/', url), context.request));
   }
-  // La vecchia pagina Ads per autori ora è su Lumen Studio.
+  // La vecchia pagina Ads per autori non c'è più: rimanda allo Studio.
   if (url.hostname === PRINCIPALE && /^\/lancia-il-tuo-libro\/?$/.test(url.pathname)) {
-    return Response.redirect('https://' + STUDIO + '/autori/' + url.search, 301);
+    return Response.redirect('https://' + STUDIO + '/' + url.search, 302);
   }
   // Sul dominio principale la cartella /studio/ rimanda al sito dello Studio.
   if (url.hostname === PRINCIPALE && url.pathname.startsWith('/studio/')) {

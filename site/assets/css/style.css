@@ -1218,3 +1218,36 @@ body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(
 .ill-modi p{margin:0;font-size:19px;max-width:30em}
 @media (max-width:980px){.ill-formati{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.ill-formati,.ill-modi{grid-template-columns:1fr}.ill-f{flex-direction:row;align-items:center}.ill-f svg{width:84px;flex:none}}
+
+/* Lumen Studio: i tre servizi */
+.sv-sec{padding-top:clamp(56px,7vw,96px)}
+.sv-list{display:grid;gap:22px}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 6px 18px rgba(31,26,28,.08);scroll-margin-top:20px}
+.sv:nth-child(even) .sv-art{order:2}
+.sv-art{position:relative;overflow:hidden;min-height:440px;padding:26px;display:flex;align-items:flex-end}
+.sv-art>span{position:absolute;left:20px;top:20px;font:900 clamp(150px,20vw,270px)/.8 "Big Shoulders",Impact,sans-serif;letter-spacing:-.02em}
+.sv-blu .sv-art{background:var(--cobalto);color:var(--lime)}
+.sv-lime .sv-art{background:var(--lime);color:var(--ink)}
+.sv-nero .sv-art{background:var(--ink);color:var(--paper)}
+.sv-nero .sv-art>span{font-size:clamp(130px,16.5vw,222px)}
+.sv-ui{position:relative;width:100%;display:grid;gap:10px;color:var(--ink)}
+.sv-ui .st-card{width:min(100%,330px)}
+.sv-ui .st-bar{max-width:150px}
+.sv-web{position:relative;width:min(100%,330px);background:#fff;border-radius:16px;padding:42px 20px 20px;box-shadow:0 6px 18px rgba(31,26,28,.14);display:grid;gap:9px}
+.sv-web i{position:absolute;top:16px;left:20px;width:9px;height:9px;border-radius:50%;background:#DCD2CB}
+.sv-web i:nth-child(2){left:35px}.sv-web i:nth-child(3){left:50px}
+.sv-web b{height:22px;width:78%;border-radius:6px;background:var(--ink)}
+.sv-web p{margin:0;height:8px;border-radius:9px;background:#EDE4DC}.sv-web p+p{width:64%}
+.sv-web span{justify-self:start;margin-top:6px;background:var(--cobalto);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;font-size:14px}
+.sv-txt{padding:clamp(26px,3.6vw,48px);display:flex;flex-direction:column;align-items:flex-start;gap:18px;justify-content:center}
+.sv-txt h3{margin:0;font:800 clamp(30px,3.2vw,42px)/1.05 "Gabarito",sans-serif;letter-spacing:-.03em}
+.sv-txt p{margin:0}.sv-p{font-size:19px;color:var(--ink-2)}
+.sv-txt ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.sv-txt li{padding-left:24px;position:relative}
+.sv-txt li::before{content:"";position:absolute;left:0;top:.6em;width:13px;height:7px;border-radius:99px;background:var(--cobalto)}
+.sv-per{border-top:1px solid var(--line);padding-top:16px;align-self:stretch}
+.sv-giro{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.sv-giro li{border-top:2px solid var(--lime);padding-top:18px;display:grid;gap:8px;font-size:18px;color:#D6CDD0;align-content:start}
+.sv-giro b{font:800 32px/1 "Gabarito",sans-serif;letter-spacing:-.02em;color:var(--paper)}
+@media(max-width:900px){.sv{grid-template-columns:minmax(0,1fr)}.sv:nth-child(even) .sv-art{order:0}.sv-art{min-height:330px}.sv-art>span,.sv-nero .sv-art>span{font-size:clamp(130px,37vw,240px)}.sv-giro{grid-template-columns:1fr}}
+@media(max-width:560px){.sv-nero .sv-art{min-height:380px}.sv-ui .st-card.st-in{width:min(calc(100% - 16px),330px)}}
