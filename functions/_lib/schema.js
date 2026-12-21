@@ -18,6 +18,8 @@ export const CATALOGO = [
   ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
   ['lato-a-lato-b', 'Lato A / Lato B', 'agende', 1699, 'Agenda non datata a due facciate · edizione Vinile', '/assets/img/drop/agenda-lato-vinile-a.jpg', 'attivo', '/prodotti/lato-a-lato-b/', 0],
   ['uno-due-tre-corea', 'Uno, due, tre, Corea!', 'agende', 1399, 'Diario di viaggio per la Corea del Sud', '/assets/img/corea/corea-copertina.jpg', 'attivo', '/prodotti/uno-due-tre-corea/', 0],
+  // Prodotto digitale venduto su studio.ehilumen.com: nascosto nello shop, serve per ordini e conteggio venduti.
+  ['creator-desk', 'Creator Desk', 'digitale', 2970, 'Gestionale per creator · download digitale su Lumen Studio', '/assets/img/creator-desk-prodotto.jpg', 'nascosto', 'https://studio.ehilumen.com/creator-desk/', 0],
 ];
 
 let pronto = null;
@@ -43,6 +45,7 @@ async function aggiorna(db) {
       'INSERT OR IGNORE INTO prodotti (id, nome, linea, prezzo_cent, descrizione, foto, stato, pagina, ordine) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)').bind(...r)),
     ...CATALOGO.map((r) => db.prepare('UPDATE prodotti SET pagina = ? WHERE id = ? AND pagina IS NULL').bind(r[7], r[0])),
     db.prepare('CREATE TABLE IF NOT EXISTS impostazioni (chiave TEXT PRIMARY KEY, valore TEXT)'),
+    db.prepare("UPDATE ordini SET prodotto_id = 'creator-desk' WHERE prodotto_id IS NULL AND note LIKE 'Creator Desk%'"),
   ]);
   // Una volta sola: il Kakebo 2027 è in vendita (nel vecchio database risultava «in arrivo»).
   const fatto = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_kakebo_attivo'").first();

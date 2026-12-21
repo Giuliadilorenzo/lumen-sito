@@ -1,4 +1,5 @@
 import {brevoEmail,json} from './util.js'
+import {ensureSchema} from './schema.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
 export const studio='https://studio.ehilumen.com'
 export const open=true
@@ -17,7 +18,8 @@ export async function deliver(s,env){
  // Una sola volta per ordine (webhook e pagina di conferma possono arrivare entrambi).
  if(nuova.meta?.changes)await capiPurchase(s,env).catch(()=>{})
  const sale=await db.prepare('SELECT * FROM desk_sales WHERE session=?').bind(id).first()
- await db.prepare("INSERT OR IGNORE INTO ordini(stripe_session,importo_cent,valuta,cliente_nome,cliente_email,note) VALUES(?,2970,'eur',?,?,'Creator Desk 1.0 • digitale • 1 licenza')").bind(id,s.customer_details.name||'',email).run()
+ await ensureSchema(env)
+ await db.prepare("INSERT OR IGNORE INTO ordini(stripe_session,prodotto_id,importo_cent,valuta,cliente_nome,cliente_email,note) VALUES(?,'creator-desk',2970,'eur',?,?,'Creator Desk 1.0 • digitale • 1 licenza')").bind(id,s.customer_details.name||'',email).run()
  if(sale.sent===1)return json({ok:true})
  const hold=await db.prepare('UPDATE desk_sales SET sent=? WHERE session=? AND (sent=0 OR sent>1 AND sent<?)').bind(Date.now(),id,Date.now()-120000).run()
  if(!hold.meta.changes)return json({ok:false},503)
