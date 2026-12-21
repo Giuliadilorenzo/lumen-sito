@@ -668,7 +668,7 @@ illustratori = f'''<section class="amb-hero"><div class="wrap split">
 </section>'''
 pages.append(page("/illustratori/", "Open call illustratori · disegna un’agenda con Lumen",
                   "Open call per illustratrici e illustratori: illustra un’agenda, un diario, uno scrapbook o un planner, oppure crea il tuo in collaborazione con Lumen.",
-                  illustratori, "illustratori"))
+                  illustratori, "illustratori", "og-illustratori.jpg"))
 
 # ================= PROGRAMMA AMBASSADOR · LA TESSERA LUMEN =================
 # Dicembre 2026: programma evergreen, niente compensi in denaro. Ogni contenuto approvato vale un timbro; i timbri sbloccano premi fissi.
