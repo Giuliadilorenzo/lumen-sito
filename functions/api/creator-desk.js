@@ -3,6 +3,9 @@ const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Co
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
 // eventID = id della sessione Stripe, lo stesso dell'evento lato server: Meta tiene un solo acquisto.
 const pixel=id=>"<script>try{if(localStorage.getItem('lumen-consenso')==='si'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+pixelId+"');fbq('track','PageView');fbq('track','Purchase',{value:"+price+",currency:'EUR',content_ids:['creator-desk'],content_type:'product'},{eventID:'"+id+"'})}}catch(e){}</script>"
+// Correzione 1.0.2 applicata alla consegna: negli attributi oninput/onclick il nome "write" richiama
+// document.write e cancella la pagina appena si scrive in un campo. Vale anche per chi riscarica dal suo link.
+export const correggi=c=>c.replace(/\bwrite\(/g,'scrivi(').replace('Creator Desk 1.0.1','Creator Desk 1.0.2')
 export async function onRequest({request:r,env}){
  const url=new URL(r.url),db=env.DB
  if(url.origin!==studio||!db)return reply('Non disponibile',404)
@@ -46,5 +49,5 @@ export async function onRequest({request:r,env}){
  }
  if(!p.has('key'))return reply('Link richiesto',404)
  const row=await db.prepare("SELECT f.content FROM desk_sales s JOIN desk_files f ON s.version=f.version JOIN ordini o ON o.stripe_session=s.session WHERE s.token=? AND o.stato NOT IN ('annullato','rimborsato')").bind(p.get('key')).first()
- return row?reply(row.content,200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="Creator-Desk.html"'}):reply('Link non valido',404)
+ return row?reply(correggi(row.content),200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="Creator-Desk.html"'}):reply('Link non valido',404)
 }
