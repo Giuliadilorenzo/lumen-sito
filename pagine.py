@@ -861,16 +861,19 @@ amb_faq = [("Devo avere tanti follower?", "No. Non c’è un minimo: conta come 
            ("Quando arriva il regalo?", "Ti scriviamo entro 7 giorni dall’invio del modulo per chiederti l’indirizzo. La spedizione è a carico di Lumen.")]
 amb_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in amb_faq)
 amb_prod = '<option>Kakebo 2027</option><option>Lato A / Lato B</option><option>Uno, due, tre, Corea!</option><option>Caso Chiuso</option><option>Altro</option>'
-ambassador = f'''<section class="bg-ink"><div class="wrap split">
-<div class="stack" style="gap:24px">
+ambassador = f'''<section class="amb-hero"><div class="wrap split">
+<div class="stack" style="gap:22px">
 <p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / Programma ambassador</p>
-<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
-<p class="lab" style="color:var(--lime);margin:0">Programma ambassador</p>
-<h1 class="h h-l">Raccontaci Lumen. La prossima te la regaliamo noi.</h1>
-<p class="lead" style="color:#D8D3CC">Hai comprato un’agenda, un libro o un quaderno Lumen? Fai un contenuto mentre lo usi davvero, mandaci il link e ti spediamo a casa il prossimo prodotto che scegli tu.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="#partecipa">Invia il tuo contenuto</a><a class="btn btn-line" href="/shop/" style="color:#FFF8F2;border-color:#FFF8F2">Scegli da dove partire</a></div>
+<p class="lab" style="color:var(--cobalto);margin:0">Programma ambassador</p>
+<h1 class="h h-l">Raccontaci Lumen. <span class="hand amb-hand">la prossima te la regaliamo noi ✿</span></h1>
+<p class="lead">Hai comprato un’agenda, un libro o un quaderno Lumen? Fai un contenuto mentre lo usi davvero, mandaci il link e ti spediamo a casa il prossimo prodotto che scegli tu.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-blu" href="#partecipa">Invia il tuo contenuto</a><a class="btn btn-line" href="/shop/">Scegli da dove partire</a></div>
 </div>
-<div class="who"><span class="chip">Reel</span><span class="chip">Storie</span><span class="chip">Caroselli</span><span class="chip">TikTok</span><span class="chip">Pagine compilate</span><span class="chip">Unboxing</span></div>
+<div class="amb-art">
+<img class="amb-bollino" src="/assets/brand/lumen-bollino-rosa.svg" alt="" width="170" height="170" loading="lazy">
+<div class="amb-chips"><span class="chip">Reel</span><span class="chip">Storie</span><span class="chip">Caroselli</span><span class="chip">TikTok</span><span class="chip">Pagine compilate</span><span class="chip">Unboxing</span></div>
+<p class="hand amb-note">un contenuto = un regalo</p>
+</div>
 </div></section>
 
 <section class="bg-white"><div class="wrap">

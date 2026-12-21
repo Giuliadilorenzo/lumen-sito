@@ -1138,3 +1138,15 @@ body:not(.studio) .drop-card{box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(
 body:not(.studio) .pcard .pimg{border-color:var(--line)}
 body:not(.studio) .facts span:first-child{background:var(--notte)}
 body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(60 40 20 / 8%)}
+
+/* Programma ambassador (versione soft) */
+.amb-hero{background:linear-gradient(180deg,var(--lilla),var(--latte))}
+.amb-hero .h-l{color:var(--notte,#1E2140)}
+.amb-hand{display:block;color:var(--cobalto);font-size:.62em;font-weight:600;letter-spacing:0;margin-top:10px;transform:rotate(-2deg);transform-origin:left}
+.amb-art{position:relative;background:#fff;border-radius:var(--r-lg);padding:clamp(28px,4vw,44px);box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(60 40 20 / 8%);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.amb-bollino{width:120px;height:auto;rotate:-8deg}
+.amb-chips{display:flex;flex-wrap:wrap;gap:10px;color:var(--cobalto)}
+.amb-chips .chip{background:var(--latte)}
+.amb-chips .chip:nth-child(3n+1){background:var(--gomma);border-color:transparent;color:var(--ink)}
+.amb-chips .chip:nth-child(3n+2){background:var(--lime);border-color:transparent;color:var(--ink)}
+.amb-note{margin:0;font-size:30px;color:var(--cobalto);rotate:-3deg}
