@@ -442,6 +442,8 @@ open(os.path.join(ROOT, "_headers"), "w").write("""/*
   X-Frame-Options: SAMEORIGIN
 /assets/*
   Cache-Control: public, max-age=86400
+/assets/file/creator-desk-guida-all-uso.pdf
+  X-Robots-Tag: noindex
 """)
 open(os.path.join(ROOT, "assets/img/favicon.svg"), "w").write(open(os.path.join(ROOT, "assets/brand/lumen-micro-cobalto.svg")).read())
 print(len(pages), "pagine generate")
