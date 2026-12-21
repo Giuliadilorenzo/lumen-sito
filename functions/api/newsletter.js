@@ -100,5 +100,5 @@ export async function onRequestPost({ request, env }) {
   if (risorsa) {
     await brevoEmail(env, { to: email, subject: risorsa.oggetto, html: (risorsa.html || emailRisorsa)(risorsa) }).catch(() => {});
   }
-  return json({ ok: true, brevo_ok: brevo });
+  return json({ ok: true, brevo_ok: brevo, salvato: saved });
 }

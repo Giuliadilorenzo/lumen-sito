@@ -1,5 +1,5 @@
 // Iscrizioni via email: ogni modulo ha le sue liste Brevo e una copia nel backoffice (tabella iscritti).
-import { BREVO_NEWSLETTER_LIST, brevoUpsertContact } from './util.js';
+import { BREVO_NEWSLETTER_LIST, brevoUpsertContact, brevoEmail, esc } from './util.js';
 import { ensureSchema } from './schema.js';
 
 // Liste d'attesa: id mandato dal modulo (campo «fonte») → lista Brevo «Avvisami · …».
@@ -16,7 +16,8 @@ const numeri = (s) => String(s || '').split(',').map(Number).filter((n) => Numbe
 // Salva o aggiorna l'iscritto. Le liste si sommano e l'iscrizione alla newsletter non si perde
 // se la stessa persona compila poi un altro modulo.
 // Restituisce le liste da mandare a Brevo (con quelle rimaste in sospeso), o null se non ha salvato.
-async function salvaIscritto(env, { email, fonte, liste }) {
+async function salvaIscritto(env, dati, tentativi = 2) {
+  const { email, fonte, liste } = dati;
   if (!env.DB) return null;
   try {
     await ensureSchema(env);
@@ -26,7 +27,11 @@ async function salvaIscritto(env, { email, fonte, liste }) {
       ON CONFLICT(email) DO UPDATE SET fonte = excluded.fonte, brevo_ok = 0, newsletter = excluded.newsletter, liste = excluded.liste`)
       .bind(email, fonte, tutte.includes(BREVO_NEWSLETTER_LIST) ? 1 : 0, tutte.join(',')).run();
     return prima && !prima.brevo_ok ? [...new Set([...listeDaRiprovare(prima), ...liste])] : liste;
-  } catch { console.error('Lumen: impossibile salvare localmente l’iscrizione'); return null; }
+  } catch (e) {
+    if (tentativi > 1) { await new Promise((r) => setTimeout(r, 300)); return salvaIscritto(env, dati, tentativi - 1); }
+    console.error('Lumen: impossibile salvare localmente l’iscrizione', String(e && e.message));
+    return null;
+  }
 }
 
 export async function segnaSincronizzato(env, email) {
@@ -40,6 +45,8 @@ export async function iscrivi(env, { email, fonte, tag, liste }) {
   const saved = daInviare !== null;
   const brevo = await brevoUpsertContact(env, email, { FONTE: tag }, daInviare || liste).catch(() => false);
   if (saved && brevo) await segnaSincronizzato(env, email);
+  // Mai in silenzio: se manca la copia nel backoffice, avvisa Lumen con email e modulo.
+  if (!saved && brevo && env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, subject: 'Iscrizione su Brevo ma non nel backoffice', html: `<p>${esc(email)} (${esc(tag)}) è su Brevo ma non è stato salvato nel backoffice.</p>` }).catch(() => {});
   return { saved, brevo };
 }
 

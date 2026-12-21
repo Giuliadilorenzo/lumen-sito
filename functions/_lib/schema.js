@@ -29,18 +29,24 @@ export function ensureSchema(env) {
   return pronto;
 }
 
+// Due richieste contemporanee possono aggiornare il database insieme: se la colonna c'è già, va bene così.
+async function aggiungiColonna(db, tabella, colonna) {
+  try { await db.prepare(`ALTER TABLE ${tabella} ADD COLUMN ${colonna}`).run(); }
+  catch (e) { if (!/duplicate column/i.test(String(e && e.message))) throw e; }
+}
+
 async function aggiorna(db) {
   const { results } = await db.prepare('PRAGMA table_info(prodotti)').all();
   const ci = new Set(results.map((r) => r.name));
   for (const [nome, tipo] of COLONNE_PRODOTTI) {
-    if (!ci.has(nome)) await db.prepare(`ALTER TABLE prodotti ADD COLUMN ${nome} ${tipo}`).run();
+    if (!ci.has(nome)) await aggiungiColonna(db, 'prodotti', `${nome} ${tipo}`);
   }
   const ord = new Set((await db.prepare('PRAGMA table_info(ordini)').all()).results.map((r) => r.name));
-  if (!ord.has('nota_interna')) await db.prepare('ALTER TABLE ordini ADD COLUMN nota_interna TEXT').run();
+  if (!ord.has('nota_interna')) await aggiungiColonna(db, 'ordini', 'nota_interna TEXT');
   // newsletter = 0 per chi ha chiesto solo un avviso o la challenge; liste = ID delle liste Brevo.
   const isc = new Set((await db.prepare('PRAGMA table_info(iscritti)').all()).results.map((r) => r.name));
-  if (!isc.has('newsletter')) await db.prepare('ALTER TABLE iscritti ADD COLUMN newsletter INTEGER NOT NULL DEFAULT 1').run();
-  if (!isc.has('liste')) await db.prepare('ALTER TABLE iscritti ADD COLUMN liste TEXT').run();
+  if (!isc.has('newsletter')) await aggiungiColonna(db, 'iscritti', 'newsletter INTEGER NOT NULL DEFAULT 1');
+  if (!isc.has('liste')) await aggiungiColonna(db, 'iscritti', 'liste TEXT');
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS media (
       id TEXT PRIMARY KEY, tipo TEXT NOT NULL, dati BLOB NOT NULL, nome TEXT, peso INTEGER,
