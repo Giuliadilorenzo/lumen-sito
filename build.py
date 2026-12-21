@@ -125,7 +125,7 @@ def head(title, desc, path, og=None, extra=""):
 {site_schema}{extra}</head>'''
 
 NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
-       ("/per-autori/", "Per autori"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis")]
+       ("/per-autori/", "Per autori"), ("/ambassador/", "Ambassador"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis")]
 
 CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 
