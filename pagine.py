@@ -849,6 +849,97 @@ pages.append(page("/per-autori/", "Per autori e creator · pubblicare e vendere 
                   "Pubblica il tuo libro con Lumen o fai crescere le vendite del libro che hai già pubblicato su Amazon con Amazon Ads e Meta Ads.",
                   hub, "autori"))
 
+# ================= PROGRAMMA AMBASSADOR =================
+# Dicembre 2026: niente compensi in denaro. Chi compra un prodotto Lumen e ci fa un contenuto riceve il prossimo prodotto in regalo.
+# Le candidature arrivano in admin → Richieste con tipo "ambassador".
+amb_faq = [("Devo avere tanti follower?", "No. Non c’è un minimo: conta come racconti le cose e quanto ti segue con interesse chi ti guarda. Serve solo un profilo pubblico."),
+           ("Dove posso comprare il prodotto?", "Su Amazon o sul sito di Lumen, quando lo shop è aperto. Nel modulo ti chiediamo il numero d’ordine, così possiamo verificare l’acquisto."),
+           ("Che tipo di contenuto devo fare?", "Quello che ti somiglia: un reel, un carosello, delle storie o un video su TikTok. Ci piacciono i contenuti veri, con le tue mani, la tua scrivania, le tue pagine compilate."),
+           ("Devo segnalare il contenuto come pubblicità?", "Sì. Visto che ricevi un prodotto in regalo, scrivi all’inizio della didascalia «ADV» e «prodotto ricevuto da @ehilumen», e mettilo in sovraimpressione nelle storie e nei reel. Le indicazioni di AGCOM chiedono una dicitura chiara: «in collaborazione con» o il solo tag non bastano."),
+           ("Devo lasciare una recensione su Amazon?", "No, e non te la chiederemo mai in cambio del regalo. Se vuoi lasciarla, falla quando e come preferisci, dicendo che il secondo prodotto ti è stato regalato."),
+           ("Quanti regali posso ricevere?", "Un regalo per ogni contenuto approvato, al massimo uno al mese. Le ambassador ricevono in più le nuove uscite in anteprima."),
+           ("Quando arriva il regalo?", "Ti scriviamo entro 7 giorni dall’invio del modulo per chiederti l’indirizzo. La spedizione è a carico di Lumen.")]
+amb_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in amb_faq)
+amb_prod = '<option>Kakebo 2027</option><option>Lato A / Lato B</option><option>Uno, due, tre, Corea!</option><option>Caso Chiuso</option><option>Altro</option>'
+ambassador = f'''<section class="bg-ink"><div class="wrap split">
+<div class="stack" style="gap:24px">
+<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / Programma ambassador</p>
+<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
+<p class="lab" style="color:var(--lime);margin:0">Programma ambassador</p>
+<h1 class="h h-l">Raccontaci Lumen. La prossima te la regaliamo noi.</h1>
+<p class="lead" style="color:#D8D3CC">Hai comprato un’agenda, un libro o un quaderno Lumen? Fai un contenuto mentre lo usi davvero, mandaci il link e ti spediamo a casa il prossimo prodotto che scegli tu.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="#partecipa">Invia il tuo contenuto</a><a class="btn btn-line" href="/shop/" style="color:#FFF8F2;border-color:#FFF8F2">Scegli da dove partire</a></div>
+</div>
+<div class="who"><span class="chip">Reel</span><span class="chip">Storie</span><span class="chip">Caroselli</span><span class="chip">TikTok</span><span class="chip">Pagine compilate</span><span class="chip">Unboxing</span></div>
+</div></section>
+
+<section class="bg-white"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Come funziona.</h2>
+<div class="timeline">
+<div><b>01</b><h3>Scegli il tuo prodotto</h3><p>Compralo su Amazon o sul sito: il Kakebo 2027, Lato A / Lato B, Uno, due, tre, Corea! o un’altra uscita Lumen.</p></div>
+<div><b>02</b><h3>Usalo e raccontalo</h3><p>Un reel, delle storie o un carosello con @ehilumen taggato e la dicitura ADV. Il formato lo scegli tu.</p></div>
+<div><b>03</b><h3>Mandaci il link</h3><p>Compila il modulo qui sotto con il link al contenuto e il numero d’ordine.</p></div>
+<div><b>04</b><h3>Ricevi il regalo</h3><p>Ti scriviamo per l’indirizzo e ti spediamo gratis il prossimo prodotto che hai scelto.</p></div>
+</div>
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Due livelli.</h2>
+<div class="grid">
+<div class="step c-rosa"><p class="lab" style="margin:0">Aperto a tutte e tutti</p><h3>Amica di Lumen</h3><p>Per ogni contenuto approvato ricevi in regalo un prodotto Lumen a scelta, spedito a casa. In più ricondividiamo il tuo contenuto sui profili di Lumen.</p></div>
+<div class="step c-lime"><p class="lab" style="margin:0">Su invito</p><h3>Ambassador</h3><p>Ogni stagione scegliamo le persone che raccontano Lumen nel modo più vero. Ricevono tutte le nuove uscite in anteprima e gratis, e trovano il loro nome e il loro profilo su questa pagina.</p></div>
+</div>
+</section>
+
+<section class="wrap split">
+<div class="stack">
+<p class="lab" style="color:var(--cobalto);margin:0">Le regole, in breve</p>
+<h2 class="h h-l">Poche, chiare.</h2>
+<ul class="ticks big">
+<li>{spark("#2B4BF2", 14)} Profilo pubblico, in italiano</li>
+<li>{spark("#2B4BF2", 14)} Il contenuto mostra il prodotto mentre lo usi, non solo la copertina</li>
+<li>{spark("#2B4BF2", 14)} Tag @ehilumen e dicitura «ADV, prodotto ricevuto da @ehilumen»</li>
+<li>{spark("#2B4BF2", 14)} Il contenuto resta online almeno 30 giorni</li>
+<li>{spark("#2B4BF2", 14)} Un regalo al mese al massimo</li>
+<li>{spark("#2B4BF2", 14)} Nessuna recensione richiesta, mai</li>
+</ul>
+</div>
+<a class="feature" href="{K_URL}" style="flex:1 1 380px">
+<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
+<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Da dove partire</p><h3 class="h h-m">Kakebo 2027</h3><p>Gennaio è il mese giusto: la prima pagina compilata è già un contenuto.</p><span class="go">Scoprilo →</span></div>
+</a>
+</section>
+
+<section class="mini-wrap" id="partecipa"><div class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:10px">Invia il tuo contenuto.</h2>
+<p class="muted" style="margin:0 0 26px">Guardiamo ogni contenuto e ti rispondiamo entro 7 giorni. L’indirizzo per la spedizione te lo chiediamo dopo, via email.</p>
+<form class="form" data-form="ambassador" data-ok="Grazie! Abbiamo ricevuto il tuo contenuto: ti scriviamo entro 7 giorni." novalidate>
+<input type="hidden" name="tipo" value="ambassador"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+<label class="field">Il tuo profilo<input name="profilo" required placeholder="@tuonome"></label>
+<label class="field">Quante persone ti seguono<select name="community"><option>Meno di 1.000</option><option>Da 1.000 a 5.000</option><option>Da 5.000 a 50.000</option><option>Oltre 50.000</option></select></label>
+<label class="field">Cosa hai comprato<select name="prodotto">{amb_prod}</select></label>
+<label class="field">Dove l’hai comprato<select name="negozio"><option>Amazon</option><option>Sito di Lumen</option></select></label>
+<label class="field">Numero d’ordine<input name="ordine" required placeholder="Lo trovi nella email di conferma"></label>
+<label class="field">Cosa vorresti in regalo<select name="regalo">{amb_prod.replace("<option>Altro</option>", "<option>Scegliete voi</option>")}</select></label>
+<label class="field full">Link al contenuto<input name="contenuto" type="url" required placeholder="https://www.instagram.com/…"></label>
+<label class="field full">Vuoi aggiungere qualcosa?<textarea name="note" placeholder="Facoltativo"></textarea></label>
+<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
+<label class="check full"><input type="checkbox" name="uso_contenuto" value="si"> Facoltativo: autorizzo Lumen a ripubblicare il mio contenuto sui suoi profili e a usarlo nelle sue inserzioni per 12 mesi, citando il mio profilo.</label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia</button><p class="form-msg" role="status"></p></div>
+</form>
+</div></section>
+
+<section class="wrap" style="max-width:900px">
+<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
+{amb_faq_html}
+</section>'''
+pages.append(page("/ambassador/", "Programma ambassador · racconta Lumen, ricevi un regalo | Lumen",
+                  "Hai comprato un prodotto Lumen? Fai un contenuto mentre lo usi, mandaci il link e ti regaliamo il prossimo prodotto che scegli tu.",
+                  ambassador, "ambassador"))
+
 # ================= LANDING ADS META · KAKEBO 2027 =================
 # Pagina solo per il traffico delle ads (noindex, fuori dalla sitemap e dal menu).
 # Il pulsante porta al tag Amazon Attribution in config.js → amazonAds["kakebo-2027"]
