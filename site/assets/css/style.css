@@ -1301,3 +1301,7 @@ body:not(.studio) .tapes-1 .tape{transform:none;padding:10px 0;font-size:.68em;m
 body:not(.studio) .tapes-1 .tape .bollino{transform:scale(.8)}
 .h5-tag.h5-new{left:auto;right:8px;font-size:12px;padding:4px 10px}
 body:not(.studio) .tapes-1 .tape-in>span:not(.bollino),body:not(.studio) .tapes-1 .tape-copy>span:not(.bollino){font-size:clamp(16px,1.6vw,20px);font-weight:700;padding:0 18px}
+/* sfondi: tessere in versione soft */
+body:not(.studio) .sf-tile{box-shadow:0 0 0 1.5px var(--line),0 14px 28px rgb(60 40 20 / 10%)}
+body:not(.studio) .sf-tile span{background:var(--notte)}
+body:not(.studio) .sf-lock.is-locked .sf-tile span{background:#fff;color:var(--notte);box-shadow:0 4px 10px rgb(60 40 20 / 12%)}

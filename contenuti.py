@@ -122,12 +122,12 @@ ARTICOLI = [
 # Sfondi per il telefono: download diretto, senza email (arrivano dalle storie IG, devono essere immediati).
 # Per aggiungerne uno: JPG 2160x3840 in site/risorse/file/sfondi/, anteprima 360x640 in assets/img/sfondi/, voce qui sotto, rifai lo zip.
 SFONDI = [
-    ("01-batteria-sociale", "batteria sociale 12%"),
-    ("02-boh", "boh."),
-    ("03-ctrl-z", "ctrl+z sulla settimana"),
-    ("04-zero-speso", "zero speso"),
-    ("05-modalita-aereo", "modalità aereo (mentale)"),
-    ("06-bevi-poi-vedi", "bevi. poi vedi"),
+    ("01-lato-a-lato-b", "Lato A, le cose da fare. Lato B, le cose da vivere"),
+    ("02-sola-andata", "biglietto di sola andata, valido per un giorno senza fretta"),
+    ("03-zero-speso", "zero speso, fine mese ce l'ho fatta"),
+    ("04-buone-notizie", "da aprire solo per buone notizie"),
+    ("05-batteria-sociale", "batteria sociale 12%"),
+    ("06-boh", "boh."),
 ]
 
 def sfondi_card():

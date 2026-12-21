@@ -161,7 +161,7 @@ DRAWER = '''<div class="drawer" hidden><aside class="drawer-panel" role="dialog"
 
 WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-t">
 <button class="welcome-x" type="button" data-welcome-close aria-label="Chiudi">×</button>
-<div class="welcome-art" aria-hidden="true"><img src="/assets/img/sfondi/01-batteria-sociale.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/05-modalita-aereo.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/04-zero-speso.webp" alt="" width="360" height="640" loading="lazy"></div>
+<div class="welcome-art" aria-hidden="true"><img src="/assets/img/sfondi/01-lato-a-lato-b.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/02-sola-andata.webp" alt="" width="360" height="640" loading="lazy"><img src="/assets/img/sfondi/05-batteria-sociale.webp" alt="" width="360" height="640" loading="lazy"></div>
 <p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
 <h2 class="h h-m" id="welcome-t">6 sfondi per il telefono, gratis.</h2>
 <p style="margin:0">Le frasi dei nostri adesivi, per la schermata di blocco. Lasci la tua email e li apri subito.</p>
