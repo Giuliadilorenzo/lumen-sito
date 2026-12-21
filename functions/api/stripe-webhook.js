@@ -1,3 +1,4 @@
+import { deliver } from '../_lib/desk.js';
 // Riceve da Stripe la conferma di pagamento e salva l'ordine.
 // Variabile richiesta: STRIPE_WEBHOOK_SECRET (whsec_...).
 import { json, brevoEmail, brevoAddContact, esc } from '../_lib/util.js';
@@ -23,6 +24,7 @@ export async function onRequestPost({ request, env }) {
   if (!s || ev.livemode !== true || s.livemode !== true || s.mode !== 'payment' || !['paid', 'no_payment_required'].includes(s.payment_status)) return json({ ok: true, ignorato: 'non pagato o non live' });
   if (!env.DB) return json({ ok: false }, 503);
   await ensureSchema(env);
+  if (s.metadata?.item === 'creator-desk-v1') return deliver(s,env);
   const cd = s.customer_details || {};
   const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   let prodotto = null;
@@ -65,3 +67,4 @@ export async function onRequestPost({ request, env }) {
   if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, subject: `Nuovo ordine: ${prodotto ? prodotto.nome : 'prodotto'} · ${(s.amount_total / 100).toFixed(2)} €`, html: `<p>Nuovo ordine da ${esc(cd.name || '')} (${esc(cd.email || '')}). Aprilo nel backoffice.</p>` }).catch(() => {});
   return json({ ok: true });
 }
+
