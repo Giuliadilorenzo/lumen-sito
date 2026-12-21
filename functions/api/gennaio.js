@@ -1,7 +1,19 @@
+import {schedule} from '../_lib/gennaio.js';
+async function start(env){
+ await env.DB.prepare('CREATE TABLE IF NOT EXISTS gennaio_invio (giorno INTEGER PRIMARY KEY, campagna INTEGER)').run();
+ if((await env.DB.prepare('SELECT COUNT(*) AS n FROM gennaio_invio WHERE campagna IS NOT NULL').first()).n>=6)return;
+ for(const ms of [1000,3000,6000]){
+ await new Promise(resolve=>setTimeout(resolve,ms));
+ const r=await (await schedule(env,true)).json();
+ if(!r.error)return;
+ if(!r.error.includes('no contacts')){console.error(r.error);return}
+ }
+ console.error('Gennaio: verificare iscrizione in Brevo');
+}
 import {json,readBody,clean,isEmail,sameOrigin,brevoUpsertContact,brevoEmail,BREVO_NEWSLETTER_LIST} from '../_lib/util.js';
 const pdf='https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf';
 const page='https://ehilumen.com/gennaio/';
-export async function onRequestPost({request,env}){
+export async function onRequestPost({request,env,waitUntil}){
  if(!sameOrigin(request))return json({ok:false},403);
  if(Date.now()>=Date.parse('2027-01-30T23:00:00Z'))return json({ok:false},410);
  const b=await readBody(request).catch(()=>null);
@@ -11,6 +23,7 @@ export async function onRequestPost({request,env}){
  const promo=b.marketing==='si';
  const ok=await brevoUpsertContact(env,email,{FONTE:'challenge-gennaio-2027'},promo?[12,BREVO_NEWSLETTER_LIST]:[12]).catch(()=>false);
  if(!ok)return json({ok:false},503);
+ if(env.DB)waitUntil(start(env));
  if(promo&&env.DB){
   try{await env.DB.prepare('INSERT INTO iscritti (email,fonte,brevo_ok) VALUES (?,?,1) ON CONFLICT(email) DO UPDATE SET fonte=excluded.fonte,brevo_ok=1').bind(email,'challenge-gennaio-2027 · consenso newsletter').run()}catch{console.error('Gennaio: copia locale newsletter non riuscita')}
  }
