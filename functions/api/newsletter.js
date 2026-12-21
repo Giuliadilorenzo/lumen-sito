@@ -18,7 +18,7 @@ const RISORSE = {
   'calcolatore-reel': {
     oggetto: 'Il tuo calcolatore: quanto ti resta di un Reel ✦',
     titolo: 'Quanto ti resta di un Reel?',
-    lista: null, // TODO: lista Brevo «Risorsa · Calcolatore Reel» (fa partire le 3 email verso Creator Desk)
+    lista: 13, // lista Brevo «Risorsa · Calcolatore Reel»: fa partire le 3 email verso Creator Desk
     pagina: 'https://studio.ehilumen.com/calcolatore-reel/',
     file: 'https://studio.ehilumen.com/assets/file/calcolatore-reel-lumen-studio.html',
     html: emailCalcolatore,
