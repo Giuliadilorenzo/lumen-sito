@@ -444,6 +444,7 @@ pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i 
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
 
 # ================= PAGINE PRODOTTO DELLE NUOVE USCITE =================
+SU_AMAZON = {"lato-a-lato-b"}   # già in vendita su Amazon (link in config.js)
 def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq, title, desc_meta, dal_vivo=()):
     p = PRODUCTS[pid]; url = URLS[pid]
     specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p["specs"])
@@ -481,7 +482,7 @@ def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq,
 </section>''' + newsletter()
     ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": p["name"], "brand": {"@type": "Brand", "name": "Lumen"},
         "image": f"{DOMAIN}/assets/img/{p['cover']}", "description": p["desc"],
-        "offers": {"@type": "Offer", "price": f"{p['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{url}", "availability": "https://schema.org/PreOrder"}}, ensure_ascii=False)
+        "offers": {"@type": "Offer", "price": f"{p['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{url}", "availability": "https://schema.org/InStock" if pid in SU_AMAZON else "https://schema.org/PreOrder"}}, ensure_ascii=False)
     pages.append(page(url, title, desc_meta, body, "prodotto", og=p["cover"], extra=f'<script type="application/ld+json">{ld}</script>\n'))
 
 nuova_pdp("lato-a-lato-b", "Agende e planner", "Lumen Agende · edizione Vinile",
