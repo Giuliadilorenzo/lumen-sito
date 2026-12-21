@@ -100,7 +100,7 @@ def head(title, desc, path, og=None, extra=""):
         org_data = {"@context": "https://schema.org", "@type": "Organization", "name": "Lumen", "alternateName": "Lumen Studio",
                     "url": f"{DOMAIN}/", "logo": f"{DOMAIN}/assets/brand/apple-touch-icon.png",
                     "sameAs": ["https://www.instagram.com/ehilumen/", "https://www.facebook.com/profile.php?id=61597402634166"],
-                    "description": "Casa editrice indipendente: Kakebo 2027, agende, libri di giochi e adesivi. Cose di carta, da scrivere, giocare, regalare."}
+                    "description": "Studio italiano indipendente: Kakebo 2027, agende, libri di giochi e adesivi. Cose di carta, da scrivere, giocare, regalare."}
         site_schema = (f'<script type="application/ld+json">{json.dumps(structured_data, ensure_ascii=False)}</script>\n'
                        f'<script type="application/ld+json">{json.dumps(org_data, ensure_ascii=False)}</script>\n')
     if og is None:
@@ -127,7 +127,7 @@ def head(title, desc, path, og=None, extra=""):
 NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
        ("/creator/", "Sei creator?"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis"), ("https://studio.ehilumen.com/", "Marketing")]
 # Pagine che nel menu accendono la voce "Sei creator?"
-NAV_FIGLIE = {"/creator/": ("/ambassador/", "/pubblica-con-lumen/", "/illustratori/")}
+NAV_FIGLIE = {"/creator/": ("/ambassador/", "/illustratori/")}
 
 CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 
@@ -172,9 +172,9 @@ WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog"
 
 FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo logo-foot" href="/" aria-label="lumen, home">{wordmark("#2B4BF2", label=False)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni, e una casa editrice per creator.</p></div>
+<div class="stack" style="gap:12px"><a class="logo logo-foot" href="/" aria-label="lumen, home">{wordmark("#2B4BF2", label=False)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni da scrivere, giocare, regalare.</p></div>
 <div><h4>Shop</h4><ul><li><a href="/kakebo-2027/">Kakebo 2027</a></li><li><a href="/linee/agende/">Agende e planner</a></li><li><a href="/linee/diari/">Diari e scrapbook</a></li><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/adesivi/">Adesivi</a></li></ul></div>
-<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/risorse/">Risorse gratis</a></li><li><a href="/creator/">Per creator</a></li><li><a href="/pubblica-con-lumen/">Pubblica con Lumen</a></li><li><a href="/ambassador/">Programma ambassador</a></li><li><a href="/illustratori/">Open call illustratori</a></li><li><a href="https://studio.ehilumen.com/autori/">Ads per autori</a></li><li><a href="https://studio.ehilumen.com/">Lumen Studio, marketing</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="facebook" href="#">Facebook</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/risorse/">Risorse gratis</a></li><li><a href="/creator/">Per creator</a></li><li><a href="/ambassador/">Programma ambassador</a></li><li><a href="/illustratori/">Open call illustratori</a></li><li><a href="https://studio.ehilumen.com/autori/">Ads per autori</a></li><li><a href="https://studio.ehilumen.com/">Lumen Studio, marketing</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="facebook" href="#">Facebook</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
@@ -370,9 +370,9 @@ chi = f'''<section class="wrap split">
 <h1 class="h h-l">Tutto è cominciato da una pagina.</h1>
 <p class="lead">Mi piace quando una pagina ti rimane in testa anche dopo aver chiuso il libro. È la sensazione da cui sono partita quando ho immaginato Caso Chiuso, il mio primo libro.</p>
 <p class="lead">Da quelle prime pagine mi è venuta voglia di inventare altre cose da tenere a portata di mano: un’agenda da riempire, un libro da regalare, una piccola illustrazione da incollare dove capita. A un certo punto, tutte quelle idee avevano bisogno di un nome. È nato Lumen.</p>
-<p class="lead">Il primo quaderno nato davvero come Lumen è il <a href="/kakebo-2027/">Kakebo 2027</a>, il quaderno giapponese dei conti di casa. Da qui Lumen cresce in due direzioni: una linea di agende, planner, diari e scrapbook da usare e da mostrare, e una piccola casa editrice per creator che vogliono pubblicare il loro libro, la loro agenda o il loro planner.</p>
+<p class="lead">Il primo quaderno nato davvero come Lumen è il <a href="/kakebo-2027/">Kakebo 2027</a>, il quaderno giapponese dei conti di casa. Da qui Lumen cresce con una linea di agende, planner, diari e scrapbook da usare e da mostrare. E cerca illustratrici e illustratori con cui disegnare le prossime.</p>
 <p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul comodino, mentre qualcuno si promette che leggerà soltanto un’altra pagina prima di dormire.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Esplora lo shop</a><a class="jump-link" href="/pubblica-con-lumen/">Pubblica con Lumen</a></div>
+<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Esplora lo shop</a><a class="jump-link" href="/illustratori/">Open call illustratori</a></div>
 </div>
 <div>{foto("foto-caffe-travertino", "Una tazza di caffè blu, scontrini con una molletta e due penne su un tavolo di travertino al sole", sizes="(max-width: 800px) 100vw, 50vw")}</div>
 </section>''' + newsletter()
@@ -396,7 +396,7 @@ legal = {
   ("Prodotti e prezzi", "Le schede Lumen descrivono i prodotti e indicano un prezzo di riferimento. Il prezzo definitivo, la disponibilità e le eventuali promozioni sono quelli mostrati su Amazon al momento dell'acquisto."),
   ("Ordine e pagamento", "Completa l'ordine su Amazon con i metodi di pagamento disponibili al checkout. La conferma dell'ordine e gli aggiornamenti sulla consegna sono forniti tramite Amazon."),
   ("Consegna, resi e assistenza", "Consulta le informazioni su spedizione, resi e rimborsi prima di confermare l'ordine su Amazon. Per un ordine già effettuato, apri la sezione I miei ordini del tuo account Amazon e segui le opzioni di assistenza disponibili."),
-  ("Contatti Lumen", "Lumen — P. IVA 04611870983. Per informazioni sui prodotti, sui progetti editoriali e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
+  ("Contatti Lumen", "Lumen — P. IVA 04611870983. Per informazioni sui prodotti, sulle collaborazioni e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "spedizioni-e-resi": ("Spedizioni e resi", [
   ("Dove acquistare", "I libri Lumen sono disponibili su Amazon.it. Per ora non gestiamo spedizioni o ordini direttamente su ehilumen.com."),
   ("Tempi e costi di consegna", "Amazon mostra le date stimate di consegna, i costi e le opzioni disponibili per l'indirizzo selezionato. Controlla il riepilogo prima di confermare l'ordine: non è attiva alcuna soglia di spedizione gratuita offerta da Lumen."),

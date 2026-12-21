@@ -33,7 +33,7 @@ def studio_page(path, title, desc, body, extra=""):
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Ads, siti e newsletter per chi vende online.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="/#servizi">Campagne Meta Ads</a></li><li><a href="/#servizi">Google e Amazon Ads</a></li><li><a href="/#servizi">Siti e landing page</a></li><li><a href="/#servizi">Newsletter e automazioni</a></li><li><a href="/autori/">Ads per autori</a></li></ul></div>
-<div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, la casa editrice</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva>P.IVA 04611870983</span></span></div>
@@ -90,7 +90,7 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 st_home = f'''<section class="hx3"><div class="wrap hd"><div class="hd-txt">
 <p class="st-lab">lumen studio · marketing per chi vende online</p>
 <h1 class="h hx-h1">Più clienti per il tuo negozio online, <span class="hd-b">senza sprecare budget.</span></h1>
-<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Gli stessi strumenti che usiamo ogni giorno per vendere i prodotti di Lumen, la nostra casa editrice.</p>
+<p class="lead">Campagne pubblicitarie, siti, landing page e newsletter per e-commerce e attività che vendono online. Gli stessi strumenti che usiamo ogni giorno per vendere le agende e i libri di Lumen, il nostro marchio di carta.</p>
 <div class="hx-btns"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
 </div>
 <aside class="hd-box"><span class="hx3-giant" aria-hidden="true">ADS</span><p class="hd-k">Cosa facciamo</p><ul><li>Meta Ads</li><li>Google Ads</li><li>Amazon Ads</li><li>Siti e landing page</li><li>Newsletter e automazioni</li></ul><a href="#servizi">Vedi i servizi →</a></aside>

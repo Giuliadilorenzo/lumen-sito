@@ -1,4 +1,4 @@
-# Pagine nuove del sito Lumen: home, Kakebo 2027, shop, agende e planner, diari, Pubblica con Lumen.
+# Pagine nuove del sito Lumen: home, Kakebo 2027, shop, agende e planner, diari, creator, illustratori, ambassador.
 # Viene eseguito da build.py e usa le sue funzioni (page, spark, eur, signup, newsletter, PRODUCTS).
 # Per cambiare un testo modifica qui e rilancia: python3 build.py
 
@@ -189,7 +189,7 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 <img data-drag class="sticker s3 h4-s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
 </div>
 </div></section>
-<div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
+<div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Open call illustratori", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 {drops_section()}
 {quiz_section()}
 
@@ -218,7 +218,7 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 <a href="/linee/diari/" style="background:var(--lime);--deco:#2B4BF2"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
 <a href="/matrimonio/" style="background:var(--gomma);--deco:#FFF8F2"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
 <a href="/linee/adesivi/" class="c-bianco" style="--deco:#D6F27E"><span class="lab">In arrivo</span><b>Adesivi</b></a>
-<a href="/pubblica-con-lumen/" class="c-ink" style="--deco:#2B4BF2"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
+<a href="/illustratori/" class="c-ink" style="--deco:#2B4BF2"><span class="lab" style="color:var(--lime)">Open call</span><b>Illustra con Lumen</b></a>
 <a href="https://studio.ehilumen.com/" class="c-blu" style="--deco:#D6F27E"><span class="lab" style="color:var(--lime)">Marketing</span><b>Lumen Studio</b></a>
 </div>
 </section>
@@ -241,19 +241,19 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 </div>
 </div></section>
 
-<section class="bg-ink" aria-labelledby="titolo-pubblica"><div class="wrap split">
+<section class="bg-ink" aria-labelledby="titolo-opencall"><div class="wrap split">
 <div class="stack" style="gap:24px">
 <img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
-<p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
-<h2 class="h h-l" id="titolo-pubblica">Hai un libro in testa? Facciamolo.</h2>
-<p class="lead" style="color:#D8D3CC">Lumen è anche una casa editrice moderna. Lavoro con creator, illustratori e autori che hanno una community e un’idea: un’agenda, un planner, un manuale, un diario guidato. Tu porti la voce, Lumen il resto.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-lime" href="/pubblica-con-lumen/">Proponi il tuo progetto</a><a class="btn btn-line" href="https://studio.ehilumen.com/autori/" style="color:#FFF8F2;border-color:#FFF8F2">Hai già un libro? Ads per autori</a></div>
+<p class="lab" style="color:var(--lime);margin:0">Open call illustratori</p>
+<h2 class="h h-l" id="titolo-opencall">Disegni? La prossima agenda può avere il tuo segno.</h2>
+<p class="lead" style="color:#D8D3CC">Cerchiamo illustratrici e illustratori per un’agenda, un diario, uno scrapbook o un planner. Puoi illustrare un prodotto Lumen o creare il tuo insieme a noi.</p>
+<a class="btn btn-lime" href="/illustratori/" style="align-self:flex-start">Vai alla open call</a>
 </div>
 <ol class="steps-mini">
-<li><b>01</b><span>Mi racconti l’idea e la tua community</span></li>
-<li><b>02</b><span>Progettiamo contenuti, grafica e impaginazione insieme</span></li>
-<li><b>03</b><span>Lo stampiamo e lo distribuiamo, su Amazon e su Lumen</span></li>
-<li><b>04</b><span>Lo lanciamo insieme, con contenuti e campagne</span></li>
+<li><b>01</b><span>Ci mandi il tuo portfolio</span></li>
+<li><b>02</b><span>Scegliamo insieme il formato</span></li>
+<li><b>03</b><span>Mettiamo tutto per iscritto</span></li>
+<li><b>04</b><span>Tu disegni, noi impaginiamo e prepariamo la stampa</span></li>
 </ol>
 </div></section>
 
@@ -297,8 +297,8 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 </div>
 </div></section>
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
-pages.append(page("/", "Lumen | Kakebo 2027, agende, libri e una casa editrice per creator",
-                  "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri, ed è una casa editrice per creator. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
+pages.append(page("/", "Lumen | Kakebo 2027, agende, planner e libri di carta",
+                  "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri di giochi. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
                   home, "home"))
 
 # ================= KAKEBO 2027 =================
@@ -594,92 +594,6 @@ diari = f'''<section class="wrap center" style="padding-bottom:40px">
 <section class="wrap" style="padding-top:0;max-width:760px">{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 100vw, 760px")}</section>''' + newsletter("Avvisami quando escono.", "Una sola email al lancio, con l’anteprima e un vantaggio per i primi iscritti.", "Avvisami", "Sei in lista! Ti scrivo al lancio.")
 pages.append(page("/linee/diari/", "Diari di viaggio e scrapbook · in arrivo | Lumen", "Diari di viaggio, scrapbook e album dei ricordi Lumen: in arrivo. Iscriviti per vederli per primo.", diari, "linea"))
 
-# ================= PUBBLICA CON LUMEN =================
-pub_faq = [("Chi può proporre un progetto?", "Creator, illustratori, autori, educatori e professionisti che hanno qualcosa da dire e una community con cui condividerlo, piccola o grande. Conta di più un’idea chiara e un pubblico che ti segue con interesse."),
-           ("Che tipo di prodotti pubblica Lumen?", "Prodotti editoriali di carta: libri, agende, planner, quaderni guidati, manuali, diari e scrapbook. Il Kakebo 2027 è un esempio di quello che so fare."),
-           ("Devo avere già il contenuto pronto?", "No. Puoi arrivare con un’idea, una bozza o un progetto quasi finito: lo sviluppiamo insieme dal punto in cui sei."),
-           ("Come funzionano compenso e diritti?", "Ogni progetto è diverso, quindi definiamo insieme un accordo scritto e trasparente prima di iniziare. Il tuo nome resta sul prodotto, accanto a quello di Lumen."),
-           ("Dove verrà venduto?", "Sullo shop di Lumen e su Amazon, con stampa su richiesta: niente magazzino da riempire. Lo lanciamo insieme con contenuti, newsletter e campagne."),
-           ("Sono un’illustratrice, posso collaborare anche senza un libro mio?", "Sì: cerco anche illustratrici, illustratori e designer per copertine, agende e adesivi. C’è una <a href=\"/illustratori/\">open call dedicata</a>.")]
-pub_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pub_faq)
-pubblica = f'''<section class="bg-ink"><div class="wrap split">
-<div class="stack" style="gap:24px">
-<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/creator/" style="color:inherit">Creator</a> / Pubblica con Lumen</p>
-<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
-<p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
-<h1 class="h h-l">Il tuo libro, la tua agenda, il tuo nome.</h1>
-<p class="lead" style="color:#D8D3CC">Lumen è una casa editrice moderna per creator. Se hai una community e un’idea, la trasformiamo in un prodotto di carta bello, utile e pronto da vendere: un libro, un’agenda, un planner, un quaderno guidato.</p>
-<a class="btn btn-lime" href="#proposta" style="align-self:flex-start">Proponi il tuo progetto</a>
-</div>
-<div class="who"><span class="chip">Creator e influencer</span><span class="chip">Illustratrici e illustratori</span><span class="chip">Autrici e autori</span><span class="chip">Coach ed educatori</span><span class="chip">Professionisti con un metodo</span></div>
-</div></section>
-
-<section class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Cosa possiamo fare insieme.</h2>
-<div class="grid">
-<div class="step c-rosa"><h3>Libri</h3><p>Raccolte, manuali, libri illustrati o di giochi, con la tua voce.</p></div>
-<div class="step c-lime"><h3>Agende e planner</h3><p>Il tuo metodo per organizzare tempo, soldi, abitudini o progetti.</p></div>
-<div class="step c-blu"><h3>Quaderni guidati</h3><p>Pagine da compilare che accompagnano la tua community passo passo.</p></div>
-<div class="step c-lime"><h3>Diari e scrapbook</h3><p>Per viaggi, ricordi e collezioni, con il tuo stile dalla copertina all’ultima pagina.</p></div>
-</div>
-</section>
-
-<section class="bg-white"><div class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Come funziona.</h2>
-<div class="timeline">
-<div><b>01</b><h3>Mi racconti l’idea</h3><p>Chi sei, a chi parli e cosa vorresti creare. Ti rispondo con un primo parere.</p></div>
-<div><b>02</b><h3>Lo progettiamo insieme</h3><p>Struttura, contenuti, grafica e impaginazione. Vedi e approvi ogni pagina.</p></div>
-<div><b>03</b><h3>Stampa e distribuzione</h3><p>Stampa su richiesta, vendita sullo shop di Lumen e su Amazon. Niente magazzino.</p></div>
-<div><b>04</b><h3>Il lancio</h3><p>Lo presentiamo insieme: contenuti per i tuoi social, newsletter e campagne.</p></div>
-</div>
-</div></section>
-
-<section class="wrap split">
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Cosa mette Lumen</p>
-<h2 class="h h-l">Tu porti la voce. Lumen tutto il resto.</h2>
-<ul class="ticks big">
-<li>{spark("#2B4BF2", 14)} Sviluppo dell’idea e struttura editoriale</li>
-<li>{spark("#2B4BF2", 14)} Design, copertina e impaginazione</li>
-<li>{spark("#2B4BF2", 14)} Stampa, pubblicazione e distribuzione</li>
-<li>{spark("#2B4BF2", 14)} Pagina prodotto, vendita e assistenza clienti</li>
-<li>{spark("#2B4BF2", 14)} Strategia di lancio e campagne pubblicitarie</li>
-</ul>
-</div>
-<a class="feature" href="{K_URL}" style="flex:1 1 380px">
-<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
-<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Un esempio</p><h3 class="h h-m">Kakebo 2027</h3><p>196 pagine progettate, scritte e impaginate da Lumen.</p><span class="go">Sfoglialo →</span></div>
-</a>
-</section>
-
-<section class="mini-wrap" id="proposta"><div class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:10px">Proponi il tuo progetto.</h2>
-<p class="muted" style="margin:0 0 26px">Bastano un link e poche righe. Leggo tutte le proposte e rispondo a ognuna.</p>
-<form class="form" data-form="pubblica" data-ok="Grazie! Ho ricevuto il tuo progetto: ti rispondo presto." novalidate>
-<input type="hidden" name="tipo" value="pubblica"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
-<label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
-<label class="field">Instagram, TikTok, portfolio o sito<input name="profilo" required placeholder="@tuonome o https://"></label>
-<label class="field">Quanto è grande la tua community<select name="community"><option>Sto iniziando</option><option>Meno di 5.000 persone</option><option>Da 5.000 a 50.000</option><option>Da 50.000 a 250.000</option><option>Oltre 250.000</option></select></label>
-<label class="field">Cosa vorresti creare<select name="prodotto"><option>Libro</option><option>Agenda o planner</option><option>Quaderno guidato</option><option>Manuale</option><option>Diario o scrapbook</option><option>Collaborazione grafica (copertine, agende, adesivi)</option><option>Non lo so ancora</option></select></label>
-<label class="field">A che punto sei<select name="fase"><option>Ho un’idea</option><option>Ho una bozza</option><option>Il contenuto è quasi pronto</option></select></label>
-<label class="field full">Raccontami il progetto<textarea name="idea" required placeholder="Di cosa parla, a chi si rivolge, perché proprio tu"></textarea></label>
-<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
-<label class="check full"><input type="checkbox" name="marketing" value="si"> Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.</label>
-<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la proposta</button><p class="form-msg" role="status"></p></div>
-</form>
-</div></section>
-
-<section class="wrap"><a class="hub-band" href="https://studio.ehilumen.com/autori/"><span class="lab" style="color:var(--lime)">Hai già pubblicato da solo?</span><b>Ti aiutiamo a vendere il tuo libro con Amazon Ads e Meta Ads.</b><span class="go">Scopri i servizi per autori →</span></a></section>
-
-<section class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
-{pub_faq_html}
-</section>'''
-pages.append(page("/pubblica-con-lumen/", "Pubblica con Lumen · casa editrice per creator, illustratori e autori",
-                  "Sei un creator, un’illustratrice o un’autrice? Con Lumen pubblichi il tuo libro, la tua agenda o il tuo planner: progettazione, stampa, vendita e lancio.",
-                  pubblica, "pubblica"))
-
 # ================= LANCIA IL TUO LIBRO (servizi per autori) =================
 aut_pk = [
     ("c-bianco", "01", "Amazon Ads", "Farsi trovare su Amazon", "390 €", "una tantum · setup e 30 giorni",
@@ -717,7 +631,7 @@ def aut_card(c):
 aut_faq = [("Garantite un numero di vendite?", "No. Nessuno può garantirlo in modo onesto. Garantiamo un metodo, un tetto di spesa definito prima di partire e report chiari su cosa ha funzionato."),
            ("Per quali libri funziona meglio?", "Manuali, libri pratici, agende, libri per bambini e serie, con un prezzo di copertina da 12 € in su. Se la royalty è sotto i 2 € a copia, di solito conviene lavorare prima su scheda e prezzo: te lo diciamo nel check."),
            ("Il budget pubblicitario è compreso?", "No. Lo paghi direttamente ad Amazon o a Meta con la tua carta, così resta sempre sotto il tuo controllo. Il prezzo del pacchetto copre strategia, creatività, gestione e report."),
-           ("Devo aver pubblicato con Lumen?", "No. Il servizio è aperto a tutti gli autori che pubblicano su Amazon KDP, in modo indipendente o con un piccolo editore."),
+           ("Vi occupate anche della pubblicazione?", "No, ci occupiamo solo del marketing. Il servizio è aperto a tutti gli autori che pubblicano su Amazon KDP, in modo indipendente o con un piccolo editore."),
            ("Come gestite le recensioni?", "Solo copie omaggio senza obbligo di recensione. Niente scambi di recensioni né richieste ad amici e parenti: sono vietati da Amazon e possono penalizzare l’account."),
            ("Come si paga?", "50% all’avvio e 50% a metà percorso. Il check della scheda si paga alla consegna e viene scalato se prosegui con un pacchetto entro 30 giorni.")]
 aut_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in aut_faq)
@@ -803,10 +717,10 @@ cr_timbri = "".join(f'<span class="on">{bollino("#F7A8C8", spark("#2B4BF2", 18),
 creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
 <p class="lab" style="color:var(--cobalto);margin:0">Lumen per creator</p>
 <h1 class="h h-l">Tu cosa sai fare? <span class="hand amb-hand">scegli da dove cominciare</span></h1>
-<p class="lead" style="margin:0 auto">Racconti, scrivi o disegni: ci sono tre modi per fare qualcosa insieme a Lumen.</p>
+<p class="lead" style="margin:0 auto">Racconti o disegni: ci sono due modi per fare qualcosa insieme a Lumen.</p>
 </div></section>
 
-<section class="wrap cr-wrap" aria-label="I tre modi per collaborare">
+<section class="wrap cr-wrap" aria-label="I due modi per collaborare">
 <div class="cr-grid">
 <a class="cr-card cr-lilla" href="/ambassador/">
 <div class="cr-art" aria-hidden="true"><div class="cr-tessera"><b class="wm">lumen</b><div>{cr_timbri}</div></div></div>
@@ -814,13 +728,6 @@ creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
 <h2>Diventa ambassador</h2>
 <p>Usi un prodotto Lumen e lo mostri nei tuoi contenuti. Ogni contenuto approvato vale un timbro e i timbri sbloccano regali e anteprime.</p>
 <span class="btn btn-blu">Scopri il programma</span>
-</a>
-<a class="cr-card cr-rosa" href="/pubblica-con-lumen/">
-<div class="cr-art" aria-hidden="true"><div class="cr-libro"><span class="hand">il tuo titolo</span><small>il tuo nome</small><b class="wm">lumen</b></div></div>
-<p class="lab">Scrivi, progetti</p>
-<h2>Pubblica con Lumen</h2>
-<p>Hai un’idea e una community. La trasformiamo insieme in un libro, un’agenda o un planner con il tuo nome in copertina.</p>
-<span class="btn btn-blu">Proponi il tuo progetto</span>
 </a>
 <a class="cr-card cr-lime" href="/illustratori/">
 <div class="cr-art" aria-hidden="true"><div class="cr-foglio"><svg viewBox="0 0 150 190" fill="none" stroke="#2B4BF2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M75 172c-3-28-2-48 1-70"/><path d="M75 140c-16-3-27-13-30-28 16 0 27 9 30 28ZM76 126c13-3 22-11 25-24-14 0-23 8-25 24Z"/><path d="M76 74c-9-22-1-38 9-38 11 0 13 17-2 34 17-13 33-9 33 2 0 12-18 14-35 8 14 11 15 27 4 30-11 3-17-12-13-29-9 15-25 19-30 9-5-11 11-20 29-17-19-7-27-22-17-29 9-6 21 9 22 30Z"/></svg></div></div>
@@ -831,8 +738,8 @@ creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
 </a>
 </div>
 </section>'''
-pages.append(page("/creator/", "Sei creator? Ambassador, autori e illustratori | Lumen",
-                  "Tre modi per collaborare con Lumen: diventa ambassador, pubblica il tuo libro o la tua agenda, illustra uno dei prossimi prodotti di carta.",
+pages.append(page("/creator/", "Sei creator? Ambassador e illustratori | Lumen",
+                  "Due modi per collaborare con Lumen: diventa ambassador con la tessera a timbri o illustra uno dei prossimi prodotti di carta.",
                   creator, "creator"))
 
 # ================= OPEN CALL ILLUSTRATORI =================
@@ -851,7 +758,7 @@ ill_faq = [("Devo avere già pubblicato qualcosa?", "No. Ci interessa il tuo seg
            ("Devo preparare dei disegni apposta per candidarmi?", "No. Mandaci lavori che hai già fatto e due righe su cosa ti piacerebbe creare."),
            ("Che tecnica devo usare?", "Quella che ti viene meglio: digitale, acquerello, collage, penna. L’importante è che possa diventare un file per la stampa, e su questo ti aiutiamo noi."),
            ("Come funzionano condizioni, diritti e compenso?", "Li definiamo insieme, progetto per progetto, e li mettiamo per iscritto prima di iniziare a disegnare."),
-           ("È la stessa cosa di «Pubblica con Lumen»?", 'No. Qui il prodotto nasce insieme: noi portiamo formato e struttura, tu le illustrazioni e il tuo mondo. Se invece hai scritto un libro e cerchi una casa editrice, la pagina giusta è <a href="/pubblica-con-lumen/">Pubblica con Lumen</a>.')]
+           ("Pubblicate anche libri scritti da altri?", "No, al momento non riceviamo manoscritti. Con questa open call cerchiamo chi disegna, per creare insieme agende, diari, scrapbook e planner.")]
 ill_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in ill_faq)
 ill_colori = "".join(f'<button type="button" data-colore="{c}" aria-label="Penna {n}" aria-pressed="{"true" if i == 0 else "false"}" style="--c:{c}"></button>' for i, (c, n) in enumerate([("#2B4BF2", "blu"), ("#F28DB5", "rosa"), ("#A9CC3C", "verde"), ("#1E2140", "scura")]))
 illustratori = f'''<section class="amb-hero"><div class="wrap split">
@@ -928,7 +835,7 @@ AMB_TAPPE = [(1, "Benvenuta nel club", "Ricondividiamo il tuo contenuto sui prof
              (2, "Un regalo", "Un prodotto Lumen a scelta, spedito a casa tua. Gratis.", "c-rosa"),
              (4, "In anteprima", "Le nuove uscite ti arrivano a casa prima del lancio, prima che chiunque altro le veda.", "c-lime"),
              (6, "Le voci di Lumen", "Il tuo nome e il tuo profilo su questa pagina e un post in collaborazione che esce su tutti e due i profili.", "c-blu"),
-             (10, "La tua pagina", "Una pagina firmata da te dentro una prossima uscita Lumen e una corsia preferenziale per creare il tuo prodotto con Pubblica con Lumen.", "c-rosa")]
+             (10, "La tua pagina", "Una pagina firmata da te dentro una prossima uscita Lumen.", "c-rosa")]
 amb_tappe_html = "".join(f'<div class="step {c} amb-tappa"><span class="amb-n" aria-hidden="true">{n}</span><p class="lab" style="margin:0">{n} {"timbro" if n == 1 else "timbri"}</p><h3>{t}</h3><p>{d}</p></div>' for n, t, d, c in AMB_TAPPE)
 amb_slots = "".join(f'<span class="amb-slot{" on" if i <= 3 else ""}{" premio" if i in (2, 4, 6, 10) else ""}">{bollino("#F7A8C8", spark("#2B4BF2", 18), "bollino", 46) if i <= 3 else (f"<i>{i}</i>")}</span>' for i in range(1, 11))
 amb_faq = [("Devo avere tanti follower?", "No. Non c’è un minimo: conta come racconti le cose. Serve solo un profilo pubblico."),

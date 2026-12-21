@@ -1160,12 +1160,12 @@ body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(
 .amb-tappa.c-bianco{background:#fff;box-shadow:0 0 0 1.5px var(--line)}
 .amb-n{position:absolute;top:20px;left:24px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--cobalto);display:grid;place-items:center;font:800 18px "Gabarito",sans-serif;box-shadow:0 4px 12px rgb(60 40 20 / 10%)}
 
-/* Sezione creator: tre schede di scelta */
+/* Sezione creator: schede di scelta */
 .cr-hero .wrap{padding-top:0;padding-bottom:clamp(90px,9vw,120px)}
 .cr-hero .lead{text-wrap:balance}
 .cr-hero .amb-hand{transform-origin:center}
 .cr-wrap{padding-top:0;margin-top:clamp(-110px,-8vw,-70px)}
-.cr-grid{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cr-grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin:0 auto}
 .cr-card,.cr-card:hover{color:var(--notte,#1E2140)}
 .cr-card{display:flex;flex-direction:column;gap:12px;padding:22px 26px 28px;border-radius:var(--r-lg);background:#fff;box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(60 40 20 / 8%);text-decoration:none;transition:transform .2s ease}
 .cr-card:hover{transform:translateY(-4px)}
@@ -1175,24 +1175,20 @@ body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(
 .cr-card p:not(.lab){flex:1;margin-bottom:10px}
 .cr-card .btn{align-self:flex-start}
 .cr-art{height:236px;margin:0 -8px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
-.cr-lilla .cr-art{background:var(--lilla)}.cr-rosa .cr-art{background:var(--gomma)}.cr-lime .cr-art{background:var(--lime)}
-.cr-tessera,.cr-libro,.cr-foglio{transition:transform .25s ease;box-shadow:0 14px 28px rgb(30 33 64 / 16%)}
+.cr-lilla .cr-art{background:var(--lilla)}.cr-lime .cr-art{background:var(--lime)}
+.cr-tessera,.cr-foglio{transition:transform .25s ease;box-shadow:0 14px 28px rgb(30 33 64 / 16%)}
 .cr-tessera{width:min(82%,270px);background:#fff;border-radius:16px;padding:18px;rotate:-5deg}
 .cr-tessera .wm{color:var(--cobalto);font-size:28px}
 .cr-tessera>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;margin-top:18px}
 .cr-tessera>div>span{aspect-ratio:1;border-radius:50%;border:1.5px dashed #CFC6BA}
 .cr-tessera>div>.on{border:0}
 .cr-tessera .bollino{width:100%!important;height:100%!important}
-.cr-libro{width:136px;height:184px;background:var(--cobalto);color:var(--latte);border-radius:4px 10px 10px 4px;padding:20px 14px 14px 22px;display:flex;flex-direction:column;rotate:4deg;border-left:7px solid var(--notte,#1E2140)}
-.cr-libro .hand{font-size:33px;line-height:.9;color:var(--lime)}
-.cr-libro small{margin-top:auto;font-weight:700;font-size:13px}
-.cr-libro .wm{font-size:19px;margin-top:9px}
 .cr-foglio{width:142px;height:184px;background:#fff;border-radius:4px;rotate:-3deg;padding:8px}
 .cr-foglio svg{width:100%;height:100%}
-.cr-card:hover .cr-tessera,.cr-card:hover .cr-libro,.cr-card:hover .cr-foglio{transform:rotate(3deg) scale(1.03)}
-@media (max-width:980px){.cr-grid{grid-template-columns:1fr}.cr-art{height:226px}}
+.cr-card:hover .cr-tessera,.cr-card:hover .cr-foglio{transform:rotate(3deg) scale(1.03)}
+@media (max-width:720px){.cr-grid{grid-template-columns:1fr}.cr-art{height:226px}}
 @media (min-width:981px) and (max-width:1240px){.top .nav{gap:6px 16px;font-size:15px}}
-@media (prefers-reduced-motion:reduce){.cr-card,.cr-tessera,.cr-libro,.cr-foglio{transition:none}}
+@media (prefers-reduced-motion:reduce){.cr-card,.cr-tessera,.cr-foglio{transition:none}}
 
 /* Open call illustratori: copertina bianca su cui si disegna */
 .ill-banco{display:flex;flex-direction:column;align-items:center;gap:18px}
