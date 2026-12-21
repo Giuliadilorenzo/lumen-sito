@@ -111,7 +111,11 @@ CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke=
 
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith(h) else ""}>{t}</a>' for h, t in NAV)
-    if path.startswith("/kakebo-2027/"):
+    if path in ("/", "/risorse/"):
+        bar = '<a class="bar" href="/gennaio/">Gennaio, facciamo i conti. ✦ 30 giorni gratis →</a>'
+    elif path == "/gennaio/":
+        bar = '<a class="bar" href="#giorni">Vai al calendario dei 30 giorni ↓</a>'
+    elif path.startswith("/kakebo-2027/"):
         bar = '<a class="bar" href="https://www.amazon.it/dp/B0HWFBJ1S6" target="_blank" rel="noopener">Il Kakebo 2027 si acquista su Amazon · spedito da Amazon</a>'
     else:
         bar = '<a class="bar" href="/#drop">In arrivo: 3 nuovi drop · avvisami</a>'
@@ -169,7 +173,7 @@ FOOTER = f'''<footer class="foot">
 </html>'''
 
 def page(path, title, desc, body, key="", og=None, extra=""):
-    html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + FOOTER
+    html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + (_re.sub(r'<div class="welcome" hidden>.*?(?=<script src="/assets/js/main)', '', FOOTER, flags=_re.S) if key == 'gennaio' else FOOTER)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
@@ -397,6 +401,9 @@ page("/404", "Pagina non trovata · lumen", "Pagina non trovata.", '''<section c
 
 # ---------------- file di servizio ----------------
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nDisallow: /grazie/\nDisallow: /risorse/file/\nDisallow: /admin/\nDisallow: /api/\nSitemap: {DOMAIN}/sitemap.xml\n")
+# Il percorso usa la stessa intestazione e lo stesso footer, senza popup newsletter.
+jan = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gennaio.html"),encoding="utf-8").read()
+pages.append(page("/gennaio/", "Gennaio, facciamo i conti | 30 giorni di Kakebo | Lumen", "Prova il Kakebo gratis per 30 giorni. Scarica il PDF di 10 pagine, segui il calendario di gennaio 2027 e fai i conti con Lumen ogni domenica.", jan, "gennaio"))
 urls = "".join(f"<url><loc>{DOMAIN}{p}</loc></url>" for p in pages if p != "/grazie/")
 open(os.path.join(ROOT, "sitemap.xml"), "w").write(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 open(os.path.join(ROOT, "_headers"), "w").write("""/*

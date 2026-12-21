@@ -44,7 +44,7 @@ function emailRisorsa(r) {
 <li>Ogni sera, due minuti: scrivi le spese del giorno nella colonna giusta.</li>
 </ul>
 <p>Se hai dubbi su dove mettere una spesa, c’è la guida <a href="https://ehilumen.com/blog/categorie-kakebo/" style="color:#2B4BF2">Le 4 categorie del kakebo, con esempi</a>.</p>
-<p>Dal 1° gennaio facciamo insieme la sfida <b>31 giorni di kakebo</b>: fotografa le tue pagine e usa <b>#ehilumen</b>.</p>
+<p>Ti va di provare? <a href="https://ehilumen.com/gennaio/">Gennaio, facciamo i conti</a> raccoglie 30 attività da fare con il tuo Kakebo. Se condividi una foto con #ehilumen, copri cifre e dati personali.</p>
 <p>E se dopo un mese vuoi continuare, c’è il <a href="https://ehilumen.com/kakebo-2027/" style="color:#2B4BF2">Kakebo 2027</a>, il quaderno per tutto l’anno.</p>
 <p>A presto,<br>Lumen ✦</p>
 <p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
