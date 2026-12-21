@@ -171,7 +171,7 @@ studio_page("/", "Lumen Studio · Meta Ads, Google Ads e siti per e-commerce",
             f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
 
 # pagina autori: stessi pacchetti della pagina sul sito Lumen
-st_autori = autori.replace('<a href="/" style="color:inherit">Home</a> / <a href="/per-autori/" style="color:inherit">Per autori e creator</a> / Ads per autori', '<a href="/" style="color:inherit">Lumen Studio</a> / Autori')
+st_autori = autori.replace('<a href="/" style="color:inherit">Home</a> / Ads per autori', '<a href="/" style="color:inherit">Lumen Studio</a> / Autori')
 st_autori = st_autori.replace(f'href="{K_URL}"', f'href="https://ehilumen.com{K_URL}"').replace('href="/privacy/"', 'href="https://ehilumen.com/privacy/"')
 studio_page("/autori/", "Amazon Ads e Meta Ads per autori · Lumen Studio",
             "Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP: check della scheda, pacchetti chiari e report senza gergo. Da 390 €.", st_autori,

@@ -219,7 +219,7 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 <a href="/matrimonio/" style="background:var(--gomma);--deco:#FFF8F2"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
 <a href="/linee/adesivi/" class="c-bianco" style="--deco:#D6F27E"><span class="lab">In arrivo</span><b>Adesivi</b></a>
 <a href="/pubblica-con-lumen/" class="c-ink" style="--deco:#2B4BF2"><span class="lab" style="color:var(--lime)">Per creator</span><b>Pubblica con Lumen</b></a>
-<a href="/per-autori/" class="c-blu" style="--deco:#D6F27E"><span class="lab" style="color:var(--lime)">Per autori</span><b>Servizi per autori</b></a>
+<a href="https://studio.ehilumen.com/" class="c-blu" style="--deco:#D6F27E"><span class="lab" style="color:var(--lime)">Marketing</span><b>Lumen Studio</b></a>
 </div>
 </section>
 
@@ -604,7 +604,7 @@ pub_faq = [("Chi può proporre un progetto?", "Creator, illustratori, autori, ed
 pub_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in pub_faq)
 pubblica = f'''<section class="bg-ink"><div class="wrap split">
 <div class="stack" style="gap:24px">
-<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/per-autori/" style="color:inherit">Per autori e creator</a> / Pubblica con Lumen</p>
+<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/creator/" style="color:inherit">Creator</a> / Pubblica con Lumen</p>
 <img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
 <p class="lab" style="color:var(--lime);margin:0">Lumen casa editrice</p>
 <h1 class="h h-l">Il tuo libro, la tua agenda, il tuo nome.</h1>
@@ -723,7 +723,7 @@ aut_faq = [("Garantite un numero di vendite?", "No. Nessuno può garantirlo in m
 aut_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in aut_faq)
 autori = f'''<section class="bg-ink"><div class="wrap split">
 <div class="stack" style="gap:22px">
-<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/per-autori/" style="color:inherit">Per autori e creator</a> / Ads per autori</p>
+<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / Ads per autori</p>
 <p class="lab" style="color:var(--lime);margin:0">Lumen Studio · servizi per autori</p>
 <h1 class="h h-l">Il tuo libro è pubblicato. Ora deve essere trovato.</h1>
 <p class="lead" style="color:#D8D3CC">Campagne Amazon Ads e Meta Ads per autori indipendenti su Amazon KDP. Partiamo dai numeri: calcoliamo quanto puoi spendere per ogni copia venduta e lavoriamo sotto quella soglia.</p>
@@ -797,57 +797,44 @@ autori = f'''<section class="bg-ink"><div class="wrap split">
 # La pagina Ads per autori ora vive su Lumen Studio (studio.py): /lancia-il-tuo-libro/ rimanda lì dal middleware.
 
 
-# ================= PER AUTORI E CREATOR (hub) =================
-hub = f'''<section class="wrap center" style="padding-bottom:30px">
-<p class="lab" style="color:var(--cobalto);margin:0 0 12px">Lumen per autori e creator</p>
-<h1 class="h h-l" style="margin:0 auto 16px;max-width:14em">Dall’idea al lettore, con una casa editrice che sa anche vendere.</h1>
-<p class="lead" style="margin:0 auto;max-width:38em">Lumen pubblica libri e agende e ogni uscita la lanciamo noi, con campagne e contenuti. Mettiamo lo stesso metodo a disposizione di chi vuole pubblicare con noi e di chi ha già pubblicato da solo.</p>
-</section>
-
-<section class="wrap" style="padding-top:20px">
-<div class="hub-grid">
-<a class="hub-card c-ink" href="/pubblica-con-lumen/">
-<span class="lab" style="color:var(--lime)">Non hai ancora pubblicato</span>
-<h2>Pubblica con Lumen</h2>
-<p>Hai una community e un’idea? La trasformiamo insieme in un libro, un’agenda o un planner: progetto, grafica, stampa, distribuzione e lancio.</p>
-<ul class="ticks"><li>{spark("#D6F27E", 14)} Per creator, illustratori, autori ed educatori</li><li>{spark("#D6F27E", 14)} Il tuo nome sul prodotto, accanto a Lumen</li><li>{spark("#D6F27E", 14)} Venduto su Lumen e su Amazon</li></ul>
-<span class="btn btn-lime">Proponi il tuo progetto</span>
-</a>
-<a class="hub-card c-blu" href="https://studio.ehilumen.com/autori/">
-<span class="lab" style="color:var(--lime)">Hai già pubblicato su Amazon</span>
-<h2>Ads per autori</h2>
-<p>Il tuo libro è uscito ma non vende come vorresti? Lo rendiamo visibile con Amazon Ads e Meta Ads, partendo dal conto di quanto puoi spendere. Se ne occupa Lumen Studio, il nostro studio di marketing.</p>
-<ul class="ticks"><li>{spark("#D6F27E", 14)} Check della scheda Amazon da 90 €</li><li>{spark("#D6F27E", 14)} Pacchetti da 390 €, budget sempre sotto il tuo controllo</li><li>{spark("#D6F27E", 14)} Aperto a tutti gli autori KDP</li></ul>
-<span class="btn btn-lime">Vedi pacchetti e prezzi</span>
-</a>
-</div>
-</section>
-
-<section class="bg-white"><div class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Quale fa per te.</h2>
-<div class="hub-table" role="table" aria-label="Confronto tra i due servizi">
-<div class="hub-row hub-head" role="row"><span role="columnheader"></span><span role="columnheader">Pubblica con Lumen</span><span role="columnheader">Ads per autori</span></div>
-<div class="hub-row" role="row"><span role="rowheader">A che punto sei</span><span role="cell">Idea, bozza o contenuto quasi pronto</span><span role="cell">Libro già in vendita o in uscita</span></div>
-<div class="hub-row" role="row"><span role="rowheader">Chi pubblica</span><span role="cell">Lumen, con il tuo nome</span><span role="cell">Tu, con il tuo account KDP</span></div>
-<div class="hub-row" role="row"><span role="rowheader">Cosa facciamo</span><span role="cell">Progetto, grafica, stampa, vendita e lancio</span><span role="cell">Scheda Amazon, campagne, creatività e report</span></div>
-<div class="hub-row" role="row"><span role="rowheader">Costi</span><span role="cell">Accordo su misura per ogni progetto</span><span role="cell">Pacchetti a prezzo fisso, da 390 €</span></div>
-</div>
+# ================= SEZIONE CREATOR (scelta) =================
+# Dicembre 2026: sostituisce /per-autori/ (301 in _redirects). La pagina per illustratori è da fare:
+# fino ad allora la terza scheda porta al modulo di Pubblica con Lumen, che ha già «Collaborazione grafica».
+cr_timbri = "".join(f'<span class="on">{bollino("#F7A8C8", spark("#2B4BF2", 18), "bollino", 46)}</span>' if i < 3 else "<span></span>" for i in range(5))
+creator = f'''<section class="amb-hero cr-hero"><div class="wrap center">
+<p class="lab" style="color:var(--cobalto);margin:0">Lumen per creator</p>
+<h1 class="h h-l">Tu cosa sai fare? <span class="hand amb-hand">scegli da dove cominciare</span></h1>
+<p class="lead" style="margin:0 auto">Racconti, scrivi o disegni: ci sono tre modi per fare qualcosa insieme a Lumen.</p>
 </div></section>
 
-<section class="wrap split">
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Lo facciamo prima sui nostri libri</p>
-<h2 class="h h-m">Il Kakebo 2027 è il nostro banco di prova.</h2>
-<p class="lead" style="margin:0">Progettato, scritto e impaginato da Lumen, pubblicato su Amazon e lanciato con lo stesso metodo che proponiamo agli autori.</p>
-</div>
-<a class="feature" href="{K_URL}" style="flex:1 1 380px">
-<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
-<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Un esempio</p><h3 class="h h-m">Kakebo 2027</h3><p>196 pagine, su Amazon.</p><span class="go">Vedi il libro →</span></div>
+<section class="wrap cr-wrap" aria-label="I tre modi per collaborare">
+<div class="cr-grid">
+<a class="cr-card cr-lilla" href="/ambassador/">
+<div class="cr-art" aria-hidden="true"><div class="cr-tessera"><b class="wm">lumen</b><div>{cr_timbri}</div></div></div>
+<p class="lab">Racconti</p>
+<h2>Diventa ambassador</h2>
+<p>Usi un prodotto Lumen e lo mostri nei tuoi contenuti. Ogni contenuto approvato vale un timbro e i timbri sbloccano regali e anteprime.</p>
+<span class="btn btn-blu">Scopri il programma</span>
 </a>
+<a class="cr-card cr-rosa" href="/pubblica-con-lumen/">
+<div class="cr-art" aria-hidden="true"><div class="cr-libro"><span class="hand">il tuo titolo</span><small>il tuo nome</small><b class="wm">lumen</b></div></div>
+<p class="lab">Scrivi, progetti</p>
+<h2>Pubblica con Lumen</h2>
+<p>Hai un’idea e una community. La trasformiamo insieme in un libro, un’agenda o un planner con il tuo nome in copertina.</p>
+<span class="btn btn-blu">Proponi il tuo progetto</span>
+</a>
+<a class="cr-card cr-lime" href="/pubblica-con-lumen/#proposta">
+<div class="cr-art" aria-hidden="true"><div class="cr-foglio"><svg viewBox="0 0 150 190" fill="none" stroke="#2B4BF2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M75 172c-3-28-2-48 1-70"/><path d="M75 140c-16-3-27-13-30-28 16 0 27 9 30 28ZM76 126c13-3 22-11 25-24-14 0-23 8-25 24Z"/><path d="M76 74c-9-22-1-38 9-38 11 0 13 17-2 34 17-13 33-9 33 2 0 12-18 14-35 8 14 11 15 27 4 30-11 3-17-12-13-29-9 15-25 19-30 9-5-11 11-20 29-17-19-7-27-22-17-29 9-6 21 9 22 30Z"/></svg></div></div>
+<p class="lab">Disegni</p>
+<h2>Illustra un prodotto Lumen</h2>
+<p>Cerchiamo illustratrici e illustratori per le prossime uscite: copertine, agende, adesivi. La pagina dedicata è in arrivo, intanto puoi già scriverci.</p>
+<span class="btn btn-blu">Presentati dal modulo</span>
+</a>
+</div>
 </section>'''
-pages.append(page("/per-autori/", "Per autori e creator · pubblicare e vendere un libro | Lumen",
-                  "Pubblica il tuo libro con Lumen o fai crescere le vendite del libro che hai già pubblicato su Amazon con Amazon Ads e Meta Ads.",
-                  hub, "autori"))
+pages.append(page("/creator/", "Sei creator? Ambassador, autori e illustratori | Lumen",
+                  "Tre modi per collaborare con Lumen: diventa ambassador, pubblica il tuo libro o la tua agenda, illustra uno dei prossimi prodotti di carta.",
+                  creator, "creator"))
 
 # ================= PROGRAMMA AMBASSADOR · LA TESSERA LUMEN =================
 # Dicembre 2026: programma evergreen, niente compensi in denaro. Ogni contenuto approvato vale un timbro; i timbri sbloccano premi fissi.
@@ -871,7 +858,7 @@ amb_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" fo
 amb_prod = '<option>Kakebo 2027</option><option>Lato A / Lato B</option><option>Uno, due, tre, Corea!</option><option>Caso Chiuso</option><option>Altro</option>'
 ambassador = f'''<section class="amb-hero"><div class="wrap split">
 <div class="stack" style="gap:22px">
-<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / Programma ambassador</p>
+<p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / <a href="/creator/" style="color:inherit">Creator</a> / Programma ambassador</p>
 <p class="lab" style="color:var(--cobalto);margin:0">Programma ambassador · la tessera Lumen</p>
 <h1 class="h h-l">Racconta Lumen, colleziona timbri. <span class="hand amb-hand">ogni contenuto vale un timbro ✿</span></h1>
 <p class="lead">Come la tessera del tuo bar preferito, ma per chi crea contenuti. Compri un prodotto Lumen, lo racconti mentre lo usi e ogni contenuto approvato aggiunge un timbro. I timbri sbloccano regali, anteprime e una pagina tutta tua.</p>
