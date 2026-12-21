@@ -10,7 +10,7 @@ export async function onRequestGet({ env }) {
            (SELECT indirizzo FROM ordini x WHERE lower(x.cliente_email) = lower(o.cliente_email) ORDER BY x.creato_il DESC LIMIT 1) AS indirizzo,
            EXISTS (SELECT 1 FROM iscritti i WHERE i.email = lower(o.cliente_email) AND i.newsletter = 1) AS iscritto
     FROM ordini o
-    WHERE o.cliente_email IS NOT NULL AND o.cliente_email <> ''
+    WHERE o.stato <> 'prova' AND o.cliente_email IS NOT NULL AND o.cliente_email <> ''
     GROUP BY lower(o.cliente_email)
     ORDER BY ultimo DESC LIMIT 500`).all();
   return json({ clienti: results });

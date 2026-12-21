@@ -2,7 +2,7 @@
 import { json, clean, sameOrigin } from '../../_lib/util.js';
 
 const STATI = ['attivo', 'in_arrivo', 'nascosto'];
-const CAMPI = 'p.*, (SELECT COUNT(*) FROM ordini o WHERE o.prodotto_id = p.id OR o.note LIKE \'%× \' || p.nome || \'%\') AS venduti_ordini';
+const CAMPI = 'p.*, (SELECT COUNT(*) FROM ordini o WHERE o.stato <> \'prova\' AND (o.prodotto_id = p.id OR o.note LIKE \'%× \' || p.nome || \'%\')) AS venduti_ordini';
 
 function slug(s) {
   return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')

@@ -37,12 +37,12 @@
 
   var STATI_O = {
     ricevuto: ['Da evadere', 'giallo'], in_lavorazione: ['In preparazione', 'blu'], spedito: ['Spedito', 'verde'],
-    consegnato: ['Consegnato', 'grigio'], annullato: ['Annullato', 'rosso'], rimborsato: ['Rimborsato', 'grigio'],
+    consegnato: ['Consegnato', 'grigio'], annullato: ['Annullato', 'rosso'], rimborsato: ['Rimborsato', 'grigio'], prova: ['Prova (non conta)', 'rosa'],
   };
   var STATI_P = { attivo: ['Attivo', 'verde'], in_arrivo: ['In arrivo', 'rosa'], nascosto: ['Nascosto', 'grigio'] };
   var STATI_R = { nuova: ['Nuova', 'giallo'], in_corso: ['In corso', 'blu'], chiusa: ['Chiusa', 'grigio'] };
   function pill(map, k) { var s = map[k] || [k, 'grigio']; return '<span class="pill ' + s[1] + '">' + esc(s[0]) + '</span>'; }
-  function pagamento(o) { return o.stato === 'rimborsato' ? '<span class="pill grigio">Rimborsato</span>' : o.stato === 'annullato' ? '<span class="pill grigio">Annullato</span>' : '<span class="pill verde">Pagato</span>'; }
+  function pagamento(o) { return o.stato === 'prova' ? '<span class="pill rosa">Prova, nessun incasso</span>' : o.stato === 'rimborsato' ? '<span class="pill grigio">Rimborsato</span>' : o.stato === 'annullato' ? '<span class="pill grigio">Annullato</span>' : '<span class="pill verde">Pagato</span>'; }
   function opts(map, val) { return Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + esc(map[k][0]) + '</option>'; }).join(''); }
   function emptyBox(t, s, art) { return '<div class="empty"><div class="empty-art">' + (art || '<svg width="40" height="40" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#2B4BF2"/></svg>') + '</div><b>' + esc(t) + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</div>'; }
   function articoli(o) { return (o.righe || []).map(function (r) { return r.qty + '× ' + r.nome; }).join(', '); }

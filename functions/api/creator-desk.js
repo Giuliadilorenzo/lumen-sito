@@ -1,20 +1,24 @@
-import {studio,open,deliver,version,pixelId,price} from '../_lib/desk.js'
+import {studio,open,deliver,version,pixelId,price,provaAttiva} from '../_lib/desk.js'
 const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',...headers}})
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
 // eventID = id della sessione Stripe, lo stesso dell'evento lato server: Meta tiene un solo acquisto.
 const pixel=id=>"<script>try{if(localStorage.getItem('lumen-consenso')==='si'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+pixelId+"');fbq('track','PageView');fbq('track','Purchase',{value:"+price+",currency:'EUR',content_ids:['creator-desk'],content_type:'product'},{eventID:'"+id+"'})}}catch(e){}</script>"
 export async function onRequest({request:r,env}){
  const url=new URL(r.url),db=env.DB
- if(url.origin!==studio||!db)return reply('Non disponibile',404)
+ // Modalità prova: solo su una copia di anteprima (*.lumen-sito.pages.dev) con STRIPE_PROVA=si e chiave Stripe di test.
+ // Sul sito vero (studio.ehilumen.com) non si attiva mai.
+ const prova=provaAttiva(env,url),base=prova?url.origin:studio
+ if(url.origin!==base||!db)return reply('Non disponibile',404)
  const p=url.searchParams
  if(r.method==='POST'){
- if(r.headers.get('Origin')!==studio)return reply('Origine non valida',403)
- if(!open||!env.STRIPE_SECRET_KEY||!env.STRIPE_WEBHOOK_SECRET||!env.BREVO_API_KEY||!env.BREVO_SENDER||!(await db.prepare('SELECT version FROM desk_files WHERE version=?').bind(version).first()))return reply('Vendita non disponibile',503)
+ if(r.headers.get('Origin')!==base)return reply('Origine non valida',403)
+ if(!open||!env.STRIPE_SECRET_KEY||(!prova&&!env.STRIPE_WEBHOOK_SECRET)||(prova&&!/^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY.trim()))||!env.BREVO_API_KEY||!env.BREVO_SENDER||!(await db.prepare('SELECT version FROM desk_files WHERE version=?').bind(version).first()))return reply('Vendita non disponibile',503)
  const fd=await r.formData()
  if(fd.get('accept')!=='yes')return reply('Verifica le condizioni',400)
- const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':'creator-desk-v1','metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':'2970','line_items[0][price_data][product_data][name]':'Creator Desk • Lumen Studio','line_items[0][quantity]':'1',success_url:studio+'/api/creator-desk?order={CHECKOUT_SESSION_ID}',cancel_url:studio+'/creator-desk/','billing_address_collection':'required'})
+ const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':'creator-desk-v1','metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':'2970','line_items[0][price_data][product_data][name]':'Creator Desk • Lumen Studio','line_items[0][quantity]':'1',success_url:base+'/api/creator-desk?order={CHECKOUT_SESSION_ID}',cancel_url:base+(prova?'/studio/creator-desk/':'/creator-desk/'),'billing_address_collection':'required'})
  // Solo con il consenso ai cookie di marketing: dati per inviare l'acquisto a Meta (Conversions API) dopo il pagamento.
- if(fd.get('mk')==='si'){
+ if(prova)f.set('metadata[prova]','si')
+ else if(fd.get('mk')==='si'){
   f.set('metadata[mk]','si')
   const ok=(v,re)=>typeof v==='string'&&re.test(v)?v:''
   const fbp=ok(fd.get('fbp'),/^fb\.\d\.\d{10,14}\.\d{1,25}$/),fbc=ok(fd.get('fbc'),/^fb\.\d\.\d{10,14}\.[\w-]{1,400}$/)
@@ -26,22 +30,22 @@ export async function onRequest({request:r,env}){
  }
  const resp=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Authorization:'Bearer '+env.STRIPE_SECRET_KEY.trim()},body:f.toString()})
  const s=await resp.json()
- if(!resp.ok||!s.livemode||!s.url?.startsWith('https://checkout.stripe.com/'))return reply('Pagamento al momento non disponibile. Riprova più tardi.',503)
+ if(!resp.ok||s.livemode===prova||!s.url?.startsWith('https://checkout.stripe.com/'))return reply('Pagamento al momento non disponibile. Riprova più tardi.',503)
  return Response.redirect(s.url,303)
  }
  if(r.method!=='GET')return reply('',405)
  if(p.has('order')){
  const id=p.get('order')
- if(!/^cs_live_[A-Za-z0-9]{20,150}$/.test(id))return reply('Identificativo ordine non valido',400)
+ if(!(prova?/^cs_test_[A-Za-z0-9]{20,150}$/:/^cs_live_[A-Za-z0-9]{20,150}$/).test(id))return reply('Identificativo ordine non valido',400)
  const lookup=()=>db.prepare('SELECT token FROM desk_sales WHERE session=?').bind(id).first()
  let row=await lookup()
  if(!row){
    try{
     const response=await fetch('https://api.stripe.com/v1/checkout/sessions/'+id,{headers:{Authorization:'Bearer '+env.STRIPE_SECRET_KEY.trim()}})
-    if(response.ok){const s=await response.json();if(s.id===id&&s.status==='complete'){await deliver(s,env);row=await lookup()}}
+    if(response.ok){const s=await response.json();if(s.id===id&&s.status==='complete'){await deliver(s,env,base);row=await lookup()}}
    }catch{}
  }
- if(row)return reply('<meta charset=utf-8><title>Lumen Studio</title><main style="font:22px system-ui;padding:8%"><h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+pixel(id),200,{'Content-Type':'text/html;charset=utf-8'})
+ if(row)return reply('<meta charset=utf-8><title>Lumen Studio</title><main style="font:22px system-ui;padding:8%">'+(prova?'<p style="background:#f7a8c8;padding:10px 14px;border-radius:10px"><b>PROVA</b> · pagamento di test, nessun addebito reale.</p>':'')+'<h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+(prova?'':pixel(id)),200,{'Content-Type':'text/html;charset=utf-8'})
  return reply('<meta charset=utf-8><title>Lumen Studio</title><p>Attendiamo la conferma di Stripe. <button onclick="location.reload()">Ricontrolla</button></p><p>Controlla la tua email. Se hai già pagato, non pagare di nuovo e scrivi a ciao@ehilumen.com.</p>',202,{'Content-Type':'text/html;charset=utf-8'})
  }
  if(!p.has('key'))return reply('Link richiesto',404)
