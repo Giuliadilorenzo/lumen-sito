@@ -104,6 +104,20 @@
     var send = function () { track('ViewContent', { content_ids: [vc.dataset.viewContent], value: parseFloat(vc.dataset.price || 0), currency: 'EUR' }); };
     if (window.fbq || window.gtag) send(); else document.addEventListener('lumen:pixel', send, { once: true });
   }
+  // Checkout diretto (es. Creator Desk): InitiateCheckout e, solo con il consenso, i dati per l'acquisto lato server.
+  document.querySelectorAll('form[data-checkout]').forEach(function (f) {
+    f.addEventListener('submit', function () {
+      track('InitiateCheckout', { content_ids: [f.getAttribute('data-checkout')], content_type: 'product', value: parseFloat(f.dataset.price || 0), currency: 'EUR' });
+      if (getConsent() !== 'si') return;
+      var ck = function (n) { var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; };
+      [['mk', 'si'], ['fbp', ck('_fbp')], ['fbc', ck('_fbc')]].forEach(function (kv) {
+        if (!kv[1]) return;
+        var i = f.querySelector('input[name="' + kv[0] + '"]');
+        if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = kv[0]; f.appendChild(i); }
+        i.value = kv[1];
+      });
+    });
+  });
   if (document.body.dataset.page === 'grazie') {
     var p = new URLSearchParams(location.search).get('p');
     var price = { 'caso-chiuso': 13.99 }[p];
