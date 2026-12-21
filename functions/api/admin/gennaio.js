@@ -96,5 +96,5 @@ export async function onRequest({request,env,data}){
   output.push({giorno:m[0],oggetto:m[1],id:obj?.id,stato:obj?.status||'Da creare',data:obj?.scheduledAt||c.scheduledAt,liste:obj?.recipients?.lists||obj?.recipients?.listIds||[]});
  }
  return json({lista:list.name,iscritti:list.totalSubscribers,campagne:output});
- }catch(e){return json({error:e.message},502)}
+ }catch(e){return json({error:e.message},200)}
 }
