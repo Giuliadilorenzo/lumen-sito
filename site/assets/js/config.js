@@ -50,7 +50,7 @@ window.LUMEN = {
   spedizioneGratisDa: null,
   // Popup di benvenuto: regala gli sfondi per il telefono in cambio dell’email. attivo: true per accenderlo.
   // Per vederlo in anteprima: ?anteprima=popup
-  benvenuto: { attivo: false, dopoSecondi: 15 },
+  benvenuto: { attivo: true, dopoSecondi: 15 },
 
   // Meta Pixel: si attiva SOLO dopo il consenso ai cookie di marketing.
   metaPixelId: "1525568139508109",
