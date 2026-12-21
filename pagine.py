@@ -131,6 +131,40 @@ def drops_section():
 </article>
 </div></div></section>'''
 
+
+# ---------- home: quiz "scegli il tuo anno" ----------
+QUIZ = [("Il 2027, per te, è l’anno in cui…", [("k", "metto in ordine i conti"), ("ab", "mi organizzo, ma senza rinunciare a niente"), ("kr", "finalmente parto")]),
+        ("Sabato mattina ti trovo…", [("k", "al mercato, con la lista"), ("ab", "al brunch con le amiche"), ("kr", "a confrontare voli e ostelli")]),
+        ("L’app che apri di più è…", [("k", "quella della banca"), ("ab", "calendario e note"), ("kr", "mappe, con mille posti salvati")])]
+QUIZ_RIS = {"k": ("kakebo-2027", "Sei da Kakebo.", "Due minuti la sera e a fine mese sai dove sono finiti i soldi. Il resto viene da sé.", "/assets/img/" + K["cover"]),
+            "ab": ("lato-a-lato-b", "Sei da Lato A / Lato B.", "Da un lato le cose da fare, dall’altro quelle da vivere. Le giri entrambe, ogni settimana.", "/assets/img/drop/agenda-lato-vinile-a.jpg"),
+            "kr": ("uno-due-tre-corea", "Sei da Uno, due, tre, Corea!", "Trenta giorni da riempire di timbri, quattro scatti e posti da non dimenticare.", "/assets/img/" + COR["cover"])}
+def quiz_section():
+    qs = "".join(f'''<fieldset class="qz-q" data-q="{i}"><legend><span class="qz-n">{i+1}/3</span>{q}</legend><div class="qz-opts">'''
+                 + "".join(f'<button type="button" class="qz-o" data-v="{v}">{t}</button>' for v, t in opts) + '</div></fieldset>'
+                 for i, (q, opts) in enumerate(QUIZ))
+    ris = "".join(f'''<div class="qz-res" data-res="{k}" hidden><img src="{img}" alt="Copertina di {PRODUCTS[pid]["name"]}" width="200" height="310" loading="lazy">
+<div class="stack" style="gap:12px"><p class="hand" style="margin:0;font-size:28px;color:var(--cobalto)">il tuo 2027:</p><h3 class="h h-m" style="margin:0">{tit}</h3><p style="margin:0">{txt}</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{URLS[pid]}">Scoprilo</a><button type="button" class="jump-link qz-again" data-qz-reset>Rifai il quiz</button></div></div></div>'''
+                  for k, (pid, tit, txt, img) in QUIZ_RIS.items())
+    return f'''<section class="qz-sec" aria-labelledby="titolo-quiz"><div class="wrap"><div class="qz-box" data-quiz>
+<div class="qz-head stack" style="gap:8px"><p class="lab" style="margin:0">Tre domande, dieci secondi</p><h2 class="h h-l" id="titolo-quiz">Che anno sarà<br>il tuo 2027?</h2></div>
+<div class="qz-body">{qs}{ris}</div>
+<span class="qz-deco" aria-hidden="true">{bollino("#D6F27E", spark("#141414", 22), "bollino", 86)}</span>
+</div></div></section>'''
+
+# ---------- home: una settimana con Lumen ----------
+SETT = [("lunedì", "i conti", "kakebo-pag-esempio.jpg", "674", "1018", "Una giornata nel Kakebo 2027: le spese della giornata con il pallino della categoria", "spesa al mercato 23,40 €… ok, ci sta", K_URL, "Kakebo 2027"),
+        ("venerdì", "le serate", "drop/lato-ab-pag-settimana.jpg", "1400", "1082", "La settimana su doppia pagina di Lato A / Lato B", "aperitivo con Marta: detto sì ✓", URLS["lato-a-lato-b"], "Lato A / Lato B"),
+        ("giorno 3", "il viaggio", "corea/corea-pag-giorno.jpg", "1400", "1082", "Un giorno del diario Uno, due, tre, Corea!: il momento più bello, i quattro scatti e il timbro del giorno", "Seongsu, cabina foto ×4, timbro preso!", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
+def settimana_section():
+    cards = "".join(f'''<figure class="wk-card wk-{i}"><a href="{u}" class="wk-page"><img src="/assets/img/{f}" alt="{alt}" width="{w}" height="{h}" loading="lazy"></a>
+<span class="wk-note hand" aria-hidden="true">{nota}</span>
+<figcaption><span class="lab">{g}</span><b>{tema}</b><a class="jump-link" href="{u}">{nome}</a></figcaption></figure>'''
+                    for i, (g, tema, f, w, h, alt, nota, u, nome) in enumerate(SETT))
+    return f'''<section class="wk-sec" aria-labelledby="titolo-sett"><div class="wrap">
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna tua</span></div>
+<div class="wk-grid">{cards}</div></div></section>'''
 home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap h4-grid">
 <div class="h4-copy stack">
 <p class="lab">Lumen · cose di carta</p>
@@ -157,11 +191,14 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 </div></section>
 <div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 {drops_section()}
+{quiz_section()}
 
 <section class="wrap" aria-labelledby="titolo-shop">
 <div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
 <div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
+
+{settimana_section()}
 
 <section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
 <div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
@@ -171,24 +208,7 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 </div>
 </section>
 
-<section class="bg-white" aria-labelledby="titolo-metodo"><div class="wrap split">
-<div class="pages-fan">
-<img src="/assets/img/kakebo-pag-mese.jpg" alt="Pagina di apertura di gennaio: calendario del mese e spazio per le entrate" loading="lazy">
-<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale: un riquadro per ogni giorno con le quattro categorie a colori" loading="lazy">
-<img src="/assets/img/kakebo-pag-esempio.jpg" alt="Esempio di giornata compilata nel kakebo" loading="lazy">
-</div>
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Il prodotto di punta</p>
-<h2 class="h h-l" id="titolo-metodo">Il metodo giapponese per risparmiare.</h2>
-<p class="lead">Il kakebo nasce in Giappone nel 1904 e funziona per un motivo semplice: <strong>scrivere a mano rallenta, e rallentare fa pensare.</strong> Il Kakebo 2027 lo rende facile, bello e tuo per un anno intero.</p>
-<ol class="rhythm">
-<li><b>Prima.</b> A inizio mese fai il piano: entrate, spese fisse, quanto vuoi mettere da parte.</li>
-<li><b>Durante.</b> Ogni sera scrivi le spese e colori la categoria. {DOTS}</li>
-<li><b>Dopo.</b> A fine mese tiri le somme e rispondi alle quattro domande.</li>
-</ol>
-<a class="btn btn-blu" href="{K_URL}" style="align-self:flex-start">Scopri il Kakebo 2027</a>
-</div>
-</div></section>
+
 
 <section class="wrap" id="linee" aria-labelledby="titolo-cat">
 <div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
@@ -202,6 +222,24 @@ home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap
 <a href="/per-autori/" class="c-blu" style="--deco:#D6F27E"><span class="lab" style="color:var(--lime)">Per autori</span><b>Servizi per autori</b></a>
 </div>
 </section>
+
+<section class="bg-white metodo-corto" aria-labelledby="titolo-metodo"><div class="wrap split">
+<div class="pages-fan">
+<img src="/assets/img/kakebo-pag-mese.jpg" alt="Pagina di apertura di gennaio: calendario del mese e spazio per le entrate" loading="lazy">
+<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale: un riquadro per ogni giorno con le quattro categorie a colori" loading="lazy">
+<img src="/assets/img/kakebo-pag-esempio.jpg" alt="Esempio di giornata compilata nel kakebo" loading="lazy">
+</div>
+<div class="stack">
+<p class="lab" style="color:var(--cobalto);margin:0">Il Kakebo in breve</p>
+<h2 class="h h-l" id="titolo-metodo">Prima, durante, dopo.</h2>
+<ol class="rhythm">
+<li><b>Prima.</b> A inizio mese fai il piano.</li>
+<li><b>Durante.</b> Ogni sera scrivi le spese e colori la categoria. {DOTS}</li>
+<li><b>Dopo.</b> A fine mese tiri le somme e rispondi a quattro domande.</li>
+</ol>
+<a class="btn btn-blu" href="{K_URL}" style="align-self:flex-start">Come funziona il Kakebo</a>
+</div>
+</div></section>
 
 <section class="bg-ink" aria-labelledby="titolo-pubblica"><div class="wrap split">
 <div class="stack" style="gap:24px">

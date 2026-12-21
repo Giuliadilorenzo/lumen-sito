@@ -998,3 +998,45 @@ body[data-page="landing"] .top { justify-content: center; }
   .h4-board{margin-bottom:14px}
   .h4-pick b{font-size:17px}
 }
+
+/* ---------- home: quiz "che anno sarà" ---------- */
+.qz-sec{padding-top:0}
+.qz-box{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);background:var(--gomma);border-radius:var(--r-lg);padding:clamp(28px,4vw,56px)}
+.qz-head .lab{color:var(--ink)}
+.qz-body{position:relative;min-height:300px;display:grid;align-items:center}
+.qz-q{border:0;margin:0 0 24px;padding:0}
+.v3 .qz-q{display:none;margin:0}
+.v3 .qz-q.on{display:block;animation:qzin .35s ease}
+.qz-q legend{font-family:Gabarito,sans-serif;font-weight:800;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1.1;margin-bottom:18px;padding:0}
+.qz-n{display:inline-block;margin-right:12px;font-size:14px;background:var(--ink);color:var(--latte);border-radius:999px;padding:4px 10px;vertical-align:middle;letter-spacing:0}
+.qz-opts{display:flex;flex-direction:column;gap:10px}
+.qz-o{font:inherit;font-weight:700;font-size:18px;text-align:left;background:var(--latte);color:var(--ink);border:2px solid var(--ink);border-radius:16px;padding:14px 18px;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.qz-o:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);background:#fff}
+.qz-o:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.qz-res{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:24px;align-items:center;animation:qzin .4s ease}
+.qz-res[hidden]{display:none}
+.qz-res img{width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:6px 14px 30px rgb(20 20 20 / 25%);transform:rotate(-4deg)}
+.qz-again{background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline}
+.qz-deco{position:absolute;right:-18px;top:-22px;transform:rotate(12deg)}
+@keyframes qzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:800px){.qz-box{grid-template-columns:1fr}.qz-body{min-height:0}.qz-res{grid-template-columns:110px 1fr;gap:16px}.qz-deco{right:-6px;top:-26px}.qz-deco .bollino{width:64px!important;height:64px!important}}
+@media (prefers-reduced-motion:reduce){.qz-q.on,.qz-res{animation:none}}
+
+/* ---------- home: una settimana con Lumen ---------- */
+.wk-grid{display:grid;grid-template-columns:.62fr 1fr 1fr;gap:clamp(18px,2.4vw,32px);align-items:end}
+.wk-card{position:relative;margin:0;display:flex;flex-direction:column;gap:14px}
+.wk-page{display:block;background:#fff;padding:8px;border-radius:6px;box-shadow:0 14px 30px rgb(20 20 20 / 14%);transition:transform .25s ease}
+.wk-page img{display:block;width:100%;height:auto}
+.wk-0 .wk-page{transform:rotate(-2deg)}.wk-1 .wk-page{transform:rotate(1deg)}.wk-2 .wk-page{transform:rotate(-1deg)}
+.wk-page:hover{transform:rotate(0) translateY(-4px)}
+.wk-note{position:absolute;top:-18px;right:-6px;max-width:80%;background:var(--lime);color:var(--ink);font-size:clamp(19px,1.7vw,24px);padding:8px 12px;border-radius:4px;transform:rotate(4deg);box-shadow:0 6px 14px rgb(20 20 20 / 15%);z-index:2}
+.wk-1 .wk-note{background:var(--gomma);transform:rotate(-3deg)}
+.wk-2 .wk-note{background:#E2DCF7;transform:rotate(3deg)}
+.wk-card figcaption{display:flex;flex-direction:column;gap:2px}
+.wk-card figcaption .lab{color:var(--cobalto)}
+.wk-card figcaption b{font-family:Gabarito,sans-serif;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.wk-card figcaption .jump-link{align-self:flex-start;margin-top:4px}
+@media (max-width:800px){.wk-grid{grid-template-columns:1fr;gap:40px}.wk-0 .wk-page{max-width:62%}}
+
+/* ---------- home: metodo Kakebo corto ---------- */
+.metodo-corto .pages-fan{max-width:520px}

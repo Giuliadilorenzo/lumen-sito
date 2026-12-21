@@ -89,3 +89,25 @@
     });
   }
 })();
+
+/* Quiz della home "Che anno sarà il tuo 2027?" */
+(function () {
+  var box = document.querySelector('[data-quiz]'); if (!box) return;
+  var qs = box.querySelectorAll('.qz-q'), voti = [], i = 0;
+  function mostra(n) { qs.forEach(function (q, j) { q.classList.toggle('on', j === n); }); }
+  function fine() {
+    var c = { k: 0, ab: 0, kr: 0 }; voti.forEach(function (v) { c[v]++; });
+    var best = voti[voti.length - 1]; Object.keys(c).forEach(function (k) { if (c[k] > c[best]) best = k; });
+    mostra(-1);
+    box.querySelectorAll('.qz-res').forEach(function (r) { r.hidden = r.getAttribute('data-res') !== best; });
+    if (window.gtag) try { window.gtag('event', 'quiz_home', { risultato: best }); } catch (e) {}
+  }
+  box.addEventListener('click', function (e) {
+    var o = e.target.closest('.qz-o');
+    if (o) { voti.push(o.getAttribute('data-v')); i++; if (i < qs.length) mostra(i); else fine(); return; }
+    if (e.target.closest('[data-qz-reset]')) {
+      voti = []; i = 0; box.querySelectorAll('.qz-res').forEach(function (r) { r.hidden = true; }); mostra(0);
+    }
+  });
+  mostra(0);
+})();
