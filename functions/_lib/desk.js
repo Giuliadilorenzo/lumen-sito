@@ -1,5 +1,5 @@
 import {brevoEmail,json} from './util.js'
-export const version='30a32d3d4c7b46e5bccaa7d34d6a0fb9c150558819730df8152a2ae23305708f'
+export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
 export const studio='https://studio.ehilumen.com'
 export const open=false
 export const terms='Creator Desk 1.0 · Lumen Studio. Licenza individuale, pagamento unico di 29,70 € e download immediato. File HTML per computer con browser moderno. Dati locali e backup manuale. Per assistenza scrivi a ciao@ehilumen.com.'

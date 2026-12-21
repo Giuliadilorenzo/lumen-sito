@@ -4,11 +4,11 @@ export async function onRequest({request:r,env}){
  const url=new URL(r.url),db=env.DB
  if(url.origin!==studio||!db)return reply('Non disponibile',404)
  const p=url.searchParams
- if(r.method==='GET'&&p.has('install')&&!open)return reply(`<!doctype html><meta charset=utf-8><title>Creator Desk • Verifica</title><h1>Verifica versione 1.0 B</h1><input type=file accept=".html"><button>Verifica servizi senza addebito</button><pre></pre><script>document.querySelector('button').onclick=async()=>{let file=document.querySelector('input').files[0];if(file)document.querySelector('pre').textContent=await(await fetch('?install',{method:'POST',body:file})).text()}</script>`,200,{'Content-Type':'text/html;charset=utf-8'})
+ if(r.method==='GET'&&p.has('install')&&!open)return reply(`<!doctype html><meta charset=utf-8><title>Creator Desk • Verifica</title><h1>Verifica versione 1.0.1</h1><input type=file accept=".html"><button>Verifica servizi senza addebito</button><pre></pre><script>document.querySelector('button').onclick=async()=>{let file=document.querySelector('input').files[0];if(file)document.querySelector('pre').textContent=await(await fetch('?install',{method:'POST',body:file})).text()}</script>`,200,{'Content-Type':'text/html;charset=utf-8'})
  if(r.method==='POST'){
  if(r.headers.get('Origin')!==studio)return reply('Origine non valida',403)
  let test=false;if(p.has('install')&&!open){
- if(+r.headers.get('content-length')!==326080)return reply('Dimensione errata',400)
+ if(+r.headers.get('content-length')!==326184)return reply('Dimensione errata',400)
  const buf=await r.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buf)),x=>x.toString(16).padStart(2,'0')).join('')
  if(hash!==version)return reply('File non valido',400)
  await setup(db)
@@ -24,7 +24,7 @@ export async function onRequest({request:r,env}){
  if(!test&&!open||!env.STRIPE_SECRET_KEY||!env.STRIPE_WEBHOOK_SECRET||!env.BREVO_API_KEY||!env.BREVO_SENDER||!(await db.prepare('SELECT version FROM desk_files WHERE version=?').bind(version).first()))return reply('Vendita non disponibile',503)
  if(!test&&(await r.formData()).get('accept')!=='yes')return reply('Verifica le condizioni',400)
  const f=new URLSearchParams({mode:'payment','payment_method_types[0]':'card','metadata[item]':'creator-desk-v1','metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':'2970','line_items[0][price_data][product_data][name]':'Creator Desk • Lumen Studio','line_items[0][quantity]':'1',success_url:studio+'/api/creator-desk?order={CHECKOUT_SESSION_ID}',cancel_url:studio+'/creator-desk/','billing_address_collection':'required'})
- if(test){ f.set("expires_at",String(Math.floor(Date.now()/1000)+1920));f.set("metadata[item]","desk-check-only") }
+ if(test){ f.set("metadata[item]","desk-check-only") }
  const resp=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Authorization:'Bearer '+env.STRIPE_SECRET_KEY.trim()},body:f.toString()})
  const s=await resp.json()
  if(test)return reply('Archiviazione OK · Brevo sandbox OK · Stripe '+resp.status+' · live '+!!s.livemode+' · '+s.amount_total+' '+s.currency+' · URL checkout '+!!s.url+' · '+([s.error?.code,s.error?.param,s.error?.message?.replace(/(?:sk|rk|pk)_(?:live|test)_\S+/g,'[omesso]').slice(0,320)].join(' ')))
