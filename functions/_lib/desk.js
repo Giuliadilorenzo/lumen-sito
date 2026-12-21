@@ -2,6 +2,8 @@ import {brevoEmail,brevoUpsertContact,BREVO_CLIENTI_DESK_LIST,json} from './util
 import {ensureSchema} from './schema.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
 export const studio='https://studio.ehilumen.com'
+// Guida all'uso in PDF, uguale per clienti e creator
+export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
 export const pixelId='1525568139508109'
 export const price='29.70'
@@ -28,7 +30,7 @@ export async function deliver(s,env){
  const hold=await db.prepare('UPDATE desk_sales SET sent=? WHERE session=? AND (sent=0 OR sent>1 AND sent<?)').bind(Date.now(),id,Date.now()-120000).run()
  if(!hold.meta.changes)return json({ok:false},503)
  let ok=false
- try{ok=await brevoEmail(env,{to:email,subject:'Il tuo Creator Desk è pronto • Lumen Studio',html:'<h1>Benvenuta, benvenuto in Creator Desk.</h1><p>Pagamento confermato. <a href="'+studio+'/api/creator-desk?key='+sale.token+'">Scarica il tuo gestionale</a></p><p>Conserva il file sul computer. Aprilo sempre dallo stesso percorso e browser e scarica spesso il backup. Tieni privato il link personale.</p><p>'+terms+'</p>'})}
+ try{ok=await brevoEmail(env,{to:email,subject:'Il tuo Creator Desk è pronto • Lumen Studio',html:'<h1>Benvenuta, benvenuto in Creator Desk.</h1><p>Pagamento confermato. <a href="'+studio+'/api/creator-desk?key='+sale.token+'">Scarica il tuo gestionale</a></p><p><a href="'+guida+'">Apri la guida all’uso (PDF)</a>: ti accompagna dalla prima apertura al primo backup.</p><p>Conserva il file sul computer. Aprilo sempre dallo stesso percorso e browser e scarica spesso il backup. Tieni privato il link personale.</p><p>'+terms+'</p>'})}
  finally{await db.prepare('UPDATE desk_sales SET sent=? WHERE session=?').bind(ok?1:0,id).run()}
  return json({ok},ok?200:503)
 }

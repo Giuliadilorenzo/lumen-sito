@@ -1,11 +1,11 @@
-import {studio,open,deliver,version,pixelId,price} from '../_lib/desk.js'
+import {studio,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
 const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',...headers}})
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
 // eventID = id della sessione Stripe, lo stesso dell'evento lato server: Meta tiene un solo acquisto.
 const pixel=id=>"<script>try{if(localStorage.getItem('lumen-consenso')==='si'){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','"+pixelId+"');fbq('track','PageView');fbq('track','Purchase',{value:"+price+",currency:'EUR',content_ids:['creator-desk'],content_type:'product'},{eventID:'"+id+"'})}}catch(e){}</script>"
 // Correzione 1.0.2 applicata alla consegna: negli attributi oninput/onclick il nome "write" richiama
 // document.write e cancella la pagina appena si scrive in un campo. Vale anche per chi riscarica dal suo link.
-export const correggi=c=>c.replace(/\bwrite\(/g,'scrivi(').replace('Creator Desk 1.0.1','Creator Desk 1.0.2')
+export const correggi=c=>c.replace(/\bwrite\(/g,'scrivi(').replace('</style>','.blue button:not(:hover){color:#141414}</style>').replace('Creator Desk 1.0.1','Creator Desk 1.0.2')
 export async function onRequest({request:r,env}){
  const url=new URL(r.url),db=env.DB
  if(url.origin!==studio||!db)return reply('Non disponibile',404)
@@ -44,7 +44,7 @@ export async function onRequest({request:r,env}){
     if(response.ok){const s=await response.json();if(s.id===id&&s.status==='complete'){await deliver(s,env);row=await lookup()}}
    }catch{}
  }
- if(row)return reply('<meta charset=utf-8><title>Lumen Studio</title><main style="font:22px system-ui;padding:8%"><h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+pixel(id),200,{'Content-Type':'text/html;charset=utf-8'})
+ if(row)return reply('<meta charset=utf-8><title>Lumen Studio</title><main style="font:22px system-ui;padding:8%"><h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p><a href="'+guida+'" target="_blank" rel="noopener">Apri la guida all’uso (PDF)</a></p><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+pixel(id),200,{'Content-Type':'text/html;charset=utf-8'})
  return reply('<meta charset=utf-8><title>Lumen Studio</title><p>Attendiamo la conferma di Stripe. <button onclick="location.reload()">Ricontrolla</button></p><p>Controlla la tua email. Se hai già pagato, non pagare di nuovo e scrivi a ciao@ehilumen.com.</p>',202,{'Content-Type':'text/html;charset=utf-8'})
  }
  if(!p.has('key'))return reply('Link richiesto',404)
