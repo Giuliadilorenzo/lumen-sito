@@ -131,23 +131,28 @@ def drops_section():
 </article>
 </div></div></section>'''
 
-home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop-hero wrap">
-<div class="drop-copy stack">
-<p class="lab">Lumen Agende · il primo quaderno</p>
-<h1 class="h" id="titolo-home">Kakebo <em>2027.</em></h1>
-<p class="lead"><strong>Due minuti al giorno per vedere dove vanno i tuoi soldi.</strong> Il quaderno giapponese dei conti di casa, ripensato da Lumen: un anno intero su carta, niente app.</p>
-<div class="facts"><span>{eur(K["price"])}</span><span>196 pagine a colori</span><span>15,2 × 22,9 cm</span></div>
-<div class="stack" style="gap:6px;width:100%;max-width:560px">{kakebo_cta()}</div>
-<a class="jump-link" href="{K_URL}">Scopri come funziona</a>
+home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap h4-grid">
+<div class="h4-copy stack">
+<p class="lab">Lumen · cose di carta</p>
+<h1 class="h" id="titolo-home">Il tuo anno,<br><em>su carta.</em></h1>
+<p class="lead">Agende, diari e quaderni <strong>da scrivere, giocare, regalare.</strong> Per i conti di casa, le cose da fare e quelle da vivere, il viaggio che sogni da anni.</p>
+<ul class="h4-pick" aria-label="Scegli da dove iniziare">
+<li><a href="{K_URL}"><img src="/assets/img/{K["cover"]}" alt="" width="46" height="69"><span><i class="hand">per i soldi</i><b>Kakebo 2027</b></span><em>{eur(K["price"])}</em></a></li>
+<li><a href="{URLS["lato-a-lato-b"]}"><img src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="" width="46" height="73"><span><i class="hand">per le giornate</i><b>Lato A / Lato B</b></span><em class="nuovo">novità</em></a></li>
+<li><a href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="" width="46" height="71"><span><i class="hand">per i viaggi</i><b>Uno, due, tre, Corea!</b></span><em class="nuovo">novità</em></a></li>
+</ul>
+<div class="drop-actions"><a class="btn btn-blu" href="#drop">Guarda le novità</a><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
 </div>
-<div class="hero-art hero-bollino">
-{bollino("#F7A8C8", "", "bollino hero-shape")}
-<img class="book" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027 di Lumen: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high">
-<span class="sticker s1 hand" data-drag>spendi meno,<br>noti di più</span>
-<span data-drag class="sticker-wrap s2w">{bollino("#D6F27E", spark("#141414", 18) + "<b>disponibile</b>", "bollino sticker s2")}</span>
-<img data-drag class="sticker s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
-<span data-drag class="sticker s4">#ehilumen</span>
-<span class="drag-hint hand" aria-hidden="true">psst, gli adesivi si staccano ↗</span>
+<div class="h4-board" aria-label="Le agende di Lumen sul tavolino di un bar">
+<figure class="h4-photo">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, accanto a un matcha freddo e agli occhiali da sole", sizes="(max-width: 800px) 70vw, 34vw", eager=True)}<span class="h4-tape t1" aria-hidden="true"></span></figure>
+<a class="h4-cover c-ab" href="{URLS["lato-a-lato-b"]}"><img src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="Copertina di Lato A / Lato B, agenda a due facciate di Lumen" width="700" height="1114"><span class="h4-tape t2" aria-hidden="true"></span></a>
+<a class="h4-cover c-kr" href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen" width="700" height="1081"><span class="h4-tape t3" aria-hidden="true"></span></a>
+<span class="h4-note n1 hand" aria-hidden="true">i conti, al bar ↓</span>
+<span class="h4-note n2 hand" aria-hidden="true">da fare / da vivere</span>
+<span class="h4-note n3 hand" aria-hidden="true">prossima fermata: Seoul</span>
+<span data-drag class="sticker-wrap h4-s1">{bollino("#D6F27E", spark("#141414", 18) + "<b>appena<br>uscite</b>", "bollino sticker s2")}</span>
+<span data-drag class="sticker s4 h4-s2">#ehilumen</span>
+<img data-drag class="sticker s3 h4-s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
 </div>
 </div></section>
 <div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Una casa editrice per creator", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
@@ -256,7 +261,7 @@ home = f'''<section class="hero3" aria-labelledby="titolo-home"><div class="drop
 ''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
 pages.append(page("/", "Lumen | Kakebo 2027, agende, libri e una casa editrice per creator",
                   "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri, ed è una casa editrice per creator. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
-                  home, "home", extra='<style>@media (max-width:600px){.hero3 .drop-hero{padding-top:12px;gap:18px}.hero3 .hero-bollino{min-height:0;padding:16px 0}.hero3 .book{width:min(220px,54vw)}.hero3 .hero-bollino .hero-shape{width:min(330px,90%)}.hero3 .drop-copy{gap:12px}.hero3 .drop-copy h1{font-size:clamp(42px,12.5vw,60px)}} </style>'))
+                  home, "home"))
 
 # ================= KAKEBO 2027 =================
 inside = [("Un piano per ogni mese", "entrate, spese fisse e obiettivo di risparmio, prima di cominciare"),

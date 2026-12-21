@@ -948,3 +948,53 @@ body[data-page="landing"] .top { justify-content: center; }
 .page-shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:20px 0 36px}
 .page-shots img{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 0 0 2px var(--ink)}
 .drop-card h3 a{color:inherit;text-decoration:none}.drop-card h3 a:hover{text-decoration:underline}
+
+/* ---------- home: hero lifestyle (dicembre 2026) ---------- */
+.hero4{position:relative;overflow:hidden;padding:0}
+.h4-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-top:clamp(24px,3vw,44px);padding-bottom:clamp(40px,5vw,72px)}
+.h4-copy{align-items:flex-start;gap:clamp(14px,1.8vw,22px)}
+.h4-copy .lab{color:var(--cobalto);margin:0}
+.h4-copy h1{font-size:clamp(50px,6.4vw,100px)}
+.h4-copy h1 em{font-style:normal;color:var(--cobalto)}
+.h4-pick{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;width:100%;max-width:460px}
+.h4-pick a{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:14px;padding:6px 16px 6px 8px;border-radius:16px;background:#fff;border:1.5px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s ease,border-color .2s ease}
+.h4-pick a:hover{border-color:var(--ink);transform:translateX(4px);color:var(--ink)}
+.h4-pick img{width:34px;height:auto;border-radius:2px 5px 5px 2px;box-shadow:2px 4px 8px rgb(20 20 20 / 18%)}
+.h4-pick span{display:flex;flex-direction:column;line-height:1.1}
+.h4-pick i{font-style:normal;font-size:20px;color:var(--cobalto)}
+.h4-pick b{font-family:Gabarito,sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em}
+.h4-pick em{font-style:normal;font-weight:800;font-size:14px}
+.h4-pick em.nuovo{background:var(--gomma);border-radius:999px;padding:3px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.h4-board{position:relative;aspect-ratio:1/.9;width:100%;max-width:680px;justify-self:end}
+.h4-photo{position:absolute;left:17%;top:4%;width:50%;margin:0;background:#fff;padding:10px 10px 34px;box-shadow:0 18px 40px rgb(20 20 20 / 18%);transform:rotate(-3deg);z-index:1}
+.h4-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.h4-cover{position:absolute;display:block;z-index:2;transition:transform .3s ease}
+.h4-cover img{display:block;width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:6px 16px 34px rgb(20 20 20 / 26%)}
+.h4-cover.c-ab{left:0;bottom:-3%;width:29%;transform:rotate(-8deg)}
+.h4-cover.c-kr{right:2%;top:24%;width:34%;transform:rotate(6deg)}
+.h4-cover.c-ab:hover{transform:rotate(-5deg) translateY(-6px)}
+.h4-cover.c-kr:hover{transform:rotate(3deg) translateY(-6px)}
+.h4-tape{position:absolute;width:86px;height:26px;background:rgb(214 242 126 / 78%);box-shadow:0 1px 2px rgb(20 20 20 / 10%);z-index:3}
+.h4-tape.t1{left:50%;top:-12px;transform:translateX(-50%) rotate(-4deg)}
+.h4-tape.t2{left:18%;top:-10px;transform:rotate(-14deg);background:rgb(247 168 200 / 80%)}
+.h4-tape.t3{right:14%;top:-11px;transform:rotate(10deg);background:rgb(255 248 242 / 85%)}
+.h4-note{position:absolute;font-size:clamp(19px,1.9vw,27px);color:var(--cobalto);z-index:3;white-space:nowrap}
+.h4-note.n1{left:24%;top:-3%;transform:rotate(-5deg)}
+.h4-note.n2{left:31%;bottom:-2%;transform:rotate(-3deg)}
+.h4-note.n3{right:0;top:15%;transform:rotate(5deg)}
+.hero4 .h4-s1{position:absolute;right:30%;bottom:6%;z-index:4}
+.hero4 .h4-s1 .sticker.s2{position:static}
+.hero4 .h4-s2{right:4%;top:auto;bottom:16%;z-index:4}
+.hero4 .h4-s3{left:4%;top:22%;bottom:auto;width:clamp(70px,8vw,104px);z-index:4}
+@media (max-width:800px){
+  .h4-grid{grid-template-columns:1fr;padding-top:10px;gap:8px}
+  .h4-board{order:-1;aspect-ratio:1/.92;max-width:520px;margin:0 auto}
+  .h4-photo{padding:6px 6px 22px}
+  .h4-tape{width:56px;height:18px}
+  .h4-copy h1{font-size:clamp(46px,13vw,64px)}
+  .hero4 .h4-s1 .sticker.s2{width:74px;height:74px;font-size:11px}
+  .hero4 .h4-s2{font-size:14px;padding:7px 11px}
+  .h4-note.n2,.h4-note.n3{display:none}
+  .h4-board{margin-bottom:14px}
+  .h4-pick b{font-size:17px}
+}
