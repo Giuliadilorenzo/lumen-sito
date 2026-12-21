@@ -147,7 +147,7 @@ def quiz_section():
 <div class="stack" style="gap:12px"><p class="hand" style="margin:0;font-size:28px;color:var(--cobalto)">il tuo 2027:</p><h3 class="h h-m" style="margin:0">{tit}</h3><p style="margin:0">{txt}</p>
 <div class="drop-actions"><a class="btn btn-blu" href="{URLS[pid]}">Scoprilo</a><button type="button" class="jump-link qz-again" data-qz-reset>Rifai il quiz</button></div></div></div>'''
                   for k, (pid, tit, txt, img) in QUIZ_RIS.items())
-    return f'''<section class="qz-sec" aria-labelledby="titolo-quiz"><div class="wrap"><div class="qz-box" data-quiz>
+    return f'''<section class="qz-sec" id="quiz" aria-labelledby="titolo-quiz"><div class="wrap"><div class="qz-box" data-quiz>
 <div class="qz-head stack" style="gap:8px"><p class="lab" style="margin:0">Tre domande, dieci secondi</p><h2 class="h h-l" id="titolo-quiz">Che anno sarà<br>il tuo 2027?</h2></div>
 <div class="qz-body">{qs}{ris}</div>
 <span class="qz-deco" aria-hidden="true">{bollino("#D6F27E", spark("#141414", 22), "bollino", 86)}</span>
@@ -428,17 +428,58 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 
 # ================= SHOP =================
-shop = f'''<section class="wrap product-intro">
-<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Pochi pezzi, fatti bene. I quaderni sono stampati su richiesta e possono arrivare direttamente a chi vuoi regalarli.</p></div>
-<div class="shop-band" aria-label="Le copertine di Kakebo 2027 e Caso Chiuso">
-{bollino("#F7A8C8", "", "bollino sb-shape sb-s1")}{bollino("#D6F27E", "", "bollino sb-shape sb-s2")}
-<img class="sb-cover sb-c1" src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" width="919" height="1388">
-<img class="sb-cover sb-c2" src="/assets/img/{CC["cover"]}" alt="Copertina di Caso Chiuso" width="935" height="1210">
-<span class="sb-note hand">pochi pezzi, fatti bene ✦</span>
-</div>
+# Struttura a scaffali (dicembre 2026): nastro con i punti fermi, momenti, scaffali per linea, ispirazioni, quiz, garanzie, catalogo completo, domande.
+def rail(pids, extra=""):
+    return '<div class="rail">' + "".join(pcard(p) for p in pids) + extra + '</div>'
+def shelf(id_, lab, titolo, pids, link=None, extra=""):
+    more = f'<a class="jump-link" href="{link[0]}">{link[1]}</a>' if link else ""
+    return f'''<section class="wrap shelf" id="{id_}" aria-labelledby="t-{id_}"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">{lab}</p><h2 class="h h-m" id="t-{id_}">{titolo}</h2></div>{more}</div>{rail(pids, extra)}</section>'''
+MOMENTI = [("#per-i-soldi", "per i soldi", "Kakebo 2027", "#2B4BF2", "#FFF8F2"), (URLS["lato-a-lato-b"], "per le giornate", "Lato A / Lato B", "#F7A8C8", "#141414"),
+           (URLS["uno-due-tre-corea"], "per i viaggi", "Uno, due, tre, Corea!", "#E2DCF7", "#141414"), (URLS["caso-chiuso"], "per giocare", "Caso Chiuso", "#F3C52E", "#141414"),
+           ("#regalo", "da regalare", "idee regalo", "#D6F27E", "#141414"), ("#tutto", "in arrivo", "adesivi, diari, sposi", "#141414", "#FFF8F2")]
+ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
+          (URLS["lato-a-lato-b"], "girala: dall’altra parte c’è il weekend", "Lato A / Lato B", None, "/assets/img/drop/agenda-lato-vinile-b.jpg"),
+          (URLS["uno-due-tre-corea"], "trenta giorni, trenta timbri", "Uno, due, tre, Corea!", None, "/assets/img/corea/corea-pag-timbri.jpg"),
+          (URLS["caso-chiuso"], "200 enigmi, una penna, nessun indizio gratis", "Caso Chiuso", None, "/assets/img/" + CC["cover"])]
+def ispira_tile(u, frase, nome, ft, img):
+    pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
+    return f'<a class="isp" href="{u}"><span class="isp-img">{pic}</span><span class="isp-txt"><i class="hand">{frase}</i><b>{nome} →</b></span></a>'
+SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”."),
+            ("Posso mandarlo in regalo a un’altra persona?", "Sì. Su Amazon, al momento dell’ordine, puoi inserire l’indirizzo di chi lo riceve e scegliere l’opzione regalo."),
+            ("Come sono stampati?", "I quaderni sono stampati su richiesta, uno per ordine: niente magazzini pieni e niente copie buttate."),
+            ("Le agende sono datate?", "Il Kakebo 2027 segue l’anno 2027. Lato A / Lato B è non datata: puoi iniziarla in qualsiasi mese."),
+            ("Come faccio a sapere quando esce qualcosa di nuovo?", "Iscriviti alla newsletter in fondo alla pagina: scriviamo solo quando esce un prodotto nuovo.")]
+shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in SHOP_FAQ)
+shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen", "Acquisto sicuro su Amazon", "Si può spedire in regalo", "Stampato su richiesta", "Carta, non app"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
+<section class="wrap shop-top" aria-labelledby="titolo-shop-top">
+<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l" id="titolo-shop-top">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Agende, diari e giochi di carta. Scegli da dove iniziare.</p></div>
+<nav class="moments" aria-label="Scegli per momento">{"".join(f'<a href="{h}" style="--bg:{bg};--fg:{fg}"><i class="hand">{a}</i><b>{b}</b></a>' for h, a, b, bg, fg in MOMENTI)}</nav>
+</section>
+<section class="wrap shelf shelf-hero" id="per-i-soldi" aria-labelledby="t-soldi"><div class="sh-hero">
+<a class="sh-hero-img" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 40vw")}</a>
+<div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--lime)">Da dove iniziare</p><h2 class="h h-l" id="t-soldi">Kakebo 2027.</h2>
+<p class="lead" style="color:#D8D3CC">Il quaderno giapponese dei conti di casa. Due minuti la sera, un anno intero su carta.</p>
+<div class="facts"><span>{eur(K["price"])}</span><span>196 pagine a colori</span><span>15,2 × 22,9 cm</span></div>
+<div class="drop-actions">{add_btn("kakebo-2027", "btn btn-lime", "Acquista · " + eur(K["price"]))}<a class="jump-link" href="{K_URL}" style="color:#FFF8F2">Come funziona</a></div></div>
+</div></section>
+{shelf("preferiti", "Novità e preferiti", "Da scrivere, giocare, regalare.", ["lato-a-lato-b", "uno-due-tre-corea", "kakebo-2027", "caso-chiuso"], ("#tutto", "Tutto il catalogo"))}
+<section class="wrap shelf" aria-labelledby="t-ispira"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">Lasciati ispirare</p><h2 class="h h-m" id="t-ispira">Una pagina alla volta.</h2></div></div>
+<div class="rail rail-isp">{"".join(ispira_tile(*x) for x in ISPIRA)}</div></section>
+<section class="wrap" aria-label="Quiz"><a class="quiz-band" href="/#quiz"><span class="lab">Quiz · tre domande</span><b class="h h-m">Che anno sarà il tuo 2027?</b><span class="btn btn-ink">Fai il quiz</span>{bollino("#D6F27E", spark("#141414", 20), "bollino qb-deco", 80)}</a></section>
+<section class="wrap shelf" id="regalo" aria-labelledby="t-regalo"><a class="photo-banner" href="#tutto">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso incartati con un nastro rosa", cls="photo", sizes="100vw")}<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="t-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Arriva direttamente a chi vuoi tu →</span></div></a></section>
+<section class="wrap" aria-label="Perché comprare da Lumen"><ul class="trust">
+<li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
+<li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>paghi e ricevi con Amazon</span></li>
+<li>{bollino("#D6F27E", spark("#141414", 18), "bollino", 46)}<b>Da regalare</b><span>spedisci a chi vuoi, con l’opzione regalo</span></li>
+<li>{bollino("#141414", spark("#D6F27E", 18), "bollino", 46)}<b>Stampato su richiesta</b><span>niente copie buttate</span></li>
+</ul></section>
+<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
+<div class="row-head"><h2 class="h h-m" id="t-tutto">Tutto il catalogo.</h2></div>
 <div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
 <div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
-</section>{recensioni_section()}''' + newsletter()
+</section>
+<section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
+{recensioni_section()}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 # Cornice per le schede dei prodotti creati dal backoffice (functions/p/[id].js ci inserisce il prodotto). Non va nella sitemap.
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
