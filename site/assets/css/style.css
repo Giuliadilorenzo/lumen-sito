@@ -1139,14 +1139,23 @@ body:not(.studio) .pcard .pimg{border-color:var(--line)}
 body:not(.studio) .facts span:first-child{background:var(--notte)}
 body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(60 40 20 / 8%)}
 
-/* Programma ambassador (versione soft) */
+/* Programma ambassador · la tessera Lumen (versione soft) */
 .amb-hero{background:linear-gradient(180deg,var(--lilla),var(--latte))}
 .amb-hero .h-l{color:var(--notte,#1E2140)}
 .amb-hand{display:block;color:var(--cobalto);font-size:.62em;font-weight:600;letter-spacing:0;margin-top:10px;transform:rotate(-2deg);transform-origin:left}
-.amb-art{position:relative;background:#fff;border-radius:var(--r-lg);padding:clamp(28px,4vw,44px);box-shadow:0 0 0 1.5px var(--line),0 18px 40px rgb(60 40 20 / 8%);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
-.amb-bollino{width:120px;height:auto;rotate:-8deg}
-.amb-chips{display:flex;flex-wrap:wrap;gap:10px;color:var(--cobalto)}
-.amb-chips .chip{background:var(--latte)}
-.amb-chips .chip:nth-child(3n+1){background:var(--gomma);border-color:transparent;color:var(--ink)}
-.amb-chips .chip:nth-child(3n+2){background:var(--lime);border-color:transparent;color:var(--ink)}
-.amb-note{margin:0;font-size:30px;color:var(--cobalto);rotate:-3deg}
+.amb-card{background:#fff;border-radius:var(--r-lg);padding:clamp(22px,3.5vw,36px);box-shadow:0 0 0 1.5px var(--line),0 22px 46px rgb(60 40 20 / 10%);rotate:-2deg;max-width:520px;justify-self:center;display:flex;flex-direction:column;gap:22px}
+.amb-card-top,.amb-card-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.amb-card-top .lab,.amb-card-foot .lab{color:var(--muted)}
+.amb-wm{font-size:40px;color:var(--cobalto)}
+.amb-card-foot .hand{font-size:26px;color:var(--cobalto)}
+.amb-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.amb-slot{aspect-ratio:1;border-radius:50%;border:1.5px dashed #CFC6BA;display:grid;place-items:center;color:#B3A99C;font-weight:800;font-family:"Gabarito",sans-serif}
+.amb-slot i{font-style:normal;font-size:15px}
+.amb-slot.premio{border:1.5px solid var(--cobalto);color:var(--cobalto);background:var(--lilla)}
+.amb-slot.on{border:0;background:none}
+.amb-slot .bollino{width:100%;height:auto;rotate:-10deg}
+.amb-slot.on:nth-child(2) .bollino{rotate:14deg}
+.amb-tappe{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.amb-tappa{position:relative;padding-top:64px}
+.amb-tappa.c-bianco{background:#fff;box-shadow:0 0 0 1.5px var(--line)}
+.amb-n{position:absolute;top:20px;left:24px;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--cobalto);display:grid;place-items:center;font:800 18px "Gabarito",sans-serif;box-shadow:0 4px 12px rgb(60 40 20 / 10%)}

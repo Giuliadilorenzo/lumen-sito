@@ -849,83 +849,86 @@ pages.append(page("/per-autori/", "Per autori e creator · pubblicare e vendere 
                   "Pubblica il tuo libro con Lumen o fai crescere le vendite del libro che hai già pubblicato su Amazon con Amazon Ads e Meta Ads.",
                   hub, "autori"))
 
-# ================= PROGRAMMA AMBASSADOR =================
-# Dicembre 2026: niente compensi in denaro. Chi compra un prodotto Lumen e ci fa un contenuto riceve il prossimo prodotto in regalo.
-# Le candidature arrivano in admin → Richieste con tipo "ambassador".
-amb_faq = [("Devo avere tanti follower?", "No. Non c’è un minimo: conta come racconti le cose e quanto ti segue con interesse chi ti guarda. Serve solo un profilo pubblico."),
-           ("Dove posso comprare il prodotto?", "Su Amazon o sul sito di Lumen, quando lo shop è aperto. Nel modulo ti chiediamo il numero d’ordine, così possiamo verificare l’acquisto."),
-           ("Che tipo di contenuto devo fare?", "Quello che ti somiglia: un reel, un carosello, delle storie o un video su TikTok. Ci piacciono i contenuti veri, con le tue mani, la tua scrivania, le tue pagine compilate."),
-           ("Devo segnalare il contenuto come pubblicità?", "Sì. Visto che ricevi un prodotto in regalo, scrivi all’inizio della didascalia «ADV» e «prodotto ricevuto da @ehilumen», e mettilo in sovraimpressione nelle storie e nei reel. Le indicazioni di AGCOM chiedono una dicitura chiara: «in collaborazione con» o il solo tag non bastano."),
-           ("Devo lasciare una recensione su Amazon?", "No, e non te la chiederemo mai in cambio del regalo. Se vuoi lasciarla, falla quando e come preferisci, dicendo che il secondo prodotto ti è stato regalato."),
-           ("Quanti regali posso ricevere?", "Un regalo per ogni contenuto approvato, al massimo uno al mese. Le ambassador ricevono in più le nuove uscite in anteprima."),
-           ("Quando arriva il regalo?", "Ti scriviamo entro 7 giorni dall’invio del modulo per chiederti l’indirizzo. La spedizione è a carico di Lumen.")]
+# ================= PROGRAMMA AMBASSADOR · LA TESSERA LUMEN =================
+# Dicembre 2026: programma evergreen, niente compensi in denaro. Ogni contenuto approvato vale un timbro; i timbri sbloccano premi fissi.
+# Le richieste arrivano in admin → Richieste con tipo "ambassador". I timbri si contano a mano e si comunicano via email.
+AMB_TAPPE = [(1, "Benvenuta nel club", "Ricondividiamo il tuo contenuto sui profili Lumen e ti disegniamo uno sfondo per il telefono con il tuo nome.", "c-bianco"),
+             (2, "Un regalo", "Un prodotto Lumen a scelta, spedito a casa tua. Gratis.", "c-rosa"),
+             (4, "In anteprima", "Le nuove uscite ti arrivano a casa prima del lancio, prima che chiunque altro le veda.", "c-lime"),
+             (6, "Le voci di Lumen", "Il tuo nome e il tuo profilo su questa pagina e un post in collaborazione che esce su tutti e due i profili.", "c-blu"),
+             (10, "La tua pagina", "Una pagina firmata da te dentro una prossima uscita Lumen e una corsia preferenziale per creare il tuo prodotto con Pubblica con Lumen.", "c-rosa")]
+amb_tappe_html = "".join(f'<div class="step {c} amb-tappa"><span class="amb-n" aria-hidden="true">{n}</span><p class="lab" style="margin:0">{n} {"timbro" if n == 1 else "timbri"}</p><h3>{t}</h3><p>{d}</p></div>' for n, t, d, c in AMB_TAPPE)
+amb_slots = "".join(f'<span class="amb-slot{" on" if i <= 3 else ""}{" premio" if i in (2, 4, 6, 10) else ""}">{bollino("#F7A8C8", spark("#2B4BF2", 18), "bollino", 46) if i <= 3 else (f"<i>{i}</i>")}</span>' for i in range(1, 11))
+amb_faq = [("Devo avere tanti follower?", "No. Non c’è un minimo: conta come racconti le cose. Serve solo un profilo pubblico."),
+           ("Come entro nel club?", "Compri un prodotto Lumen, su Amazon o sul sito, e pubblichi il tuo primo contenuto. Nel modulo ci mandi il link e il numero d’ordine: è il tuo biglietto d’ingresso."),
+           ("Cosa vale un timbro?", "Un reel, un carosello, un video su TikTok o almeno tre storie dello stesso giorno, con un prodotto Lumen che usi davvero. Ogni contenuto approvato vale un timbro, al massimo due al mese."),
+           ("Come so quanti timbri ho?", "A ogni contenuto approvato ti scriviamo via email con il conto aggiornato e, quando arrivi a un traguardo, con il premio che hai sbloccato."),
+           ("I timbri scadono?", "Ogni timbro vale 12 mesi dal giorno in cui lo ricevi. Il programma invece non ha date: puoi entrare quando vuoi."),
+           ("E dopo i 10 timbri?", "Si continua: ogni 3 timbri in più ricevi un altro prodotto Lumen in regalo."),
+           ("Devo segnalare il contenuto come pubblicità?", "Sì. Visto che ricevi premi da Lumen, scrivi all’inizio della didascalia «ADV» e «@ehilumen», e mettilo in sovraimpressione nelle storie e nei reel. Le indicazioni di AGCOM chiedono una dicitura chiara: «in collaborazione con» o il solo tag non bastano."),
+           ("Devo lasciare una recensione su Amazon?", "No, e non te la chiederemo mai in cambio di un timbro o di un premio. I timbri si guadagnano solo con i contenuti sui tuoi profili.")]
 amb_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in amb_faq)
 amb_prod = '<option>Kakebo 2027</option><option>Lato A / Lato B</option><option>Uno, due, tre, Corea!</option><option>Caso Chiuso</option><option>Altro</option>'
 ambassador = f'''<section class="amb-hero"><div class="wrap split">
 <div class="stack" style="gap:22px">
 <p class="crumb" style="margin:0"><a href="/" style="color:inherit">Home</a> / Programma ambassador</p>
-<p class="lab" style="color:var(--cobalto);margin:0">Programma ambassador</p>
-<h1 class="h h-l">Raccontaci Lumen. <span class="hand amb-hand">la prossima te la regaliamo noi ✿</span></h1>
-<p class="lead">Hai comprato un’agenda, un libro o un quaderno Lumen? Fai un contenuto mentre lo usi davvero, mandaci il link e ti spediamo a casa il prossimo prodotto che scegli tu.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-blu" href="#partecipa">Invia il tuo contenuto</a><a class="btn btn-line" href="/shop/">Scegli da dove partire</a></div>
+<p class="lab" style="color:var(--cobalto);margin:0">Programma ambassador · la tessera Lumen</p>
+<h1 class="h h-l">Racconta Lumen, colleziona timbri. <span class="hand amb-hand">ogni contenuto vale un timbro ✿</span></h1>
+<p class="lead">Come la tessera del tuo bar preferito, ma per chi crea contenuti. Compri un prodotto Lumen, lo racconti mentre lo usi e ogni contenuto approvato aggiunge un timbro. I timbri sbloccano regali, anteprime e una pagina tutta tua.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-blu" href="#partecipa">Entra nel club</a><a class="btn btn-line" href="#traguardi">Guarda i premi</a></div>
 </div>
-<div class="amb-art">
-<img class="amb-bollino" src="/assets/brand/lumen-bollino-rosa.svg" alt="" width="170" height="170" loading="lazy">
-<div class="amb-chips"><span class="chip">Reel</span><span class="chip">Storie</span><span class="chip">Caroselli</span><span class="chip">TikTok</span><span class="chip">Pagine compilate</span><span class="chip">Unboxing</span></div>
-<p class="hand amb-note">un contenuto = un regalo</p>
+<div class="amb-card" aria-label="Esempio di tessera Lumen con 3 timbri su 10">
+<div class="amb-card-top"><span class="wm amb-wm">lumen</span><span class="lab">tessera n. 001</span></div>
+<div class="amb-slots">{amb_slots}</div>
+<div class="amb-card-foot"><span class="hand">il tuo nome qui</span><span class="lab">2 · 4 · 6 · 10 = premio</span></div>
 </div>
 </div></section>
 
 <section class="bg-white"><div class="wrap">
 <h2 class="h h-l" style="margin-bottom:28px">Come funziona.</h2>
 <div class="timeline">
-<div><b>01</b><h3>Scegli il tuo prodotto</h3><p>Compralo su Amazon o sul sito: il Kakebo 2027, Lato A / Lato B, Uno, due, tre, Corea! o un’altra uscita Lumen.</p></div>
-<div><b>02</b><h3>Usalo e raccontalo</h3><p>Un reel, delle storie o un carosello con @ehilumen taggato e la dicitura ADV. Il formato lo scegli tu.</p></div>
-<div><b>03</b><h3>Mandaci il link</h3><p>Compila il modulo qui sotto con il link al contenuto e il numero d’ordine.</p></div>
-<div><b>04</b><h3>Ricevi il regalo</h3><p>Ti scriviamo per l’indirizzo e ti spediamo gratis il prossimo prodotto che hai scelto.</p></div>
+<div><b>01</b><h3>Compra un prodotto Lumen</h3><p>Su Amazon o sul sito. È il tuo biglietto d’ingresso, una volta sola.</p></div>
+<div><b>02</b><h3>Raccontalo mentre lo usi</h3><p>Un reel, un carosello, un TikTok o tre storie, con @ehilumen e la dicitura ADV.</p></div>
+<div><b>03</b><h3>Mandaci il link</h3><p>Dal modulo qui sotto. Ogni contenuto approvato vale un timbro.</p></div>
+<div><b>04</b><h3>Sblocca i premi</h3><p>A 2, 4, 6 e 10 timbri. Poi un regalo ogni 3 timbri, per sempre.</p></div>
 </div>
 </div></section>
 
-<section class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Due livelli.</h2>
-<div class="grid">
-<div class="step c-rosa"><p class="lab" style="margin:0">Aperto a tutte e tutti</p><h3>Amica di Lumen</h3><p>Per ogni contenuto approvato ricevi in regalo un prodotto Lumen a scelta, spedito a casa. In più ricondividiamo il tuo contenuto sui profili di Lumen.</p></div>
-<div class="step c-lime"><p class="lab" style="margin:0">Su invito</p><h3>Ambassador</h3><p>Ogni stagione scegliamo le persone che raccontano Lumen nel modo più vero. Ricevono tutte le nuove uscite in anteprima e gratis, e trovano il loro nome e il loro profilo su questa pagina.</p></div>
-</div>
+<section class="wrap" id="traguardi">
+<div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">I traguardi</p><h2 class="h h-l">Cosa sblocchi.</h2></div><p class="muted" style="margin:0;max-width:360px">Dopo i 10 timbri si continua: ogni 3 timbri in più, un altro prodotto in regalo.</p></div>
+<div class="grid amb-tappe">{amb_tappe_html}</div>
 </section>
 
-<section class="wrap split">
+<section class="wrap split" style="padding-top:0">
 <div class="stack">
 <p class="lab" style="color:var(--cobalto);margin:0">Le regole, in breve</p>
 <h2 class="h h-l">Poche, chiare.</h2>
 <ul class="ticks big">
-<li>{spark("#2B4BF2", 14)} Profilo pubblico, in italiano</li>
+<li>{spark("#2B4BF2", 14)} Profilo pubblico, in italiano, nessun minimo di follower</li>
 <li>{spark("#2B4BF2", 14)} Il contenuto mostra il prodotto mentre lo usi, non solo la copertina</li>
-<li>{spark("#2B4BF2", 14)} Tag @ehilumen e dicitura «ADV, prodotto ricevuto da @ehilumen»</li>
+<li>{spark("#2B4BF2", 14)} Tag @ehilumen e dicitura ADV all’inizio della didascalia</li>
 <li>{spark("#2B4BF2", 14)} Il contenuto resta online almeno 30 giorni</li>
-<li>{spark("#2B4BF2", 14)} Un regalo al mese al massimo</li>
+<li>{spark("#2B4BF2", 14)} Al massimo 2 timbri al mese, ognuno vale 12 mesi</li>
 <li>{spark("#2B4BF2", 14)} Nessuna recensione richiesta, mai</li>
 </ul>
 </div>
-<a class="feature" href="{K_URL}" style="flex:1 1 380px">
+<a class="feature" href="/shop/" style="flex:1 1 380px">
 <img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
-<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Da dove partire</p><h3 class="h h-m">Kakebo 2027</h3><p>Gennaio è il mese giusto: la prima pagina compilata è già un contenuto.</p><span class="go">Scoprilo →</span></div>
+<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Da dove partire</p><h3 class="h h-m">Lo shop Lumen</h3><p>Agende, libri e quaderni: ogni pagina compilata è già un contenuto.</p><span class="go">Scegli il tuo →</span></div>
 </a>
 </section>
 
 <section class="mini-wrap" id="partecipa"><div class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:10px">Invia il tuo contenuto.</h2>
-<p class="muted" style="margin:0 0 26px">Guardiamo ogni contenuto e ti rispondiamo entro 7 giorni. L’indirizzo per la spedizione te lo chiediamo dopo, via email.</p>
-<form class="form" data-form="ambassador" data-ok="Grazie! Abbiamo ricevuto il tuo contenuto: ti scriviamo entro 7 giorni." novalidate>
+<h2 class="h h-l" style="margin-bottom:10px">Manda il tuo contenuto.</h2>
+<p class="muted" style="margin:0 0 26px">Vale sia per il primo contenuto sia per i successivi. Ti rispondiamo entro 7 giorni con il conto dei tuoi timbri.</p>
+<form class="form" data-form="ambassador" data-ok="Grazie! Abbiamo ricevuto il tuo contenuto: ti scriviamo entro 7 giorni con il conto dei timbri." novalidate>
 <input type="hidden" name="tipo" value="ambassador"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Il tuo profilo<input name="profilo" required placeholder="@tuonome"></label>
-<label class="field">Quante persone ti seguono<select name="community"><option>Meno di 1.000</option><option>Da 1.000 a 5.000</option><option>Da 5.000 a 50.000</option><option>Oltre 50.000</option></select></label>
-<label class="field">Cosa hai comprato<select name="prodotto">{amb_prod}</select></label>
-<label class="field">Dove l’hai comprato<select name="negozio"><option>Amazon</option><option>Sito di Lumen</option></select></label>
-<label class="field">Numero d’ordine<input name="ordine" required placeholder="Lo trovi nella email di conferma"></label>
-<label class="field">Cosa vorresti in regalo<select name="regalo">{amb_prod.replace("<option>Altro</option>", "<option>Scegliete voi</option>")}</select></label>
+<label class="field">È il tuo primo contenuto?<select name="primo"><option>Sì, voglio entrare nel club</option><option>No, ho già la tessera</option></select></label>
+<label class="field">Quale prodotto racconti<select name="prodotto">{amb_prod}</select></label>
+<label class="field">Numero d’ordine (solo per il primo contenuto)<input name="ordine" placeholder="Lo trovi nella email di conferma"></label>
 <label class="field full">Link al contenuto<input name="contenuto" type="url" required placeholder="https://www.instagram.com/…"></label>
 <label class="field full">Vuoi aggiungere qualcosa?<textarea name="note" placeholder="Facoltativo"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
@@ -939,8 +942,8 @@ ambassador = f'''<section class="amb-hero"><div class="wrap split">
 <h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
 {amb_faq_html}
 </section>'''
-pages.append(page("/ambassador/", "Programma ambassador · racconta Lumen, ricevi un regalo | Lumen",
-                  "Hai comprato un prodotto Lumen? Fai un contenuto mentre lo usi, mandaci il link e ti regaliamo il prossimo prodotto che scegli tu.",
+pages.append(page("/ambassador/", "Programma ambassador · la tessera Lumen a timbri | Lumen",
+                  "Compra un prodotto Lumen, raccontalo nei tuoi contenuti e colleziona timbri: sbloccano regali, anteprime e una pagina firmata da te.",
                   ambassador, "ambassador"))
 
 # ================= LANDING ADS META · KAKEBO 2027 =================
