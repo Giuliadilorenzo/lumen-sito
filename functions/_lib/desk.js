@@ -1,8 +1,8 @@
 import {brevoEmail,json} from './util.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
 export const studio='https://studio.ehilumen.com'
-export const open=false
-export const terms='Creator Desk 1.0 · Lumen Studio. Licenza individuale, pagamento unico di 29,70 € e download immediato. File HTML per computer con browser moderno. Dati locali e backup manuale. Per assistenza scrivi a ciao@ehilumen.com.'
+export const open=true
+export const terms="Venditore: Lumen Studio di Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, ciao@ehilumen.com. Creator Desk 1.0, licenza individuale per uso anche professionale. Prezzo totale 29,70 € una tantum. Dopo il pagamento ricevi via email e sulla pagina di conferma un link personale per scaricare il file HTML. Conservane una copia. Richiede computer, browser moderno con JavaScript e memoria locale. Salva periodicamente il backup JSON. Nessun servizio cloud o abbonamento. Puoi usare e condividere i materiali che crei, senza rivendere o distribuire il software. Per i consumatori il termine di recesso è di 14 giorni dalla conclusione del contratto. Con la tua richiesta espressa di esecuzione immediata e la tua accettazione della perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a ciao@ehilumen.com indicando nome, ordine, data e volontà di recedere. Resta ferma la garanzia legale di conformità, inclusi i rimedi previsti dalla legge. Per assistenza e reclami contatta il venditore. Confermiamo la tua richiesta espressa di fornitura immediata e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura."
 export async function setup(db){
  await db.prepare('CREATE TABLE IF NOT EXISTS desk_files (version TEXT PRIMARY KEY, content TEXT NOT NULL)').run()
  await db.prepare('CREATE TABLE IF NOT EXISTS desk_sales (session TEXT PRIMARY KEY, token TEXT UNIQUE, version TEXT, email TEXT, created INTEGER, sent INTEGER DEFAULT 0)').run()
