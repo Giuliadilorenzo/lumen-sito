@@ -65,6 +65,15 @@ async function aggiorna(db) {
       db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_kakebo_attivo', datetime('now'))"),
     ]);
   }
+  // Una volta sola: toglie le righe delle prove tecniche dei moduli del 21/12/2026.
+  const proveTolte = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_prove_moduli_20261221'").first();
+  if (!proveTolte) {
+    await db.batch([
+      db.prepare("DELETE FROM iscritti WHERE email LIKE 'ciao+test-%@ehilumen.com'"),
+      db.prepare("DELETE FROM richieste WHERE email LIKE 'ciao+test-%@ehilumen.com'"),
+      db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_prove_moduli_20261221', datetime('now'))"),
+    ]);
+  }
   // Allinea una volta il vecchio prezzo di riferimento al prezzo Amazon, senza sovrascrivere modifiche successive.
   const prezzoAllineato = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_kakebo_prezzo_1690'").first();
   if (!prezzoAllineato) {
