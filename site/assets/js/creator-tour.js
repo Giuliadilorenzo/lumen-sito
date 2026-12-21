@@ -25,4 +25,14 @@ for(let id of ['fee','paid','cost'])$(id).oninput=calc
 function dock(){let first=$('start').getBoundingClientRect(),buy=$('acquista').getBoundingClientRect();$('dock').classList.toggle('active',first.bottom<0&&buy.top>innerHeight&&!demo.classList.contains('large'))}
 addEventListener('scroll',dock,{passive:true});addEventListener('resize',dock);dock()
 
+// Carrello laterale: i pulsanti "Acquista" aprono il pannello. Il modulo è uno solo, quello in fondo alla pagina:
+// entra nel pannello quando si apre e torna al suo posto quando si chiude (così il pagamento resta identico).
+const cart=$('carrello'),form=document.querySelector('form[data-checkout]'),formHome=form.parentNode,cookie=document.querySelector('.cookie')
+if(cart.showModal){
+document.querySelectorAll('a[href="#acquista"]').forEach(a=>a.onclick=e=>{e.preventDefault();$('cartForm').append(form);cart.prepend(cookie);cart.showModal();cart.scrollTop=0})
+$('cartClose').onclick=()=>cart.close()
+cart.onclick=e=>{if(e.target===cart&&e.clientX<cart.getBoundingClientRect().left)cart.close()}
+cart.onclose=()=>{formHome.append(form);document.body.append(cookie)}
+}
+
 })();
