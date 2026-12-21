@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto ti resta di un Reel? · Calcolatore gratuito · Lumen Studio</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Gabarito;src:url(https://studio.ehilumen.com/assets/fonts/Gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(https://studio.ehilumen.com/assets/fonts/Figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--carta:#FBF1E6;--nero:#1F1A1C;--blu:#2B4BF2;--rosa:#F7A8C8;--lime:#D6F27E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--carta);color:var(--nero);font:500 17px/1.5 Figtree,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 22px 60px}
+small,.mono{font:600 12px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.04em;text-transform:uppercase}
+h1,h2,h3{font-family:Gabarito,system-ui,sans-serif;letter-spacing:-.04em;line-height:1;margin:14px 0}
+h1{font-size:clamp(40px,7vw,76px);font-weight:850}
+h1 em{font-style:normal;background:linear-gradient(transparent 25%,var(--rosa) 25% 94%,transparent 94%)}
+h2{font-size:30px;font-weight:800}
+.lead{max-width:62ch;margin:0 0 26px}
+.card{background:#fff;border-radius:26px;padding:22px}
+table{width:100%;border-collapse:separate;border-spacing:0 8px}
+th{text-align:left;font:700 13px Figtree,sans-serif;padding:0 6px}
+td{padding:0 4px}
+input{width:100%;min-width:0;background:var(--carta);border:0;border-radius:12px;padding:12px 10px;font:700 17px Gabarito,system-ui,sans-serif;color:var(--nero)}
+input:focus{outline:3px solid var(--blu)}
+td.res{font:800 18px Gabarito,system-ui,sans-serif;white-space:nowrap;padding-left:10px}
+button{cursor:pointer;border:0;border-radius:60px;padding:12px 18px;font:750 15px Gabarito,system-ui,sans-serif;background:var(--nero);color:#fff}
+button.line{background:transparent;color:var(--nero);border:1.5px solid var(--nero)}
+button.x{background:transparent;color:var(--nero);padding:8px 10px;font-size:18px}
+button:hover{background:var(--blu);color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.tot div{border-radius:18px;padding:16px;font-size:14px;background:var(--carta)}
+.tot div:nth-child(2){background:var(--rosa)}.tot div:nth-child(3){background:var(--lime)}.tot div:nth-child(4){background:var(--blu);color:#fff}
+.tot b{display:block;font:850 28px Gabarito,system-ui,sans-serif;letter-spacing:-.03em;margin-top:4px}
+.tax{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:15px}
+.tax input{width:90px;background:#fff;border:1px solid #1F1A1C33;border-radius:10px;padding:8px 10px}
+.hint{font-size:14px;opacity:.8}
+.cta{margin-top:34px;background:var(--nero);color:#fff;border-radius:26px;padding:28px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center}
+.cta h2{color:#fff}.cta em{font-style:normal;color:var(--rosa)}
+.cta a{display:inline-flex;justify-content:center;background:var(--lime);color:var(--nero);text-decoration:none;padding:16px 22px;border-radius:60px;font:800 17px Gabarito,system-ui,sans-serif}
+footer{margin-top:28px;font-size:13px;opacity:.75}
+@media(max-width:760px){
+ thead{display:none}table,tbody,tr,td{display:block;width:100%}
+ tr{background:var(--carta);border-radius:18px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ td{padding:0}td[data-l]::before{content:attr(data-l);display:block;font:700 12px Figtree,sans-serif;margin-bottom:4px}
+ td.brand{grid-column:1/-1}input{background:#fff}td.res{align-self:end;padding:0 0 10px}
+ .tot{grid-template-columns:1fr 1fr}.cta{grid-template-columns:1fr}}
+@media print{.acts,.cta,button.x{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<small>lumen studio · strumenti gratuiti per creator</small>
+<h1>Quanto ti resta<br>di un <em>Reel?</em></h1>
+<p class="lead">Scrivi le tue collaborazioni: compenso pattuito, quanto hai già incassato e quanto hai speso. Il calcolatore ti dice chi ti deve ancora pagare e quanto ti resta davvero. I dati restano solo su questo browser.</p>
+
+<div class="card">
+<table>
+<thead><tr><th>Collaborazione</th><th>Compenso (€)</th><th>Incassato (€)</th><th>Spese (€)</th><th>Da ricevere</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<div class="acts">
+<button type="button" id="add">+ Aggiungi collaborazione</button>
+<button type="button" class="line" id="csv">Scarica CSV</button>
+<button type="button" class="line" id="print">Stampa o salva PDF</button>
+<button type="button" class="line" id="reset">Ricomincia</button>
+</div>
+
+<div class="tot" aria-live="polite">
+<div>Compensi pattuiti<b id="tFee">0 €</b></div>
+<div>Da ricevere<b id="tPending">0 €</b></div>
+<div>Incassi meno spese<b id="tCash">0 €</b></div>
+<div>Puoi spendere<b id="tFree">0 €</b></div>
+</div>
+<div class="tax">
+<label for="tax">Da mettere da parte per tasse e contributi</label>
+<input type="number" id="tax" min="0" max="80" step="1" value="25"> <span>%</span>
+<span class="hint">La percentuale giusta dipende dal tuo regime fiscale: chiedila al tuo commercialista. Questo calcolo è solo indicativo.</span>
+</div>
+</div>
+
+<div class="cta">
+<div><small>il passo dopo</small><h2>Ti servono anche <em>scadenze, brief e media kit?</em></h2>
+<p style="margin:0">Creator Desk tiene in un solo posto accordi con i brand, calendario dei contenuti, incassi e saldi, più media kit, 50 idee per Reel e 4 modelli per le Storie. Pagamento unico, niente abbonamento.</p></div>
+<div><a href="https://studio.ehilumen.com/creator-desk/?utm_source=calcolatore&amp;utm_medium=risorsa&amp;utm_campaign=creator-desk">Scopri Creator Desk →</a></div>
+</div>
+<footer>© Lumen Studio · studio.ehilumen.com · Puoi salvare questa pagina sul computer e usarla anche offline.</footer>
+</div>
+<script>
+(function(){
+ var KEY='lumen-calcolatore-reel',rows=document.getElementById('rows');
+ var eur=function(n){return (Math.round(n*100)/100).toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'};
+ var num=function(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
+ var state;try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(!state||!Array.isArray(state.rows))state={tax:25,rows:[{brand:'Reel per un brand beauty',fee:250,paid:100,cost:20}]};
+ var save=function(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+ function cell(label,cls){var td=document.createElement('td');if(label)td.setAttribute('data-l',label);if(cls)td.className=cls;return td}
+ function input(type,val,label,on){var i=document.createElement('input');i.type=type;if(type==='number'){i.min='0';i.step='0.01';i.inputMode='decimal'}i.value=val;i.setAttribute('aria-label',label);i.addEventListener('input',function(){on(i.value)});return i}
+ function render(){
+  rows.textContent='';
+  state.rows.forEach(function(r,idx){
+   var tr=document.createElement('tr');
+   var b=cell('Collaborazione','brand');b.appendChild(input('text',r.brand,'Collaborazione',function(v){r.brand=v;save()}));tr.appendChild(b);
+   [['fee','Compenso (€)'],['paid','Incassato (€)'],['cost','Spese (€)']].forEach(function(f){var td=cell(f[1]);td.appendChild(input('number',r[f[0]],f[1],function(v){r[f[0]]=num(v);calc();save()}));tr.appendChild(td)});
+   var res=cell('Da ricevere','res');res.dataset.i=idx;tr.appendChild(res);
+   var del=cell('');var x=document.createElement('button');x.type='button';x.className='x';x.textContent='×';x.setAttribute('aria-label','Elimina riga');x.addEventListener('click',function(){state.rows.splice(idx,1);render();save()});del.appendChild(x);tr.appendChild(del);
+   rows.appendChild(tr);
+  });
+  calc();
+ }
+ function calc(){
+  var fee=0,paid=0,cost=0;
+  state.rows.forEach(function(r,i){var f=num(r.fee),p=num(r.paid),c=num(r.cost);fee+=f;paid+=p;cost+=c;var el=rows.querySelector('[data-i="'+i+'"]');if(el)el.textContent=eur(Math.max(0,f-p))});
+  var tax=Math.min(80,Math.max(0,num(state.tax))),cash=paid-cost;
+  document.getElementById('tFee').textContent=eur(fee);
+  document.getElementById('tPending').textContent=eur(Math.max(0,fee-paid));
+  document.getElementById('tCash').textContent=eur(cash);
+  document.getElementById('tFree').textContent=eur(cash>0?cash*(1-tax/100):cash);
+ }
+ var t=document.getElementById('tax');t.value=state.tax;t.addEventListener('input',function(){state.tax=num(t.value);calc();save()});
+ document.getElementById('add').addEventListener('click',function(){state.rows.push({brand:'',fee:0,paid:0,cost:0});render();save();var ins=rows.querySelectorAll('tr:last-child input');if(ins[0])ins[0].focus()});
+ document.getElementById('reset').addEventListener('click',function(){state={tax:state.tax,rows:[{brand:'',fee:0,paid:0,cost:0}]};render();save()});
+ document.getElementById('print').addEventListener('click',function(){window.print()});
+ document.getElementById('csv').addEventListener('click',function(){
+  var q=function(s){s=String(s==null?'':s);if(/^[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+  var lines=[['Collaborazione','Compenso','Incassato','Spese','Da ricevere'].map(q).join(';')];
+  state.rows.forEach(function(r){lines.push([r.brand,num(r.fee),num(r.paid),num(r.cost),Math.max(0,num(r.fee)-num(r.paid))].map(q).join(';'))});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv'}));a.download='collaborazioni.csv';document.body.appendChild(a);a.click();a.remove();
+ });
+ render();
+})();
+</script>
+</body>
+</html>

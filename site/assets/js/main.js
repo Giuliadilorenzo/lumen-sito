@@ -169,9 +169,9 @@
         }
         var dl = form.dataset.download;
         if (dl && msg) {
-          var a = document.createElement('a'); a.href = dl; a.className = 'btn btn-ink'; a.textContent = 'Scarica il PDF'; a.setAttribute('download', '');
+          var a = document.createElement('a'); a.href = dl; a.className = 'btn btn-ink'; a.textContent = form.dataset.downloadLabel || 'Scarica il PDF'; if (form.hasAttribute('data-no-autodownload')) a.target = '_blank'; else a.setAttribute('download', '');
           a.style.marginTop = '12px'; msg.appendChild(document.createElement('br')); msg.appendChild(a);
-          var f = document.createElement('a'); f.href = dl; f.setAttribute('download', ''); document.body.appendChild(f); f.click(); f.remove();
+          if (!form.hasAttribute('data-no-autodownload')) { var f = document.createElement('a'); f.href = dl; f.setAttribute('download', ''); document.body.appendChild(f); f.click(); f.remove(); }
         }
         if (form.dataset.unlock) unlock(form.dataset.unlock);
         track(kind === 'newsletter' ? 'CompleteRegistration' : 'Lead', { content_name: kind });

@@ -15,7 +15,30 @@ const RISORSE = {
     file: 'https://ehilumen.com/risorse/file/sfondi/lumen-sfondi-gratis.zip',
     html: emailSfondi,
   },
+  'calcolatore-reel': {
+    oggetto: 'Il tuo calcolatore: quanto ti resta di un Reel ✦',
+    titolo: 'Quanto ti resta di un Reel?',
+    lista: null, // TODO: lista Brevo «Risorsa · Calcolatore Reel» (fa partire le 3 email verso Creator Desk)
+    pagina: 'https://studio.ehilumen.com/calcolatore-reel/',
+    file: 'https://studio.ehilumen.com/assets/file/calcolatore-reel-lumen-studio.html',
+    html: emailCalcolatore,
+  },
 };
+
+function emailCalcolatore(r) {
+  const btn = 'display:inline-block;background:#1F1A1C;color:#FFFFFF;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
+  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#1F1A1C;max-width:560px;margin:0 auto;line-height:1.55;font-size:16px">
+<p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#2B4BF2;margin:0 0 6px">lumen studio ✦ strumenti per creator</p>
+<h1 style="font-size:30px;line-height:1.1;margin:0 0 16px">${r.titolo}</h1>
+<p>Ciao! Ecco il calcolatore che hai chiesto. Scrivi le tue collaborazioni e scopri subito chi ti deve ancora pagare e quanto ti resta, tolte le spese.</p>
+<p style="margin:26px 0"><a href="${r.pagina}" style="${btn}">Apri il calcolatore</a></p>
+<p>Preferisci averlo sul computer, anche offline? <a href="${r.file}" style="color:#2B4BF2">Scarica il file</a> e aprilo con il browser. I dati restano solo lì.</p>
+<p><b>Un consiglio:</b> aggiorna la colonna «Incassato» il giorno stesso in cui arriva il bonifico. È il modo più semplice per non dover rincorrere nessuno a fine mese.</p>
+<p>Se ti serve anche un posto per brief, scadenze e media kit, c’è <a href="https://studio.ehilumen.com/creator-desk/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=calcolatore-0" style="color:#2B4BF2">Creator Desk</a>.</p>
+<p>A presto,<br>Lumen Studio ✦</p>
+<p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai chiesto il calcolatore su studio.ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
+</div>`;
+}
 
 function emailSfondi(r) {
   const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
