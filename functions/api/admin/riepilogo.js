@@ -1,6 +1,6 @@
 import { json } from '../../_lib/util.js';
 // Numeri della dashboard: contatori, totali per periodo e vendite giorno per giorno (ultimi 30 giorni).
-const VALIDI = "stato NOT IN ('annullato','rimborsato','prova')"; // 'prova' = acquisti di test, non contano
+const VALIDI = "stato NOT IN ('annullato','rimborsato')";
 export async function onRequestGet({ env, data }) {
   const q = (sql) => env.DB.prepare(sql).first();
   const [nuovi, daSpedire, richieste, iscritti, mese, oggi, sett, tot, clienti, serie] = await Promise.all([
@@ -12,7 +12,7 @@ export async function onRequestGet({ env, data }) {
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now')`),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','-6 days')`),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI}`),
-    q("SELECT COUNT(DISTINCT lower(cliente_email)) n FROM ordini WHERE stato <> 'prova' AND cliente_email IS NOT NULL AND cliente_email <> ''"),
+    q("SELECT COUNT(DISTINCT lower(cliente_email)) n FROM ordini WHERE cliente_email IS NOT NULL AND cliente_email <> ''"),
     env.DB.prepare(`SELECT date(creato_il) giorno, SUM(importo_cent) cent, COUNT(*) ordini FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','-29 days') GROUP BY date(creato_il)`).all(),
   ]);
   return json({
