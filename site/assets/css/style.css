@@ -1251,3 +1251,7 @@ body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(
 .sv-giro b{font:800 32px/1 "Gabarito",sans-serif;letter-spacing:-.02em;color:var(--paper)}
 @media(max-width:900px){.sv{grid-template-columns:minmax(0,1fr)}.sv:nth-child(even) .sv-art{order:0}.sv-art{min-height:330px}.sv-art>span,.sv-nero .sv-art>span{font-size:clamp(130px,37vw,240px)}.sv-giro{grid-template-columns:1fr}}
 @media(max-width:560px){.sv-nero .sv-art{min-height:380px}.sv-ui .st-card.st-in{width:min(calc(100% - 16px),330px)}}
+.hd-box .hd-ads{grid-template-columns:1fr 1fr}
+.hd-box .hd-ads li:nth-child(even){padding-left:14px}
+@media(max-width:560px){.hd-box ul{font-size:20px}}
+@media(min-width:901px) and (max-width:1300px){.hd{grid-template-columns:1.1fr .9fr}.hd-box ul{font-size:clamp(18px,1.95vw,25px)}}
