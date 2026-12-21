@@ -84,53 +84,23 @@ def avvisami(pid, fonte, ok):
     return f'<div data-finche-amazon="{pid}">' + signup("Avvisami all’uscita", ok, attesa=fonte) + '</div>'
 def compra(pid, cls="btn btn-blu"):
     return add_btn(pid, cls, "Acquista · " + eur(PRODUCTS[pid]["price"]), URLS[pid], "Su Amazon a breve")
+def drop_card(href, img, alt, w, h, bg, lab, titolo, testo, facts, cta, link, img_b=None):
+    flip = f'<img class="nd-b" src="{img_b}" alt="" width="{w}" height="{h}" loading="lazy">' if img_b else ""
+    chips = "".join(f"<span>{f}</span>" for f in facts)
+    return f'''<article class="nd-card">
+<a class="nd-art{" nd-flip" if img_b else ""}" href="{href}" style="--bg:{bg}" tabindex="-1"><img class="nd-a" src="{img}" alt="{alt}" width="{w}" height="{h}" loading="lazy">{flip}</a>
+<div class="nd-body"><p class="lab">{lab}</p><h3 class="h"><a href="{href}">{titolo}</a></h3><p class="nd-txt">{testo}</p>
+<div class="facts">{chips}</div>
+<div class="nd-act">{cta}{link}</div></div>
+</article>'''
 def drops_section():
-    return f'''<section class="drops" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div>
-</div>
-<div class="drop-grid">
-<article class="drop-card drop-ab">
-<div class="flip-wrap">
-{bollino("#F7A8C8", "", "bollino flip-shape")}
-<button type="button" class="flip" data-flip aria-label="Gira l’agenda: lato A e lato B">
-<img class="flip-a" src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="Agenda Lato A, edizione Vinile: le cose da fare" width="700" height="1113">
-<img class="flip-b" src="/assets/img/drop/agenda-lato-vinile-b.jpg" alt="Agenda Lato B, edizione Vinile: le cose da vivere" width="700" height="1113">
-</button>
-<p class="hand drop-hint">psst: toccala per girarla ↻</p>
-</div>
-<div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">Agenda non datata · edizione Vinile</p>
-<h3 class="h h-m" style="margin:0"><a href="{URLS["lato-a-lato-b"]}">Lato A / Lato B</a></h3>
-<p style="margin:0">Un’agenda a due facciate. Da un lato <b>le cose da fare</b>: mesi, 52 settimane, scadenze e liste. Girala e dall’altro ci sono <b>le cose da vivere</b>: posti da provare, i sì che hai detto, outfit e occasioni, desideri senza scadenza.</p>
-<div class="facts"><span>{eur(LAB["price"])}</span><span>208 pagine</span><span>14 × 21,6 cm</span></div>
-<div class="drop-actions">{compra("lato-a-lato-b")}<button type="button" class="btn btn-line flip-btn" data-flip-btn>Gira l’agenda ↻</button></div>
-<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>
-{avvisami("lato-a-lato-b", "drop-lato-ab", "Fatto! Ti scrivo appena Lato A / Lato B è su Amazon.")}
-</div>
-</article>
-<article class="drop-card drop-korea">
-<a class="korea-cover" href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="Copertina di Uno, due, tre, Corea!: diario di viaggio di Lumen" width="700" height="1081" loading="lazy"></a>
-<div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">Diario di viaggio</p>
-<h3 class="h h-m" style="margin:0"><a href="{URLS["uno-due-tre-corea"]}">Uno, due, tre, Corea!</a></h3>
-<p style="margin:0">Per chi parte per la Corea, o la sogna da anni. Trenta giorni su doppia pagina, con lo spazio per i quattro scatti della cabina foto e il cerchio per il timbro di ogni posto.</p>
-<div class="facts"><span>{eur(COR["price"])}</span><span>128 pagine</span></div>
-<div class="drop-actions">{compra("uno-due-tre-corea")}</div>
-{avvisami("uno-due-tre-corea", "drop-planner-korea", "Fatto! Ti scrivo appena il diario è su Amazon.")}
-</div>
-</article>
-<article class="drop-card drop-adesivi">
-<a class="ades-art" href="/linee/adesivi/"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, boh., ctrl Z, torno subito (forse) e altri" width="900" height="1279" loading="lazy"></a>
-<div class="stack" style="gap:14px">
-<p class="lab" style="margin:0;color:var(--cobalto)">In arrivo · foglio adesivi</p>
-<h3 class="h h-m" style="margin:0">Vita vera</h3>
-<p style="margin:0">Tredici adesivi per pc, agenda e borraccia: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, “torno subito (forse)”. Su pellicola rimovibile, per staccarli senza rovinare niente.</p>
-<a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>
-{signup("Avvisami all’uscita", "Fatto! Ti scrivo appena esce il foglio Vita vera.", attesa="drop-adesivi-vita-vera")}
-</div>
-</article>
+    return f'''<section class="drops nd" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
+<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
+<div class="nd-grid">
+{drop_card(URLS["lato-a-lato-b"], "/assets/img/drop/agenda-lato-vinile-a.jpg", "Copertina di Lato A / Lato B, edizione Vinile", 700, 1113, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>', img_b="/assets/img/drop/agenda-lato-vinile-b.jpg")}
+{drop_card(URLS["uno-due-tre-corea"], "/assets/img/" + COR["cover"], "Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen", 700, 1081, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
+{drop_card("/linee/adesivi/", "/assets/img/adesivi/foglio-04-vita-vera.webp", "Il foglio adesivi Vita vera", 900, 1279, "#F1F7DC", "In arrivo · foglio adesivi", "Vita vera", "Tredici adesivi per pc, agenda e borraccia, su pellicola rimovibile: si staccano senza rovinare niente.", ["13 adesivi", "rimovibili"], '<a class="btn btn-blu" href="/linee/adesivi/">Avvisami all’uscita</a>', '<a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>')}
 </div></div></section>'''
-
 
 # ---------- home: quiz "scegli il tuo anno" ----------
 QUIZ = [("Il 2027, per te, è l’anno in cui…", [("k", "metto in ordine i conti"), ("ab", "mi organizzo, ma senza rinunciare a niente"), ("kr", "finalmente parto")]),
@@ -165,28 +135,17 @@ def settimana_section():
     return f'''<section class="wk-sec" aria-labelledby="titolo-sett"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna vera</span></div>
 <div class="wk-grid">{cards}</div></div></section>'''
-home = f'''<section class="hero4" aria-labelledby="titolo-home"><div class="wrap h4-grid">
-<div class="h4-copy stack">
+home = f'''<section class="hero5" aria-labelledby="titolo-home"><div class="wrap h5-grid">
+<div class="h5-copy stack">
 <p class="lab">Lumen · cose di carta</p>
 <h1 class="h" id="titolo-home">Il tuo anno,<br><em>su carta.</em></h1>
-<p class="lead">Agende, diari e quaderni <strong>da scrivere, giocare, regalare.</strong> Per i conti di casa, le cose da fare e quelle da vivere, il viaggio che sogni da anni.</p>
-<ul class="h4-pick" aria-label="Scegli da dove iniziare">
-<li><a href="{K_URL}"><img src="/assets/img/{K["cover"]}" alt="" width="46" height="69"><span><i class="hand">per i soldi</i><b>Kakebo 2027</b></span><em>{eur(K["price"])}</em></a></li>
-<li><a href="{URLS["lato-a-lato-b"]}"><img src="/assets/img/drop/agenda-lato-vinile-a.jpg" alt="" width="46" height="73"><span><i class="hand">per le giornate</i><b>Lato A / Lato B</b></span><em class="nuovo">novità</em></a></li>
-<li><a href="{URLS["uno-due-tre-corea"]}"><img src="/assets/img/{COR["cover"]}" alt="" width="46" height="71"><span><i class="hand">per i viaggi</i><b>Uno, due, tre, Corea!</b></span><em class="nuovo">novità</em></a></li>
-</ul>
-<div class="drop-actions"><a class="btn btn-blu" href="#drop">Guarda le novità</a><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
+<p class="lead">Agende, diari e quaderni da scrivere, giocare, regalare. Pochi pezzi, pensati pagina per pagina.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Vai allo shop</a><a class="jump-link" href="#drop">Guarda le novità</a></div>
 </div>
-<div class="h4-board" aria-label="Le agende di Lumen sul tavolino di un bar">
-<figure class="h4-photo">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, accanto a un matcha freddo e agli occhiali da sole", sizes="(max-width: 800px) 70vw, 34vw", eager=True)}<span class="h4-tape t1" aria-hidden="true"></span></figure>
-<a class="h4-cover c-ab" href="{URLS["lato-a-lato-b"]}">{foto("foto-lato-a-croissant", "Lato A / Lato B su un tavolino di marmo, con croissant e caffè", sizes="(max-width: 800px) 40vw, 18vw", eager=True)}<span class="h4-tape t2" aria-hidden="true"></span></a>
-<a class="h4-cover c-kr" href="{URLS["uno-due-tre-corea"]}">{foto("foto-corea-passaporto", "Uno, due, tre, Corea! accanto a un passaporto e al nastro washi", sizes="(max-width: 800px) 40vw, 18vw", eager=True)}<span class="h4-tape t3" aria-hidden="true"></span></a>
-<span class="h4-note n1 hand" aria-hidden="true">i conti, al bar ↓</span>
-<span class="h4-note n2 hand" aria-hidden="true">da fare / da vivere</span>
-<span class="h4-note n3 hand" aria-hidden="true">prossima fermata: Seoul</span>
-<span data-drag class="sticker-wrap h4-s1">{bollino("#D6F27E", spark("#141414", 18) + "<b>appena<br>uscite</b>", "bollino sticker s2")}</span>
-<span data-drag class="sticker s4 h4-s2">#ehilumen</span>
-<img data-drag class="sticker s3 h4-s3" src="/assets/brand/lumen-bollino-nero.svg" alt="" width="120" height="120" draggable="false">
+<div class="h5-art">
+<a class="h5-main" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, accanto a un matcha freddo e agli occhiali da sole", sizes="(max-width: 800px) 80vw, 36vw", eager=True)}<span class="h5-tag">Kakebo 2027 · {eur(K["price"])}</span></a>
+<a class="h5-small" href="{URLS["lato-a-lato-b"]}">{foto("foto-lato-a-croissant", "Lato A / Lato B su un tavolino di marmo, con croissant e caffè", sizes="(max-width: 800px) 40vw, 16vw", eager=True)}<span class="h5-tag h5-new">novità</span></a>
+<span class="h5-note hand" aria-hidden="true">i conti, al bar ↓</span>
 </div>
 </div></section>
 <div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Open call illustratori", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>

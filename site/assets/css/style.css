@@ -1261,3 +1261,43 @@ body:not(.studio) .sheet,body:not(.studio) .res-card{box-shadow:0 0 0 1.5px var(
 .hd-box .hd-ads li:nth-child(even){padding-left:14px}
 @media(max-width:560px){.hd-box ul{font-size:20px}}
 @media(min-width:901px) and (max-width:1300px){.hd{grid-template-columns:1.1fr .9fr}.hd-box ul{font-size:clamp(18px,1.95vw,25px)}}
+
+/* ---------- home pulita (21/12 sera): hero5 e nuove uscite in tre card uguali ---------- */
+.hero5{padding:0}
+.h5-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(48px,6vw,84px)}
+.h5-copy{align-items:flex-start;gap:clamp(16px,2vw,24px)}
+.h5-copy .lab{color:var(--cobalto);margin:0}
+.h5-copy h1{font-size:clamp(48px,6vw,96px)}
+.h5-copy h1 em{font-style:normal;color:var(--cobalto)}
+.h5-copy .lead{max-width:440px}
+.h5-art{position:relative;justify-self:end;width:min(100%,520px);padding:0 0 12% 14%}
+.h5-main{position:relative;display:block;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 24px 50px rgb(60 40 20 / 12%)}
+.h5-main img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.h5-small{position:absolute;left:0;bottom:0;width:42%;border-radius:20px;overflow:hidden;border:6px solid var(--latte);box-shadow:0 18px 36px rgb(60 40 20 / 14%);transform:rotate(-4deg);transition:transform .3s ease}
+.h5-small:hover{transform:rotate(-2deg) translateY(-4px)}
+.h5-small img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.h5-tag{position:absolute;right:12px;bottom:12px;background:rgb(255 248 242 / 92%);color:var(--ink);font-weight:700;font-size:13px;padding:6px 12px;border-radius:var(--r-pill)}
+.h5-tag.h5-new{left:8px;right:8px;bottom:8px;text-align:center;font-size:11px;padding:5px 8px;background:var(--gomma)}
+.h5-note{position:absolute;right:4%;top:-34px;font-size:clamp(20px,1.9vw,26px);color:var(--cobalto);transform:rotate(-4deg)}
+@media (max-width:800px){.h5-grid{grid-template-columns:1fr;padding-top:12px;gap:22px}.h5-art{order:-1;justify-self:center;width:min(100%,400px);margin-top:28px}.h5-copy h1{font-size:clamp(44px,12.5vw,60px)}}
+.nd .row-head{align-items:flex-end}
+.nd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.nd-card{display:flex;flex-direction:column;gap:18px}
+.nd-art{position:relative;display:grid;place-items:center;aspect-ratio:1/1.05;background:var(--bg);border-radius:var(--r-lg);overflow:hidden}
+.nd-art img{grid-area:1/1;width:58%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 18px 34px rgb(60 40 20 / 18%);transition:transform .4s ease,opacity .4s ease}
+.nd-card:hover .nd-art img{transform:translateY(-6px) rotate(-1.5deg)}
+.nd-flip .nd-b{opacity:0}
+.nd-card:hover .nd-flip .nd-a{opacity:0}.nd-card:hover .nd-flip .nd-b{opacity:1}
+.nd-body{display:flex;flex-direction:column;gap:10px;flex:1}
+.nd-body .lab{color:var(--cobalto);margin:0}
+.nd-body h3{font-size:clamp(26px,2.4vw,32px);margin:0}
+.nd-body h3 a{color:inherit;text-decoration:none}
+.nd-txt{margin:0;color:var(--ink-2);min-height:3.1em}
+.nd-act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:auto;padding-top:6px}
+.nd-act .btn{min-height:46px;padding:12px 22px;font-size:16px}
+@media (max-width:900px){.nd-grid{grid-template-columns:1fr;gap:40px}.nd-art{aspect-ratio:4/3}.nd-art img{width:38%}.nd-txt{min-height:0}}
+@media (prefers-reduced-motion:reduce){.nd-art img{transition:none}}
+body:not(.studio) .tapes-1 .tape{transform:none;padding:10px 0;font-size:.68em;margin-top:0}
+body:not(.studio) .tapes-1 .tape .bollino{transform:scale(.8)}
+.h5-tag.h5-new{left:auto;right:8px;font-size:12px;padding:4px 10px}
+body:not(.studio) .tapes-1 .tape-in>span:not(.bollino),body:not(.studio) .tapes-1 .tape-copy>span:not(.bollino){font-size:clamp(16px,1.6vw,20px);font-weight:700;padding:0 18px}
