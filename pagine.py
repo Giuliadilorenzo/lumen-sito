@@ -444,7 +444,7 @@ pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i 
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
 
 # ================= PAGINE PRODOTTO DELLE NUOVE USCITE =================
-SU_AMAZON = {"lato-a-lato-b"}   # già in vendita su Amazon (link in config.js)
+SU_AMAZON = {"lato-a-lato-b", "uno-due-tre-corea"}   # già in vendita su Amazon (link in config.js)
 def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq, title, desc_meta, dal_vivo=()):
     p = PRODUCTS[pid]; url = URLS[pid]
     specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in p["specs"])
