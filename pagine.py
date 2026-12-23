@@ -388,7 +388,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 
 # ================= SHOP =================
-# Struttura a scaffali (dicembre 2026): nastro con i punti fermi, momenti, scaffali per linea, ispirazioni, quiz, garanzie, catalogo completo, domande.
+# Struttura a scaffali (dicembre 2026): catalogo completo per primo (deciso da Giulia), nastro con i punti fermi, momenti, scaffali per linea, ispirazioni, quiz, garanzie, domande.
 def rail(pids, extra=""):
     return '<div class="rail">' + "".join(pcard(p) for p in pids) + extra + '</div>'
 def shelf(id_, lab, titolo, pids, link=None, extra=""):
@@ -439,9 +439,14 @@ SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso
             ("Le agende sono datate?", "Il Kakebo 2027 segue l’anno 2027. Lato A / Lato B è non datata: puoi iniziarla in qualsiasi mese."),
             ("Come faccio a sapere quando esce qualcosa di nuovo?", "Iscriviti alla newsletter in fondo alla pagina: scriviamo solo quando esce un prodotto nuovo.")]
 shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in SHOP_FAQ)
-shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen", "Acquisto sicuro su Amazon", "Si può spedire in regalo", "Stampato su richiesta", "Carta, non app"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
+shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
+<div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
+<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="digitali" aria-pressed="false">Digitali</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+</section>
+<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen", "Acquisto sicuro su Amazon", "Si può spedire in regalo", "Stampato su richiesta", "Carta, non app"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 <section class="wrap shop-top" aria-labelledby="titolo-shop-top">
-<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h1 class="h h-l" id="titolo-shop-top">Tutto Lumen.</h1></div><p class="lead" style="max-width:520px">Agende, diari e giochi di carta. Scegli da dove iniziare.</p></div>
+<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h2 class="h h-l" id="titolo-shop-top">Tutto Lumen.</h2></div><p class="lead" style="max-width:520px">Agende, diari e giochi di carta. Scegli da dove iniziare.</p></div>
 <nav class="moments" aria-label="Scegli per momento">{"".join(f'<a href="{h}" style="--bg:{bg};--fg:{fg}"><i class="hand">{a}</i><b>{b}</b></a>' for h, a, b, bg, fg in MOMENTI)}</nav>
 </section>
 <section class="wrap shelf shelf-hero" id="per-i-soldi" aria-labelledby="t-soldi"><div class="sh-hero">
@@ -469,11 +474,6 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <li>{bollino("#D6F27E", spark("#141414", 18), "bollino", 46)}<b>Da regalare</b><span>spedisci a chi vuoi, con l’opzione regalo</span></li>
 <li>{bollino("#141414", spark("#D6F27E", 18), "bollino", 46)}<b>Stampato su richiesta</b><span>niente copie buttate</span></li>
 </ul></section>
-<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
-<div class="row-head"><h2 class="h h-m" id="t-tutto">Tutto il catalogo.</h2></div>
-<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="digitali" aria-pressed="false">Digitali</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
-<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
-</section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
 {recensioni_section()}{DUE_CARRELLO}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
