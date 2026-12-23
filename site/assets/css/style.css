@@ -1358,3 +1358,5 @@ body:has(.due-carrello[open]){overflow:hidden}
 .digi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .digi-img img{display:block;width:100%;height:auto;border-radius:var(--r-lg,22px)}
 @media (max-width:800px){.due-split,.due-shots,.due-passi,.digi{grid-template-columns:1fr}.due-band{flex-direction:column;align-items:flex-start}}
+.due-lancio{display:block;font:600 13px/1.35 Figtree,sans-serif;letter-spacing:0;color:var(--cobalto)}
+.due-lancio:empty{display:none}

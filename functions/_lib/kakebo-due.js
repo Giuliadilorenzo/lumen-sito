@@ -7,8 +7,11 @@ import {capiPurchase} from './desk.js'
 export const open=true
 export const sito='https://ehilumen.com'
 export const item='kakebo-in-due-v1'
-export const cent=990
-export const price='9.90'
+// Prezzo di lancio 6,70 €, prezzo pieno 9,90 €.
+export const cent=670
+export const price='6.70'
+// Pagamenti aperti prima di un cambio di prezzo: vanno consegnati lo stesso.
+const validi=[670,990]
 const id='kakebo-in-due'
 export const linkFoglio=env=>{const m=String(env.KAKEBO_DUE_LINK||'').match(/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})/);return m?'https://docs.google.com/spreadsheets/d/'+m[1]+'/copy':''}
 async function setup(db){
@@ -17,14 +20,14 @@ async function setup(db){
  await db.prepare("INSERT OR IGNORE INTO prodotti (id, nome, linea, prezzo_cent, descrizione, foto, stato, pagina, ordine) VALUES (?, 'Kakebo in due', 'digitale', ?, 'Foglio Google condiviso per le spese di coppia', '/assets/img/in-due/copertina.jpg', 'nascosto', '/prodotti/kakebo-in-due/', 0)").bind(id,cent).run()
 }
 export async function deliverDue(s,env){
- if(!s.livemode||s.mode!=='payment'||s.payment_status!=='paid'||s.amount_total!==cent||s.currency!=='eur'||s.metadata?.item!==item||!s.customer_details?.email)return json({ok:false},400)
+ if(!s.livemode||s.mode!=='payment'||s.payment_status!=='paid'||!validi.includes(s.amount_total)||s.currency!=='eur'||s.metadata?.item!==item||!s.customer_details?.email)return json({ok:false},400)
  const db=env.DB,email=s.customer_details.email,nome=s.customer_details.name||''
  await ensureSchema(env)
  await setup(db)
  const nuova=await db.prepare('INSERT OR IGNORE INTO due_sales(session,token,email,created) VALUES(?,?,?,?)').bind(s.id,crypto.randomUUID(),email,Date.now()).run()
  // Una sola volta per ordine (webhook e pagina di conferma possono arrivare entrambi).
- if(nuova.meta?.changes)await capiPurchase(s,env,{url:sito+'/prodotti/kakebo-in-due/',value:Number(price),id}).catch(()=>{})
- await db.prepare("INSERT OR IGNORE INTO ordini(stripe_session,prodotto_id,importo_cent,valuta,cliente_nome,cliente_email,note) VALUES(?,?,?,'eur',?,?,'Kakebo in due • digitale • 1 copia')").bind(s.id,id,cent,nome,email).run()
+ if(nuova.meta?.changes)await capiPurchase(s,env,{url:sito+'/prodotti/kakebo-in-due/',value:s.amount_total/100,id}).catch(()=>{})
+ await db.prepare("INSERT OR IGNORE INTO ordini(stripe_session,prodotto_id,importo_cent,valuta,cliente_nome,cliente_email,note) VALUES(?,?,?,'eur',?,?,'Kakebo in due • digitale • 1 copia')").bind(s.id,id,s.amount_total,nome,email).run()
  const sale=await db.prepare('SELECT * FROM due_sales WHERE session=?').bind(s.id).first()
  if(sale.sent===1)return json({ok:true})
  const hold=await db.prepare('UPDATE due_sales SET sent=? WHERE session=? AND (sent=0 OR sent>1 AND sent<?)').bind(Date.now(),s.id,Date.now()-120000).run()
