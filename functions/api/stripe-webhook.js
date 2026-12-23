@@ -1,4 +1,5 @@
 import { deliver } from '../_lib/desk.js';
+import { deliverDue } from '../_lib/kakebo-due.js';
 // Riceve da Stripe la conferma di pagamento e salva l'ordine.
 // Variabile richiesta: STRIPE_WEBHOOK_SECRET (whsec_...).
 import { json, brevoEmail, brevoAddContact, esc } from '../_lib/util.js';
@@ -25,6 +26,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.DB) return json({ ok: false }, 503);
   await ensureSchema(env);
   if (s.metadata?.item === 'creator-desk-v1') return deliver(s,env);
+  if (s.metadata?.item === 'kakebo-in-due-v1') return deliverDue(s, env);
   const cd = s.customer_details || {};
   const ship = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   let prodotto = null;

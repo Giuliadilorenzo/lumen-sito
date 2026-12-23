@@ -379,6 +379,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div>{faq_html}</div>
 </div>
 </section>
+<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in un foglio Google condiviso: scrivete tutti e due e vedete se siete pari. File digitale, 14,90 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
@@ -403,7 +404,16 @@ ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakeb
 def ispira_tile(u, frase, nome, ft, img):
     pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
     return f'<a class="isp" href="{u}"><span class="isp-img">{pic}</span><span class="isp-txt"><i class="hand">{frase}</i><b>{nome} →</b></span></a>'
-SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”."),
+DUE_URL, DUE_PREZZO = "/prodotti/kakebo-in-due/", 14.90
+# Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
+CARD_DUE = f'''<article class="pcard" data-cat="digitali">
+<a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
+<p class="lab">Digitali · foglio Google</p>
+<h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
+<p>Le spese di coppia, scritte insieme</p>
+<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}</b><a class="btn btn-ink pbtn" href="{DUE_URL}">Scopri</a></div>
+</article>'''
+SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”. Kakebo in due è un file digitale: si compra qui sul sito e arriva subito via email."),
             ("Posso mandarlo in regalo a un’altra persona?", "Sì. Su Amazon, al momento dell’ordine, puoi inserire l’indirizzo di chi lo riceve e scegliere l’opzione regalo."),
             ("Come sono stampati?", "I quaderni sono stampati su richiesta, uno per ordine: niente magazzini pieni e niente copie buttate."),
             ("Le agende sono datate?", "Il Kakebo 2027 segue l’anno 2027. Lato A / Lato B è non datata: puoi iniziarla in qualsiasi mese."),
@@ -426,6 +436,13 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <div class="rail rail-isp">{"".join(ispira_tile(*x) for x in ISPIRA)}</div></section>
 <section class="wrap" aria-label="Quiz"><a class="quiz-band" href="/#quiz"><span class="lab">Quiz · tre domande</span><b class="h h-m">Che anno sarà il tuo 2027?</b><span class="btn btn-ink">Fai il quiz</span>{bollino("#D6F27E", spark("#141414", 20), "bollino qb-deco", 80)}</a></section>
 <section class="wrap shelf" id="regalo" aria-labelledby="t-regalo"><a class="photo-banner" href="#tutto">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso incartati con un nastro rosa", cls="photo", sizes="100vw")}<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="t-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Arriva direttamente a chi vuoi tu →</span></div></a></section>
+<section class="wrap" id="digitali" aria-labelledby="t-digitali"><div class="digi">
+<a class="digi-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
+<div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--cobalto)">Digitali · file, non libri</p><h2 class="h h-l" id="t-digitali">Kakebo in due.</h2>
+<p class="lead">Il foglio Google per le spese di coppia. Scrivete tutti e due, anche dal telefono, e a fine mese sapete chi deve quanto a chi.</p>
+<div class="drop-actions"><a class="btn btn-blu" href="{DUE_URL}">Guardalo da vicino · {eur(DUE_PREZZO)}</a></div>
+<p class="fine" style="margin:0">Arriva via email subito dopo il pagamento.</p></div>
+</div></section>
 <section class="wrap" aria-label="Perché comprare da Lumen"><ul class="trust">
 <li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
 <li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>paghi e ricevi con Amazon</span></li>
@@ -434,8 +451,8 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 </ul></section>
 <section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
 <div class="row-head"><h2 class="h h-m" id="t-tutto">Tutto il catalogo.</h2></div>
-<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
-<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="digitali" aria-pressed="false">Digitali</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
 {recensioni_section()}''' + newsletter()
@@ -521,6 +538,93 @@ nuova_pdp("uno-due-tre-corea", "Agende e planner", "Lumen Diari · diario di via
     [("foto-corea-caffe", "Uno, due, tre, Corea! tenuto in mano su un tavolo di legno, con un caffè freddo"),
      ("foto-corea-giorno", "Il primo giorno del diario compilato, con le foto della cabina e il timbro di Bukchon"),
      ("foto-corea-passaporto", "Il diario accanto a un passaporto e al nastro washi")])
+
+# ================= KAKEBO IN DUE (prodotto digitale) =================
+DUE_FAQ = [("Serve un account Google?", "Sì, gratuito, per tutti e due. Il foglio si apre con Google Fogli, dal computer o dall’app sul telefono."),
+           ("Dobbiamo comprarlo due volte?", "No. Una persona lo compra e crea la copia, poi la condivide con l’altra. Lavorate sullo stesso foglio."),
+           ("Voi vedete le nostre spese?", "No. La copia sta nel vostro Google Drive: la vedete voi e chi decidete di invitare."),
+           ("Dobbiamo scrivere proprio tutto?", "No, solo le spese che volete mettere in comune. Se una spesa è di uno solo, lo indicate e non entra nel conto tra voi due."),
+           ("È da usare solo nel 2027?", "No. L’anno lo scegliete voi all’inizio. L’anno dopo aprite di nuovo il link e fate una copia pulita."),
+           ("Si collega alla banca?", "No. Le spese si scrivono a mano, una riga alla volta: è così che ci si accorge di dove vanno i soldi."),
+           ("E se preferiamo la carta?", f'C’è il <a href="{K_URL}">Kakebo 2027</a>, il quaderno: stesso metodo, con la penna.')]
+DUE_SPECS = [("Cos’è", "un foglio Google, non un libro"), ("Come arriva", "link via email e sulla pagina di conferma"), ("Serve", "un account Google gratuito a testa"),
+             ("Dove si usa", "computer, tablet e telefono con Google Fogli"), ("Dentro", "9 pagine, dalle spese al riepilogo dell’anno"), ("Costo", "14,90 € una volta sola, niente abbonamento")]
+due_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DUE_FAQ)
+due_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in DUE_SPECS)
+due = f'''<section class="wrap product-intro">
+<p class="crumb"><a href="/">Home</a> / <a href="/shop/#digitali">Digitali</a> / Kakebo in due</p>
+<div class="pdp" data-view-content="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
+<div class="due-cover"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: Marta e Luca scrivono le spese nello stesso foglio, che dice Luca deve 85,17 € a Marta" width="1000" height="1120" fetchpriority="high"></div>
+<div class="buy">
+<p class="lab">Digitale · foglio Google, non un libro</p>
+<h1 class="h h-l">Kakebo in due.</h1>
+<p class="lead">Le spese di casa, scritte insieme. Ognuno aggiunge le sue, anche dal telefono, e il foglio tiene il conto di chi deve quanto a chi.</p>
+<ul class="product-points"><li>Dividete a metà, in base alle entrate o come volete voi</li><li>Vedete quanto vi resta, settimana per settimana</li><li>Mettete da parte per tre obiettivi vostri</li></ul>
+<div class="price">{eur(DUE_PREZZO)} <span>una volta sola, per tutti e due</span></div>
+<form class="due-form" id="acquista" method="post" action="/api/kakebo-in-due" data-checkout="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
+<label><input type="checkbox" required name="accept" value="yes"><span>Ho letto le <a href="/prodotti/kakebo-in-due/condizioni/" target="_blank" rel="noopener">condizioni di vendita</a> e l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>. Chiedo di ricevere subito il file e so che, con l’inizio della fornitura, perdo il diritto di recesso.</span></label>
+<button class="btn btn-blu" type="submit">Acquista · {eur(DUE_PREZZO)}</button>
+<p class="fine" style="margin:0">Pagamento sicuro con Stripe. Arriva subito via email.</p>
+</form>
+</div>
+</div>
+</section>
+
+<section class="bg-white"><div class="wrap split due-split">
+<div class="stack">
+<h2 class="h h-l">«Ma questa chi l’ha pagata?»</h2>
+<p class="lead">Lo scrivete una volta, quando succede. A fine mese non c’è niente da ricostruire: aprite la pagina del mese e il foglio dice se siete pari.</p>
+<p class="lead">Le spese personali restano personali: basta indicare per chi erano. Nessuno deve giustificare una giacca.</p>
+</div>
+<img class="page-shot" src="/assets/img/in-due/il-mese.jpg" alt="La pagina Il mese: entrate, spese fisse, quanto resta al giorno e la scritta Luca deve 85,17 € a Marta" width="1400" height="1448" loading="lazy">
+</div></section>
+
+<section class="wrap">
+<h2 class="h h-l" style="margin-bottom:32px">Metà e metà non va bene a tutti.</h2>
+<div class="grid">
+<div class="step c-blu"><h3>Metà e metà</h3><p>Le spese comuni si dividono in due parti uguali.</p></div>
+<div class="step c-rosa"><h3>In base alle entrate</h3><p>Chi guadagna di più mette di più. La percentuale la calcola il foglio, mese per mese.</p></div>
+<div class="step c-lime"><h3>Quota vostra</h3><p>60 e 40, 70 e 30: decidete voi e lo scrivete una volta.</p></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+<h2 class="h h-l" style="margin-bottom:28px">Dentro il foglio.</h2>
+<div class="due-shots">
+<figure><img src="/assets/img/in-due/spese.jpg" alt="La pagina Spese: data, cosa, quanto, categoria a colori, chi ha pagato e per chi" width="1436" height="887" loading="lazy"><figcaption><b>Le spese.</b> Una riga per volta, con le quattro categorie del kakebo.</figcaption></figure>
+<figure><img src="/assets/img/in-due/obiettivi.jpg" alt="La pagina degli obiettivi: una settimana in Puglia, il divano nuovo, il fondo imprevisti" width="1200" height="1317" loading="lazy"><figcaption><b>Gli obiettivi.</b> Quanto manca al viaggio, e quanto mettere via ogni mese.</figcaption></figure>
+<figure class="largo"><img src="/assets/img/in-due/domande.jpg" alt="La pagina delle quattro domande di fine mese, con le risposte di Marta e di Luca" width="1600" height="510" loading="lazy"><figcaption><b>Le quattro domande.</b> Le prime tre le compila il foglio. Alla quarta rispondete voi, uno per volta.</figcaption></figure>
+</div>
+</section>
+
+<section class="bg-blu"><div class="wrap">
+<h2 class="h h-l" style="margin-bottom:28px">Pronto in tre passaggi.</h2>
+<ol class="due-passi"><li><b>Apri il link e crea la copia</b><span>Ti arriva via email appena paghi. Il foglio finisce nel tuo Google Drive.</span></li><li><b>Scrivi i vostri nomi</b><span>E scegli l’anno, il primo mese e come dividete.</span></li><li><b>Condividilo</b><span>Aggiungi l’altra persona come Editor. Da lì in poi scrivete tutti e due.</span></li></ol>
+</div></section>
+
+<section class="wrap product-details due-dett">
+<h2 class="h h-m">Dettagli e domande.</h2>
+<div class="details-grid"><table class="specs"><tbody>{due_specs}</tbody></table><div>{due_faq}</div></div>
+<p class="fine">Marta e Luca sono un esempio: il foglio che ricevi è vuoto. <a href="/prodotti/kakebo-in-due/condizioni/">Condizioni di vendita</a></p>
+</section>
+<a href="#acquista" class="mobile-buy btn btn-blu">Acquista · {eur(DUE_PREZZO)}</a>
+''' + newsletter()
+due_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Kakebo in due", "brand": {"@type": "Brand", "name": "Lumen"},
+    "image": f"{DOMAIN}/assets/img/in-due/copertina.jpg", "description": "Foglio Google condiviso per le spese di coppia, con il metodo kakebo. Prodotto digitale.",
+    "offers": {"@type": "Offer", "price": f"{DUE_PREZZO:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{DUE_URL}", "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
+pages.append(page(DUE_URL, "Kakebo in due · foglio Google per le spese di coppia | Lumen",
+    "Il foglio Google per le spese di coppia: scrivete in due, dividete a metà o in base alle entrate e sapete sempre chi deve quanto a chi. 14,90 € una volta sola.",
+    due, "prodotto", og="in-due/copertina.jpg", extra=f'<script type="application/ld+json">{due_ld}</script>\n'))
+pages.append(page(DUE_URL + "condizioni/", "Condizioni di vendita · Kakebo in due | Lumen", "Condizioni di vendita, diritto di recesso e dati del venditore di Kakebo in due.",
+f'''<section class="wrap"><div class="prose"><p class="crumb"><a href="{DUE_URL}">← Kakebo in due</a></p><h1 class="h h-l">condizioni di vendita</h1>
+<h2>Cosa compri</h2><p>Kakebo in due è un contenuto digitale: un modello per Google Fogli da copiare nel tuo Google Drive. Non è un libro e non viene spedito nulla. Prezzo totale {eur(DUE_PREZZO)}, una volta sola, senza abbonamento.</p>
+<h2>Come lo ricevi</h2><p>Dopo il pagamento trovi il link personale nella pagina di conferma e nell’email che ti mandiamo. Servono un account Google, una connessione a internet e un browser aggiornato o l’app Google Fogli. Google Fogli è un servizio di Google, con le sue condizioni.</p>
+<h2>Come puoi usarlo</h2><p>Un acquisto vale per te e per la persona con cui dividi le spese, anche negli anni successivi. Non puoi rivendere il modello, né distribuire il link o copie vuote ad altri.</p>
+<h2>I vostri dati</h2><p>Quello che scrivete resta nel vostro Google Drive e noi non lo vediamo. Conserviamo solo i dati dell’ordine, necessari per consegna, assistenza e obblighi di legge. Pagamento ed email passano da Stripe e Brevo. L’acquisto non ti iscrive alla newsletter.</p>
+<h2>Recesso</h2><p>Per i consumatori il termine è di 14 giorni dalla conclusione del contratto. Chiedendo la fornitura immediata e accettando la perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a ciao@ehilumen.com indicando nome, ordine, data e volontà di recedere.</p>
+<h2>Garanzia e assistenza</h2><p>Resta ferma la garanzia legale di conformità, con i rimedi previsti dalla legge. Se qualcosa non funziona scrivi a <a href="mailto:ciao@ehilumen.com">ciao@ehilumen.com</a> dall’indirizzo usato per il pagamento. Non inviare dati della carta. Il foglio aiuta a tenere i conti di casa e non è una consulenza finanziaria.</p>
+<h2>Venditore</h2><p>Lumen di Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, ciao@ehilumen.com.</p>
+</div></section>''', "legale"))
 
 # ================= AGENDE E PLANNER =================
 agende = f'''<section class="drop-hero wrap line-hero" aria-labelledby="titolo-agende">

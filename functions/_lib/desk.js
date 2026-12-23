@@ -39,7 +39,7 @@ export async function deliver(s,env){
 // Variabile su Cloudflare: META_CAPI_TOKEN (Gestione eventi → Impostazioni → Conversions API → Genera token).
 // Facoltativa: META_TEST_EVENT_CODE per vedere gli eventi in "Prova eventi".
 async function sha(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v).trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-export async function capiPurchase(s,env){
+export async function capiPurchase(s,env,prodotto={url:studio+'/creator-desk/',value:Number(price),id:'creator-desk'}){
  const m=s.metadata||{}
  if(m.mk!=='si'||!env.META_CAPI_TOKEN)return
  const cd=s.customer_details||{},a=cd.address||{},ud={em:[await sha(cd.email)]}
@@ -52,7 +52,7 @@ export async function capiPurchase(s,env){
  if(m.fbc)ud.fbc=m.fbc
  if(m.ip)ud.client_ip_address=m.ip
  if(m.ua)ud.client_user_agent=m.ua
- const body={data:[{event_name:'Purchase',event_time:Math.floor(Date.now()/1000),event_id:s.id,action_source:'website',event_source_url:studio+'/creator-desk/',user_data:ud,custom_data:{currency:'EUR',value:Number(price),content_ids:['creator-desk'],content_type:'product',order_id:s.id}}]}
+ const body={data:[{event_name:'Purchase',event_time:Math.floor(Date.now()/1000),event_id:s.id,action_source:'website',event_source_url:prodotto.url,user_data:ud,custom_data:{currency:'EUR',value:prodotto.value,content_ids:[prodotto.id],content_type:'product',order_id:s.id}}]}
  if(env.META_TEST_EVENT_CODE)body.test_event_code=env.META_TEST_EVENT_CODE
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000)
  try{await fetch('https://graph.facebook.com/v26.0/'+pixelId+'/events?access_token='+encodeURIComponent(env.META_CAPI_TOKEN.trim()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal})}

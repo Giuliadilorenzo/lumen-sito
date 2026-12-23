@@ -1309,3 +1309,30 @@ body:not(.studio) .sf-lock.is-locked .sf-tile span{background:#fff;color:var(--n
 body:not(.studio) .sh-hero .facts span:first-child{background:var(--lime);color:var(--ink)}
 body:not(.studio) .tapes-shop .tape{transform:none;padding:10px 0}
 body:not(.studio) .tapes-shop .tape-in>span:not(.bollino),body:not(.studio) .tapes-shop .tape-copy>span:not(.bollino){font-size:clamp(16px,1.6vw,20px);font-weight:700;padding:0 18px}
+
+/* ---------- Kakebo in due e sezione Digitali ---------- */
+.due-cover img{display:block;width:100%;height:auto;border-radius:var(--r-lg,22px)}
+.due-form{display:grid;gap:14px;scroll-margin-top:22px}
+.due-form label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45}
+.due-form input[type=checkbox]{flex:none;width:22px;height:22px;margin:0;accent-color:var(--cobalto)}
+.due-form .btn{width:100%}
+.due-split{align-items:center}
+.due-split{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px)}
+.due-split .page-shot{width:100%;max-width:none;height:auto;rotate:none;transform:none}
+.due-dett{padding-top:clamp(48px,7vw,88px)}
+.due-shots{display:grid;grid-template-columns:1.45fr 1fr;gap:28px;align-items:start}
+.due-shots figure{margin:0}
+.due-shots .largo{grid-column:1/-1}
+.due-shots img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 0 0 1.5px var(--line)}
+.due-shots figcaption{margin-top:12px;max-width:52ch}
+.due-passi{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.due-passi li{counter-increment:p;display:grid;gap:6px;align-content:start}
+.due-passi li::before{content:counter(p);font:800 54px/1 Gabarito,sans-serif;color:var(--cobalto)}
+.due-passi b{font-size:19px}
+.due-band{display:flex;gap:24px;align-items:center;justify-content:space-between;background:#E2DCF7;color:var(--ink);border-radius:var(--r-lg,22px);padding:clamp(24px,4vw,40px);text-decoration:none}
+.due-band:hover{color:var(--ink)}
+.due-band>.stack{max-width:620px}
+.due-band .btn{flex:none}
+.digi{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.digi-img img{display:block;width:100%;height:auto;border-radius:var(--r-lg,22px)}
+@media (max-width:800px){.due-split,.due-shots,.due-passi,.digi{grid-template-columns:1fr}.due-band{flex-direction:column;align-items:flex-start}}
