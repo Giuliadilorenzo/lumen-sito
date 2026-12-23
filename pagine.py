@@ -411,8 +411,25 @@ CARD_DUE = f'''<article class="pcard" data-cat="digitali">
 <p class="lab">Digitali · per la coppia</p>
 <h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
 <p>Le spese di coppia, scritte insieme</p>
-<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}</b><a class="btn btn-ink pbtn" href="{DUE_URL}">Scopri</a></div>
+<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}</b><a class="btn btn-ink pbtn" href="{DUE_URL}" data-due>Acquista</a></div>
 </article>'''
+# Carrello laterale di Kakebo in due: lo aprono i link con data-due (site/assets/js/due.js).
+DUE_CARRELLO = f'''<dialog class="due-carrello" id="due-carrello" aria-labelledby="due-titolo" data-passo="1">
+<div class="drawer-head"><h2 class="h h-s" id="due-titolo">Il tuo carrello</h2><button class="drawer-close" type="button" aria-label="Chiudi il carrello">×</button></div>
+<div class="due-p1">
+<div class="due-riga"><img src="/assets/img/in-due/copertina.jpg" alt="" width="1000" height="1120" loading="lazy"><div><b class="h h-s">Kakebo in due</b><span>Le spese di coppia, scritte insieme</span><b class="due-tot">{eur(DUE_PREZZO)}</b></div></div>
+<ul class="due-inclusi"><li>Una copia per tutti e due</li><li>Computer e telefono, con Google Fogli</li><li>Arriva subito, niente abbonamento</li></ul>
+<form class="due-form" method="post" action="/api/kakebo-in-due" data-checkout="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
+<label><input type="checkbox" required name="accept" value="yes"><span>Accetto le <a href="/prodotti/kakebo-in-due/condizioni/" target="_blank" rel="noopener">condizioni di vendita</a> e ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>. Chiedo di ricevere subito il file e so che, con l’inizio della fornitura, perdo il diritto di recesso.</span></label>
+<button class="btn btn-blu" type="submit">Acquista ora · {eur(DUE_PREZZO)}</button>
+<p class="due-msg" role="alert"></p>
+<p class="fine" style="margin:0">Pagamento sicuro con Stripe.</p>
+</form>
+</div>
+<div class="due-p2"><button class="linkbtn" type="button" data-indietro>← Torna al carrello</button><div class="due-paga"></div></div>
+<div class="due-p3"><p class="lead">Apri il foglio con il tuo account Google e premi “Crea una copia”. Poi invita l’altra persona: ne basta una per tutti e due.</p><p data-attesa>Preparo il tuo link…</p><a class="btn btn-blu" data-copia hidden target="_blank" rel="noopener">Crea la mia copia</a><p class="fine">Ti mandiamo lo stesso link anche via email.</p></div>
+</dialog>
+<script src="/assets/js/due.js?v={ver("assets/js/due.js")}" defer></script>'''
 SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”. Kakebo in due è un file digitale: si compra qui sul sito e arriva subito via email."),
             ("Posso mandarlo in regalo a un’altra persona?", "Sì. Su Amazon, al momento dell’ordine, puoi inserire l’indirizzo di chi lo riceve e scegliere l’opzione regalo."),
             ("Come sono stampati?", "I quaderni sono stampati su richiesta, uno per ordine: niente magazzini pieni e niente copie buttate."),
@@ -440,7 +457,7 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <a class="digi-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
 <div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--cobalto)">Digitali · file, non libri</p><h2 class="h h-l" id="t-digitali">Kakebo in due.</h2>
 <p class="lead">Smettete di chiedervi chi ha pagato cosa. Scrivete tutti e due, anche dal telefono, e a fine mese sapete già se siete pari.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{DUE_URL}">Guardalo da vicino · {eur(DUE_PREZZO)}</a></div>
+<div class="drop-actions"><a class="btn btn-blu" href="{DUE_URL}" data-due>Acquista · {eur(DUE_PREZZO)}</a><a class="jump-link" href="{DUE_URL}">Guardalo da vicino</a></div>
 <p class="fine" style="margin:0">Arriva subito via email. Si apre con Google Fogli, gratis.</p></div>
 </div></section>
 <section class="wrap" aria-label="Perché comprare da Lumen"><ul class="trust">
@@ -455,7 +472,7 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
-{recensioni_section()}''' + newsletter()
+{recensioni_section()}{DUE_CARRELLO}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 # Cornice per le schede dei prodotti creati dal backoffice (functions/p/[id].js ci inserisce il prodotto). Non va nella sitemap.
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
@@ -561,11 +578,8 @@ due = f'''<section class="wrap product-intro">
 <p class="lead">Smettete di chiedervi chi ha pagato cosa. Ognuno segna le sue spese, anche dal telefono, e Kakebo in due tiene il conto per tutti e due.</p>
 <ul class="product-points"><li>Dividete a metà, in base alle entrate o come volete voi</li><li>Vedete quanto vi resta, settimana per settimana</li><li>Mettete da parte per tre obiettivi vostri</li></ul>
 <div class="price">{eur(DUE_PREZZO)} <span>una volta sola, per tutti e due</span></div>
-<form class="due-form" id="acquista" method="post" action="/api/kakebo-in-due" data-checkout="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
-<label><input type="checkbox" required name="accept" value="yes"><span>Ho letto le <a href="/prodotti/kakebo-in-due/condizioni/" target="_blank" rel="noopener">condizioni di vendita</a> e l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>. Chiedo di ricevere subito il file e so che, con l’inizio della fornitura, perdo il diritto di recesso.</span></label>
-<button class="btn btn-blu" type="submit">Acquista · {eur(DUE_PREZZO)}</button>
-<p class="fine" style="margin:0">È un file digitale, non un libro: arriva subito via email e si apre con Google Fogli, gratis. Pagamento sicuro con Stripe.</p>
-</form>
+<a class="btn btn-blu" id="acquista" href="#acquista" data-due>Acquista · {eur(DUE_PREZZO)}</a>
+<p class="fine" style="margin:0">È un file digitale, non un libro: arriva subito via email e si apre con Google Fogli, gratis.</p>
 </div>
 </div>
 </section>
@@ -607,7 +621,8 @@ due = f'''<section class="wrap product-intro">
 <div class="details-grid"><table class="specs"><tbody>{due_specs}</tbody></table><div>{due_faq}</div></div>
 <p class="fine">Marta e Luca sono un esempio: il foglio che ricevi è vuoto. <a href="/prodotti/kakebo-in-due/condizioni/">Condizioni di vendita</a></p>
 </section>
-<a href="#acquista" class="mobile-buy btn btn-blu">Acquista · {eur(DUE_PREZZO)}</a>
+<a href="#acquista" class="mobile-buy btn btn-blu" data-due>Acquista · {eur(DUE_PREZZO)}</a>
+{DUE_CARRELLO}
 ''' + newsletter()
 due_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Kakebo in due", "brand": {"@type": "Brand", "name": "Lumen"},
     "image": f"{DOMAIN}/assets/img/in-due/copertina.jpg", "description": "Foglio Google condiviso per le spese di coppia, con il metodo kakebo. Prodotto digitale.",

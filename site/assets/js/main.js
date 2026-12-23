@@ -26,9 +26,9 @@
   function loadAll() { loadGA(); loadPixel(); document.dispatchEvent(new Event('lumen:pixel')); }
   // Stessi eventi del pixel, con i nomi standard di GA4.
   var GA_EVENTS = { InitiateCheckout: 'begin_checkout', ViewContent: 'view_item', Purchase: 'purchase', Lead: 'generate_lead', CompleteRegistration: 'sign_up', AddToCart: 'add_to_cart' };
-  function track(ev, data) {
+  function track(ev, data, opz) {
     data = data || {};
-    if (window.fbq) fbq('track', ev, data);
+    if (window.fbq) { if (opz) fbq('track', ev, data, opz); else fbq('track', ev, data); }
     if (window.gtag && GA_EVENTS[ev]) {
       var g = { currency: data.currency, value: data.value };
       if (data.content_ids) g.items = data.content_ids.map(function (id) { return { item_id: id }; });
