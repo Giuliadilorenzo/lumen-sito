@@ -54,7 +54,7 @@ const root='https://ehilumen.com';
 export function campaign([day,subject,title,first,second,cta],email) {
  const d=String(day).padStart(2,'0');
  return {name:'Lumen | Gennaio 2027 | '+d+' | Kakebo',sender:{name:'Lumen',email},subject,
-  scheduledAt:'2027-01-'+d+'T08:00:00.000Z',recipients:{listIds:[12]},tag:'kakebo-gennaio-27',
+  scheduledAt:'2027-01-'+d+'T08:00:00.000Z',recipients:{listIds:[12]}, // niente «tag»: il piano Brevo attuale lo rifiuta (405)
   htmlContent:`<!doctype html><html lang="it"><body style="margin:0;background:#fff8f2"><div style="max-width:560px;margin:0 auto;font:17px/1.55 Arial,sans-serif;color:#141414">
 <div style="padding:24px;background:#2b4bf2;color:#fff8f2"><b style="color:#d6f27e;letter-spacing:1px">lumen ✦ ${d} GENNAIO 2027</b><h1 style="font-size:34px;line-height:1.04;margin:20px 0 0">${title}</h1></div>
 <div style="padding:24px"><p>${first}</p><p>${second}</p><p style="margin:26px 0"><a style="display:inline-block;background:#2b4bf2;color:white;border-radius:28px;padding:13px 22px;text-decoration:none;font-weight:bold" href="${root}/gennaio/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=gennaio27&amp;utm_content=g${day}#g${day}">${cta} →</a></p>
