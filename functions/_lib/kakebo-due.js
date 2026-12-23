@@ -2,15 +2,15 @@ import {brevoEmail,esc,json} from './util.js'
 import {ensureSchema} from './schema.js'
 import {capiPurchase} from './desk.js'
 // Kakebo in due: foglio Google per coppie, venduto su ehilumen.com.
-// Variabile su Cloudflare: KAKEBO_DUE_LINK (link "/copy" del foglio). Non scriverlo mai qui: il repository è pubblico.
-// Vendita chiusa finché open è false.
-export const open=false
+// Variabile su Cloudflare: KAKEBO_DUE_LINK (link di condivisione del foglio: diventa da solo un link "/copy"). Non scriverlo mai qui: il repository è pubblico.
+// Senza quella variabile la vendita resta chiusa (503).
+export const open=true
 export const sito='https://ehilumen.com'
 export const item='kakebo-in-due-v1'
 export const cent=1490
 export const price='14.90'
 const id='kakebo-in-due'
-export const linkFoglio=env=>{const l=String(env.KAKEBO_DUE_LINK||'').trim();return /^https:\/\/docs\.google\.com\/spreadsheets\/d\/[\w-]+\/copy$/.test(l)?l:''}
+export const linkFoglio=env=>{const m=String(env.KAKEBO_DUE_LINK||'').match(/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})/);return m?'https://docs.google.com/spreadsheets/d/'+m[1]+'/copy':''}
 async function setup(db){
  await db.prepare('CREATE TABLE IF NOT EXISTS due_sales (session TEXT PRIMARY KEY, token TEXT UNIQUE, email TEXT, created INTEGER, sent INTEGER DEFAULT 0)').run()
  // Riga per il back office: nascosta dallo shop automatico, la scheda è una pagina del sito.
