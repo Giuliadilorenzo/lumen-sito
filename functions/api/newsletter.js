@@ -78,7 +78,7 @@ function emailRisorsa(r) {
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);
   const b = await readBody(request);
-  if (b.website) return json({ ok: true }); // trappola anti-spam
+  if (b.lumen_vuoto) return json({ ok: true }); // trappola anti-spam
   const email = clean(b.email, 200).toLowerCase();
   if (!isEmail(email)) return json({ ok: false, errore: 'email non valida' }, 400);
   const fonte = clean((b.fonte ? b.fonte + ' · ' : '') + (request.headers.get('referer') || ''), 300);

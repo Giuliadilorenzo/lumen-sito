@@ -758,7 +758,7 @@ illustratori = f'''<section class="amb-hero"><div class="wrap split">
 <h2 class="h h-l" style="margin-bottom:10px">Facci vedere cosa disegni.</h2>
 <p class="muted" style="margin:0 0 26px">Bastano un link ai tuoi lavori e poche righe.</p>
 <form class="form" data-form="illustratori" data-ok="Grazie! Abbiamo ricevuto la tua candidatura: guardiamo i tuoi lavori e ti scriviamo." novalidate>
-<input type="hidden" name="tipo" value="illustratori"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<input type="hidden" name="tipo" value="illustratori"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nome e cognome (o nome d’arte)<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Portfolio, sito o cartella con i lavori<input name="portfolio" required placeholder="https:// oppure @tuonome"></label>
@@ -853,7 +853,7 @@ ambassador = f'''<section class="amb-hero"><div class="wrap split">
 <h2 class="h h-l" style="margin-bottom:10px">Manda il tuo contenuto.</h2>
 <p class="muted" style="margin:0 0 26px">Vale sia per il primo contenuto sia per i successivi. Ti rispondiamo entro 7 giorni con il conto dei tuoi timbri.</p>
 <form class="form" data-form="ambassador" data-ok="Grazie! Abbiamo ricevuto il tuo contenuto: ti scriviamo entro 7 giorni con il conto dei timbri." novalidate>
-<input type="hidden" name="tipo" value="ambassador"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<input type="hidden" name="tipo" value="ambassador"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Il tuo profilo<input name="profilo" required placeholder="@tuonome"></label>

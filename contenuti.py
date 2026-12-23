@@ -145,7 +145,7 @@ def sfondi_card():
 <div class="sf-unlock">
 <p class="sf-how"><b>Come si sbloccano:</b> lasci la tua email e gli sfondi si sbloccano subito, qui. Niente attese, niente email da cercare: tocchi quello che ti piace e lo salvi.</p>
 <form class="inline-form waitlist" data-form="newsletter" data-unlock="sfondi" data-ok="Sbloccati! Tocca uno sfondo per salvarlo. Dal telefono: tienilo premuto e scegli “Salva immagine”.">
-<input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="r-sfondi">La tua email</label>
 <input id="r-sfondi" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn btn-blu" type="submit">Sblocca gli sfondi</button>
@@ -165,7 +165,7 @@ def risorsa_card(r):
 <h2 class="h h-m" style="margin:0">{r["titolo"]}</h2>
 <p style="margin:0">{r["sottotitolo"]}</p>
 <form class="inline-form waitlist" data-form="newsletter" data-download="{r["file"]}" data-ok="Fatto! Il download parte subito. Ti mandiamo anche qualche consiglio per usarlo al meglio.">
-<input type="hidden" name="fonte" value="risorsa-{r["id"]}"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<input type="hidden" name="fonte" value="risorsa-{r["id"]}"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="r-{r["id"]}">La tua email</label>
 <input id="r-{r["id"]}" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn btn-blu" type="submit">Scaricalo gratis</button>

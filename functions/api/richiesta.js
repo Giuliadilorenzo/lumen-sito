@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);
   let b;
   try { b = await readBody(request); } catch { return json({ ok: false }, 400); }
-  if (b.website) return json({ ok: true }); // trappola anti-spam
+  if (b.lumen_vuoto) return json({ ok: true }); // trappola anti-spam
   const tipo = clean(b.tipo, 20);
   if (!Object.hasOwn(BREVO_REQUEST_LISTS, tipo)) return json({ ok: false }, 400);
   const email = clean(b.email, 200).toLowerCase();
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
   const marketing = b.marketing === 'si';
   const dati = {};
   for (const [k, v] of Object.entries(b)) {
-    if (!['tipo', 'privacy', 'website', 'marketing', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].includes(k)) dati[k] = clean(String(v), 3000);
+    if (!['tipo', 'privacy', 'website', 'lumen_vuoto', 'marketing', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].includes(k)) dati[k] = clean(String(v), 3000);
   }
   dati.consenso_marketing = marketing ? 'si' : 'no';
   if (marketing) {

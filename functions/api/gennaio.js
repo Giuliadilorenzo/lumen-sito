@@ -22,7 +22,7 @@ export async function onRequestPost({request,env,waitUntil}){
  if(!sameOrigin(request))return json({ok:false},403);
  if(Date.now()>=Date.parse('2027-01-30T23:00:00Z'))return json({ok:false},410);
  const b=await readBody(request).catch(()=>null);
- if(!b||b.website)return json({ok:false},400);
+ if(!b||b.lumen_vuoto)return json({ok:false},400);
  const email=clean(b.email,201).toLowerCase();
  if(email.length>200||!isEmail(email))return json({ok:false},400);
  const promo=b.marketing==='si';

@@ -165,7 +165,7 @@ WELCOME = '''<div class="welcome" hidden><div class="welcome-card" role="dialog"
 <p class="lab" style="color:var(--cobalto);margin:0">Benvenuta, benvenuto</p>
 <h2 class="h h-m" id="welcome-t">6 sfondi per il telefono, gratis.</h2>
 <p style="margin:0">Le frasi dei nostri adesivi, per la schermata di blocco. Lasci la tua email e li apri subito.</p>
-<form class="inline-form waitlist" data-form="newsletter" data-unlock="sfondi" data-download="/risorse/#sfondi" data-download-label="Apri gli sfondi" data-no-autodownload data-ok="Sbloccati! Ti mandiamo anche il link via email."><input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<form class="inline-form waitlist" data-form="newsletter" data-unlock="sfondi" data-download="/risorse/#sfondi" data-download-label="Apri gli sfondi" data-no-autodownload data-ok="Sbloccati! Ti mandiamo anche il link via email."><input type="hidden" name="fonte" value="risorsa-sfondi-telefono"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="w-email">La tua email</label><input id="w-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn btn-blu" type="submit">Voglio gli sfondi</button><p class="form-msg" role="status" style="width:100%"></p></form>
 <p class="fine">Lasciando l’email ti iscrivi anche alla newsletter di Lumen (<a href="/privacy/">privacy</a>). Ti cancelli con un clic. <button type="button" class="linkbtn" data-welcome-close>No grazie</button></p>
@@ -213,7 +213,7 @@ def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo
 {bollino("#F7A8C8", spark("#2B4BF2", 34), "bollino bollino-nl", 84)}
 <h2 class="h h-l">{title}</h2>
 <p class="lead">{text}</p>
-<form class="inline-form" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<form class="inline-form" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="nl-email">La tua email</label>
 <input id="nl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn btn-lime" type="submit">{button}</button>{OPTIN if attesa else ""}
@@ -226,7 +226,7 @@ _nid = [0]
 def signup(button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", cls="btn-blu", attesa=""):
     """Modulo email compatto (lista d'attesa o newsletter): va a /api/newsletter e alla lista Brevo."""
     _nid[0] += 1; i = f"em-{_nid[0]}"
-    return f'''<form class="inline-form waitlist" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+    return f'''<form class="inline-form waitlist" data-form="newsletter" data-ok="{ok}">{fonte_attesa(attesa)}<input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="sr" for="{i}">La tua email</label>
 <input id="{i}" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email">
 <button class="btn {cls}" type="submit">{button}</button>{OPTIN if attesa else ""}
@@ -355,7 +355,7 @@ matr = f'''<section class="wrap split">
 <h2 class="h h-m" style="margin-bottom:10px">Scrivetemi per la linea sposi.</h2>
 <p class="muted" style="margin:0 0 28px">Ditemi a che punto siete e cosa vi sarebbe utile. Vi risponderò via email.</p>
 <form class="form" data-form="matrimonio" data-ok="Grazie! Vi risponderò via email." novalidate>
-<input type="hidden" name="tipo" value="matrimonio"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<input type="hidden" name="tipo" value="matrimonio"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">I vostri nomi<input name="nomi" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Data del matrimonio, se la sapete<input name="data" type="date"></label>
