@@ -569,11 +569,20 @@ details p{margin:10px 0 0;color:var(--ink-2)}
 @keyframes scorri-t{to{transform:translateX(-50%)}}
 /* schede prodotto: copertina sopra un bollino */
 .pcard .pimg-b{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
-.pcard .pimg-b .pimg-shape{position:absolute;width:88%;height:auto;aspect-ratio:1;left:6%;top:50%;transform:translateY(-50%);transition:transform .5s ease}
-.pcard .pimg-b:hover .pimg-shape{transform:translateY(-50%) rotate(30deg)}
 .pcard .pimg-b>img{position:relative;z-index:1}
 .pcard .pimg-b .bollino-in{font-size:inherit}
 .pcard .pimg-b .badge-b{z-index:2}
+/* soggetti delle schede "in arrivo": una copertina semplice, nelle stesse misure dei libri */
+.cop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8%;width:62%;aspect-ratio:2/3;border-radius:4px 9px 9px 4px;box-shadow:6px 12px 26px rgb(20 20 20 / 22%);color:var(--ink);transition:transform .3s ease}
+.cop::before{content:"";position:absolute;inset:0 auto 0 7%;width:1.5px;background:rgb(20 20 20 / 14%)}
+.cop .hand{font-size:clamp(24px,2.6vw,36px);line-height:1}
+.cop-si .hand{font-size:clamp(46px,5vw,68px);color:#F6BFD3}
+.cop-foto{width:56%;aspect-ratio:4/5;background:linear-gradient(#E2DCF7,#E2DCF7) 50% 28%/82% 72% no-repeat #fff;box-shadow:0 4px 10px rgb(20 20 20 / 16%);rotate:-5deg}
+.pcard .pimg:hover .cop{transform:rotate(-2deg) scale(1.03)}
+.pcard .pimg-b>.cop-adesivo{border-radius:0;box-shadow:none;rotate:-6deg}
+.pcard .pimg-tel>img{width:52%;border-radius:0;box-shadow:none;filter:drop-shadow(6px 12px 16px rgb(20 20 20 / 24%))}
+.shop-grid .prow{margin-top:auto;padding-top:8px}
+.pcard>.due-lancio{font-size:13px;color:var(--cobalto)}
 /* categorie: bollino in angolo */
 .cats-nav a{position:relative;overflow:hidden;isolation:isolate}
 .cats-nav a::after{content:"";position:absolute;z-index:-1;right:-34px;bottom:-34px;width:120px;height:120px;background:var(--deco,var(--cobalto));-webkit-mask:url(/assets/brand/smerlo.svg) center/contain no-repeat;mask:url(/assets/brand/smerlo.svg) center/contain no-repeat;transition:transform .5s ease}
@@ -628,7 +637,6 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opa
 .tapes .tape-2{background:var(--lime);color:var(--ink);transform:rotate(3deg);z-index:-1}
 .tapes .tape-2 .tape-in{animation-direction:reverse;animation-duration:48s}
 /* schede: i bollini girano con lo scroll */
-.pcard .pimg-b .pimg-shape{transform:translateY(-50%) rotate(calc(var(--sy,0) * .05deg))}
 .pcard .pimg-b{transition:transform .2s ease-out}
 .cats-nav a,.feature,.pillar{transition:transform .2s ease-out}
 /* foglio adesivi */
@@ -936,8 +944,6 @@ body[data-page="landing"] .top { justify-content: center; }
 @media(max-width:560px){.hx3 .wrap.hd{padding-left:var(--pad);padding-right:var(--pad)}}
 
 /* ---------- prodotti dal backoffice: schede shop e pagina prodotto ---------- */
-.pcard .pimg-photo{display:block;padding:0}
-.pcard .pimg-photo img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 .pold{font-weight:500;color:var(--muted);font-size:.85em;margin-left:4px}
 .pdp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px);align-items:start}
 .pdp-media{display:grid;gap:12px;grid-template-columns:1fr 1fr}

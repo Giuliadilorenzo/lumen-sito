@@ -17,7 +17,6 @@ DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i sty
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
 URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/", "lato-a-lato-b": "/prodotti/lato-a-lato-b/", "uno-due-tre-corea": "/prodotti/uno-due-tre-corea/"}
-BG = {"kakebo-2027": "#F7A8C8", "caso-chiuso": "#141414", "lato-a-lato-b": "#D6F27E", "uno-due-tre-corea": "#2B4BF2"}
 NUOVE = ("lato-a-lato-b", "uno-due-tre-corea")   # appena uscite: finché il link Amazon è vuoto il pulsante dice "Su Amazon a breve"
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 EXTRA_CAT = {"kakebo-2027": "per-i-soldi"}   # categorie in più nello shop, oltre alla linea
@@ -34,25 +33,25 @@ def pcard(pid):
     badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid in NUOVE else ""
     btn = (add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello", URLS[pid], "Su Amazon a breve") if pid in NUOVE else add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello")) if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-pid="{pid}" data-cat="{" ".join(x for x in (p["line"], EXTRA_CAT.get(pid), "" if live else "arrivo") if x)}">
-<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino(BG[pid], "", "bollino pimg-shape")}{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
 <p>{p["subtitle"]}</p>
 <div class="prow"><b class="pprice">{eur(p["price"])}</b>{btn}</div>
 </article>'''
 
-def tcard(href, title, text, bg, art, cat="arrivo"):
+def tcard(href, title, text, art, cat="arrivo"):
     return f'''<article class="pcard" data-cat="{cat}">
-<a class="pimg pimg-b" href="{href}" tabindex="-1">{bollino(bg, art, "bollino pimg-shape")}</a>
+<a class="pimg pimg-b" href="{href}" tabindex="-1">{art}</a>
 <p class="lab">In arrivo</p>
 <h3 class="h h-s"><a href="{href}">{title}</a></h3>
 <p>{text}</p>
 <div class="prow"><a class="btn btn-line pbtn" href="{href}">Avvisami al lancio</a></div>
 </article>'''
 
-def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", "#F7A8C8", spark("#141414", 56), "arrivo diari")
-def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Adesivi · Vita vera", "13 adesivi per pc, agenda e borraccia.", "#D6F27E", '<img src="/assets/img/adesivi/boh.webp" alt="" style="width:62%;rotate:-6deg">', "arrivo adesivi")
-def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", "#2B4BF2", '<span class="hand" style="font-size:64px;color:#F7A8C8">sì.</span>', "arrivo matrimonio")
+def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", '<span class="cop" style="background:#F6BFD3"><span class="cop-foto"></span><span class="hand">ricordi</span></span>', "arrivo diari")
+def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Adesivi · Vita vera", "13 adesivi per pc, agenda e borraccia.", '<img class="cop-adesivo" src="/assets/img/adesivi/boh.webp" alt="" loading="lazy">', "arrivo adesivi")
+def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", '<span class="cop cop-si" style="background:#2B4BF2"><span class="hand">sì.</span></span>', "arrivo matrimonio")
 
 # ---------- recensioni e foto dei clienti: le sezioni compaiono solo quando qui c'è qualcosa ----------
 # Esempio: RECENSIONI = [{"nome": "Martina", "testo": "Finalmente so dove finiscono i miei soldi.", "prodotto": "Kakebo 2027", "stelle": 5}]
@@ -406,11 +405,12 @@ DUE_URL, DUE_PREZZO, DUE_DOPO = "/prodotti/kakebo-in-due/", 6.70, 9.90
 DUE_LANCIO = f"Prezzo di lancio fino al 15 gennaio, poi {eur(DUE_DOPO)}" if DUE_PREZZO < DUE_DOPO else ""
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
 CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
-<a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
+<a class="pimg pimg-b pimg-tel" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/telefono.webp" alt="Kakebo in due aperto sul telefono" width="600" height="1130" loading="lazy"></a>
 <p class="lab">Prodotti digitali</p>
 <h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
 <p>Le spese di coppia, scritte insieme</p>
-<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}<small class="due-lancio">{DUE_LANCIO}</small></b><a class="btn btn-ink pbtn" href="{DUE_URL}" data-due>Acquista</a></div>
+<p class="due-lancio">{DUE_LANCIO}</p>
+<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}</b><a class="btn btn-ink pbtn" href="{DUE_URL}" data-due>Acquista</a></div>
 </article>'''
 # Carrello laterale di Kakebo in due: lo aprono i link con data-due (site/assets/js/due.js).
 DUE_CARRELLO = f'''<dialog class="due-carrello" id="due-carrello" aria-labelledby="due-titolo" data-passo="1">
