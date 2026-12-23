@@ -379,7 +379,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div>{faq_html}</div>
 </div>
 </section>
-<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in versione digitale: scrivete tutti e due, anche dal telefono, e vedete subito se siete pari. Prezzo di lancio 6,70 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
+<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in versione digitale: scrivete tutti e due, anche dal telefono, e vedete subito se siete pari. 6,70 € fino al 15 gennaio.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
@@ -405,9 +405,9 @@ def ispira_tile(u, frase, nome, ft, img):
     pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
     return f'<a class="isp" href="{u}"><span class="isp-img">{pic}</span><span class="isp-txt"><i class="hand">{frase}</i><b>{nome} →</b></span></a>'
 # Prezzo di lancio: DUE_DOPO è il prezzo pieno annunciato, senza barrarlo (non è un prezzo già praticato).
-# Per chiudere il lancio: DUE_PREZZO = DUE_DOPO qui, e cent/price in functions/_lib/kakebo-due.js.
+# Il lancio finisce il 15 gennaio 2027 (deciso da Giulia). Per chiuderlo il 16: DUE_PREZZO = DUE_DOPO qui, e cent/price in functions/_lib/kakebo-due.js.
 DUE_URL, DUE_PREZZO, DUE_DOPO = "/prodotti/kakebo-in-due/", 6.70, 9.90
-DUE_LANCIO = f"Prezzo di lancio, poi {eur(DUE_DOPO)}" if DUE_PREZZO < DUE_DOPO else ""
+DUE_LANCIO = f"Prezzo di lancio fino al 15 gennaio, poi {eur(DUE_DOPO)}" if DUE_PREZZO < DUE_DOPO else ""
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
 CARD_DUE = f'''<article class="pcard" data-cat="digitali">
 <a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
