@@ -379,7 +379,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div>{faq_html}</div>
 </div>
 </section>
-<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in un foglio Google condiviso: scrivete tutti e due e vedete se siete pari. File digitale, 14,90 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
+<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in versione digitale: scrivete tutti e due, anche dal telefono, e vedete subito se siete pari. 14,90 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
@@ -408,7 +408,7 @@ DUE_URL, DUE_PREZZO = "/prodotti/kakebo-in-due/", 14.90
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
 CARD_DUE = f'''<article class="pcard" data-cat="digitali">
 <a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
-<p class="lab">Digitali · foglio Google</p>
+<p class="lab">Digitali · per la coppia</p>
 <h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
 <p>Le spese di coppia, scritte insieme</p>
 <div class="prow"><b class="pprice">{eur(DUE_PREZZO)}</b><a class="btn btn-ink pbtn" href="{DUE_URL}">Scopri</a></div>
@@ -439,9 +439,9 @@ shop = f'''<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen",
 <section class="wrap" id="digitali" aria-labelledby="t-digitali"><div class="digi">
 <a class="digi-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
 <div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--cobalto)">Digitali · file, non libri</p><h2 class="h h-l" id="t-digitali">Kakebo in due.</h2>
-<p class="lead">Il foglio Google per le spese di coppia. Scrivete tutti e due, anche dal telefono, e a fine mese sapete chi deve quanto a chi.</p>
+<p class="lead">Smettete di chiedervi chi ha pagato cosa. Scrivete tutti e due, anche dal telefono, e a fine mese sapete già se siete pari.</p>
 <div class="drop-actions"><a class="btn btn-blu" href="{DUE_URL}">Guardalo da vicino · {eur(DUE_PREZZO)}</a></div>
-<p class="fine" style="margin:0">Arriva via email subito dopo il pagamento.</p></div>
+<p class="fine" style="margin:0">Arriva subito via email. Si apre con Google Fogli, gratis.</p></div>
 </div></section>
 <section class="wrap" aria-label="Perché comprare da Lumen"><ul class="trust">
 <li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
@@ -556,15 +556,15 @@ due = f'''<section class="wrap product-intro">
 <div class="pdp" data-view-content="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
 <div class="due-cover"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: Marta e Luca scrivono le spese nello stesso foglio, che dice Luca deve 85,17 € a Marta" width="1000" height="1120" fetchpriority="high"></div>
 <div class="buy">
-<p class="lab">Digitale · foglio Google, non un libro</p>
+<p class="lab">Digitale · per computer e telefono</p>
 <h1 class="h h-l">Kakebo in due.</h1>
-<p class="lead">Le spese di casa, scritte insieme. Ognuno aggiunge le sue, anche dal telefono, e il foglio tiene il conto di chi deve quanto a chi.</p>
+<p class="lead">Smettete di chiedervi chi ha pagato cosa. Ognuno segna le sue spese, anche dal telefono, e Kakebo in due tiene il conto per tutti e due.</p>
 <ul class="product-points"><li>Dividete a metà, in base alle entrate o come volete voi</li><li>Vedete quanto vi resta, settimana per settimana</li><li>Mettete da parte per tre obiettivi vostri</li></ul>
 <div class="price">{eur(DUE_PREZZO)} <span>una volta sola, per tutti e due</span></div>
 <form class="due-form" id="acquista" method="post" action="/api/kakebo-in-due" data-checkout="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
 <label><input type="checkbox" required name="accept" value="yes"><span>Ho letto le <a href="/prodotti/kakebo-in-due/condizioni/" target="_blank" rel="noopener">condizioni di vendita</a> e l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>. Chiedo di ricevere subito il file e so che, con l’inizio della fornitura, perdo il diritto di recesso.</span></label>
 <button class="btn btn-blu" type="submit">Acquista · {eur(DUE_PREZZO)}</button>
-<p class="fine" style="margin:0">Pagamento sicuro con Stripe. Arriva subito via email.</p>
+<p class="fine" style="margin:0">È un file digitale, non un libro: arriva subito via email e si apre con Google Fogli, gratis. Pagamento sicuro con Stripe.</p>
 </form>
 </div>
 </div>
@@ -573,7 +573,7 @@ due = f'''<section class="wrap product-intro">
 <section class="bg-white"><div class="wrap split due-split">
 <div class="stack">
 <h2 class="h h-l">«Ma questa chi l’ha pagata?»</h2>
-<p class="lead">Lo scrivete una volta, quando succede. A fine mese non c’è niente da ricostruire: aprite la pagina del mese e il foglio dice se siete pari.</p>
+<p class="lead">Lo scrivete una volta, quando succede. A fine mese non c’è niente da ricostruire: aprite la pagina del mese e c’è già scritto se siete pari.</p>
 <p class="lead">Le spese personali restano personali: basta indicare per chi erano. Nessuno deve giustificare una giacca.</p>
 </div>
 <img class="page-shot" src="/assets/img/in-due/il-mese.jpg" alt="La pagina Il mese: entrate, spese fisse, quanto resta al giorno e la scritta Luca deve 85,17 € a Marta" width="1400" height="1448" loading="lazy">
@@ -583,17 +583,17 @@ due = f'''<section class="wrap product-intro">
 <h2 class="h h-l" style="margin-bottom:32px">Metà e metà non va bene a tutti.</h2>
 <div class="grid">
 <div class="step c-blu"><h3>Metà e metà</h3><p>Le spese comuni si dividono in due parti uguali.</p></div>
-<div class="step c-rosa"><h3>In base alle entrate</h3><p>Chi guadagna di più mette di più. La percentuale la calcola il foglio, mese per mese.</p></div>
+<div class="step c-rosa"><h3>In base alle entrate</h3><p>Chi guadagna di più mette di più. La percentuale si calcola da sola, mese per mese.</p></div>
 <div class="step c-lime"><h3>Quota vostra</h3><p>60 e 40, 70 e 30: decidete voi e lo scrivete una volta.</p></div>
 </div>
 </section>
 
 <section class="wrap" style="padding-top:0">
-<h2 class="h h-l" style="margin-bottom:28px">Dentro il foglio.</h2>
+<h2 class="h h-l" style="margin-bottom:28px">Guardatelo da vicino.</h2>
 <div class="due-shots">
 <figure><img src="/assets/img/in-due/spese.jpg" alt="La pagina Spese: data, cosa, quanto, categoria a colori, chi ha pagato e per chi" width="1436" height="887" loading="lazy"><figcaption><b>Le spese.</b> Una riga per volta, con le quattro categorie del kakebo.</figcaption></figure>
 <figure><img src="/assets/img/in-due/obiettivi.jpg" alt="La pagina degli obiettivi: una settimana in Puglia, il divano nuovo, il fondo imprevisti" width="1200" height="1317" loading="lazy"><figcaption><b>Gli obiettivi.</b> Quanto manca al viaggio, e quanto mettere via ogni mese.</figcaption></figure>
-<figure class="largo"><img src="/assets/img/in-due/domande.jpg" alt="La pagina delle quattro domande di fine mese, con le risposte di Marta e di Luca" width="1600" height="510" loading="lazy"><figcaption><b>Le quattro domande.</b> Le prime tre le compila il foglio. Alla quarta rispondete voi, uno per volta.</figcaption></figure>
+<figure class="largo"><img src="/assets/img/in-due/domande.jpg" alt="La pagina delle quattro domande di fine mese, con le risposte di Marta e di Luca" width="1600" height="510" loading="lazy"><figcaption><b>Le quattro domande.</b> Le prime tre si compilano da sole. Alla quarta rispondete voi, uno per volta.</figcaption></figure>
 </div>
 </section>
 
@@ -612,8 +612,8 @@ due = f'''<section class="wrap product-intro">
 due_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Kakebo in due", "brand": {"@type": "Brand", "name": "Lumen"},
     "image": f"{DOMAIN}/assets/img/in-due/copertina.jpg", "description": "Foglio Google condiviso per le spese di coppia, con il metodo kakebo. Prodotto digitale.",
     "offers": {"@type": "Offer", "price": f"{DUE_PREZZO:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{DUE_URL}", "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
-pages.append(page(DUE_URL, "Kakebo in due · foglio Google per le spese di coppia | Lumen",
-    "Il foglio Google per le spese di coppia: scrivete in due, dividete a metà o in base alle entrate e sapete sempre chi deve quanto a chi. 14,90 € una volta sola.",
+pages.append(page(DUE_URL, "Kakebo in due · le spese di coppia, scritte insieme | Lumen",
+    "Le spese di coppia, scritte insieme: segnate in due, anche dal telefono, dividete a metà o in base alle entrate e sapete sempre chi deve quanto a chi. 14,90 € una volta sola.",
     due, "prodotto", og="in-due/copertina.jpg", extra=f'<script type="application/ld+json">{due_ld}</script>\n'))
 pages.append(page(DUE_URL + "condizioni/", "Condizioni di vendita · Kakebo in due | Lumen", "Condizioni di vendita, diritto di recesso e dati del venditore di Kakebo in due.",
 f'''<section class="wrap"><div class="prose"><p class="crumb"><a href="{DUE_URL}">← Kakebo in due</a></p><h1 class="h h-l">condizioni di vendita</h1>
