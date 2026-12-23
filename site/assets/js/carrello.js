@@ -109,17 +109,31 @@
   if (location.pathname.indexOf('/grazie/') === 0 && qs.get('ordine')) store(KEY, '[]');
   render();
 
-  // ---------- filtri dello shop ----------
-  var fbtns = document.querySelectorAll('[data-filter]');
-  fbtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
-      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  // ---------- categorie dello shop ----------
+  // Ogni categoria ha il suo link (/shop/#digitali). shop-live.js richiama LumenCategorie() quando aggiunge schede o categorie.
+  var filtri = document.querySelector('.filters');
+  if (filtri) {
+    var bottone = function (f) { return Array.prototype.filter.call(filtri.querySelectorAll('[data-filter]'), function (b) { return b.getAttribute('data-filter') === f; })[0]; };
+    var applica = function () {
+      var b = bottone(location.hash.slice(1)) || bottone(''), f = b.getAttribute('data-filter');
+      filtri.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       document.querySelectorAll('.shop-grid .pcard').forEach(function (c) {
-        c.hidden = !!f && (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') < 0;
+        c.hidden = c.getAttribute('data-off') === '1' || (!!f && (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') < 0);
       });
+    };
+    filtri.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-filter]'); if (!b) return;
+      var f = b.getAttribute('data-filter');
+      history.replaceState(null, '', location.pathname + location.search + (f ? '#' + f : ''));
+      applica();
     });
-  });
+    window.addEventListener('hashchange', function () {
+      applica();
+      if (bottone(location.hash.slice(1))) filtri.closest('section').scrollIntoView();
+    });
+    window.LumenCategorie = applica;
+    applica();
+  }
 
   // ---------- popup di benvenuto ----------
   var pop = document.querySelector('.welcome');

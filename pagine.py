@@ -20,6 +20,7 @@ URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/", "lato-a-l
 BG = {"kakebo-2027": "#F7A8C8", "caso-chiuso": "#141414", "lato-a-lato-b": "#D6F27E", "uno-due-tre-corea": "#2B4BF2"}
 NUOVE = ("lato-a-lato-b", "uno-due-tre-corea")   # appena uscite: finché il link Amazon è vuoto il pulsante dice "Su Amazon a breve"
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
+EXTRA_CAT = {"kakebo-2027": "per-i-soldi"}   # categorie in più nello shop, oltre alla linea
 
 def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None, fallback_label="Scopri come acquistarlo"):
     """Pulsante carrello. Finché i pagamenti non sono attivi (config.js: checkout) porta all'alternativa."""
@@ -32,7 +33,7 @@ def pcard(pid):
     p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
     badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid in NUOVE else ""
     btn = (add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello", URLS[pid], "Su Amazon a breve") if pid in NUOVE else add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello")) if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
-    return f'''<article class="pcard" data-pid="{pid}" data-cat="{p["line"]}{"" if live else " arrivo"}">
+    return f'''<article class="pcard" data-pid="{pid}" data-cat="{" ".join(x for x in (p["line"], EXTRA_CAT.get(pid), "" if live else "arrivo") if x)}">
 <a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino(BG[pid], "", "bollino pimg-shape")}{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
@@ -388,15 +389,10 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 
 # ================= SHOP =================
-# Struttura a scaffali (dicembre 2026): catalogo completo per primo (deciso da Giulia), nastro con i punti fermi, momenti, scaffali per linea, ispirazioni, quiz, garanzie, domande.
-def rail(pids, extra=""):
-    return '<div class="rail">' + "".join(pcard(p) for p in pids) + extra + '</div>'
-def shelf(id_, lab, titolo, pids, link=None, extra=""):
-    more = f'<a class="jump-link" href="{link[0]}">{link[1]}</a>' if link else ""
-    return f'''<section class="wrap shelf" id="{id_}" aria-labelledby="t-{id_}"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">{lab}</p><h2 class="h h-m" id="t-{id_}">{titolo}</h2></div>{more}</div>{rail(pids, extra)}</section>'''
-MOMENTI = [("#per-i-soldi", "per i soldi", "Kakebo 2027", "#2B4BF2", "#FFF8F2"), (URLS["lato-a-lato-b"], "per le giornate", "Lato A / Lato B", "#F7A8C8", "#141414"),
-           (URLS["uno-due-tre-corea"], "per i viaggi", "Uno, due, tre, Corea!", "#E2DCF7", "#141414"), (URLS["caso-chiuso"], "per giocare", "Caso Chiuso", "#F3C52E", "#141414"),
-           ("#regalo", "da regalare", "idee regalo", "#D6F27E", "#141414"), ("#tutto", "in arrivo", "adesivi, diari, sposi", "#141414", "#FFF8F2")]
+# Il catalogo con le categorie apre la pagina, poi garanzie, scelta tra Kakebo di carta e digitale, ispirazioni, quiz, regalo, domande (deciso da Giulia, 23/12/2026).
+# Categorie del catalogo: un prodotto può stare in più categorie (data-cat). Ognuna ha il suo link diretto: /shop/#per-i-soldi, /shop/#digitali…
+CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
+filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k, t in CATEGORIE)
 ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
           (URLS["lato-a-lato-b"], "girala: dall’altra parte ci sono le serate da ricordare", "Lato A / Lato B", "foto-lato-b-serate", None),
           (URLS["uno-due-tre-corea"], "trenta giorni, trenta timbri", "Uno, due, tre, Corea!", "foto-corea-caffe", None),
@@ -409,9 +405,9 @@ def ispira_tile(u, frase, nome, ft, img):
 DUE_URL, DUE_PREZZO, DUE_DOPO = "/prodotti/kakebo-in-due/", 6.70, 9.90
 DUE_LANCIO = f"Prezzo di lancio fino al 15 gennaio, poi {eur(DUE_DOPO)}" if DUE_PREZZO < DUE_DOPO else ""
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
-CARD_DUE = f'''<article class="pcard" data-cat="digitali">
+CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
 <a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
-<p class="lab">Digitali · per la coppia</p>
+<p class="lab">Prodotti digitali</p>
 <h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
 <p>Le spese di coppia, scritte insieme</p>
 <div class="prow"><b class="pprice">{eur(DUE_PREZZO)}<small class="due-lancio">{DUE_LANCIO}</small></b><a class="btn btn-ink pbtn" href="{DUE_URL}" data-due>Acquista</a></div>
@@ -441,39 +437,28 @@ SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "Il Kakebo 2027 e Caso Chiuso
 shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in SHOP_FAQ)
 shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
 <div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
-<div class="filters" role="group" aria-label="Filtra i prodotti"><button type="button" data-filter="" aria-pressed="true">Tutto</button><button type="button" data-filter="agende" aria-pressed="false">Agende e planner</button><button type="button" data-filter="giochi" aria-pressed="false">Giochi</button><button type="button" data-filter="digitali" aria-pressed="false">Digitali</button><button type="button" data-filter="arrivo" aria-pressed="false">In arrivo</button></div>
+<div class="filters" role="group" aria-label="Categorie">{filtri_html}</div>
 <div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
-<div class="tapes tapes-shop">{tape(["Progettato in Italia da Lumen", "Acquisto sicuro su Amazon", "Si può spedire in regalo", "Stampato su richiesta", "Carta, non app"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
-<section class="wrap shop-top" aria-labelledby="titolo-shop-top">
-<div class="row-head"><div class="stack" style="gap:10px"><p class="lab" style="color:var(--cobalto);margin:0">Shop</p><h2 class="h h-l" id="titolo-shop-top">Tutto Lumen.</h2></div><p class="lead" style="max-width:520px">Agende, diari e giochi di carta. Scegli da dove iniziare.</p></div>
-<nav class="moments" aria-label="Scegli per momento">{"".join(f'<a href="{h}" style="--bg:{bg};--fg:{fg}"><i class="hand">{a}</i><b>{b}</b></a>' for h, a, b, bg, fg in MOMENTI)}</nav>
-</section>
-<section class="wrap shelf shelf-hero" id="per-i-soldi" aria-labelledby="t-soldi"><div class="sh-hero">
-<a class="sh-hero-img" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 40vw", eager=True)}</a>
-<div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--lime)">Da dove iniziare</p><h2 class="h h-l" id="t-soldi">Kakebo 2027.</h2>
-<p class="lead" style="color:#D8D3CC">Il quaderno giapponese dei conti di casa. Due minuti la sera, un anno intero su carta.</p>
-<div class="facts"><span>{eur(K["price"])}</span><span>196 pagine a colori</span><span>15,2 × 22,9 cm</span></div>
-<div class="drop-actions">{add_btn("kakebo-2027", "btn btn-lime", "Acquista · " + eur(K["price"]))}<a class="jump-link" href="{K_URL}" style="color:#FFF8F2">Come funziona</a></div></div>
+<section class="wrap sec-trust" aria-label="Perché comprare da Lumen"><ul class="trust">
+<li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
+<li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>la carta su Amazon, i digitali con Stripe</span></li>
+<li>{bollino("#D6F27E", spark("#141414", 18), "bollino", 46)}<b>Da regalare</b><span>spedisci a chi vuoi, con l’opzione regalo</span></li>
+<li>{bollino("#141414", spark("#D6F27E", 18), "bollino", 46)}<b>Stampato su richiesta</b><span>niente copie buttate</span></li>
+</ul></section>
+<section class="wrap shelf" aria-labelledby="t-soldi"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">Per i soldi</p><h2 class="h h-m" id="t-soldi">Kakebo di carta o digitale?</h2></div></div>
+<div class="scelta">
+<article class="sc-carta"><a class="sc-img" href="{K_URL}" tabindex="-1">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 50vw")}</a>
+<div class="stack"><p class="lab">Di carta</p><h3 class="h h-m"><a href="{K_URL}">Kakebo 2027</a></h3><p>Per chi vuole scrivere a mano: due minuti la sera, un quaderno per tutto l’anno.</p>
+<div class="prow"><b class="pprice">{eur(K["price"])}</b>{add_btn("kakebo-2027", "btn btn-lime", "Acquista")}</div></div></article>
+<article class="sc-due"><a class="sc-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
+<div class="stack"><p class="lab">Digitale</p><h3 class="h h-m"><a href="{DUE_URL}">Kakebo in due</a></h3><p>Per le coppie: scrivete tutti e due, anche dal telefono, e sapete subito se siete pari.</p>
+<div class="prow"><b class="pprice">{eur(DUE_PREZZO)}<small class="due-lancio">{DUE_LANCIO}</small></b><a class="btn btn-blu" href="{DUE_URL}" data-due>Acquista</a></div></div></article>
 </div></section>
-{shelf("preferiti", "Novità e preferiti", "Da scrivere, giocare, regalare.", ["lato-a-lato-b", "uno-due-tre-corea", "kakebo-2027", "caso-chiuso"], ("#tutto", "Tutto il catalogo"))}
 <section class="wrap shelf" aria-labelledby="t-ispira"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">Lasciati ispirare</p><h2 class="h h-m" id="t-ispira">Una pagina alla volta.</h2></div></div>
 <div class="rail rail-isp">{"".join(ispira_tile(*x) for x in ISPIRA)}</div></section>
 <section class="wrap" aria-label="Quiz"><a class="quiz-band" href="/#quiz"><span class="lab">Quiz · tre domande</span><b class="h h-m">Che anno sarà il tuo 2027?</b><span class="btn btn-ink">Fai il quiz</span>{bollino("#D6F27E", spark("#141414", 20), "bollino qb-deco", 80)}</a></section>
 <section class="wrap shelf" id="regalo" aria-labelledby="t-regalo"><a class="photo-banner" href="#tutto">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso incartati con un nastro rosa", cls="photo", sizes="100vw")}<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="t-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Arriva direttamente a chi vuoi tu →</span></div></a></section>
-<section class="wrap" id="digitali" aria-labelledby="t-digitali"><div class="digi">
-<a class="digi-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
-<div class="stack" style="gap:14px"><p class="lab" style="margin:0;color:var(--cobalto)">Digitali · file, non libri</p><h2 class="h h-l" id="t-digitali">Kakebo in due.</h2>
-<p class="lead">Smettete di chiedervi chi ha pagato cosa. Scrivete tutti e due, anche dal telefono, e a fine mese sapete già se siete pari.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{DUE_URL}" data-due>Acquista · {eur(DUE_PREZZO)}</a><a class="jump-link" href="{DUE_URL}">Guardalo da vicino</a></div>
-<p class="fine" style="margin:0">{DUE_LANCIO}. Arriva subito via email e si apre con Google Fogli, gratis.</p></div>
-</div></section>
-<section class="wrap" aria-label="Perché comprare da Lumen"><ul class="trust">
-<li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
-<li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>paghi e ricevi con Amazon</span></li>
-<li>{bollino("#D6F27E", spark("#141414", 18), "bollino", 46)}<b>Da regalare</b><span>spedisci a chi vuoi, con l’opzione regalo</span></li>
-<li>{bollino("#141414", spark("#D6F27E", 18), "bollino", 46)}<b>Stampato su richiesta</b><span>niente copie buttate</span></li>
-</ul></section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
 {recensioni_section()}{DUE_CARRELLO}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
@@ -572,7 +557,7 @@ DUE_SPECS = [("Cos’è", "un foglio Google, non un libro"), ("Come arriva", "li
 due_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DUE_FAQ)
 due_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in DUE_SPECS)
 due = f'''<section class="wrap product-intro">
-<p class="crumb"><a href="/">Home</a> / <a href="/shop/#digitali">Digitali</a> / Kakebo in due</p>
+<p class="crumb"><a href="/">Home</a> / <a href="/shop/#digitali">Prodotti digitali</a> / Kakebo in due</p>
 <div class="pdp" data-view-content="kakebo-in-due" data-price="{DUE_PREZZO:.2f}">
 <div class="due-cover"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: Marta e Luca scrivono le spese nello stesso foglio, che dice Luca deve 85,17 € a Marta" width="1000" height="1120" fetchpriority="high"></div>
 <div class="buy">
