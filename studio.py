@@ -224,7 +224,7 @@ calc_css = """<style>.st-top .st-nav{display:none!important}body.studio .st-top{
 </style>
 """
 calc_body = """<div id="cl"><section class="wrap clhero"><div><small>GRATIS · PER CHI FA COLLABORAZIONI</small>
-<h1>Un Reel da 250 €.<br>Quanto puoi <em>spendere?</em></h1>
+<h1>Un Reel da 250&nbsp;€.<br>Quanto puoi <em>spendere?</em></h1>
 <p class="lead">Il calcolatore mette in fila tutte le tue collaborazioni: chi ti deve ancora pagare, quanto hai speso e quanto ti resta dopo aver messo da parte le tasse.</p>
 <form data-form="newsletter" data-evento="Lead" data-download="/calcolatore-reel/" data-download-label="Apri il calcolatore" data-no-autodownload data-ok="Fatto! Ti abbiamo mandato anche il link via email." id="iscrizione">
 <input type="hidden" name="fonte" value="risorsa-calcolatore-reel"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
