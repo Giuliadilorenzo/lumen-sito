@@ -15,7 +15,7 @@ export async function onRequest({request:r,env}){
   if(fd.get('accept')!=='yes')return dati({errore:'Per continuare accetta le condizioni.'},400)
   // Dal carrello laterale: 'pannello' = pagamento dentro il sito, 'pagina' = pagina di Stripe. Senza JavaScript: redirect.
   const modo=fd.get('modo'),chiave=String(env.STRIPE_PUBLISHABLE_KEY||'').trim(),dentro=modo==='pannello'&&/^pk_live_\w+$/.test(chiave)
-  const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':item,'metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':String(cent),'line_items[0][price_data][product_data][name]':'Kakebo in due • foglio Google','line_items[0][quantity]':'1',locale:'it','billing_address_collection':'auto'})
+  const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':item,'metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':String(cent),'line_items[0][price_data][product_data][name]':'Kakebo in due • file digitale','line_items[0][quantity]':'1',locale:'it','billing_address_collection':'auto'})
   const ritorno=sito+'/api/kakebo-in-due?order={CHECKOUT_SESSION_ID}'
   if(dentro){f.set('return_url',ritorno);f.set('redirect_on_completion','if_required')}
   else{f.set('success_url',ritorno);f.set('cancel_url',sito+'/prodotti/kakebo-in-due/')}
