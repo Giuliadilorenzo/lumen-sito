@@ -35,7 +35,7 @@ function emailCalcolatore(r) {
 <p style="margin:26px 0"><a href="${r.pagina}" style="${btn}">Apri il calcolatore</a></p>
 <p>Preferisci averlo sul computer, anche offline? <a href="${r.file}" style="color:#2B4BF2">Scarica il file</a> e aprilo con il browser. I dati restano solo lì.</p>
 <p><b>Un consiglio:</b> aggiorna la colonna «Incassato» il giorno stesso in cui arriva il bonifico. È il modo più semplice per non dover rincorrere nessuno a fine mese.</p>
-<p>Se ti serve anche un posto per brief, scadenze e media kit, c’è <a href="https://studio.ehilumen.com/creator-desk/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=calcolatore-0" style="color:#2B4BF2">Creator Desk</a>.</p>
+<p>Nei prossimi giorni ti scriviamo altre quattro volte: come chiedere un saldo in ritardo, cosa mettere per iscritto con un brand e come funziona <a href="https://studio.ehilumen.com/creator-desk/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=calcolatore-0" style="color:#2B4BF2">Creator Desk</a>, il nostro gestionale per creator.</p>
 <p>A presto,<br>Lumen Studio ✦</p>
 <p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai chiesto il calcolatore su studio.ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
 </div>`;

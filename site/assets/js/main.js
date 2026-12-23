@@ -174,7 +174,7 @@
           if (!form.hasAttribute('data-no-autodownload')) { var f = document.createElement('a'); f.href = dl; f.setAttribute('download', ''); document.body.appendChild(f); f.click(); f.remove(); }
         }
         if (form.dataset.unlock) unlock(form.dataset.unlock);
-        track(kind === 'newsletter' ? 'CompleteRegistration' : 'Lead', { content_name: kind });
+        track(form.dataset.evento || (kind === 'newsletter' ? 'CompleteRegistration' : 'Lead'), { content_name: kind });
       };
       if (endpoint) {
         fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })

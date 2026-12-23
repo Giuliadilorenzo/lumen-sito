@@ -195,6 +195,54 @@ studio_page("/creator-desk/", "Creator Desk · Gestionale per creator | Lumen St
 
 studio_page("/creator-desk/condizioni/", "Condizioni di vendita · Creator Desk | Lumen Studio", "Condizioni di vendita, diritto di recesso e dati del venditore di Creator Desk.", "<section class=\"wrap terms\" style=\"padding-block:56px 80px;max-width:820px\"><small><a href=\"/creator-desk/\">← Creator Desk</a></small><h1 style=\"font:850 clamp(34px,4vw,52px)/1.05 Gabarito,sans-serif;letter-spacing:-.04em;margin:18px 0 24px\">Condizioni di vendita</h1><p>Venditore: Lumen Studio di Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, ciao@ehilumen.com. Creator Desk 1.0, licenza individuale per uso anche professionale. Prezzo totale 29,70 € una tantum. Dopo il pagamento ricevi via email e sulla pagina di conferma un link personale per scaricare il file HTML. Conservane una copia. Richiede computer, browser moderno con JavaScript e memoria locale. Salva periodicamente il backup JSON. Nessun servizio cloud o abbonamento. Puoi usare e condividere i materiali che crei, senza rivendere o distribuire il software. Per i consumatori il termine di recesso è di 14 giorni dalla conclusione del contratto. Con la tua richiesta espressa di esecuzione immediata e la tua accettazione della perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a ciao@ehilumen.com indicando nome, ordine, data e volontà di recedere. Resta ferma la garanzia legale di conformità, inclusi i rimedi previsti dalla legge. Per assistenza e reclami contatta il venditore.</p><p>Per problemi tecnici o richieste relative all’ordine, scrivi dall’indirizzo usato per il pagamento indicando la data. Non inviare dati della carta. Per gestire pagamento e consegna utilizziamo Stripe e Brevo. Registriamo i dati necessari all’ordine e all’assistenza separatamente dai dati che inserisci nel gestionale. L’acquisto non ti iscrive alla newsletter.</p></section>")
 
+# Pagina di iscrizione per gli annunci: chiede l'email e apre il calcolatore gratuito (/calcolatore-reel/).
+calc_css = """<style>.st-top .st-nav{display:none!important}body.studio .st-top{padding-block:20px}
+#cl{overflow:clip;color:#1f1a1c;font:500 18px/1.48 Figtree,sans-serif}
+#cl h1,#cl h2,#cl h3{font:850 clamp(32px,3.8vw,56px)/1 Gabarito,sans-serif;letter-spacing:-.043em;margin:0}
+#cl h1{font-size:clamp(46px,5.6vw,84px);margin:16px 0 18px}
+#cl em{font-style:normal;background:linear-gradient(transparent 25%,#f7a8c8 25% 94%,transparent 94%)}
+#cl small{font:600 13px/1.4 'Geist Mono',monospace}
+#cl p{margin:0}
+.clhero{display:grid;grid-template-columns:1.02fr .98fr;gap:6%;align-items:center;padding-block:36px 72px}.clhero>*{min-width:0}
+#cl .lead{max-width:34em}
+#cl form{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 12px}
+#cl input[type=email]{flex:1 1 230px;min-width:0;border:2px solid #1f1a1c;border-radius:60px;padding:16px 20px;font:600 17px Figtree,sans-serif;background:#fff;color:#1f1a1c}
+#cl button{border:0;cursor:pointer;background:#1f1a1c;color:#fff;border-radius:60px;padding:17px 24px;font:750 17px Gabarito,sans-serif}
+#cl button:hover{background:#2b4bf2}#cl .form-msg{flex:1 1 100%;font-weight:700}#cl .form-msg:empty{display:none}
+#cl .hint{font-size:14px;line-height:1.45;max-width:44em}
+#cl .clsheet{background:#d6f27e;border-radius:32px;padding:26px}
+#cl .in{background:#fff;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#cl .in label{font-size:14px;font-weight:700;min-width:0;white-space:nowrap}#cl .in input{display:block;width:100%;min-width:0;margin-top:7px;background:#fbf1e6;border:0;border-radius:12px;padding:13px 10px;font:700 21px Gabarito,sans-serif;color:#1f1a1c}
+#cl .out{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+#cl .out div{background:#f7a8c8;border-radius:20px;padding:16px 20px;font-size:15px}#cl .out .big{grid-column:1/-1;background:#2b4bf2;color:#fff}
+#cl .out b{display:block;font:850 32px/1.1 Gabarito,sans-serif;letter-spacing:-.03em}#cl .out .big b{font-size:clamp(60px,8vw,104px);line-height:.95}
+#cl .clsheet .hint{margin-top:14px}
+.clwhat{background:#1f1a1c;color:#fff;padding-block:64px}#cl .clwhat h2{color:#fff;margin-bottom:30px}
+#cl dl{margin:0}#cl dl div{display:grid;grid-template-columns:.8fr 1.2fr;gap:5%;padding:20px 0;border-top:1px solid #ffffff44}#cl dt{font:800 25px/1.1 Gabarito,sans-serif;letter-spacing:-.025em}#cl dd{margin:0}
+#cl .again{display:inline-block;margin-top:26px;background:#d6f27e;color:#1f1a1c;border-radius:60px;padding:17px 24px;font:750 17px Gabarito,sans-serif;text-decoration:none}
+@media(max-width:900px){.clhero{grid-template-columns:1fr;gap:34px;padding-block:14px 52px}#cl .clsheet{padding:16px;border-radius:26px}#cl form button{flex:1 1 100%}#cl dl div{grid-template-columns:1fr;gap:6px}#cl .in{padding:14px;gap:9px}#cl .in label{font-size:13px;letter-spacing:-.01em}}
+</style>
+"""
+calc_body = """<div id="cl"><section class="wrap clhero"><div><small>GRATIS · PER CHI FA COLLABORAZIONI</small>
+<h1>Un Reel da 250 €.<br>Quanto puoi <em>spendere?</em></h1>
+<p class="lead">Il calcolatore mette in fila tutte le tue collaborazioni: chi ti deve ancora pagare, quanto hai speso e quanto ti resta dopo aver messo da parte le tasse.</p>
+<form data-form="newsletter" data-evento="Lead" data-download="/calcolatore-reel/" data-download-label="Apri il calcolatore" data-no-autodownload data-ok="Fatto! Ti abbiamo mandato anche il link via email." id="iscrizione">
+<input type="hidden" name="fonte" value="risorsa-calcolatore-reel"><input type="text" name="website" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="sr" for="cl-email">La tua email</label><input id="cl-email" name="email" type="email" required placeholder="la-tua@email.it" autocomplete="email"><button type="submit">Ricevi il calcolatore</button><p class="form-msg" role="status"></p></form>
+<p class="hint">Ti arrivano il calcolatore, qualche email su come lavorare con i brand e su Creator Desk, il nostro gestionale a pagamento, e la newsletter di Lumen. Ti cancelli con un clic. <a href="https://ehilumen.com/privacy/">Privacy</a></p></div>
+<div class="clsheet"><div class="in"><label>Compenso (€)<input type="number" inputmode="decimal" min="0" step="0.01" id="cf" value="250"></label><label>Incassato (€)<input type="number" inputmode="decimal" min="0" step="0.01" id="cp" value="100"></label><label>Spese (€)<input type="number" inputmode="decimal" min="0" step="0.01" id="cc" value="20"></label></div>
+<div class="out" aria-live="polite"><div>Da ricevere<b id="r1">150 €</b></div><div>Incassi meno spese<b id="r2">80 €</b></div><div class="big">Oggi puoi spendere<b id="r3">60 €</b></div></div>
+<p class="hint">Prova a cambiare le cifre. Qui mettiamo da parte il 25% per tasse e contributi: è un esempio, nel calcolatore scegli tu la percentuale.</p></div></section>
+<section class="clwhat"><div class="wrap"><h2>Cosa trovi nel calcolatore</h2>
+<dl><div><dt>Tutte le collaborazioni</dt><dd>Una riga per ogni brand: compenso, incassato e spese. Ne aggiungi quante vuoi.</dd></div>
+<div><dt>Il totale da ricevere</dt><dd>Vedi subito chi non ha ancora saldato, senza cercare nelle mail.</dd></div>
+<div><dt>I tuoi dati restano tuoi</dt><dd>Le cifre restano nel browser che usi. Lo apri da telefono o computer e puoi scaricare la tabella in CSV.</dd></div></dl>
+<a class="again" href="#iscrizione">Ricevi il calcolatore gratis</a></div></section></div>
+<script>(function(){var g=function(i){return document.getElementById(i)},n=function(i){return Math.max(0,parseFloat(g(i).value)||0)},e=function(v){return (Math.round(v*100)/100).toLocaleString('it-IT')+' €'};
+function c(){var f=n('cf'),p=n('cp'),s=p-n('cc');g('r1').textContent=e(Math.max(0,f-p));g('r2').textContent=e(s);g('r3').textContent=e(Math.max(0,s*.75))}
+['cf','cp','cc'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>"""
+studio_page("/calcolatore/", "Quanto ti resta di un Reel? Calcolatore gratuito per creator | Lumen Studio", "Calcolatore gratuito per creator: scopri chi ti deve ancora pagare e quanto ti resta di ogni collaborazione, tolte spese e tasse.", calc_body, extra=calc_css)
+
 # File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di studio.ehilumen.com da questa cartella.
 open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
 open(os.path.join(ROOT, "studio", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
