@@ -2,15 +2,19 @@ import {schedule} from '../_lib/gennaio.js';
 async function start(env){
  await env.DB.prepare('CREATE TABLE IF NOT EXISTS gennaio_invio (giorno INTEGER PRIMARY KEY, campagna INTEGER)').run();
  if((await env.DB.prepare('SELECT COUNT(*) AS n FROM gennaio_invio WHERE campagna IS NOT NULL').first()).n>=6)return;
+ let errore='';
  for(const ms of [1000,3000,6000]){
  await new Promise(resolve=>setTimeout(resolve,ms));
  const r=await (await schedule(env,true)).json();
  if(!r.error)return;
- if(!r.error.includes('no contacts')){console.error(r.error);return}
+ errore=r.error;
+ if(!errore.includes('no contacts'))break;
  }
- console.error('Gennaio: verificare iscrizione in Brevo');
+ console.error('Gennaio: campagne non programmate',errore);
+ // Mai in silenzio: chi si iscrive non riceverebbe le email della challenge.
+ if(env.NOTIFICHE_EMAIL)await brevoEmail(env,{to:env.NOTIFICHE_EMAIL,subject:'Challenge di gennaio: email non programmate',html:'<p>Brevo non ha programmato le sei email. Motivo: '+esc(errore)+'</p><p>Riprova da ehilumen.com/admin/gennaio/</p>'}).catch(()=>false);
 }
-import {json,readBody,clean,isEmail,sameOrigin,brevoEmail,BREVO_NEWSLETTER_LIST} from '../_lib/util.js';
+import {json,readBody,clean,isEmail,sameOrigin,brevoEmail,esc,BREVO_NEWSLETTER_LIST} from '../_lib/util.js';
 import {iscrivi} from '../_lib/iscrizioni.js';
 const pdf='https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf';
 const page='https://ehilumen.com/gennaio/';
