@@ -7,8 +7,8 @@ import {capiPurchase} from './desk.js'
 export const open=true
 export const sito='https://ehilumen.com'
 export const item='kakebo-in-due-v1'
-export const cent=1490
-export const price='14.90'
+export const cent=990
+export const price='9.90'
 const id='kakebo-in-due'
 export const linkFoglio=env=>{const m=String(env.KAKEBO_DUE_LINK||'').match(/docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/([\w-]{20,})/);return m?'https://docs.google.com/spreadsheets/d/'+m[1]+'/copy':''}
 async function setup(db){

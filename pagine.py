@@ -379,7 +379,7 @@ kakebo = f'''<section class="wrap product-intro">
 <div>{faq_html}</div>
 </div>
 </section>
-<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in versione digitale: scrivete tutti e due, anche dal telefono, e vedete subito se siete pari. 14,90 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
+<section class="wrap" style="padding-top:0" aria-label="Kakebo in due"><a class="due-band" href="/prodotti/kakebo-in-due/"><span class="stack" style="gap:8px"><b class="h h-m">Le spese le fate in due?</b><span>Kakebo in due è lo stesso metodo in versione digitale: scrivete tutti e due, anche dal telefono, e vedete subito se siete pari. 9,90 €.</span></span><span class="btn btn-ink">Scopri Kakebo in due</span></a></section>
 {add_btn("kakebo-2027", "mobile-buy btn btn-blu", "Acquista") if K_LIVE else '<a href="#acquista" class="mobile-buy btn btn-blu">Avvisami all’uscita</a>'}
 ''' + newsletter("Il 2027 comincia su carta.", "Il Kakebo 2027 è in arrivo. Iscriviti: ti scrivo appena esce, prima dei social." if not K_LIVE else "Iscriviti per ricevere le novità di Lumen.", "Avvisami", "Sei in lista! Ti scrivo appena esce.")
 pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
@@ -404,7 +404,7 @@ ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakeb
 def ispira_tile(u, frase, nome, ft, img):
     pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
     return f'<a class="isp" href="{u}"><span class="isp-img">{pic}</span><span class="isp-txt"><i class="hand">{frase}</i><b>{nome} →</b></span></a>'
-DUE_URL, DUE_PREZZO = "/prodotti/kakebo-in-due/", 14.90
+DUE_URL, DUE_PREZZO = "/prodotti/kakebo-in-due/", 9.90
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
 CARD_DUE = f'''<article class="pcard" data-cat="digitali">
 <a class="pimg pimg-photo" href="{DUE_URL}" tabindex="-1" style="background:#E2DCF7"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due" loading="lazy"></a>
@@ -548,7 +548,7 @@ DUE_FAQ = [("Serve un account Google?", "Sì, gratuito, per tutti e due. Il fogl
            ("Si collega alla banca?", "No. Le spese si scrivono a mano, una riga alla volta: è così che ci si accorge di dove vanno i soldi."),
            ("E se preferiamo la carta?", f'C’è il <a href="{K_URL}">Kakebo 2027</a>, il quaderno: stesso metodo, con la penna.')]
 DUE_SPECS = [("Cos’è", "un foglio Google, non un libro"), ("Come arriva", "link via email e sulla pagina di conferma"), ("Serve", "un account Google gratuito a testa"),
-             ("Dove si usa", "computer, tablet e telefono con Google Fogli"), ("Dentro", "9 pagine, dalle spese al riepilogo dell’anno"), ("Costo", "14,90 € una volta sola, niente abbonamento")]
+             ("Dove si usa", "computer, tablet e telefono con Google Fogli"), ("Dentro", "9 pagine, dalle spese al riepilogo dell’anno"), ("Costo", "9,90 € una volta sola, niente abbonamento")]
 due_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in DUE_FAQ)
 due_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in DUE_SPECS)
 due = f'''<section class="wrap product-intro">
@@ -613,7 +613,7 @@ due_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name
     "image": f"{DOMAIN}/assets/img/in-due/copertina.jpg", "description": "Foglio Google condiviso per le spese di coppia, con il metodo kakebo. Prodotto digitale.",
     "offers": {"@type": "Offer", "price": f"{DUE_PREZZO:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{DUE_URL}", "availability": "https://schema.org/InStock"}}, ensure_ascii=False)
 pages.append(page(DUE_URL, "Kakebo in due · le spese di coppia, scritte insieme | Lumen",
-    "Le spese di coppia, scritte insieme: segnate in due, anche dal telefono, dividete a metà o in base alle entrate e sapete sempre chi deve quanto a chi. 14,90 € una volta sola.",
+    "Le spese di coppia, scritte insieme: segnate in due, anche dal telefono, dividete a metà o in base alle entrate e sapete sempre chi deve quanto a chi. 9,90 € una volta sola.",
     due, "prodotto", og="in-due/copertina.jpg", extra=f'<script type="application/ld+json">{due_ld}</script>\n'))
 pages.append(page(DUE_URL + "condizioni/", "Condizioni di vendita · Kakebo in due | Lumen", "Condizioni di vendita, diritto di recesso e dati del venditore di Kakebo in due.",
 f'''<section class="wrap"><div class="prose"><p class="crumb"><a href="{DUE_URL}">← Kakebo in due</a></p><h1 class="h h-l">condizioni di vendita</h1>
