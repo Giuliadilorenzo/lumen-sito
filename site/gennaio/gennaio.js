@@ -31,6 +31,7 @@
    e.preventDefault();const button=form.querySelector('button');if(button.disabled)return;
    button.disabled=true;status.textContent='Un attimo…';
    try{
+    if(form.elements.lumen_vuoto)form.elements.lumen_vuoto.value='';
     const res=await fetch(form.action,{method:'POST',body:new FormData(form)});
     const data=await res.json();if(!res.ok||!data.ok)throw Error();
     form.reset();form.hidden=true;status.textContent=data.sent?'Ci sei! Controlla la posta o scarica subito il PDF qui sotto.':'Iscrizione registrata. Scarica subito il kit qui sotto, la mail di conferma non è partita.';

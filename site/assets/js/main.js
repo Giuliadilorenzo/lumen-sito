@@ -158,6 +158,8 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) { form.reportValidity(); return; }
+      // Il completamento automatico può riempire il campo nascosto: qui si svuota, resta utile contro gli invii senza browser.
+      var trappola = form.elements.lumen_vuoto; if (trappola) trappola.value = '';
       var data = new FormData(form);
       var endpoint = (C.forms || {})[kind];
       var ok = function (result) {
