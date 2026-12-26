@@ -10,6 +10,21 @@ const API = 'https://api.brevo.com/v3';
 const DISISCRITTO = /^(unsubscribed|contactFlaggedAsSpam)/i;
 const giorno = (ms) => new Date(ms).toISOString().slice(0, 10);
 
+const INDIRIZZO = 'https://ehilumen.com/api/brevo-disiscrizione';
+
+// Fa in modo che Brevo chiami questo indirizzo a ogni disiscrizione: se il collegamento manca, lo crea.
+async function collega(headers) {
+  try {
+    const r = await fetch(`${API}/webhooks?type=transactional`, { headers });
+    if (!r.ok && r.status !== 404) return false;
+    const { webhooks = [] } = r.ok ? await r.json() : {};
+    if (webhooks.some((w) => w.url === INDIRIZZO)) return true;
+    const c = await fetch(`${API}/webhooks`, { method: 'POST', headers, body: JSON.stringify({ type: 'transactional', url: INDIRIZZO, description: 'Lumen: disiscrizione unica', events: ['unsubscribed', 'spam'] }) });
+    if (!c.ok) console.error('Lumen: collegamento con Brevo non creato', c.status);
+    return c.ok;
+  } catch { return false; }
+}
+
 export async function onRequestPost({ request, env }) {
   let ev; try { ev = await request.json(); } catch { return json({ ok: false }, 400); }
   if (!ev || !['unsubscribed', 'spam'].includes(ev.event)) return json({ ok: true, ignorato: true });
@@ -35,5 +50,6 @@ export async function onRequestPost({ request, env }) {
   // Se l'elenco di Brevo non è ancora aggiornato, un errore fa ripetere la chiamata più tardi.
   const chiesta = clean(ev.email, 200).toLowerCase();
   const manca = isEmail(chiesta) && !emails.includes(chiesta);
-  return json({ ok: !errori && !manca }, errori || manca ? 503 : 200);
+  const collegato = await collega(headers);
+  return json({ ok: !errori && !manca, gestite: emails.length - errori, collegato }, errori || manca ? 503 : 200);
 }
