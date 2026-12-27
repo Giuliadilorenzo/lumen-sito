@@ -1405,7 +1405,7 @@ body:has(.due-carrello[open]){overflow:hidden}
 .v47-feature{background:#E9E2FC}
 @media (max-width:860px){.v47-gioco{grid-template-columns:1fr}.v47-pagine figure{grid-column:1/-1}}
 
-/* Caso Chiuso: pagine vere dell'interno e caso n. 5 giocabile */
+/* Caso Chiuso: pagine vere dell'interno (ingrandibili) e caso n. 5 giocabile */
 .cc-dentro{padding-top:clamp(48px,7vw,88px);scroll-margin-top:0}
 .cc-dentro>.lead{max-width:62ch;margin:14px 0 0}
 .cc-dentro figure{margin:0}

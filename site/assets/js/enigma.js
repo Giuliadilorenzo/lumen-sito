@@ -1,4 +1,4 @@
-/* Lumen · i casi da giocare sulla pagina (Visualizzato alle 23:47, Caso Chiuso) e le pagine da ingrandire. */
+/* Lumen · i casi da giocare sulla pagina (Visualizzato alle 23:47, Caso Chiuso) e le pagine del libro da ingrandire. */
 (function () {
   var lista = document.querySelector('.v47-lista'); if (!lista) return;
   var esito = document.querySelector('.v47-esito');
