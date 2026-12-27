@@ -1404,3 +1404,31 @@ body:has(.due-carrello[open]){overflow:hidden}
 .v47-pagine figcaption{margin-top:11px;font-size:16px;color:var(--ink-2)}
 .v47-feature{background:#E9E2FC}
 @media (max-width:860px){.v47-gioco{grid-template-columns:1fr}.v47-pagine figure{grid-column:1/-1}}
+
+/* Caso Chiuso: pagine vere dell'interno e caso n. 5 giocabile */
+.cc-dentro{padding-top:clamp(48px,7vw,88px);scroll-margin-top:0}
+.cc-dentro>.lead{max-width:62ch;margin:14px 0 0}
+.cc-dentro figure{margin:0}
+.cc-apri{display:block;border-radius:6px;cursor:zoom-in}
+.cc-apri:focus-visible{outline:3px solid var(--cobalto);outline-offset:4px}
+.cc-apri img{display:block;width:100%;height:auto;background:#fff;border-radius:6px;box-shadow:0 0 0 1.5px var(--line),0 16px 34px rgb(60 40 20/8%)}
+.cc-dentro figcaption{margin-top:13px;font-size:16px;line-height:1.4;color:var(--ink-2)}
+.cc-dentro figcaption b{display:block;font:700 19px/1.2 Gabarito,sans-serif;color:var(--ink);margin-bottom:3px}
+.cc-giochi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px;margin-top:32px}
+.cc-livelli{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.cc-villa{margin-top:32px!important}
+.cc-prova{background:#F9DC83}
+.cc-prova .v47-istr{color:var(--ink)}
+.cc-prova .v47-s:hover{border-color:#C79A12}
+.cc-prova .v47-s.no{background:#FCEBB8;color:#5B4A12}
+.cc-prova .v47-s.no small{color:#5B4A12}
+.cc-prova .v47-s.si{background:#fff}
+.cc-pianta{margin:0;background:#fff;border-radius:var(--r-lg);padding:clamp(12px,2vw,24px)}
+.cc-pianta img{display:block;width:100%;height:auto}
+.cc-pianta figcaption{margin:8px 8px 4px;font-size:15px;color:var(--ink-2)}
+.cc-zoom{width:min(96vw,1100px);max-width:none;max-height:94vh;padding:0;border:0;border-radius:12px;background:#fff;overflow:auto;cursor:zoom-out}
+.cc-zoom::backdrop{background:rgb(30 33 64/72%)}
+.cc-zoom img{display:block;width:100%;height:auto;cursor:default}
+.cc-chiudi{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--notte);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer;z-index:1}
+@media (max-width:860px){.cc-giochi{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
+@media (max-width:560px){.cc-livelli{gap:10px}.cc-livelli figcaption,.cc-giochi figcaption{font-size:15px}.cc-dentro figcaption b{font-size:16px}.cc-zoom img{width:auto;min-width:640px}.cc-zoom{width:96vw}}

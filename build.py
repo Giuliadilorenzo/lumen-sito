@@ -265,6 +265,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio.py"), encoding="utf-8").read())
 
 # ---------------- PRODOTTO ----------------
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "caso_chiuso.py"), encoding="utf-8").read())
 specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["specs"])
 pdp = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {P["name"]}</p>
@@ -278,18 +279,14 @@ pdp = f'''<section class="wrap product-intro">
 <div class="price">{eur(P["price"])} <span>IVA inclusa</span></div>
 <div class="purchase" id="acquista">
 {add_btn("caso-chiuso", "btn btn-blu", "Aggiungi al carrello · " + eur(P["price"]), "#novita", "Avvisami quando posso acquistarlo")}
-<a class="btn btn-line" data-amazon="caso-chiuso" href="#" hidden>Vedi il libro su Amazon</a>
+<a class="btn btn-line" href="#dentro">Guarda dentro il libro</a>
 <a class="shipping-link" href="/spedizioni-e-resi/">Informazioni su spedizioni e resi</a>
 </div>
 </div>
 </div>
 </section>
-<section class="wrap split proof">
-<div class="stack"><h2 class="h h-l">Il caso di Villa Ferri.</h2><p class="lead">{P["desc"]}</p></div>
-{mini_case()}
-</section>
-<section class="wrap product-details">
-<h2 class="h h-m">Dentro il libro.</h2>
+{cc_dentro}<section class="wrap product-details">
+<h2 class="h h-m">Il libro in breve.</h2>
 <div class="details-grid">
 <table class="specs"><tbody>{specs}</tbody></table>
 <div>
