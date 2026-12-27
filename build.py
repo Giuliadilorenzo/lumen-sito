@@ -82,6 +82,16 @@ PRODUCTS = {
         "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "128, in bianco e nero"), ("Enigmi", "50, ognuno su doppia pagina"),
                   ("Difficoltà", "17 facili, 21 medi, 12 difficili"), ("Soluzioni", "in fondo al libro, spiegate passo per passo")],
     },
+    "vostro-onore": {
+        "name": "Vostro Onore, è stata lei", "line": "giochi", "price": 12.99,
+        "subtitle": "Il libro gioco per mettere sotto processo le amiche",
+        "cover": "vostro-onore/copertina.jpg",
+        "desc": ("Ha detto “sto arrivando” ed era in doccia. Non aveva fame, poi ha mangiato le tue patatine. La tua felpa la indossa dal 2022. "
+                 "Scegliete l’imputata, nominate una giudice, tirate fuori le prove e ascoltate la difesa. "
+                 "Poi si sommano i punti e arriva la sentenza, con la sua pena."),
+        "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "128, in bianco e nero"), ("Processi", "40, ognuno su doppia pagina, più 7 da scrivere voi"),
+                  ("Giocatrici", "da 3 in su, circa 15 minuti a processo"), ("Dentro anche", "40 pene, codice dell’amicizia, mandati da mandare sul gruppo, diplomi")],
+    },
     "lato-a-lato-b": {
         "name": "Lato A / Lato B", "line": "agende", "price": 16.99,
         "subtitle": "Agenda non datata a due facciate · edizione Vinile",
@@ -261,6 +271,7 @@ def mini_case():
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visualizzato.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vostro_onore.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio.py"), encoding="utf-8").read())
 
@@ -328,9 +339,10 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 </div>
 {mini_case()}
 </section>
+<section class="wrap" style="padding-top:0"><a class="feature vo-feature" href="{URLS["vostro-onore"]}"><img src="/assets/img/{VO["cover"]}" alt="Copertina di Vostro Onore, è stata lei" width="1020" height="1530" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h2 class="h h-m">{VO_NOME}</h2><p class="lead">{VO["subtitle"]}: 40 casi, dalla felpa sparita al vocale di sette minuti.</p><span class="go">Prova un processo →</span></div></a></section>
 <section class="wrap" style="padding-top:0"><a class="feature v47-feature" href="{URLS["visualizzato-2347"]}"><img src="/assets/img/{VIS["cover"]}" alt="Copertina di Visualizzato alle 23:47" width="1020" height="1530" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h2 class="h h-m">{VIS["name"]}</h2><p class="lead">{VIS["subtitle"]}: chat, scontrini e orari per scoprire chi mente.</p><span class="go">Prova il primo caso →</span></div></a></section>
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
-pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, e Visualizzato alle 23:47, 50 enigmi d’amore moderno.", giochi, "linea"))
+pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, Visualizzato alle 23:47, 50 enigmi d’amore moderno, e Vostro Onore, è stata lei, per processare le amiche.", giochi, "linea"))
 
 ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
 ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">

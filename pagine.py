@@ -17,7 +17,7 @@ DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i sty
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
 URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/", "lato-a-lato-b": "/prodotti/lato-a-lato-b/", "uno-due-tre-corea": "/prodotti/uno-due-tre-corea/",
-        "visualizzato-2347": "/prodotti/visualizzato-alle-23-47/"}
+        "visualizzato-2347": "/prodotti/visualizzato-alle-23-47/", "vostro-onore": "/prodotti/vostro-onore-e-stata-lei/"}
 NUOVE = ("lato-a-lato-b", "uno-due-tre-corea")   # appena uscite: finché il link Amazon è vuoto il pulsante dice "Su Amazon a breve"
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 EXTRA_CAT = {"kakebo-2027": "per-i-soldi"}   # categorie in più nello shop, oltre alla linea
@@ -393,13 +393,17 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # Categorie del catalogo: un prodotto può stare in più categorie (data-cat). Ognuna ha il suo link diretto: /shop/#per-i-soldi, /shop/#digitali…
 # Scheda senza data-pid, come Kakebo in due: compare nello shop anche se il prodotto non è nel backoffice.
 VIS = PRODUCTS["visualizzato-2347"]
-CARD_VIS = f'''<article class="pcard" data-cat="giochi">
-<a class="pimg pimg-b" href="{URLS["visualizzato-2347"]}" tabindex="-1">{bollino("#F7A8C8", "novità", "bollino badge-b", 74)}<img src="/assets/img/{VIS["cover"]}" alt="Copertina di {VIS["name"]}" width="1020" height="1530" loading="lazy"></a>
+def card_nuova(pid):
+    p = PRODUCTS[pid]
+    return f'''<article class="pcard" data-cat="giochi">
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino("#F7A8C8", "novità", "bollino badge-b", 74)}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" width="1020" height="1530" loading="lazy"></a>
 <p class="lab">Giochi</p>
-<h3 class="h h-s"><a href="{URLS["visualizzato-2347"]}">{VIS["name"]}</a></h3>
-<p>{VIS["subtitle"]}</p>
-<div class="prow"><b class="pprice">{eur(VIS["price"])}</b>{add_btn("visualizzato-2347", "btn btn-ink pbtn", "Acquista", URLS["visualizzato-2347"], "Su Amazon a breve")}</div>
+<h3 class="h h-s"><a href="{URLS[pid]}">{p["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")}</a></h3>
+<p>{p["subtitle"]}</p>
+<div class="prow"><b class="pprice">{eur(p["price"])}</b>{add_btn(pid, "btn btn-ink pbtn", "Acquista", URLS[pid], "Su Amazon a breve")}</div>
 </article>'''
+VO = PRODUCTS["vostro-onore"]
+VO_NOME = VO["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")   # nei titoli si va a capo solo dopo la virgola
 CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
 filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k, t in CATEGORIE)
 ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
@@ -448,7 +452,7 @@ shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' f
 shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
 <div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
 <div class="filters" role="group" aria-label="Categorie">{filtri_html}</div>
-<div class="shop-grid">{CARD_VIS}{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{card_nuova("vostro-onore")}{card_nuova("visualizzato-2347")}{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 <section class="wrap sec-trust" aria-label="Perché comprare da Lumen"><ul class="trust">
 <li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>

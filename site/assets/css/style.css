@@ -1404,3 +1404,39 @@ body:has(.due-carrello[open]){overflow:hidden}
 .v47-pagine figcaption{margin-top:11px;font-size:16px;color:var(--ink-2)}
 .v47-feature{background:#E9E2FC}
 @media (max-width:860px){.v47-gioco{grid-template-columns:1fr}.v47-pagine figure{grid-column:1/-1}}
+
+/* Vostro Onore, è stata lei: il processo da provare (usa anche .v47-testa, .v47-gioco, .v47-m, .v47-pagine) */
+.vo-prova{background:#FCDBE6;--vo-rosso:#C9223F;--vo-notte:#2A2350}
+.vo-prova .v47-testa h2{text-wrap:balance}
+.vo-tab{display:inline-block;margin:0 0 0 22px;background:#F7A9C3;color:var(--vo-notte);font:700 17px/1 Gabarito,sans-serif;padding:14px 24px 12px;border-radius:14px 14px 0 0}
+.vo-corpo{background:#F7A9C3;color:var(--vo-notte);border-radius:var(--r-lg);padding:clamp(20px,2.8vw,34px)}
+.vo-corpo>p{margin:14px 0 20px;font-size:18px;line-height:1.5}
+.vo-chat{display:flex;flex-direction:column;gap:9px;background:#FCDBE6;border-radius:18px;padding:18px}
+.vo-chat p{margin:0}
+.vo-chat .v47-m.io{background:var(--vo-notte)}
+.vo-due{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:22px}
+.vo-due h4,.vo-verb legend{font:700 20px/1.1 Gabarito,sans-serif;letter-spacing:-.01em;margin:0 0 8px;padding:0}
+.vo-due ol{margin:0;padding-left:20px;font-size:16px;line-height:1.4}
+.vo-due li+li{margin-top:7px}
+.vo-verb{background:#FFF8F1;color:var(--vo-notte);border-radius:var(--r-lg);padding:clamp(20px,2.8vw,34px);box-shadow:0 16px 34px rgb(125 31 66/12%);display:grid;gap:18px}
+.vo-verb fieldset{border:0;margin:0;padding:0;min-width:0}
+.vo-voce{display:grid;grid-template-columns:24px 1fr auto;gap:13px;align-items:center;padding:12px 0;border-top:1.5px solid #F3CBD8;cursor:pointer;font-size:17px;line-height:1.3}
+.vo-voce input{width:24px;height:24px;margin:0;accent-color:var(--vo-rosso)}
+.vo-voce b{font:700 20px/1 Gabarito,sans-serif}
+.vo-tot{display:flex;justify-content:space-between;align-items:center;margin:0;font:800 26px/1 Gabarito,sans-serif}
+.vo-tot output{min-width:76px;text-align:center;border:2px solid var(--vo-notte);border-radius:14px;padding:12px 16px}
+.vo-verb .btn{justify-self:start}
+.vo-esito:empty{display:none}
+.vo-esito{font-size:18px;line-height:1.4;display:grid;gap:14px;justify-items:start}
+.vo-esito b{font:800 clamp(34px,4vw,46px)/1 Gabarito,sans-serif;letter-spacing:-.03em;border:4px solid;border-radius:14px;padding:9px 20px 13px;transform:rotate(-3deg);margin:6px 0}
+.vo-esito.si b{color:var(--vo-rosso)}
+.vo-esito.no b{color:var(--cobalto)}
+.vo-pene p{margin:0 0 12px;font-weight:700}
+.vo-pene div{display:flex;flex-wrap:wrap;gap:9px}
+.vo-num{appearance:none;width:54px;height:54px;border:0;border-radius:50%;background:#FCDBE6;color:var(--vo-notte);font:700 20px/1 Gabarito,sans-serif;cursor:pointer}
+.vo-num:hover{background:#F7A9C3}
+.vo-num[aria-pressed=true]{background:var(--vo-rosso);color:#fff}
+.vo-num:focus-visible,.vo-voce input:focus-visible{outline:3px solid var(--cobalto);outline-offset:2px}
+.vo-pene .vo-pena{margin:16px 0 0;font:700 23px/1.25 Gabarito,sans-serif;min-height:58px}
+.vo-feature{background:#FCDBE6}
+@media (max-width:480px){.vo-due{grid-template-columns:1fr}}
