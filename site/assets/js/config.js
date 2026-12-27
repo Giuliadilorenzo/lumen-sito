@@ -22,7 +22,8 @@ window.LUMEN = {
     "kakebo-2027": "https://www.amazon.it/dp/B0HWFBJ1S6",
     // Nuove uscite: incolla il link quando Amazon le approva. Finché è vuoto il pulsante dice "Su Amazon a breve".
     "lato-a-lato-b": "https://www.amazon.it/dp/B0HX64Z2GK",
-    "uno-due-tre-corea": "https://amzn.eu/d/03oh1Nly"
+    "uno-due-tre-corea": "https://amzn.eu/d/03oh1Nly",
+    "visualizzato-2347": ""
   },
   // Tag Amazon Attribution (Amazon Ads → Misurazione → Amazon Attribution), usati dalla landing delle ads.
   // Incolla qui l'URL completo del tag. Se è vuoto la landing usa il link Amazon normale.

@@ -72,6 +72,16 @@ PRODUCTS = {
         "specs": [("Formato", "21,6 × 27,9 cm, brossura"), ("Pagine", "246"), ("Giochi", "200 più il caso finale"),
                   ("Difficoltà", "tre livelli, con tutte le soluzioni"), ("Per chi", "per adulti, da soli o in compagnia")],
     },
+    "visualizzato-2347": {
+        "name": "Visualizzato alle 23:47", "line": "giochi", "price": 12.99,
+        "subtitle": "50 enigmi d’amore moderno da risolvere con la logica",
+        "cover": "visualizzato/copertina.jpg",
+        "desc": ("Un like a una foto del 2019 alle due di notte. Una febbre che viene solo il sabato sera. Una nonna morta già tre volte quest’anno. "
+                 "Cinquanta piccoli casi d’amore moderno: leggi le chat, controlla gli scontrini, incrocia gli orari e scopri chi mente. "
+                 "Le soluzioni arrivano tutte alle 23:47."),
+        "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "128, in bianco e nero"), ("Enigmi", "50, ognuno su doppia pagina"),
+                  ("Difficoltà", "17 facili, 21 medi, 12 difficili"), ("Soluzioni", "in fondo al libro, spiegate passo per passo")],
+    },
     "lato-a-lato-b": {
         "name": "Lato A / Lato B", "line": "agende", "price": 16.99,
         "subtitle": "Agenda non datata a due facciate · edizione Vinile",
@@ -250,6 +260,7 @@ def mini_case():
 </div>"""
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visualizzato.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio.py"), encoding="utf-8").read())
 
@@ -317,8 +328,9 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 </div>
 {mini_case()}
 </section>
+<section class="wrap" style="padding-top:0"><a class="feature v47-feature" href="{URLS["visualizzato-2347"]}"><img src="/assets/img/{VIS["cover"]}" alt="Copertina di Visualizzato alle 23:47" width="1020" height="1530" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h2 class="h h-m">{VIS["name"]}</h2><p class="lead">{VIS["subtitle"]}: chat, scontrini e orari per scoprire chi mente.</p><span class="go">Prova il primo caso →</span></div></a></section>
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
-pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
+pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, e Visualizzato alle 23:47, 50 enigmi d’amore moderno.", giochi, "linea"))
 
 ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
 ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">
