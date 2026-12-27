@@ -84,7 +84,7 @@
     var io = new IntersectionObserver(function (ents) {
       ents.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('main section h2, .shop-grid > *, .cats-nav > a, .promise > div, .steps-mini li, .sheet, .photo, .mosaic > *').forEach(function (el, i) {
+    document.querySelectorAll('main section h2, .cats-nav > a, .promise > div, .steps-mini li, .sheet, .photo, .mosaic > *').forEach(function (el, i) {
       el.classList.add('rv'); el.style.setProperty('--d', (i % 6) * 70 + 'ms'); io.observe(el);
     });
   }

@@ -117,9 +117,17 @@
     var applica = function () {
       var b = bottone(location.hash.slice(1)) || bottone(''), f = b.getAttribute('data-filter');
       filtri.querySelectorAll('[data-filter]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      document.querySelectorAll('.shop-grid .pcard').forEach(function (c) {
-        c.hidden = c.getAttribute('data-off') === '1' || (!!f && (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + f + ' ') < 0);
+      var schede = Array.prototype.slice.call(document.querySelectorAll('.shop-grid .pcard'));
+      var dentro = function (c, k) { return (' ' + c.getAttribute('data-cat') + ' ').indexOf(' ' + k + ' ') >= 0; };
+      var attiva = function (c) { return c.getAttribute('data-off') !== '1'; };
+      schede.forEach(function (c) { c.hidden = !attiva(c) || (!!f && !dentro(c, f)); });
+      // quanti prodotti ci sono in ogni categoria ("Tutto" non conta quelli in arrivo)
+      filtri.querySelectorAll('[data-filter]').forEach(function (x) {
+        var k = x.getAttribute('data-filter'), n = x.querySelector('small');
+        if (n) n.textContent = schede.filter(function (c) { return attiva(c) && !c.classList.contains('pquiz') && (k ? dentro(c, k) : !dentro(c, 'arrivo')); }).length;
       });
+      var arrivi = document.querySelector('.arrivi');
+      if (arrivi) arrivi.hidden = !arrivi.querySelector('.pcard:not([hidden])');
     };
     filtri.addEventListener('click', function (e) {
       var b = e.target.closest('[data-filter]'); if (!b) return;

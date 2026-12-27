@@ -223,17 +223,6 @@ details p{margin:10px 0 0;color:var(--ink-2)}
 .proof { gap: clamp(26px, 6vw, 80px); }
 .proof > * { flex-basis: 330px; }
 .proof .jump-link { align-self: flex-start; }
-.mini-case {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
-  padding: clamp(22px, 4vw, 44px);
-  border: 1px solid #BDC9FF;
-  border-radius: var(--r-lg);
-  background: var(--lilla);
-}
-.mini-case > p { margin: 0; }
-.mini-case details { padding: 10px 0 0; border-top: 1px solid #A1AFF4; border-bottom: 0; }
 .line-hero .drop-copy h1 { max-width: 12ch; }
 .collections { padding-top: 0; }
 .collections .card { padding: 28px 20px; min-height: 170px; }
@@ -1467,3 +1456,51 @@ body:has(.due-carrello[open]){overflow:hidden}
 .cc-chiudi{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--notte);color:#fff;font:700 16px Figtree,sans-serif;cursor:pointer;z-index:1}
 @media (max-width:860px){.cc-giochi{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px}}
 @media (max-width:560px){.cc-livelli{gap:10px}.cc-livelli figcaption,.cc-giochi figcaption{font-size:15px}.cc-dentro figcaption b{font-size:16px}.cc-zoom img{width:auto;min-width:640px}.cc-zoom{width:96vw}}
+
+/* ---------- catalogo e pagine di linea (28 dicembre 2026) ---------- */
+.filters small{margin-left:7px;font-size:.82em;font-weight:600;opacity:.6}
+.pquiz{justify-content:center;align-items:flex-start;gap:14px;background:var(--lilla);border-radius:var(--r-lg);padding:clamp(18px,2vw,28px);text-decoration:none}
+.pquiz .btn{margin-top:6px}
+.arrivi{margin-top:clamp(40px,5vw,64px)}
+.arrivi[hidden]{display:none}
+.arrivi>h2{margin:0 0 18px}
+.arrivi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.arrivi-grid .pcard{display:grid;grid-template-columns:112px minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:20px;row-gap:4px}
+.arrivi-grid .pcard[hidden]{display:none}
+.arrivi-grid .pimg{grid-row:1/6;margin:0;border-radius:18px}
+.arrivi-grid .lab{display:none}
+.arrivi-grid h3{grid-row:2;font-size:20px}
+.arrivi-grid .pcard>p:not(.lab){grid-row:3}
+.arrivi-grid .prow{grid-row:4;margin-top:4px}
+.arrivi-grid .cop .hand{font-size:15px}
+.arrivi-grid .cop-si .hand{font-size:28px}
+.linea-testa{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(24px,3vw,36px)}
+.linea-testa .lead{margin:0;max-width:480px}
+.vetrina{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,36px)}
+.vetrina .pcard .pimg{aspect-ratio:1}
+.vetrina .pcard .pimg-b>img{position:absolute;inset:0;margin:auto;width:auto;height:80%}
+.perche{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;margin:12px 0 4px;font-size:15px;line-height:1.4}
+.perche dt,.perche dd{margin:0;padding:9px 0;border-top:1px solid var(--line)}
+.perche dt{font-weight:700;padding-right:16px}
+.perche dd{color:var(--ink-2)}
+.aperti{display:grid;gap:clamp(16px,2vw,24px)}
+.aperti>h2{margin:0 0 8px}
+.aperti{padding-top:clamp(24px,3vw,40px)}
+.aperti+.shop-faq{padding-top:0}
+.aperto{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--bg);border-radius:var(--r-lg);padding:clamp(20px,3vw,40px)}
+.aperto .stack{gap:14px;align-items:flex-start}
+.aperto p{margin:0}
+.aperto-pag{display:flex;gap:14px;min-width:0}
+.aperto-pag img{flex:var(--r) 1 0;min-width:0;width:0;height:auto;aspect-ratio:var(--r);border-radius:6px;background:#fff;box-shadow:0 10px 24px rgb(20 20 20 / 14%)}
+@media (max-width:900px){
+  .arrivi-grid,.vetrina{grid-template-columns:1fr}
+  .vetrina{gap:40px}
+  .vetrina .pcard .pimg{aspect-ratio:5/4}
+  .vetrina .pcard>p,.vetrina .perche{font-size:15px}
+  .vetrina .pcard h3{font-size:25px}
+  .vetrina .prow{flex-direction:row;align-items:center}
+  .aperto{grid-template-columns:minmax(0,1fr)}
+  .aperto-pag{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(20px,3vw,40px));padding:4px clamp(20px,3vw,40px) 18px}
+  .aperto-pag img{flex:none;width:auto;height:250px;scroll-snap-align:center}
+}
+@media (max-width:600px){.pquiz{padding:16px;gap:10px}.pquiz b{font-size:22px}.pquiz>span:not(.lab):not(.btn){font-size:13px}.pquiz .btn{font-size:14px;padding:10px 14px}}

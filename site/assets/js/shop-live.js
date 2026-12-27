@@ -38,10 +38,10 @@
           if (btn && btn.hasAttribute('data-add')) btn.outerHTML = p.esaurito ? '<span class="btn btn-line pbtn" aria-disabled="true">Esaurito</span>' : '<a class="btn btn-line pbtn" href="' + esc(p.url) + '#acquista">Avvisami all’uscita</a>';
         }
       });
-      // primo teaser "in arrivo": le schede nuove vanno prima
-      var dopo = grid.querySelector('.pcard:not([data-pid])');
+      // i prodotti nuovi vanno in fondo alla griglia, prima del riquadro del quiz; nelle pagine di linea solo quelli della linea
+      var dopo = grid.querySelector('.pquiz'), soloLinea = grid.getAttribute('data-linea');
       lista.forEach(function (p) {
-        if (presenti[p.id] || p.url.indexOf('/p/') !== 0) return;
+        if (presenti[p.id] || p.url.indexOf('/p/') !== 0 || (soloLinea && p.linea !== soloLinea)) return;
         var el = document.createElement('div'); el.innerHTML = scheda(p); var card = el.firstChild;
         grid.insertBefore(card, dopo);
         var b = card.querySelector('[data-add]'); if (b && window.LumenCart) window.LumenCart.setup(b);
@@ -55,7 +55,7 @@
       var arrivo = ci.arrivo;
       lista.forEach(function (p) {
         if (ci[p.linea] || !p.linea) return;
-        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-filter', p.linea); b.setAttribute('aria-pressed', 'false'); b.textContent = linea(p.linea);
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-filter', p.linea); b.setAttribute('aria-pressed', 'false'); b.textContent = linea(p.linea); b.appendChild(document.createElement('small'));
         filtri.insertBefore(b, arrivo || null); ci[p.linea] = b;
       });
     }

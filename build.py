@@ -261,14 +261,6 @@ P = PRODUCTS["caso-chiuso"]
 
 PRODUCT_URL = "/prodotti/caso-chiuso/"
 
-def mini_case():
-    return """<div class="mini-case">
-<p class="lab">Mini-enigma di Lumen</p>
-<h3 class="h h-m">Dov’è la chiave?</h3>
-<p>È in uno di tre cassetti: blu, rosa o verde. Il blu è vuoto. Se fosse nel verde, il cassetto sarebbe aperto, ma è chiuso.</p>
-<details><summary>Scopri la soluzione</summary><p>Nel cassetto rosa. Il blu è vuoto e il verde è chiuso: resta solo il rosa.</p></details>
-</div>"""
-
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visualizzato.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vostro_onore.py"), encoding="utf-8").read())
@@ -317,28 +309,22 @@ pages.append(page(PRODUCT_URL, "Caso Chiuso · 200 enigmi gialli | Lumen", "Caso
                   extra=f'<script type="application/ld+json">{cc_ld}</script>\n'))
 
 # ---------------- LINEA GIOCHI ----------------
-giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
-<div class="drop-copy stack">
-<p class="lab">Lumen Giochi</p>
-<h1 class="h" id="titolo-giochi">Hai fiuto da <em>detective?</em></h1>
-<p class="lead"><strong>Caso Chiuso</strong> è il nostro primo libro. Tra messaggi cifrati, interrogatori e griglie di logica, hai 200 enigmi per mettere alla prova il tuo intuito.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{PRODUCT_URL}">Scopri Caso Chiuso · {eur(P["price"])}</a><a href="#prova" class="jump-link">Prova un enigma</a></div>
-</div>
-<figure class="drop-art"><img src="/assets/img/lumen-enigmi.svg" alt="Due mani risolvono un enigma a penna, accanto a una tazza di caffè" width="1000" height="667" fetchpriority="high"></figure>
+giochi = f'''<section class="wrap product-intro linea" aria-labelledby="titolo-giochi">
+<p class="crumb"><a href="/">Home</a> / <a href="/shop/">Shop</a> / Giochi</p>
+<div class="linea-testa"><h1 class="h h-l" id="titolo-giochi">Giochi.</h1><p class="lead">Libri da risolvere con una penna, oppure con le amiche intorno al tavolo. Scegli il tuo.</p></div>
+{vetrina([
+  (pcard("caso-chiuso"), [("Per te se", "ami i gialli e vuoi tanti giochi diversi"), ("Si gioca", "da soli o in compagnia"), ("Dentro", "200 enigmi in tre livelli, più il caso finale di Villa Ferri"), ("Formato", "246 pagine, 21,6 × 27,9 cm")]),
+  (card_nuova("vostro-onore"), [("Per te se", "la tua amica ha detto “sto arrivando” ed era in doccia"), ("Si gioca", "da 3 in su, circa 15 minuti a processo"), ("Dentro", "40 processi e 40 pene, più 7 casi da scrivere voi"), ("Formato", "128 pagine, 15,2 × 22,9 cm")]),
+  (card_nuova("visualizzato-2347"), [("Per te se", "leggi le chat come un detective"), ("Si gioca", "con la logica: 17 casi facili, 21 medi, 12 difficili"), ("Dentro", "50 casi tra chat, scontrini e orari"), ("Formato", "128 pagine, 15,2 × 22,9 cm")]),
+], "giochi")}
 </section>
-<div class="drop-facts" aria-label="In breve"><span>200 enigmi</span>{spark()}<span>3 livelli di difficoltà</span>{spark()}<span>Un caso finale a Villa Ferri</span></div>
-<section class="wrap split proof" id="prova">
-<div class="stack">
-<p class="lab">Un assaggio del gioco</p>
-<h2 class="h h-l">Parti da un indizio.</h2>
-<p class="lead">Ti bastano un minuto e un po’ di intuito. Leggi, escludi le ipotesi e poi controlla la soluzione.</p>
-<a class="jump-link" href="{PRODUCT_URL}">Scopri cosa c’è nel libro</a>
-</div>
-{mini_case()}
+<section class="wrap aperti" aria-labelledby="t-aperti"><h2 class="h h-l" id="t-aperti">Provane uno adesso.</h2>
+{dentro("Caso Chiuso", "Delitti in pianta, casseforti, interrogatori: otto giochi diversi, un caso per pagina. Il n. 5 lo risolvi qui.", [("caso-chiuso/delitto.webp", "Caso Chiuso: un delitto in pianta", 1000, 1294), ("caso-chiuso/cassaforte.webp", "Caso Chiuso: la cassaforte, una griglia di numeri", 1000, 1294), ("caso-chiuso/interrogatorio.webp", "Caso Chiuso: un interrogatorio con griglia logica", 1000, 1294)], PRODUCT_URL + "#prova", "Prova il caso n. 5", "#FBEBC0")}
+{dentro("Vostro Onore, è&nbsp;stata&nbsp;lei", "C’è un’accusa, ci sono le prove, c’è una difesa poco credibile. Segna i punti e leggi la sentenza: la giudice sei tu.", [("vostro-onore/pagine-nonhofame.webp", "Vostro Onore: il processo “Non ho fame”, con prove e verbale", 1200, 900), ("vostro-onore/pagine-ex.webp", "Vostro Onore: il processo “Ha riscritto all’ex”", 1200, 900)], URLS["vostro-onore"] + "#prova", "Apri il primo processo", "#FBDDE8")}
+{dentro("Visualizzato alle 23:47", "Una chat, qualche indizio, una domanda. Incroci gli orari e scopri chi mente.", [("visualizzato/pagine-tavolo.webp", "Visualizzato alle 23:47: il caso Tavolo nove", 1200, 900), ("visualizzato/pagine-nonna.webp", "Visualizzato alle 23:47: il caso È morta la nonna", 1200, 900)], URLS["visualizzato-2347"] + "#prova", "Risolvi il primo caso", "#E7E1FA")}
 </section>
-<section class="wrap" style="padding-top:0"><a class="feature vo-feature" href="{URLS["vostro-onore"]}"><img src="/assets/img/{VO["cover"]}" alt="Copertina di Vostro Onore, è stata lei" width="1020" height="1530" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h2 class="h h-m">{VO_NOME}</h2><p class="lead">{VO["subtitle"]}: 40 casi, dalla felpa sparita al vocale di sette minuti.</p><span class="go">Prova un processo →</span></div></a></section>
-<section class="wrap" style="padding-top:0"><a class="feature v47-feature" href="{URLS["visualizzato-2347"]}"><img src="/assets/img/{VIS["cover"]}" alt="Copertina di Visualizzato alle 23:47" width="1020" height="1530" loading="lazy"><div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Novità</p><h2 class="h h-m">{VIS["name"]}</h2><p class="lead">{VIS["subtitle"]}: chat, scontrini e orari per scoprire chi mente.</p><span class="go">Prova il primo caso →</span></div></a></section>
-''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
+<section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sui giochi.</h2><div class="faq"><details><summary>Ci sono le soluzioni?</summary><p>Sì, in Caso Chiuso e in Visualizzato alle 23:47 le trovi tutte nel libro. In Vostro Onore, è stata lei decide la giudice, sommando i punti.</p></details><details><summary>Da quale comincio?</summary><p>Se vuoi giocare per conto tuo, Caso Chiuso parte da enigmi facili e sale di livello. Se siete almeno in tre, Vostro Onore, è stata lei è pensato per ridere in gruppo.</p></details><details><summary>Dove si comprano?</summary><p>Su Amazon. Caso Chiuso è già disponibile. Gli altri due arrivano a breve: finché non ci sono, il pulsante dice “Su Amazon a breve” e intanto puoi provare il primo caso qui sul sito.</p></details></div></section>
+''' + newsletter("Quale sarà il prossimo caso?", "Ti scriviamo solo quando esce un gioco nuovo.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, Visualizzato alle 23:47, 50 enigmi d’amore moderno, e Vostro Onore, è stata lei, per processare le amiche.", giochi, "linea"))
 
 ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
