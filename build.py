@@ -249,6 +249,7 @@ def mini_case():
 <details><summary>Scopri la soluzione</summary><p>Nel cassetto rosa. Il blu è vuoto e il verde è chiuso: resta solo il rosa.</p></details>
 </div>"""
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "adesivi.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio.py"), encoding="utf-8").read())
@@ -320,19 +321,7 @@ giochi = f'''<section class="drop-hero wrap" aria-labelledby="titolo-giochi">
 ''' + newsletter("Quale sarà il prossimo caso?", "Iscriviti per conoscere i prossimi libri di Lumen Giochi.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "Scopri i libri di enigmi di Lumen. Prova un mini-enigma gratuito e scopri Caso Chiuso, il libro con 200 giochi di logica e un mistero finale.", giochi, "linea"))
 
-ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
-ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">
-<div class="stack">
-<span class="lab">In arrivo · Foglio 04</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">adesivi</span></h1>
-<h2 class="h h-m" style="margin:0">Vita vera.</h2>
-<p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, pausa pranzo sacra e un “torno subito (forse)” da attaccare dove serve.</p>
-<p style="margin:0;font-size:17px">Un foglio A5 su pellicola rimovibile, pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
-<a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
-</div>
-<figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
-</section>''' + newsletter("avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.", attesa="linea-adesivi")
-pages.append(page("/linee/adesivi/", "Adesivi · lumen", ad_text, ad_body, "linea"))
+pages.append(page(AD_URL, "Adesivi per agenda: il quiz e i fogli A5 | Lumen", "Che adesivo sei? Cinque domande per trovare il foglio che ti somiglia, poi lo provi sulla copertina della tua agenda. Quattro fogli A5 di Lumen, in arrivo.", adesivi_page(), "linea"))
 
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">

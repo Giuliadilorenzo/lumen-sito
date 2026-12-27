@@ -50,7 +50,7 @@ def tcard(href, title, text, art, cat="arrivo"):
 </article>'''
 
 def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", '<span class="cop" style="background:#F6BFD3"><span class="cop-foto"></span><span class="hand">ricordi</span></span>', "arrivo diari")
-def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Adesivi · Vita vera", "13 adesivi per pc, agenda e borraccia.", '<img class="cop-adesivo" src="/assets/img/adesivi/boh.webp" alt="" loading="lazy">', "arrivo adesivi")
+def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Fogli adesivi", "Quattro fogli A5 per vestire la tua agenda.", '<img class="cop-adesivo" src="/assets/img/adesivi/boh.webp" alt="" loading="lazy">', "arrivo adesivi")
 def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", '<span class="cop cop-si" style="background:#2B4BF2"><span class="hand">sì.</span></span>', "arrivo matrimonio")
 
 # ---------- recensioni e foto dei clienti: le sezioni compaiono solo quando qui c'è qualcosa ----------
@@ -241,6 +241,7 @@ home = f'''<section class="hero5" aria-labelledby="titolo-home"><div class="wrap
 <img data-drag class="st st-img" style="--x:93%;--y:8%;--xm:90%;--ym:64%;--r:0deg;width:clamp(19px,2.66vw,34px)" src="/assets/img/adesivi/stella-cobalto.webp" alt="" draggable="false" loading="lazy">
 </div>
 <p class="fine" style="margin-top:12px">Qui li sposti con il dito. Sul foglio vero fai lo stesso, ma su pc, agenda e borraccia.</p>
+<a class="btn btn-blu" href="/linee/adesivi/" style="margin-top:14px">Fai il quiz: che adesivo sei?</a>
 </div></section>
 <section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
 <div class="stack">
@@ -390,7 +391,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # ================= SHOP =================
 # Il catalogo con le categorie apre la pagina, poi garanzie, scelta tra Kakebo di carta e digitale, ispirazioni, quiz, regalo, domande (deciso da Giulia, 23/12/2026).
 # Categorie del catalogo: un prodotto può stare in più categorie (data-cat). Ognuna ha il suo link diretto: /shop/#per-i-soldi, /shop/#digitali…
-CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
+CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("adesivi", "Adesivi"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
 filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}</button>' for k, t in CATEGORIE)
 ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
           (URLS["lato-a-lato-b"], "girala: dall’altra parte ci sono le serate da ricordare", "Lato A / Lato B", "foto-lato-b-serate", None),
@@ -438,7 +439,7 @@ shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' f
 shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
 <div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
 <div class="filters" role="group" aria-label="Categorie">{filtri_html}</div>
-<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div>
+<div class="shop-grid">{pcard("lato-a-lato-b")}{pcard("uno-due-tre-corea")}{pcard("kakebo-2027")}{pcard("caso-chiuso")}{CARD_DUE}{FOGLI_CARDS()}{TEASER_DIARI()}{TEASER_MATR()}</div>
 </section>
 <section class="wrap sec-trust" aria-label="Perché comprare da Lumen"><ul class="trust">
 <li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>

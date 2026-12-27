@@ -8,6 +8,7 @@ export const LISTE_ATTESA = Object.freeze({
   'drop-lato-ab': 17, 'pdp-lato-a-lato-b': 17,
   'drop-planner-korea': 18, 'pdp-uno-due-tre-corea': 18,
   'drop-adesivi-vita-vera': 19, 'linea-adesivi': 19,
+  'foglio-lato-b': 19, 'foglio-planner': 19, 'foglio-kakebo-kit': 19, 'foglio-vita-vera': 19,
   'linea-diari': 20,
 });
 
