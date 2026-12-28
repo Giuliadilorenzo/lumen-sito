@@ -24,7 +24,7 @@ def studio_page(path, title, desc, body, extra=""):
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
 <a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a>
-<nav class="st-nav" aria-label="Menu principale"><a href="/#percorso">Il percorso</a><a href="/#cosa">Cosa faccio</a><a href="/#chi">Chi c’è dietro</a><a href="/creator-desk/">Creator Desk</a><a class="btn btn-ink" href="/#contatto">Scrivimi</a></nav>
+<nav class="st-nav" aria-label="Menu principale"><a href="/#percorso">Il percorso</a><a href="/#casi">Casi studio</a><a href="/#cosa">Cosa faccio</a><a href="/#chi">Chi c’è dietro</a><a href="/creator-desk/">Creator Desk</a><a class="btn btn-ink" href="/#contatto">Scrivimi</a></nav>
 </header>
 <main id="contenuto">
 {body}
@@ -33,7 +33,7 @@ def studio_page(path, title, desc, body, extra=""):
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Performance marketing per chi vende online.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="/#ads">Campagne pubblicitarie</a></li><li><a href="/#siti">Sito e conversione</a></li><li><a href="/#email">Email marketing e automazioni</a></li><li><a href="/creator-desk/">Creator Desk</a></li></ul></div>
-<div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="/#casi">Casi studio</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva>P.IVA 04611870983</span></span></div>
@@ -100,6 +100,46 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 </form>
 </div></section>'''
 
+# Casi studio: sempre in forma anonima (solo il settore), con periodo, fonte e limiti dei dati.
+def st_cento(quota, testo):
+    """Cento visite, un pallino ciascuna: pieni quelli con un prodotto nel carrello (l'ultimo può essere pieno in parte)."""
+    p = "".join(f'<i style="--q:{round(max(0, min(1, quota - n)) * 100)}%"></i>' for n in range(100))
+    return f'<div class="cs-cento" role="img" aria-label="{testo}">{p}</div>'
+st_candeline = ('<svg class="cs-cand" viewBox="0 0 420 200" role="img" aria-label="105 candeline, una per ogni richiesta di prenotazione">'
+    + "".join(f'<g transform="translate({n % 21 * 20 + 10} {n // 21 * 40 + 4})"><path class="cs-f" d="M0 0c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z"/><rect x="-3" y="16" width="6" height="17" rx="1.5"/></g>' for n in range(105))
+    + '</svg>')
+st_casi = f'''<section class="cs" id="casi"><div class="wrap">
+<div class="cs-testa"><h2 class="h h-l">Casi studio.</h2>
+<p class="lead">I nomi dei clienti restano riservati. Qui trovi il settore, cosa ho fatto e cosa è cambiato, compreso quello che i numeri non dimostrano.</p></div>
+
+<article class="cs-uno">
+<div class="cs-t"><p class="cs-s">E-commerce · sito e percorso d’acquisto</p>
+<h3>I clic c’erano già. Mancava la strada verso l’acquisto.</h3></div>
+<div class="cs-conf">
+<figure>{st_cento(3, "Prima: 3 visite su 100 con un prodotto nel carrello")}<figcaption><b>3 su 100</b><span>Prima: visite con un prodotto nel carrello</span></figcaption></figure>
+<figure class="cs-dopo">{st_cento(10.75, "Dopo: quasi 11 visite su 100 con un prodotto nel carrello")}<figcaption><b>quasi 11 su 100</b><span>Dopo, a parità di visite dagli annunci</span></figcaption></figure>
+</div>
+<div class="cs-giu">
+<div><h4>Cosa ho fatto</h4><p>Ho coordinato il progetto e rivisto il sito. Le campagne non le gestivo io.</p></div>
+<ul><li>Apertura della pagina più chiara</li><li>Pagina prodotto riorganizzata</li><li>Carrello laterale, che si apre senza lasciare la pagina</li><li>Meno ostacoli tra la scelta e il pagamento</li></ul>
+<div><h4>Gli acquisti: da 11 a 25</h4><p class="cs-n">Dati Meta sulle visite dagli annunci: 1.460 tra agosto e settembre 2026, 1.423 dal 1° novembre al 27 dicembre. Nel secondo periodo sono cambiate anche campagne e offerte, quindi il merito non è tutto del sito.</p></div>
+</div>
+</article>
+
+<div class="cs-due">
+<article class="cs-festa"><p class="cs-s">Parco giochi · campagne per i compleanni</p>
+<h3>105 richieste di prenotazione per una festa.</h3>
+{st_candeline}
+<p>Circa 22 € di pubblicità per ognuna. Ho contato solo chi è arrivato alla pagina di ringraziamento, non chi ha cliccato e basta.</p>
+<p class="cs-n">Dati Meta, dal 4 agosto al 27 dicembre 2026. Non dicono quante richieste sono poi diventate feste.</p></article>
+<article class="cs-corsi"><p class="cs-s">Formazione online · raccolta contatti</p>
+<h3>Prima il contatto, poi la proposta.</h3>
+<dl><div><dt>Iscrizioni al webinar</dt><dd>133</dd><dd class="cs-c">3,59 € l’una</dd></div><div><dt>Richieste delle guide gratuite</dt><dd>164</dd><dd class="cs-c">1,59 € l’una</dd></div></dl>
+<p class="cs-n">Dati Meta, campagne del 2025. Misurano i contatti raccolti, non le vendite.</p></article>
+</div>
+<p class="cs-fine">Ti ci ritrovi? <a href="#contatto">Raccontami il tuo caso</a></p>
+</div></section>'''
+
 st_home = f'''<section class="nd"><div class="wrap">
 <p class="nd-k">performance marketing per e-commerce</p>
 <h1 class="h nd-h1">Tanti clic, poche vendite? <span class="hd-b">Troviamo il nodo.</span></h1>
@@ -118,6 +158,8 @@ st_home = f'''<section class="nd"><div class="wrap">
 <p class="lead">Marta è inventata, il percorso no. Di solito lo chiamano funnel. Io preferisco pensare a una persona che alle nove di sera sta sul divano con il telefono in mano.</p></div>
 <ol class="pw-list">{"".join(st_passo(c) for c in st_passi)}</ol>
 </section>
+
+{st_casi}
 
 <section class="cz" id="cosa"><div class="wrap">
 <h2 class="h h-l">I social sì.<br>I post no.</h2>
