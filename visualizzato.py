@@ -1,6 +1,6 @@
 # Scheda di "Visualizzato alle 23:47" con il primo caso giocabile. Eseguito da build.py dopo pagine.py.
 # Quando il libro è su Amazon: link in site/assets/js/config.js (amazon → visualizzato-2347) e SU_AMAZON_VIS = True qui sotto.
-SU_AMAZON_VIS = False
+SU_AMAZON_VIS = True
 V_URL = URLS["visualizzato-2347"]
 
 # (chi scrive, testo, ora); None = Marta

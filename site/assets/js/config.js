@@ -23,7 +23,7 @@ window.LUMEN = {
     // Nuove uscite: incolla il link quando Amazon le approva. Finché è vuoto il pulsante dice "Su Amazon a breve".
     "lato-a-lato-b": "https://www.amazon.it/dp/B0HX64Z2GK",
     "uno-due-tre-corea": "https://amzn.eu/d/03oh1Nly",
-    "visualizzato-2347": "",
+    "visualizzato-2347": "https://www.amazon.it/dp/B0HY3JRMVG",
     "venerdi-1759": "",
     "vostro-onore": ""
   },
