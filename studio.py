@@ -1,7 +1,7 @@
-# Lumen Studio: sito separato su studio.ehilumen.com.
+# Lumen Studio: sito separato su marketing.ehilumen.com.
 # Le pagine vengono scritte in site/studio/; functions/_middleware.js serve quella cartella
-# quando la visita arriva da studio.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
-STUDIO_DOMAIN = "https://studio.ehilumen.com"
+# quando la visita arriva da marketing.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
+STUDIO_DOMAIN = "https://marketing.ehilumen.com"
 
 STUDIO_PAGES = []
 
@@ -235,7 +235,7 @@ function c(){var f=n('cf'),p=n('cp'),s=p-n('cc');g('r1').textContent=e(Math.max(
 ['cf','cp','cc'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>"""
 studio_page("/calcolatore/", "Quanto ti resta di un Reel? Calcolatore gratuito per creator | Lumen Studio", "Calcolatore gratuito per creator: scopri chi ti deve ancora pagare e quanto ti resta di ogni collaborazione, tolte spese e tasse.", calc_body, extra=calc_css)
 
-# File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di studio.ehilumen.com da questa cartella.
+# File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di marketing.ehilumen.com da questa cartella.
 open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
 open(os.path.join(ROOT, "studio", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     + "".join(f"<url><loc>{STUDIO_DOMAIN}{p}</loc></url>" for p in STUDIO_PAGES) + '</urlset>\n')

@@ -1,4 +1,4 @@
-import {studio,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
+import {studio,studioVecchio,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
 const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',...headers}})
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
 // eventID = id della sessione Stripe, lo stesso dell'evento lato server: Meta tiene un solo acquisto.
@@ -8,10 +8,10 @@ const pixel=id=>"<script>try{if(localStorage.getItem('lumen-consenso')==='si'){!
 export const correggi=c=>c.replace(/\bwrite\(/g,'scrivi(').replace('</style>','.blue button:not(:hover){color:#141414}</style>').replace('Creator Desk 1.0.1','Creator Desk 1.0.2')
 export async function onRequest({request:r,env}){
  const url=new URL(r.url),db=env.DB
- if(url.origin!==studio||!db)return reply('Non disponibile',404)
+ if(![studio,studioVecchio].includes(url.origin)||!db)return reply('Non disponibile',404)
  const p=url.searchParams
  if(r.method==='POST'){
- if(r.headers.get('Origin')!==studio)return reply('Origine non valida',403)
+ if(r.headers.get('Origin')!==url.origin)return reply('Origine non valida',403)
  if(!open||!env.STRIPE_SECRET_KEY||!env.STRIPE_WEBHOOK_SECRET||!env.BREVO_API_KEY||!env.BREVO_SENDER||!(await db.prepare('SELECT version FROM desk_files WHERE version=?').bind(version).first()))return reply('Vendita non disponibile',503)
  const fd=await r.formData()
  if(fd.get('accept')!=='yes')return reply('Verifica le condizioni',400)

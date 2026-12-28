@@ -6,8 +6,8 @@
 <title>Quanto ti resta di un Reel? · Calcolatore gratuito · Lumen Studio</title>
 <meta name="robots" content="noindex">
 <style>
-@font-face{font-family:Gabarito;src:url(https://studio.ehilumen.com/assets/fonts/Gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
-@font-face{font-family:Figtree;src:url(https://studio.ehilumen.com/assets/fonts/Figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(https://marketing.ehilumen.com/assets/fonts/Gabarito.woff2) format('woff2');font-weight:400 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(https://marketing.ehilumen.com/assets/fonts/Figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 :root{--carta:#FBF1E6;--nero:#1F1A1C;--blu:#2B4BF2;--rosa:#F7A8C8;--lime:#D6F27E}
 *{box-sizing:border-box}
 body{margin:0;background:var(--carta);color:var(--nero);font:500 17px/1.5 Figtree,system-ui,sans-serif}
@@ -84,9 +84,9 @@ footer{margin-top:28px;font-size:13px;opacity:.75}
 <div class="cta">
 <div><small>il passo dopo</small><h2>Ti servono anche <em>scadenze, brief e media kit?</em></h2>
 <p style="margin:0">Creator Desk tiene in un solo posto accordi con i brand, calendario dei contenuti, incassi e saldi, più media kit, 50 idee per Reel e 4 modelli per le Storie. Pagamento unico, niente abbonamento.</p></div>
-<div><a href="https://studio.ehilumen.com/creator-desk/?utm_source=calcolatore&amp;utm_medium=risorsa&amp;utm_campaign=creator-desk">Scopri Creator Desk →</a></div>
+<div><a href="https://marketing.ehilumen.com/creator-desk/?utm_source=calcolatore&amp;utm_medium=risorsa&amp;utm_campaign=creator-desk">Scopri Creator Desk →</a></div>
 </div>
-<footer>© Lumen Studio · studio.ehilumen.com · Puoi salvare questa pagina sul computer e usarla anche offline.</footer>
+<footer>© Lumen Studio · marketing.ehilumen.com · Puoi salvare questa pagina sul computer e usarla anche offline.</footer>
 </div>
 <script>
 (function(){
@@ -94,6 +94,11 @@ footer{margin-top:28px;font-size:13px;opacity:.75}
  var eur=function(n){return (Math.round(n*100)/100).toLocaleString('it-IT',{minimumFractionDigits:0,maximumFractionDigits:2})+' €'};
  var num=function(v){var n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:0};
  var state;try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ // Dati arrivati dal vecchio indirizzo studio.ehilumen.com: si usano solo se qui non c'è già qualcosa.
+ if(location.hash.indexOf('#dati=')===0){
+  if(!state||!Array.isArray(state.rows)){try{state=JSON.parse(decodeURIComponent(location.hash.slice(6)));if(state&&Array.isArray(state.rows))localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
+ }
  if(!state||!Array.isArray(state.rows))state={tax:25,rows:[{brand:'Reel per un brand beauty',fee:250,paid:100,cost:20}]};
  var save=function(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
  function cell(label,cls){var td=document.createElement('td');if(label)td.setAttribute('data-l',label);if(cls)td.className=cls;return td}
