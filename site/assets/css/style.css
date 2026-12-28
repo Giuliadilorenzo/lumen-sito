@@ -1504,3 +1504,29 @@ body:has(.due-carrello[open]){overflow:hidden}
   .aperto-pag img{flex:none;width:auto;height:250px;scroll-snap-align:center}
 }
 @media (max-width:600px){.pquiz{padding:16px;gap:10px}.pquiz b{font-size:22px}.pquiz>span:not(.lab):not(.btn){font-size:13px}.pquiz .btn{font-size:14px;padding:10px 14px}}
+
+/* Come da mia ultima mail: la mail del caso da provare (usa anche .v47-testa, .v47-gioco, .v47-s, .v47-pagine) */
+.um-prova{background:#FFEDB5}
+.um-prova .v47-testa h2{text-wrap:balance}
+.um-prova .v47-istr{color:var(--ink)}
+.um-prova .v47-s:hover{border-color:#EE3F5C}
+.um-prova .v47-s.no{background:#FFF7DE;color:#5B4A12}
+.um-prova .v47-s.no small{color:#5B4A12}
+.um-prova .v47-s.si{background:#fff}
+.um-mail{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 16px 34px rgb(90 66 0/10%)}
+.um-mail dl{margin:0;padding:18px clamp(18px,2.4vw,28px);background:#2F49DC;color:#fff;display:grid;gap:5px;font-size:16px}
+.um-mail dl div{display:grid;grid-template-columns:78px 1fr;align-items:baseline}
+.um-mail dt{font-size:14px;color:#DDE3FF}
+.um-mail dd{margin:0;display:flex;justify-content:space-between;gap:12px}
+.um-mail dd small{font-size:14px;color:#DDE3FF}
+.um-testo{margin:0;padding:20px clamp(18px,2.4vw,28px);font-size:17px;line-height:1.5}
+.um-risp{margin:0 clamp(18px,2.4vw,28px) 24px;padding-left:16px;border-left:3px solid #EE3F5C;display:grid;gap:12px}
+.um-r{margin:0;display:grid;grid-template-columns:1fr auto;font-size:16px;line-height:1.4}
+.um-r small{font-size:13px;color:var(--muted)}
+.um-r span{grid-column:1/-1}
+.vetrina:has(>.pcard:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(18px,1.8vw,26px)}
+@media (max-width:1160px){.vetrina:has(>.pcard:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:800px){.vetrina:has(>.pcard:nth-child(4):last-child){grid-template-columns:1fr;gap:40px}}
+/* Shop: l'invito al quiz è una fascia sotto i prodotti, così non resta mai da solo in una riga */
+@media (min-width:801px){.shop-grid .pquiz{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 24px;min-height:0}.shop-grid .pquiz .btn{grid-column:2;grid-row:1/4;margin:0}}
+@media (max-width:800px){.shop-grid .pquiz{grid-column:1/-1}}

@@ -82,6 +82,16 @@ PRODUCTS = {
         "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "128, in bianco e nero"), ("Enigmi", "50, ognuno su doppia pagina"),
                   ("Difficoltà", "17 facili, 21 medi, 12 difficili"), ("Soluzioni", "in fondo al libro, spiegate passo per passo")],
     },
+    "ultima-mail": {
+        "name": "Come da mia ultima mail", "line": "giochi", "price": 12.99,
+        "subtitle": "50 enigmi in ufficio da risolvere con la logica",
+        "cover": "ultima-mail/copertina.jpg",
+        "desc": ("Una lasagna sparita dal frigo. Un termostato a 16 gradi. Una riunione per allinearsi prima di allinearsi. "
+                 "Cinquanta piccoli misteri d’ufficio: leggi le mail, controlla gli orari, incrocia le note spese e scopri chi mente. "
+                 "Le soluzioni arrivano tutte di venerdì, alle 17:59."),
+        "specs": [("Formato", "15,2 × 22,9 cm, brossura"), ("Pagine", "128, in bianco e nero"), ("Enigmi", "50, ognuno su doppia pagina"),
+                  ("Difficoltà", "17 facili, 22 medi, 11 difficili"), ("Soluzioni", "in fondo al libro, spiegate passo per passo")],
+    },
     "vostro-onore": {
         "name": "Vostro Onore, è stata lei", "line": "giochi", "price": 12.99,
         "subtitle": "Il libro gioco per mettere sotto processo le amiche",
@@ -263,6 +273,7 @@ PRODUCT_URL = "/prodotti/caso-chiuso/"
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pagine.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "visualizzato.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ultima_mail.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "vostro_onore.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contenuti.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "studio.py"), encoding="utf-8").read())
@@ -316,16 +327,18 @@ giochi = f'''<section class="wrap product-intro linea" aria-labelledby="titolo-g
   (pcard("caso-chiuso"), [("Per te se", "ami i gialli e vuoi tanti giochi diversi"), ("Si gioca", "da soli o in compagnia"), ("Dentro", "200 enigmi in tre livelli, più il caso finale di Villa Ferri"), ("Formato", "246 pagine, 21,6 × 27,9 cm")]),
   (card_nuova("vostro-onore"), [("Per te se", "la tua amica ha detto “sto arrivando” ed era in doccia"), ("Si gioca", "da 3 in su, circa 15 minuti a processo"), ("Dentro", "40 processi e 40 pene, più 7 casi da scrivere voi"), ("Formato", "128 pagine, 15,2 × 22,9 cm")]),
   (card_nuova("visualizzato-2347"), [("Per te se", "leggi le chat come un detective"), ("Si gioca", "con la logica: 17 casi facili, 21 medi, 12 difficili"), ("Dentro", "50 casi tra chat, scontrini e orari"), ("Formato", "128 pagine, 15,2 × 22,9 cm")]),
+  (card_nuova("ultima-mail"), [("Per te se", "hai scritto “come da mia ultima mail” trattenendoti"), ("Si gioca", "con la logica: 17 casi facili, 22 medi, 11 difficili"), ("Dentro", "50 casi tra mail, call e note spese, nessun delitto"), ("Formato", "128 pagine, 15,2 × 22,9 cm")]),
 ], "giochi")}
 </section>
 <section class="wrap aperti" aria-labelledby="t-aperti"><h2 class="h h-l" id="t-aperti">Provane uno adesso.</h2>
 {dentro("Caso Chiuso", "Delitti in pianta, casseforti, interrogatori: otto giochi diversi, un caso per pagina. Il n. 5 lo risolvi qui.", [("caso-chiuso/delitto.webp", "Caso Chiuso: un delitto in pianta", 1000, 1294), ("caso-chiuso/cassaforte.webp", "Caso Chiuso: la cassaforte, una griglia di numeri", 1000, 1294), ("caso-chiuso/interrogatorio.webp", "Caso Chiuso: un interrogatorio con griglia logica", 1000, 1294)], PRODUCT_URL + "#prova", "Prova il caso n. 5", "#FBEBC0")}
 {dentro("Vostro Onore, è&nbsp;stata&nbsp;lei", "C’è un’accusa, ci sono le prove, c’è una difesa poco credibile. Segna i punti e leggi la sentenza: la giudice sei tu.", [("vostro-onore/pagine-nonhofame.webp", "Vostro Onore: il processo “Non ho fame”, con prove e verbale", 1200, 900), ("vostro-onore/pagine-ex.webp", "Vostro Onore: il processo “Ha riscritto all’ex”", 1200, 900)], URLS["vostro-onore"] + "#prova", "Apri il primo processo", "#FBDDE8")}
 {dentro("Visualizzato alle 23:47", "Una chat, qualche indizio, una domanda. Incroci gli orari e scopri chi mente.", [("visualizzato/pagine-tavolo.webp", "Visualizzato alle 23:47: il caso Tavolo nove", 1200, 900), ("visualizzato/pagine-nonna.webp", "Visualizzato alle 23:47: il caso È morta la nonna", 1200, 900)], URLS["visualizzato-2347"] + "#prova", "Risolvi il primo caso", "#E7E1FA")}
+{dentro("Come da mia ultima mail", "Una mail a tutti, quattro colleghi innocentissimi. Leggi anche il Cc e scopri chi è stato.", [("ultima-mail/pagine-termostato.webp", "Come da mia ultima mail: il caso Sedici gradi, con la piantina dell’open space", 1200, 900), ("ultima-mail/pagine-riunioni.webp", "Come da mia ultima mail: il caso Poteva essere una mail", 1200, 900)], URLS["ultima-mail"] + "#prova", "Scopri chi ha rotto la tazza", "#FFEDB5")}
 </section>
-<section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sui giochi.</h2><div class="faq"><details><summary>Ci sono le soluzioni?</summary><p>Sì, in Caso Chiuso e in Visualizzato alle 23:47 le trovi tutte nel libro. In Vostro Onore, è stata lei decide la giudice, sommando i punti.</p></details><details><summary>Da quale comincio?</summary><p>Se vuoi giocare per conto tuo, Caso Chiuso parte da enigmi facili e sale di livello. Se siete almeno in tre, Vostro Onore, è stata lei è pensato per ridere in gruppo.</p></details><details><summary>Dove si comprano?</summary><p>Su Amazon. Caso Chiuso è già disponibile. Gli altri due arrivano a breve: finché non ci sono, il pulsante dice “Su Amazon a breve” e intanto puoi provare il primo caso qui sul sito.</p></details></div></section>
+<section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sui giochi.</h2><div class="faq"><details><summary>Ci sono le soluzioni?</summary><p>Sì, in Caso Chiuso, in Visualizzato alle 23:47 e in Come da mia ultima mail le trovi tutte nel libro. In Vostro Onore, è stata lei decide la giudice, sommando i punti.</p></details><details><summary>Da quale comincio?</summary><p>Se vuoi giocare per conto tuo, Caso Chiuso parte da enigmi facili e sale di livello. Se siete almeno in tre, Vostro Onore, è stata lei è pensato per ridere in gruppo.</p></details><details><summary>Dove si comprano?</summary><p>Su Amazon. Caso Chiuso è già disponibile. Gli altri tre arrivano a breve: finché non ci sono, il pulsante dice “Su Amazon a breve” e intanto puoi provare un caso qui sul sito.</p></details></div></section>
 ''' + newsletter("Quale sarà il prossimo caso?", "Ti scriviamo solo quando esce un gioco nuovo.")
-pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, Visualizzato alle 23:47, 50 enigmi d’amore moderno, e Vostro Onore, è stata lei, per processare le amiche.", giochi, "linea"))
+pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, Visualizzato alle 23:47, 50 enigmi d’amore moderno, Come da mia ultima mail, 50 enigmi in ufficio, e Vostro Onore, è stata lei, per processare le amiche.", giochi, "linea"))
 
 ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
 ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">

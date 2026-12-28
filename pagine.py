@@ -17,7 +17,7 @@ DOTS = '<span class="dots" aria-hidden="true"><i style="--c:#2B4BF2">N</i><i sty
 
 # ---------- schede prodotto (riutilizzate in home, shop e linee) ----------
 URLS = {"kakebo-2027": K_URL, "caso-chiuso": "/prodotti/caso-chiuso/", "lato-a-lato-b": "/prodotti/lato-a-lato-b/", "uno-due-tre-corea": "/prodotti/uno-due-tre-corea/",
-        "visualizzato-2347": "/prodotti/visualizzato-alle-23-47/", "vostro-onore": "/prodotti/vostro-onore-e-stata-lei/"}
+        "visualizzato-2347": "/prodotti/visualizzato-alle-23-47/", "vostro-onore": "/prodotti/vostro-onore-e-stata-lei/", "ultima-mail": "/prodotti/come-da-mia-ultima-mail/"}
 NUOVE = ("lato-a-lato-b", "uno-due-tre-corea")   # appena uscite: finché il link Amazon è vuoto il pulsante dice "Su Amazon a breve"
 CAT = {"agende": "Agende e planner", "giochi": "Giochi"}
 EXTRA_CAT = {"kakebo-2027": "per-i-soldi"}   # categorie in più nello shop, oltre alla linea
@@ -79,7 +79,7 @@ CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
 </article>'''
 # ---------- catalogo: unico elenco dei prodotti in vendita, usato da shop e home ----------
 # Prima quello che si può già comprare, poi le uscite in arrivo su Amazon. Un prodotto nuovo si aggiunge qui.
-CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, card_nuova("vostro-onore"), card_nuova("visualizzato-2347")]
+CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, card_nuova("vostro-onore"), card_nuova("visualizzato-2347"), card_nuova("ultima-mail")]
 def card_quiz(href):
     return f'''<a class="pcard pquiz" data-cat="" href="{href}"><span class="lab">Tre domande</span><b class="h h-m">Non sai quale scegliere?</b><span>Fai il quiz e scopri che anno sarà il tuo 2027.</span><span class="btn btn-blu">Fai il quiz</span></a>'''
 def vetrina(schede, linea):
@@ -433,6 +433,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
 # Categorie del catalogo: un prodotto può stare in più categorie (data-cat). Ognuna ha il suo link diretto: /shop/#per-i-soldi, /shop/#digitali…
 VIS = PRODUCTS["visualizzato-2347"]
 VO = PRODUCTS["vostro-onore"]
+UM = PRODUCTS["ultima-mail"]
 VO_NOME = VO["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")   # nei titoli si va a capo solo dopo la virgola
 CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
 filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}<small></small></button>' for k, t in CATEGORIE)
