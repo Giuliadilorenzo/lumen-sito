@@ -515,7 +515,7 @@
       });
     });
   }
-  var LISTE = { 3: 'Newsletter', 4: 'Un mese di kakebo', 11: 'Sfondi telefono', 12: 'Challenge gennaio', 13: 'Calcolatore Reel', 17: 'Avvisami Lato A / Lato B', 18: 'Avvisami Corea', 19: 'Avvisami adesivi', 20: 'Avvisami diari' };
+  var LISTE = { 3: 'Newsletter', 4: 'Un mese di kakebo', 11: 'Sfondi telefono', 12: 'Challenge gennaio', 13: 'Calcolatore Reel', 17: 'Avvisami Lato A / Lato B', 18: 'Avvisami Corea', 19: 'Avvisami adesivi', 20: 'Avvisami diari', 22: 'Email Lumen Studio' };
   function nomiListe(i) { return (i.liste || (i.newsletter ? '3' : '')).split(',').filter(Boolean).map(function (n) { return '<span class="pill' + (n === '3' ? ' lime' : '') + '">' + esc(LISTE[n] || 'Lista ' + n) + '</span>'; }).join(' '); }
   function vIscritti() {
     return api('iscritti').then(function (r) {

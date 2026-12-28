@@ -26,8 +26,7 @@ export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, a
 export const BREVO_NEWSLETTER_LIST = 3;
 export const BREVO_CLIENTI_DESK_LIST = 21; // chi ha comprato Creator Desk
 // Chi dal modulo Studio accetta le email di Lumen Studio: separata dalla newsletter di Lumen (agende e libri).
-// Finché la lista non esiste su Brevo resta null: il consenso si salva nel back office e il contatto entra solo nella lista 14.
-export const BREVO_STUDIO_EMAIL_LIST = null;
+export const BREVO_STUDIO_EMAIL_LIST = 22; // «Email · Lumen Studio»
 // Lista promozionale in cui entra chi dà il consenso da un modulo di richiesta.
 export const listaConsenso = (tipo) => (tipo === 'studio' ? BREVO_STUDIO_EMAIL_LIST : BREVO_NEWSLETTER_LIST);
 
