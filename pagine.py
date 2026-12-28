@@ -101,12 +101,6 @@ RECENSIONI = []
 UGC = []
 HASHTAG = "#ehilumen"
 
-def tape(items):
-    """Nastro nero che scorre, con i bollini dello studio tra una voce e l'altra."""
-    cols = [("#F7A8C8", "#141414"), ("#D6F27E", "#141414"), ("#2B4BF2", "#FFF8F2")]
-    seq = "".join(f'<span>{t}</span>{bollino(cols[i % 3][0], spark(cols[i % 3][1], 14), "bollino tape-b", 34)}' for i, t in enumerate(items))
-    return f'<div class="tape" aria-label="Lumen in breve"><div class="tape-in">{seq}<span class="tape-copy" aria-hidden="true">{seq}</span></div></div>'
-
 def recensioni_section():
     if not RECENSIONI: return ""
     cards = "".join(f'''<figure class="review"><div class="stars" aria-label="{r.get("stelle", 5)} stelle su 5">{"★" * r.get("stelle", 5)}</div><blockquote>«{r["testo"]}»</blockquote><figcaption><b>{r["nome"]}</b> · {r.get("prodotto", "")}</figcaption></figure>''' for r in RECENSIONI)
@@ -163,21 +157,21 @@ def quiz_section():
     return f'''<section class="qz-sec" id="quiz" aria-labelledby="titolo-quiz"><div class="wrap"><div class="qz-box" data-quiz>
 <div class="qz-head stack" style="gap:8px"><p class="lab" style="margin:0">Tre domande, dieci secondi</p><h2 class="h h-l" id="titolo-quiz">Che anno sarà<br>il tuo 2027?</h2></div>
 <div class="qz-body">{qs}{ris}</div>
-<span class="qz-deco" aria-hidden="true">{bollino("#D6F27E", spark("#141414", 22), "bollino", 86)}</span>
 </div></div></section>'''
 
-# ---------- home: una settimana con Lumen ----------
-SETT = [("lunedì", "i conti", "foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del Kakebo 2027, con un caffè e un evidenziatore lime", "spesa al mercato 23,40 €… ok, ci sta", K_URL, "Kakebo 2027"),
-        ("venerdì", "le serate", "foto-lato-a-settimana", "La settimana di Lato A / Lato B compilata a mano, con una tazza di caffè sul tavolo", "aperitivo con Marta: detto sì ✓", URLS["lato-a-lato-b"], "Lato A / Lato B"),
-        ("giorno 1", "il viaggio", "foto-corea-giorno", "Il primo giorno del diario Uno, due, tre, Corea! compilato, con le foto della cabina e il timbro di Bukchon", "Hongdae, cabina foto ×4, timbro preso!", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
+# ---------- home: porte verso le categorie ----------
+PORTE = [("Per i conti", "/shop/#per-i-soldi"), ("Per le giornate", "/linee/agende/"), ("Per giocare", "/linee/giochi/"), ("Per partire", URLS["uno-due-tre-corea"])]
+def porte_section():
+    voci = "".join(f'<li><a class="h" href="{u}">{t}<span aria-hidden="true">→</span></a></li>' for t, u in PORTE)
+    return f'''<section class="wrap porte" id="linee" aria-labelledby="titolo-cat"><h2 class="lead" id="titolo-cat">Per cosa ti serve?</h2><ul>{voci}</ul></section>'''
+
+# ---------- home: dentro i quaderni ----------
+SETT = [("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del Kakebo 2027, con un caffè e un evidenziatore lime", K_URL, "Kakebo 2027"),
+        ("foto-lato-a-settimana", "La settimana di Lato A / Lato B compilata a mano, con una tazza di caffè sul tavolo", URLS["lato-a-lato-b"], "Lato A / Lato B"),
+        ("foto-corea-giorno", "Il primo giorno del diario Uno, due, tre, Corea! compilato, con le foto della cabina e il timbro di Bukchon", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
 def settimana_section():
-    cards = "".join(f'''<figure class="wk-card wk-{i}"><a href="{u}" class="wk-page">{foto(f, alt, sizes="(max-width: 800px) 100vw, 33vw")}</a>
-<span class="wk-note hand" aria-hidden="true">{nota}</span>
-<figcaption><span class="lab">{g}</span><b>{tema}</b><a class="jump-link" href="{u}">{nome}</a></figcaption></figure>'''
-                    for i, (g, tema, f, alt, nota, u, nome) in enumerate(SETT))
-    return f'''<section class="wk-sec" aria-labelledby="titolo-sett"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna vera</span></div>
-<div class="wk-grid">{cards}</div></div></section>'''
+    foto3 = "".join(f'<a href="{u}">{foto(f, alt, sizes="(max-width: 800px) 80vw, 33vw")}<b>{nome}</b></a>' for f, alt, u, nome in SETT)
+    return f'''<section class="dentro-foto" aria-labelledby="titolo-sett"><h2 class="wrap h h-l" id="titolo-sett">Una penna e si comincia.</h2><div class="striscia">{foto3}</div></section>'''
 # Apertura della home: un prodotto, una domanda, un pulsante. Il Kakebo resta qui fino a metà gennaio,
 # poi si cambiano titolo, frase, link e copertina con il prodotto da spingere.
 home = f'''<section class="hero6" aria-labelledby="titolo-home"><div class="wrap h6-grid">
@@ -188,114 +182,19 @@ home = f'''<section class="hero6" aria-labelledby="titolo-home"><div class="wrap
 </div>
 <a class="h6-book" href="{K_URL}" tabindex="-1"><img src="/assets/img/{K["cover"]}" srcset="/assets/img/kakebo-copertina-640.jpg 640w, /assets/img/{K["cover"]} 919w" sizes="(max-width: 800px) 62vw, 400px" width="919" height="1388" alt="Copertina del Kakebo 2027 di Lumen, blu cobalto con uno scontrino" fetchpriority="high"></a>
 </div></section>
-<div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Open call illustratori", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 {drops_section()}
-{quiz_section()}
 
-<section class="wrap" aria-labelledby="titolo-shop">
-<div class="row-head"><h2 class="h h-l" id="titolo-shop">Lo shop di Lumen.</h2><a class="jump-link" href="/shop/">Vedi tutto lo shop</a></div>
-<div class="shop-grid">{"".join(CATALOGO)}{card_quiz("#quiz")}</div>
-</section>
+<section class="foto-piena" aria-labelledby="titolo-regalo"><a href="/shop/">
+{foto("foto-regalo", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", sizes="100vw")}
+<span class="wrap"><span class="fp-txt"><h2 class="h h-l" id="titolo-regalo">Un regalo che si usa tutto l’anno.</h2><span class="jump-link">Scegli dallo shop</span></span></span>
+</a></section>
+
+{porte_section()}
 
 {settimana_section()}
 
-<section class="wrap" aria-labelledby="titolo-mondo" style="padding-top:0">
-<div class="row-head"><h2 class="h h-l" id="titolo-mondo">Carta, caffè e conti in ordine.</h2><span class="hand" style="font-size:28px;color:var(--cobalto)">il mondo di Lumen</span></div>
-<div class="mosaic">
-{foto("foto-lato-b-divano", "Il Lato B di Lato A / Lato B, blu con il disco rosa, su una coperta di lino accanto a un evidenziatore", sizes="(max-width: 800px) 50vw, 50vw")}
-{foto("foto-caffe-scontrini", "Scontrini, monete, un croissant e una macchina fotografica rosa su un tavolino al sole", sizes="(max-width: 800px) 50vw, 50vw")}
-</div>
-</section>
-
-
-
-<section class="wrap" id="linee" aria-labelledby="titolo-cat">
-<div class="row-head"><h2 class="h h-l" id="titolo-cat">Esplora per categoria.</h2></div>
-<div class="cats-nav">
-<a href="/linee/agende/" class="c-blu" style="--deco:#F7A8C8"><span class="lab" style="color:var(--lime)">Novità</span><b>Agende e planner</b></a>
-<a href="/linee/giochi/" style="background:var(--lilla);--deco:#2B4BF2"><span class="lab">Disponibile</span><b>Giochi</b></a>
-<a href="/linee/diari/" style="background:var(--lime);--deco:#2B4BF2"><span class="lab">In arrivo</span><b>Diari e scrapbook</b></a>
-<a href="/matrimonio/" style="background:var(--gomma);--deco:#FFF8F2"><span class="lab">In arrivo</span><b>Matrimonio</b></a>
-<a href="/linee/adesivi/" class="c-bianco" style="--deco:#D6F27E"><span class="lab">In arrivo</span><b>Adesivi</b></a>
-<a href="/illustratori/" class="c-ink" style="--deco:#2B4BF2"><span class="lab" style="color:var(--lime)">Open call</span><b>Illustra con Lumen</b></a>
-<a href="https://studio.ehilumen.com/" class="c-blu" style="--deco:#D6F27E"><span class="lab" style="color:var(--lime)">Marketing</span><b>Lumen Studio</b></a>
-</div>
-</section>
-
-<section class="bg-white metodo-corto" aria-labelledby="titolo-metodo"><div class="wrap split">
-<div class="pages-fan">
-<img src="/assets/img/kakebo-pag-mese.jpg" alt="Pagina di apertura di gennaio: calendario del mese e spazio per le entrate" loading="lazy">
-<img src="/assets/img/kakebo-pag-settimana.jpg" alt="Pagina settimanale: un riquadro per ogni giorno con le quattro categorie a colori" loading="lazy">
-<img src="/assets/img/kakebo-pag-esempio.jpg" alt="Esempio di giornata compilata nel kakebo" loading="lazy">
-</div>
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Il Kakebo in breve</p>
-<h2 class="h h-l" id="titolo-metodo">Prima, durante, dopo.</h2>
-<ol class="rhythm">
-<li><b>Prima.</b> A inizio mese fai il piano.</li>
-<li><b>Durante.</b> Ogni sera scrivi le spese e colori la categoria. {DOTS}</li>
-<li><b>Dopo.</b> A fine mese tiri le somme e rispondi a quattro domande.</li>
-</ol>
-<a class="btn btn-blu" href="{K_URL}" style="align-self:flex-start">Come funziona il Kakebo</a>
-</div>
-</div></section>
-
-<section class="bg-ink" aria-labelledby="titolo-opencall"><div class="wrap split">
-<div class="stack" style="gap:24px">
-<img class="ed-sticker" src="/assets/brand/lumen-bollino-cobalto.svg" alt="" width="150" height="150" loading="lazy">
-<p class="lab" style="color:var(--lime);margin:0">Open call illustratori</p>
-<h2 class="h h-l" id="titolo-opencall">Disegni? La prossima agenda può avere il tuo segno.</h2>
-<p class="lead" style="color:#D8D3CC">Cerchiamo illustratrici e illustratori per un’agenda, un diario, uno scrapbook o un planner. Puoi illustrare un prodotto Lumen o creare il tuo insieme a noi.</p>
-<a class="btn btn-lime" href="/illustratori/" style="align-self:flex-start">Vai alla open call</a>
-</div>
-<ol class="steps-mini">
-<li><b>01</b><span>Ci mandi il tuo portfolio</span></li>
-<li><b>02</b><span>Scegliamo insieme il formato</span></li>
-<li><b>03</b><span>Mettiamo tutto per iscritto</span></li>
-<li><b>04</b><span>Tu disegni, noi impaginiamo e prepariamo la stampa</span></li>
-</ol>
-</div></section>
-
-<section class="wrap" aria-labelledby="titolo-regalo">
-<a class="photo-banner" href="/shop/">
-{foto("foto-regalo", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", cls="photo", sizes="100vw")}
-<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="titolo-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Scegli dallo shop →</span></div>
-</a>
-</section>
-
-{recensioni_section()}{ugc_section()}<section class="sheet-sec" aria-labelledby="titolo-adesivi"><div class="wrap">
-<div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Il foglio adesivi</p><h2 class="h h-l" id="titolo-adesivi">Staccali. Spostali.<br>Fai un po’ di casino.</h2></div><button class="btn btn-ink" type="button" data-sheet-reset>Rimetti a posto</button></div>
-<div class="sheet" data-sheet>
-<img data-drag class="st st-img" style="--x:2%;--y:4%;--xm:2%;--ym:2%;--r:-6deg;width:clamp(121px,16.56vw,212px)" src="/assets/img/adesivi/pausa-pranzo-sacra.webp" alt="pausa pranzo sacra" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:22%;--y:6%;--xm:44%;--ym:3%;--r:3deg;width:clamp(156px,21.25vw,272px)" src="/assets/img/adesivi/batteria-sociale.webp" alt="batteria sociale 12%" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:47%;--y:6%;--xm:40%;--ym:17%;--r:-2deg;width:clamp(170px,23.12vw,296px)" src="/assets/img/adesivi/37-schede-aperte.webp" alt="37 schede aperte, tutte importanti" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:75%;--y:4%;--xm:4%;--ym:24%;--r:5deg;width:clamp(120px,16.41vw,210px)" src="/assets/img/adesivi/boh.webp" alt="boh." draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:25%;--y:40%;--xm:50%;--ym:30%;--r:-4deg;width:clamp(120px,16.41vw,210px)" src="/assets/img/adesivi/ctrl-z.webp" alt="ctrl Z sulla settimana, grazie" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:45%;--y:34%;--xm:52%;--ym:44%;--r:6deg;width:clamp(97px,13.2vw,169px)" src="/assets/img/adesivi/torno-subito.webp" alt="cartello torno subito (forse)" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:62%;--y:62%;--xm:6%;--ym:40%;--r:-5deg;width:clamp(66px,9.06vw,116px)" src="/assets/img/adesivi/bevi-poi-vedi.webp" alt="bevi. poi vedi" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:3%;--y:54%;--xm:4%;--ym:62%;--r:-3deg;width:clamp(145px,19.77vw,253px)" src="/assets/img/adesivi/wifi-emotivo.webp" alt="wi-fi emotivo: una tacca" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:5%;--y:84%;--xm:8%;--ym:72%;--r:2deg;width:clamp(146px,19.84vw,254px)" src="/assets/img/adesivi/non-rispondo.webp" alt="non rispondo, sto vivendo." draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:32%;--y:78%;--xm:34%;--ym:82%;--r:-2deg;width:clamp(152px,20.7vw,265px)" src="/assets/img/adesivi/lavoro-da-casa.webp" alt="lavoro da casa (e dal divano)" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:76%;--y:74%;--xm:40%;--ym:92%;--r:-4deg;width:clamp(110px,14.92vw,191px)" src="/assets/img/adesivi/piano-piano.webp" alt="piano piano" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:85%;--y:48%;--xm:86%;--ym:36%;--r:0deg;width:clamp(22px,3.05vw,39px)" src="/assets/img/adesivi/stella-mandarino.webp" alt="" draggable="false" loading="lazy">
-<img data-drag class="st st-img" style="--x:93%;--y:8%;--xm:90%;--ym:64%;--r:0deg;width:clamp(19px,2.66vw,34px)" src="/assets/img/adesivi/stella-cobalto.webp" alt="" draggable="false" loading="lazy">
-</div>
-<p class="fine" style="margin-top:12px">Qui li sposti con il dito. Sul foglio vero fai lo stesso, ma su pc, agenda e borraccia.</p>
-</div></section>
-<section class="bg-white" aria-labelledby="titolo-storia"><div class="wrap split">
-<div class="stack">
-<h2 class="h h-l" id="titolo-storia">Da una pagina a Lumen.</h2>
-<p class="lead">Tutto è iniziato con il desiderio di fare un libro. Da quelle prime pagine sono nate altre idee da sfogliare, usare e regalare. È così che ha preso forma Lumen.</p>
-<a class="jump-link" href="/chi-siamo/" style="align-self:flex-start">Leggi la storia di Lumen</a>
-</div>
-<div class="promise">
-<div>{bollino("#2B4BF2", spark("#FFF8F2", 22), "bollino", 58)}<h3>Carta, non app</h3><p>Oggetti che si usano con una penna e restano sullo scaffale.</p></div>
-<div>{bollino("#F7A8C8", spark("#2B4BF2", 22), "bollino", 58)}<h3>Pochi pezzi, fatti bene</h3><p>Ogni quaderno è progettato pagina per pagina.</p></div>
-<div>{bollino("#D6F27E", spark("#141414", 22), "bollino", 58)}<h3>Fatte a più mani</h3><p>Con artisti e creator, e il loro nome sul prodotto.</p></div>
-<div>{bollino("#141414", spark("#D6F27E", 22), "bollino", 58)}<h3>Da regalare</h3><p>Puoi indicare il destinatario direttamente su Amazon.</p></div>
-</div>
-</div></section>
-''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
+{quiz_section()}
+{recensioni_section()}{ugc_section()}''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
 pages.append(page("/", "Lumen | Kakebo 2027, agende, planner e libri di carta",
                   "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri di giochi. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
                   home, "home"))
@@ -428,7 +327,7 @@ pages.append(page(K_URL, "Kakebo 2027 · il quaderno dei conti di casa | Lumen",
                   f'<script type="application/ld+json">{prod_ld}</script>\n<script type="application/ld+json">{faq_ld}</script>\n'))
 
 # ================= SHOP =================
-# Il catalogo con le categorie apre la pagina, poi garanzie, scelta tra Kakebo di carta e digitale, ispirazioni, quiz, regalo, domande (deciso da Giulia, 23/12/2026).
+# Il catalogo con le categorie apre la pagina, poi garanzie, scelta tra Kakebo di carta e digitale, domande (deciso da Giulia, 23/12/2026).
 # Categorie del catalogo: un prodotto può stare in più categorie (data-cat). Ognuna ha il suo link diretto: /shop/#per-i-soldi, /shop/#digitali…
 VIS = PRODUCTS["visualizzato-2347"]
 VO = PRODUCTS["vostro-onore"]
@@ -436,13 +335,6 @@ UM = PRODUCTS["venerdi-1759"]
 VO_NOME = VO["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")   # nei titoli si va a capo solo dopo la virgola
 CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
 filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}<small></small></button>' for k, t in CATEGORIE)
-ISPIRA = [(K_URL, "un anno senza sorprese sul conto", "Kakebo 2027", "foto-kakebo-aperto", None),
-          (URLS["lato-a-lato-b"], "girala: dall’altra parte ci sono le serate da ricordare", "Lato A / Lato B", "foto-lato-b-serate", None),
-          (URLS["uno-due-tre-corea"], "trenta giorni, trenta timbri", "Uno, due, tre, Corea!", "foto-corea-caffe", None),
-          (URLS["caso-chiuso"], "200 enigmi, una penna, nessun indizio gratis", "Caso Chiuso", None, "/assets/img/" + CC["cover"])]
-def ispira_tile(u, frase, nome, ft, img):
-    pic = foto(ft, "", sizes="(max-width: 800px) 70vw, 25vw") if ft else f'<img src="{img}" alt="" loading="lazy">'
-    return f'<a class="isp" href="{u}"><span class="isp-img">{pic}</span><span class="isp-txt"><i class="hand">{frase}</i><b>{nome} →</b></span></a>'
 # Carrello laterale di Kakebo in due: lo aprono i link con data-due (site/assets/js/due.js).
 DUE_CARRELLO = f'''<dialog class="due-carrello" id="due-carrello" aria-labelledby="due-titolo" data-passo="1">
 <div class="drawer-head"><h2 class="h h-s" id="due-titolo">Il tuo carrello</h2><button class="drawer-close" type="button" aria-label="Chiudi il carrello">×</button></div>
@@ -482,14 +374,11 @@ shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tut
 <div class="scelta">
 <article class="sc-carta"><a class="sc-img" href="{K_URL}" tabindex="-1">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar", sizes="(max-width: 800px) 100vw, 50vw")}</a>
 <div class="stack"><p class="lab">Di carta</p><h3 class="h h-m"><a href="{K_URL}">Kakebo 2027</a></h3><p>Per chi vuole scrivere a mano: due minuti la sera, un quaderno per tutto l’anno.</p>
-<div class="prow"><b class="pprice">{eur(K["price"])}</b>{add_btn("kakebo-2027", "btn btn-lime", "Acquista")}</div></div></article>
+<div class="prow"><b class="pprice">{eur(K["price"])}</b>{add_btn("kakebo-2027", "btn btn-blu", "Acquista")}</div></div></article>
 <article class="sc-due"><a class="sc-img" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/copertina.jpg" alt="Kakebo in due: un foglio di spese compilato da Marta e Luca insieme" width="1000" height="1120" loading="lazy"></a>
 <div class="stack"><p class="lab">Digitale</p><h3 class="h h-m"><a href="{DUE_URL}">Kakebo in due</a></h3><p>Per le coppie: scrivete tutti e due, anche dal telefono, e sapete subito se siete pari.</p>
 <div class="prow"><b class="pprice">{eur(DUE_PREZZO)}<small class="due-lancio">{DUE_LANCIO}</small></b><a class="btn btn-blu" href="{DUE_URL}" data-due>Acquista</a></div></div></article>
 </div></section>
-<section class="wrap shelf" aria-labelledby="t-ispira"><div class="row-head"><div class="stack" style="gap:6px"><p class="lab" style="margin:0;color:var(--cobalto)">Lasciati ispirare</p><h2 class="h h-m" id="t-ispira">Una pagina alla volta.</h2></div></div>
-<div class="rail rail-isp">{"".join(ispira_tile(*x) for x in ISPIRA)}</div></section>
-<section class="wrap shelf" id="regalo" aria-labelledby="t-regalo"><a class="photo-banner" href="#tutto">{foto("foto-regalo-shop", "Il Kakebo 2027 e Caso Chiuso incartati con un nastro rosa", cls="photo", sizes="100vw")}<div class="over stack"><p class="lab" style="color:var(--cobalto);margin:0">Da regalare</p><h2 class="h h-m" id="t-regalo">Un regalo che si usa tutto l’anno.</h2><span class="go">Arriva direttamente a chi vuoi tu →</span></div></a></section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
 {recensioni_section()}{DUE_CARRELLO}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))

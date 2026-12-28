@@ -1271,7 +1271,6 @@ body:has(.hero6) .top{border-image:conic-gradient(var(--lilla) 0 0) fill 0/0/0 1
 .h6-book:hover{transform:rotate(4deg) translateY(-6px)}
 .h6-book img{display:block;width:100%;height:auto;border-radius:3px 7px 7px 3px;box-shadow:1px 1px 0 #fff,3px 3px 0 #E9E4DA,5px 5px 0 #fff,6px 7px 0 #CFCBD6,14px 20px 26px rgb(30 33 64 / 22%),44px 60px 90px rgb(30 33 64 / 20%)}
 @media (max-width:800px){.h6-grid{grid-template-columns:1fr;align-items:start;min-height:0;gap:44px;padding-top:28px;padding-bottom:0}.h6-copy h1{font-size:clamp(46px,14vw,72px)}.h6-book{width:min(62vw,300px)}.h6-book{margin-bottom:-90px}}
-.hero6+.tapes.tapes-1{padding-top:0}
 @media (prefers-reduced-motion:reduce){.h6-book{transition:none}}
 .nd .row-head{align-items:flex-end}
 .nd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
@@ -1787,3 +1786,99 @@ body:has(.due-carrello[open]){overflow:hidden}
 .sh-come p{margin:0;font-size:18px;line-height:1.5;color:#D6CDD0;max-width:29em}
 @media(max-width:700px){.sh-come ol{grid-template-columns:minmax(0,1fr)}}
 .sh-marchio{margin-top:0;padding-top:26px;padding-bottom:26px;font-size:14px;color:var(--muted)}
+
+
+/* ============================================================
+   Stile arioso (28/12/2026): una cosa sola per volta, tanto vuoto,
+   apertura a colore pieno, foto a tutta larghezza. Vale solo per ehilumen.com.
+   ============================================================ */
+body:not(.studio){--apri:var(--lilla)}
+body:not(.studio) section{padding-top:clamp(72px,10vw,136px);padding-bottom:clamp(72px,10vw,136px)}
+body:not(.studio) .hero6{padding:0}
+body:not(.studio) .bg-white{background:none;border:0}
+
+/* apertura a colore pieno delle schede prodotto: stesso linguaggio della home */
+body:has([data-view-content="lato-a-lato-b"]){--apri:#FCE6EE}
+body:has([data-view-content="vostro-onore"]){--apri:#FCE6EE}
+body:has([data-view-content="visualizzato-2347"]){--apri:#E9E4FA}
+body:has([data-view-content="venerdi-1759"]){--apri:#DDF1E6}
+body:has([data-view-content="caso-chiuso"]){--apri:#FBF0C4}
+body:not(.studio):has(.product-intro .pdp) .top,body:not(.studio) .product-intro:has(.pdp){border-image:conic-gradient(var(--apri) 0 0) fill 0/0/0 100vmax}
+body:not(.studio) .product-intro:has(.pdp){padding-top:8px;padding-bottom:clamp(56px,7vw,96px)}
+body:not(.studio) .product-intro .pdp{gap:clamp(36px,6vw,96px);padding-block:clamp(16px,3vw,40px) 0;align-items:center}
+body:not(.studio) .product-intro .product-cover{background:none;box-shadow:none;padding:clamp(12px,2vw,28px);min-height:0;overflow:visible}
+body:not(.studio) .product-intro .product-cover::before,body:not(.studio) .product-intro .product-cover::after{display:none}
+body:not(.studio) .product-intro .product-cover img{width:min(100%,400px);height:auto;max-height:none;border-radius:3px 7px 7px 3px;transform:rotate(5deg);box-shadow:1px 1px 0 #fff,3px 3px 0 #E9E4DA,5px 5px 0 #fff,6px 7px 0 #CFCBD6,14px 20px 26px rgb(30 33 64 / 20%),44px 60px 90px rgb(30 33 64 / 16%)}
+body:not(.studio) .product-intro .buy{gap:20px}
+body:not(.studio) .product-intro .product-points{gap:8px}
+body:not(.studio) .product-details{padding-top:0}
+body:not(.studio) .bg-blu+.product-details{padding-top:clamp(72px,10vw,136px)}
+body:not(.studio) .h{text-wrap:balance}
+
+/* foto a tutta larghezza */
+body:not(.studio) .foto-piena{padding:0}
+.foto-piena>a{position:relative;display:block;color:var(--notte);text-decoration:none}
+.foto-piena .photo{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:0}
+.foto-piena .wrap{position:absolute;inset:0;display:flex;align-items:center}
+.fp-txt{display:flex;flex-direction:column;align-items:flex-start;gap:22px;max-width:min(46%,560px)}
+.fp-txt .h{margin:0;color:var(--notte)}
+@media (max-width:800px){.foto-piena .photo{aspect-ratio:4/5;object-position:88% 50%}.foto-piena .wrap{position:static;display:block;padding-block:36px 8px}.fp-txt{max-width:none;gap:14px}}
+
+/* porte verso le categorie: solo parole */
+.porte{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.porte h2{font-family:inherit;font-weight:400;padding-top:.7em}
+.porte ul{list-style:none;margin:0;padding:0}
+.porte a{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:.12em 0;font-size:clamp(40px,6.4vw,88px);line-height:1.12;color:var(--notte);text-decoration:none;transition:color .2s ease}
+.porte a span{color:var(--cobalto);font-size:.6em;transition:transform .25s ease}
+.porte a:hover{color:var(--cobalto)}.porte a:hover span{transform:translateX(8px)}
+@media (max-width:800px){.porte{grid-template-columns:1fr;gap:12px}.porte h2{padding:0}}
+
+/* tre foto da bordo a bordo */
+body:not(.studio) .dentro-foto{padding-top:0;padding-bottom:0}
+.dentro-foto .h{margin:0 auto clamp(28px,4vw,56px)}
+.striscia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.striscia a{display:block;color:var(--notte);text-decoration:none}
+.striscia .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+.striscia b{display:block;padding:18px var(--pad);font-weight:600}
+@media (max-width:800px){.striscia{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.striscia a{flex:0 0 82%;scroll-snap-align:start}}
+
+/* foto delle schede: grandi e senza cornici */
+body:not(.studio) .photo-row{gap:4px;margin-inline:calc(50% - 50vw)}
+body:not(.studio) .photo-row .photo{border-radius:0}
+body:not(.studio) section:has(>.photo-row){padding-top:0;padding-bottom:0}
+
+/* passaggi e riquadri: via i fondi colorati */
+body:not(.studio) .step:not(.amb-tappa){background:none;padding:0;color:var(--ink)}
+body:not(.studio) .step>.h{color:var(--cobalto)}
+body:not(.studio) .grid:has(>.step:not(.amb-tappa)){gap:clamp(32px,5vw,72px)}
+body:not(.studio) .page-shots img{box-shadow:0 14px 34px rgb(60 40 20 / 10%)}
+
+/* catalogo e schede */
+body:not(.studio) .pcard .pimg-b{box-shadow:none}
+body:not(.studio) .shop-grid{row-gap:clamp(44px,5vw,72px)}
+body:not(.studio) .trust{border:0;padding:0;margin-top:0}
+body:not(.studio) .trust .bollino{display:none}
+body:not(.studio) .trust li{display:block}
+body:not(.studio) .trust span{display:block;margin-top:4px}
+body:not(.studio) .scelta .sc-carta{background:var(--lilla);color:var(--ink)}
+body:not(.studio) .sc-carta .lab{color:var(--cobalto)}
+body:not(.studio) .aperti{gap:clamp(28px,4vw,56px)}
+body:not(.studio) .aperti>h2{margin-bottom:clamp(8px,2vw,24px)}
+
+/* quiz */
+body:not(.studio) .qz-box{background:none;padding:0}
+
+/* newsletter e piè di pagina */
+body:not(.studio) .newsletter .nl-deco,body:not(.studio) .newsletter .bollino-nl{display:none}
+body:not(.studio) .foot{background:var(--latte);color:var(--ink-2)}
+body:not(.studio) .foot h4{color:var(--ink)}
+body:not(.studio) .foot a:hover{color:var(--cobalto)}
+body:not(.studio) .foot .legal{border-color:var(--line);color:var(--muted)}
+body:not(.studio) .foot-giant,body:not(.studio) .logo-foot,body:not(.studio) .logo-foot:hover{color:var(--notte)}
+body:not(.studio) .price{white-space:nowrap}
+body:not(.studio) .price>span{white-space:normal}
+body:not(.studio) .product-intro:not(:has(.pdp)){padding-top:clamp(20px,3vw,40px)}
+body:not(.studio) .product-intro .purchase>.btn{width:100%}
+body:not(.studio) .bg-blu .lab{color:var(--cobalto)!important}
+body:has(.amb-hero) .top{border-image:conic-gradient(var(--lilla) 0 0) fill 0/0/0 100vmax}
+@media (max-width:800px){body:not(.studio) .product-intro .product-cover:not(:has(img[src*="in-due"])) img{width:min(54vw,260px)}body:not(.studio) .product-intro .product-cover{padding-bottom:20px}}

@@ -238,7 +238,7 @@ def page(path, title, desc, body, key="", og=None, extra=""):
 OPTIN = '<label class="optin"><input type="checkbox" name="marketing" value="si"> Voglio anche la newsletter di Lumen, con novità e offerte. È facoltativa.</label>'
 def fonte_attesa(a): return f'<input type="hidden" name="fonte" value="{a}">' if a else ''
 
-def newsletter(title="il prossimo drop, prima di tutti", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", attesa=""):
+def newsletter(title="Il prossimo drop, prima di tutti.", text="Ti scriviamo solo quando esce qualcosa di nuovo, con anteprima e sconto per chi c'era dall'inizio.", button="Iscrivimi", ok="Fatto! Ti scriviamo al prossimo drop.", attesa=""):
     """Sezione newsletter. Con attesa="id" (vedi LISTE_ATTESA) il modulo iscrive solo a quella lista d'attesa."""
     return f'''<section class="bg-blu newsletter" id="novita">{bollino("#F7A8C8", "", "bollino nl-deco nl-d1")}{bollino("#D6F27E", "", "bollino nl-deco nl-d2")}<div class="wrap center" style="max-width:820px">
 {bollino("#F7A8C8", spark("#2B4BF2", 34), "bollino bollino-nl", 84)}
@@ -351,8 +351,8 @@ ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items
 <p style="margin:0;font-size:17px">Un foglio A5 su pellicola rimovibile, pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
 <a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
 </div>
-<figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
-</section>''' + newsletter("avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.", attesa="linea-adesivi")
+<figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 24px 60px rgb(30 33 64 / 14%);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
+</section>''' + newsletter("Avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.", attesa="linea-adesivi")
 pages.append(page("/linee/adesivi/", "Adesivi · lumen", ad_text, ad_body, "linea"))
 
 # ---------------- MATRIMONIO ----------------
