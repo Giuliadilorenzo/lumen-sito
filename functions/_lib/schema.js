@@ -43,6 +43,11 @@ async function aggiorna(db) {
   }
   const ord = new Set((await db.prepare('PRAGMA table_info(ordini)').all()).results.map((r) => r.name));
   if (!ord.has('nota_interna')) await aggiungiColonna(db, 'ordini', 'nota_interna TEXT');
+  // Trattative dello Studio, sulle richieste di tipo «studio» (fase vuota = nuovo, ricontatta_il = AAAA-MM-GG).
+  const ric = new Set((await db.prepare('PRAGMA table_info(richieste)').all()).results.map((r) => r.name));
+  for (const [nome, tipo] of [['fase', 'TEXT'], ['valore_cent', 'INTEGER'], ['ricontatta_il', 'TEXT'], ['nota_interna', 'TEXT']]) {
+    if (!ric.has(nome)) await aggiungiColonna(db, 'richieste', `${nome} ${tipo}`);
+  }
   // newsletter = 0 per chi ha chiesto solo un avviso o la challenge; liste = ID delle liste Brevo.
   const isc = new Set((await db.prepare('PRAGMA table_info(iscritti)').all()).results.map((r) => r.name));
   if (!isc.has('newsletter')) await aggiungiColonna(db, 'iscritti', 'newsletter INTEGER NOT NULL DEFAULT 1');

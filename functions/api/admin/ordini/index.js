@@ -3,7 +3,7 @@ import { righeOrdine } from '../../../_lib/schema.js';
 // Ordini: elenco (filtro per stato o cliente), singolo ordine (?id=) o export CSV (?formato=csv).
 export async function onRequestGet({ env, request }) {
   const u = new URL(request.url).searchParams;
-  const base = 'SELECT o.*, p.nome AS prodotto_nome, p.foto AS prodotto_foto FROM ordini o LEFT JOIN prodotti p ON p.id = o.prodotto_id';
+  const base = 'SELECT o.*, p.nome AS prodotto_nome, p.foto AS prodotto_foto, p.linea AS prodotto_linea FROM ordini o LEFT JOIN prodotti p ON p.id = o.prodotto_id';
   if (u.get('id')) {
     const o = await env.DB.prepare(base + ' WHERE o.id = ?').bind(Number(u.get('id'))).first();
     if (!o) return json({ ok: false }, 404);

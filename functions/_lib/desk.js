@@ -34,6 +34,8 @@ export async function deliver(s,env){
  let ok=false
  try{ok=await brevoEmail(env,{to:email,subject:'Il tuo Creator Desk è pronto • Lumen Studio',html:'<h1>Benvenuta, benvenuto in Creator Desk.</h1><p>Pagamento confermato. <a href="'+studio+'/api/creator-desk?key='+sale.token+'">Scarica il tuo gestionale</a></p><p><a href="'+guida+'">Apri la guida all’uso (PDF)</a>: ti accompagna dalla prima apertura al primo backup.</p><p>Conserva il file sul computer. Aprilo sempre dallo stesso percorso e browser e scarica spesso il backup. Tieni privato il link personale.</p><p>'+terms+'</p>'})}
  finally{await db.prepare('UPDATE desk_sales SET sent=? WHERE session=?').bind(ok?1:0,id).run()}
+ // Prodotto digitale: con l'email partita l'ordine è già consegnato. Se l'invio fallisce resta «Da evadere».
+ if(ok)await db.prepare("UPDATE ordini SET stato='consegnato',aggiornato_il=datetime('now') WHERE stripe_session=? AND stato='ricevuto'").bind(id).run().catch(()=>{})
  return json({ok},ok?200:503)
 }
 

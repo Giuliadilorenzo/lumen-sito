@@ -41,6 +41,7 @@
   };
   var STATI_P = { attivo: ['Attivo', 'verde'], in_arrivo: ['In arrivo', 'rosa'], nascosto: ['Nascosto', 'grigio'] };
   var STATI_R = { nuova: ['Nuova', 'giallo'], in_corso: ['In corso', 'blu'], chiusa: ['Chiusa', 'grigio'] };
+  var FASI = { nuovo: ['Nuovo', 'giallo'], analisi: ['Analisi inviata', 'blu'], preventivo: ['Preventivo', 'rosa'], cliente: ['Cliente', 'verde'], perso: ['Perso', 'grigio'] };
   function pill(map, k) { var s = map[k] || [k, 'grigio']; return '<span class="pill ' + s[1] + '">' + esc(s[0]) + '</span>'; }
   function pagamento(o) { return o.stato === 'rimborsato' ? '<span class="pill grigio">Rimborsato</span>' : o.stato === 'annullato' ? '<span class="pill grigio">Annullato</span>' : '<span class="pill verde">Pagato</span>'; }
   function opts(map, val) { return Object.keys(map).map(function (k) { return '<option value="' + k + '"' + (k === val ? ' selected' : '') + '>' + esc(map[k][0]) + '</option>'; }).join(''); }
@@ -65,6 +66,7 @@
       $('#avatar').textContent = (r.utente || 'L').charAt(0).toUpperCase();
       var bo = $('#b-ordini'); bo.textContent = r.daSpedire; bo.hidden = !r.daSpedire;
       var br = $('#b-richieste'); br.textContent = r.richiesteNuove; br.hidden = !r.richiesteNuove;
+      var bs = $('#b-studio'); bs.textContent = r.studioNuovi; bs.hidden = !r.studioNuovi;
       return r;
     });
   }
@@ -82,6 +84,8 @@
       var todo = [];
       if (r.ordiniNuovi) todo.push(['#/ordini?f=ricevuto', 'var(--lime)', r.ordiniNuovi, r.ordiniNuovi === 1 ? 'ordine da evadere' : 'ordini da evadere']);
       var prep = r.daSpedire - r.ordiniNuovi; if (prep > 0) todo.push(['#/ordini?f=in_lavorazione', 'var(--cobalto-soft)', prep, prep === 1 ? 'ordine in preparazione da spedire' : 'ordini in preparazione da spedire']);
+      if (r.studioNuovi) todo.push(['#/studio?f=nuovo', 'var(--lime)', r.studioNuovi, r.studioNuovi === 1 ? 'nuovo contatto per lo Studio' : 'nuovi contatti per lo Studio']);
+      if (r.studioDaRicontattare) todo.push(['#/studio?f=ricontattare', 'var(--mand-soft)', r.studioDaRicontattare, r.studioDaRicontattare === 1 ? 'contatto dello Studio da risentire' : 'contatti dello Studio da risentire']);
       if (r.richiesteNuove) todo.push(['#/richieste', 'var(--gomma-soft)', r.richiesteNuove, r.richiesteNuove === 1 ? 'richiesta nuova a cui rispondere' : 'richieste nuove a cui rispondere']);
       esauriti.forEach(function (p) { todo.push(['#/prodotti/' + encodeURIComponent(p.id), 'var(--mand-soft)', '!', esc(p.nome) + ' è esaurito']); });
       bassi.forEach(function (p) { todo.push(['#/prodotti/' + encodeURIComponent(p.id), '#FFF1C2', p.scorte, 'pezzi rimasti di ' + esc(p.nome)]); });
@@ -198,6 +202,7 @@
       var tl = [['Ordine effettuato e pagato con Stripe', o.creato_il, true]];
       if (o.aggiornato_il && o.stato !== 'ricevuto') tl.unshift(['Stato cambiato in «' + STATI_O[o.stato][0] + '»' + (o.tracking ? ', tracking ' + o.tracking : ''), o.aggiornato_il, true]);
       var foto = o.righe.length === 1 ? o.prodotto_foto : '';
+      var digitale = o.prodotto_linea === 'digitale';
       main.className = 'main narrow';
       main.innerHTML = header('#' + (1000 + o.id) + ' ' + pagamento(o) + ' ' + pill(STATI_O, o.stato), '<a class="btn" href="#/ordini/' + o.id + '" data-print>Stampa</a>', '#/ordini') +
         '<p class="sub">' + quando(o.creato_il) + ' · dallo shop online</p>' +
@@ -205,11 +210,11 @@
         '<div class="card card-b"><h2>' + pill(STATI_O, o.stato) + '</h2>' +
         o.righe.map(function (l) { return '<div class="line">' + thumb(foto) + '<div><b>' + esc(l.nome) + '</b></div><span class="q">× ' + l.qty + '</span></div>'; }).join('') +
         '<hr class="hr"><div class="row"><div class="f"><label for="o-stato">Stato dell’ordine</label><select class="in" id="o-stato">' + opts(STATI_O, o.stato) + '</select></div>' +
-        '<div class="f"><label for="o-track">Codice di tracking</label><input class="in" id="o-track" value="' + esc(o.tracking) + '" placeholder="Es. 3UW1234567890"></div></div>' +
+        '<div class="f"' + (digitale ? ' hidden' : '') + '><label for="o-track">Codice di tracking</label><input class="in" id="o-track" value="' + esc(o.tracking) + '" placeholder="Es. 3UW1234567890"></div></div>' +
         '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">' +
-        (o.stato === 'ricevuto' || o.stato === 'in_lavorazione' ? '<button class="btn btn-p" type="button" data-spedisci>Segna come spedito</button>' : '') +
+        (!digitale && (o.stato === 'ricevuto' || o.stato === 'in_lavorazione') ? '<button class="btn btn-p" type="button" data-spedisci>Segna come spedito</button>' : '') +
         '<button class="btn" type="button" data-salva>Salva</button></div>' +
-        '<p class="muted small" style="margin:10px 0 0">Quando l’ordine passa a «Spedito» il cliente riceve un’email con il tracking.</p></div>' +
+        '<p class="muted small" style="margin:10px 0 0">' + (digitale ? 'Prodotto digitale: il link arriva al cliente via email dopo il pagamento. Non c’è nulla da spedire.' : 'Quando l’ordine passa a «Spedito» il cliente riceve un’email con il tracking.') + '</p></div>' +
         '<div class="card card-b"><h2>Pagamento</h2><div class="sum"><span class="muted">' + nArticoli(o) + (nArticoli(o) === 1 ? ' articolo' : ' articoli') + '</span><span class="muted">spedizione e sconti inclusi</span>' +
         '<span class="tot">Totale pagato</span><span class="tot">' + eur(o.importo_cent) + '</span></div>' +
         (o.stripe_session ? '<p class="small" style="margin:12px 0 0"><a href="https://dashboard.stripe.com/search?query=' + encodeURIComponent(o.stripe_session) + '" target="_blank" rel="noopener">Apri il pagamento su Stripe ↗</a> · rimborsi e ricevute si gestiscono lì</p>' : '') + '</div>' +
@@ -484,9 +489,12 @@
   // =====================================================================
   // RICHIESTE E NEWSLETTER
   // =====================================================================
+  function elimina(path, body, testo, dopo) {
+    return send(path, 'DELETE', body).then(function () { toast(testo); riepilogo(); if (dopo) location.hash = dopo; else route(); }).catch(function (e) { toast(e.message || 'Non eliminato', true); });
+  }
   function vRichieste() {
     return api('richieste').then(function (r) {
-      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: Lumen Studio, ambassador, illustratori, sposi.</p><div class="card">' +
+      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: ambassador, illustratori, sposi. Le richieste dello Studio sono in <a href="#/studio">Clienti Studio</a>.</p><div class="card">' +
         (!r.richieste.length ? emptyBox('Nessuna richiesta per ora', 'Qui arrivano i moduli compilati sul sito.') :
           '<div class="tbl-wrap"><table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Brevo</th><th>Stato</th></tr></thead><tbody>' +
           r.richieste.map(function (q) {
@@ -494,12 +502,14 @@
             var det = Object.keys(d).filter(function (k) { return ['nome', 'nomi', 'email', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].indexOf(k) < 0 && d[k]; }).map(function (k) { return '<b>' + esc(k) + '</b>: ' + esc(d[k]); }).join('<br>');
             return '<tr data-id="' + q.id + '"><td class="muted" style="white-space:nowrap">' + quando(q.creato_il) + '</td><td><span class="pill rosa">' + esc(q.tipo) + '</span></td><td><b>' + esc(q.nome) + '</b><br><a class="small" href="mailto:' + esc(q.email) + '">' + esc(q.email) + '</a><br><span class="muted small">Marketing: ' + (d.consenso_marketing === 'si' ? 'sì' : d.consenso_marketing === 'no' ? 'no' : 'non raccolto') + '</span></td><td class="small" style="max-width:420px">' + det + '</td>' +
               '<td>' + (d.brevo_ok === true ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-richiesta>Riprova</button>') + '</td>' +
-              '<td><select class="in" style="min-width:130px" aria-label="Stato richiesta" data-stato-richiesta>' + opts(STATI_R, q.stato) + '</select></td></tr>';
+              '<td><select class="in" style="min-width:130px" aria-label="Stato richiesta" data-stato-richiesta>' + opts(STATI_R, q.stato) + '</select><br><button class="link small" type="button" style="margin-top:6px" data-elimina-richiesta>Elimina</button></td></tr>';
           }).join('') + '</tbody></table></div>') + '</div>';
       main.addEventListener('change', function (e) {
         if (e.target.matches('[data-stato-richiesta]')) send('richieste', 'PATCH', { id: e.target.closest('tr').dataset.id, stato: e.target.value }).then(function () { toast('Richiesta aggiornata'); riepilogo(); });
       });
       main.addEventListener('click', function (e) {
+        var x = e.target.closest('[data-elimina-richiesta]');
+        if (x) { if (confirmInline(x, 'Elimina per sempre?')) elimina('richieste', { id: Number(x.closest('tr').dataset.id) }, 'Richiesta eliminata'); return; }
         var b = e.target.closest('[data-sync-richiesta]'); if (!b) return; b.disabled = true;
         send('richieste', 'POST', { id: Number(b.closest('tr').dataset.id) }).then(function (x) { toast(x.ok ? 'Sincronizzato con Brevo' : 'Sincronizzazione non riuscita', !x.ok); route(); }).catch(function () { b.disabled = false; toast('Sincronizzazione non riuscita', true); });
       });
@@ -511,12 +521,95 @@
     return api('iscritti').then(function (r) {
       main.innerHTML = header('Newsletter', '<a class="btn" href="' + '/api/admin/iscritti?formato=csv' + '">Scarica CSV</a>') + '<p class="sub">' + r.iscritti.filter(function (i) { return i.newsletter; }).length + ' iscritti alla newsletter, ' + r.iscritti.length + ' contatti in tutto con liste d’attesa e challenge. Le email partono da Brevo.</p><div class="card">' +
         (!r.iscritti.length ? emptyBox('Nessun iscritto ancora', '') :
-          '<div class="filterbar"><input type="search" id="q" placeholder="Cerca email" aria-label="Cerca iscritti"></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Liste</th><th>Brevo</th><th>Data</th></tr></thead><tbody>' +
-          r.iscritti.map(function (i) { return '<tr data-e="' + esc(i.email) + '"><td><b>' + esc(i.email) + '</b></td><td class="muted small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + nomiListe(i) + '</td><td>' + (i.brevo_ok ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td class="muted">' + giorno(i.creato_il) + '</td></tr>'; }).join('') + '</tbody></table></div>') + '</div>';
+          '<div class="filterbar"><input type="search" id="q" placeholder="Cerca email" aria-label="Cerca iscritti"></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Liste</th><th>Brevo</th><th>Data</th><th></th></tr></thead><tbody>' +
+          r.iscritti.map(function (i) { return '<tr data-e="' + esc(i.email) + '"><td><b>' + esc(i.email) + '</b></td><td class="muted small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + nomiListe(i) + '</td><td>' + (i.brevo_ok ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td class="muted">' + giorno(i.creato_il) + '</td><td style="text-align:right"><button class="link small" type="button" data-elimina-iscritto>Elimina</button></td></tr>'; }).join('') + '</tbody></table></div>') + '</div>';
       var q = $('#q'); if (q) q.addEventListener('input', function () { var t = q.value.trim().toLowerCase(); $$('tr[data-e]').forEach(function (tr) { tr.hidden = !!t && tr.dataset.e.indexOf(t) < 0; }); });
       main.addEventListener('click', function (e) {
+        var x = e.target.closest('[data-elimina-iscritto]');
+        if (x) { if (confirmInline(x, 'Elimina per sempre?')) elimina('iscritti', { email: x.closest('tr').dataset.e }, 'Contatto eliminato'); return; }
         var b = e.target.closest('[data-sync-iscritto]'); if (!b) return; b.disabled = true;
         send('iscritti', 'POST', { email: b.dataset.syncIscritto }).then(function (x) { toast(x.ok ? 'Sincronizzato con Brevo' : 'Sincronizzazione non riuscita', !x.ok); route(); }).catch(function () { b.disabled = false; toast('Sincronizzazione non riuscita', true); });
+      });
+    });
+  }
+
+  // =====================================================================
+  // CLIENTI STUDIO
+  // =====================================================================
+  function oggiISO() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function daRisentire(c) { return !!c.ricontatta_il && c.fase !== 'perso' && c.ricontatta_il <= oggiISO(); }
+  function dataBreve(s) { return new Date(s + 'T12:00:00').toLocaleDateString('it-IT', { day: 'numeric', month: 'short', year: 'numeric' }); }
+  function datiDi(c) { try { return JSON.parse(c.dati || '{}'); } catch (e) { return {}; } }
+  function vStudio(q) {
+    return api('studio').then(function (r) {
+      var all = r.contatti, f = q.f || '';
+      var in_ = function (k) { return all.filter(function (c) { return !k || (k === 'ricontattare' ? daRisentire(c) : c.fase === k); }); };
+      var somma = function (l) { return l.reduce(function (a, c) { return a + (c.valore_cent || 0); }, 0); };
+      var aperti = in_('analisi').concat(in_('preventivo')), clienti = in_('cliente');
+      var tabs = [['', 'Tutti'], ['ricontattare', 'Da risentire']].concat(Object.keys(FASI).map(function (k) { return [k, FASI[k][0]]; }));
+      main.innerHTML = header('Clienti Studio') + '<p class="sub">Chi ha scritto dal modulo di marketing.ehilumen.com, dal primo contatto al preventivo.</p>' +
+        '<div class="kpis"><div class="kpi"><span>Nuovi</span><b>' + in_('nuovo').length + '</b><small>a cui rispondere</small></div>' +
+        '<div class="kpi"><span>Da risentire</span><b>' + in_('ricontattare').length + '</b><small>entro oggi</small></div>' +
+        '<div class="kpi"><span>In trattativa</span><b>' + aperti.length + '</b><small>' + eur(somma(aperti)) + ' di preventivi</small></div>' +
+        '<div class="kpi"><span>Clienti</span><b>' + clienti.length + '</b><small>' + eur(somma(clienti)) + ' di preventivi accettati</small></div></div>' +
+        '<div class="card"><div class="tabs" role="group" aria-label="Filtra per fase">' + tabs.map(function (t) { var n = in_(t[0]).length; return '<button type="button" data-f="' + t[0] + '" aria-pressed="' + (t[0] === f) + '">' + t[1] + (n && t[0] ? '<span class="n">' + n + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+        '<div class="filterbar"><input type="search" id="q" placeholder="Cerca per nome, email o sito" aria-label="Cerca nei contatti dello Studio"></div><div id="lista"></div></div>';
+      function draw() {
+        var t = $('#q').value.trim().toLowerCase();
+        var list = in_(f).filter(function (c) { return !t || ((c.nome || '') + ' ' + c.email + ' ' + (datiDi(c).sito || '')).toLowerCase().indexOf(t) > -1; });
+        $('#lista').innerHTML = !list.length ? emptyBox(all.length ? 'Nessun contatto qui' : 'Ancora nessun contatto', all.length ? '' : 'Le richieste dal modulo dello Studio arrivano qui.') :
+          '<div class="tbl-wrap"><table class="t"><thead><tr><th>Contatto</th><th>Fase</th><th>Da risentire</th><th class="num">Preventivo</th><th>Provenienza</th><th>Arrivato</th></tr></thead><tbody>' +
+          list.map(function (c) {
+            var d = datiDi(c), h = '#/studio/' + c.id;
+            return '<tr data-href="' + h + '"><td><a class="strong" href="' + h + '" style="color:inherit;text-decoration:none"><b>' + esc(c.nome || c.email) + '</b></a><br><span class="muted small">' + esc(d.sito || c.email) + '</span></td><td>' + pill(FASI, c.fase) + '</td>' +
+              '<td>' + (c.ricontatta_il ? (daRisentire(c) ? '<b style="color:#B42318">' + dataBreve(c.ricontatta_il) + '</b>' : dataBreve(c.ricontatta_il)) : '<span class="muted">–</span>') + '</td><td class="num">' + (c.valore_cent == null ? '<span class="muted">–</span>' : eur(c.valore_cent)) + '</td>' +
+              '<td class="muted small">' + esc(d.provenienza || 'Non rilevata') + '</td><td class="muted" style="white-space:nowrap">' + quando(c.creato_il) + '</td></tr>';
+          }).join('') + '</tbody></table></div>';
+      }
+      $('.tabs').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; f = b.dataset.f; $$('[data-f]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); });
+      $('#q').addEventListener('input', draw);
+      draw();
+    });
+  }
+  function vContatto(id) {
+    return api('studio?id=' + encodeURIComponent(id)).then(function (r) {
+      var c = r.contatto, d = datiDi(c);
+      var campi = [['settore', 'Cosa vende'], ['servizio', 'Dove pensa che sia il nodo'], ['budget', 'Budget pubblicitario al mese']];
+      var noti = ['nome', 'email', 'sito', 'note', 'pagina', 'provenienza', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].concat(campi.map(function (x) { return x[0]; }));
+      Object.keys(d).forEach(function (k) { if (noti.indexOf(k) < 0) campi.push([k, k]); });
+      var kv = function (l, v) { return '<div class="kv"><span class="lab">' + esc(l) + '</span><span>' + v + '</span></div>'; };
+      var link = /^https?:\/\//i.test(d.sito || '') ? d.sito : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(d.sito || '') ? 'https://' + d.sito : '';
+      main.className = 'main narrow';
+      main.innerHTML = header(esc(c.nome || c.email) + ' ' + pill(FASI, c.fase), '<a class="btn" href="mailto:' + esc(c.email) + '">Scrivi un’email</a>', '#/studio') +
+        '<p class="sub">Ha scritto: ' + quando(c.creato_il) + '</p><div class="grid2"><div>' +
+        '<form class="card card-b" id="tf"><h2>Trattativa</h2><div class="row"><div class="f"><label for="t-fase">Fase</label><select class="in" id="t-fase">' + opts(FASI, c.fase) + '</select></div>' +
+        '<div class="f"><label for="t-val">Valore del preventivo</label><div class="pref"><input class="in" id="t-val" inputmode="decimal" placeholder="0,00" value="' + inputFromCent(c.valore_cent) + '"></div></div></div>' +
+        '<div class="f"><label for="t-data">Da risentire il</label><input class="in" id="t-data" type="date" value="' + esc(c.ricontatta_il) + '"><span class="hint">Da quel giorno compare tra le cose da fare nella Home.</span></div>' +
+        '<div class="f"><label for="t-nota">Note</label><textarea class="in" id="t-nota" placeholder="Solo per te: cosa vi siete detti, prossimo passo">' + esc(c.nota_interna) + '</textarea></div>' +
+        '<div style="text-align:right"><button class="btn btn-p" type="submit">Salva</button></div></form>' +
+        '<div class="card card-b"><h2>Cosa ha scritto</h2>' + (d.note ? '<p style="margin:0 0 14px;white-space:pre-wrap">' + esc(d.note) + '</p>' : '<p class="muted" style="margin-top:0">Nessun messaggio.</p>') +
+        campi.filter(function (x) { return d[x[0]]; }).map(function (x) { return kv(x[1], esc(d[x[0]])); }).join('') + '</div></div><div>' +
+        '<div class="card card-b"><h2>Contatto</h2>' + kv('Email', '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>') +
+        (d.sito ? kv('Sito', link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(d.sito) + '</a>' : esc(d.sito)) : '') +
+        kv('Provenienza', esc(d.provenienza || 'Non rilevata')) + (d.pagina ? kv('Pagina del modulo', esc(d.pagina)) : '') +
+        kv('Email promozionali', d.consenso_marketing === 'si' ? 'Ha dato il consenso' : 'Nessun consenso') +
+        '<div class="kv"><span class="lab">Brevo</span>' + (d.brevo_ok === true ? '<span class="pill verde" style="width:max-content">Ok</span>' : '<button class="btn btn-s" type="button" data-sync style="width:max-content">Riprova</button>') + '</div></div>' +
+        '<div class="card card-b"><h2>Elimina</h2><p class="muted small" style="margin-top:0">Toglie il contatto dal back office per sempre. Da Brevo va tolto a parte.</p><button class="btn btn-danger" type="button" data-elimina>Elimina contatto</button></div></div></div>';
+      var leggi = function () { return JSON.stringify([$('#t-fase').value, $('#t-val').value, $('#t-data').value, $('#t-nota').value]); };
+      var prima = leggi();
+      leaveGuard = function () { return !!$('#tf') && leggi() !== prima; };
+      $('#tf').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = $('#t-val').value.trim(), cent = centFromInput(v);
+        if (v && (cent === null || cent < 0)) { toast('Controlla il valore del preventivo', true); return; }
+        send('studio', 'PATCH', { id: c.id, fase: $('#t-fase').value, valore_cent: cent, ricontatta_il: $('#t-data').value, nota_interna: $('#t-nota').value })
+          .then(function () { toast('Contatto salvato'); riepilogo(); route(); }).catch(function (x) { toast(x.message || 'Non salvato', true); });
+      });
+      main.addEventListener('click', function (e) {
+        var x = e.target.closest('[data-elimina]');
+        if (x && confirmInline(x, 'Elimina per sempre?')) { leaveGuard = null; elimina('richieste', { id: c.id }, 'Contatto eliminato', '#/studio'); }
+        var b = e.target.closest('[data-sync]'); if (!b) return; b.disabled = true;
+        send('richieste', 'POST', { id: c.id }).then(function (y) { b.disabled = false; toast(y.ok ? 'Sincronizzato con Brevo' : 'Sincronizzazione non riuscita', !y.ok); if (y.ok) b.outerHTML = '<span class="pill verde" style="width:max-content">Ok</span>'; }).catch(function () { b.disabled = false; toast('Sincronizzazione non riuscita', true); });
       });
     });
   }
@@ -582,10 +675,11 @@
       s[0] === 'prodotti' ? (s[1] ? vProdotto(s[1]) : vProdotti(r.q)) :
       s[0] === 'clienti' ? (s[1] ? vCliente(s[1]) : vClienti(r.q)) :
       s[0] === 'sconti' ? vSconti() : s[0] === 'richieste' ? vRichieste() : s[0] === 'iscritti' ? vIscritti() :
+      s[0] === 'studio' ? (s[1] ? vContatto(s[1]) : vStudio(r.q)) :
       s[0] === 'impostazioni' ? vImpostazioni() : s[0] === 'cerca' ? vCerca(r.q) : vHome();
     v.then(function () {
       main.addEventListener('click', function (e) { var tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a,button,input,select')) location.hash = tr.dataset.href; });
-      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: 'Newsletter', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
+      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: 'Newsletter', studio: 'Clienti Studio', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
       document.title = (t || 'Backoffice') + ' · lumen';
       window.scrollTo(0, 0);
     }).catch(function (e) { if (e && e.message !== '401') main.innerHTML = '<div class="card">' + emptyBox('Qualcosa non ha funzionato', esc(e.message || 'Riprova tra poco.')) + '</div>'; });
