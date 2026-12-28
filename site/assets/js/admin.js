@@ -575,7 +575,7 @@
     return api('studio?id=' + encodeURIComponent(id)).then(function (r) {
       var c = r.contatto, d = datiDi(c);
       var campi = [['settore', 'Cosa vende'], ['servizio', 'Dove pensa che sia il nodo'], ['budget', 'Budget pubblicitario al mese']];
-      var noti = ['nome', 'email', 'sito', 'note', 'pagina', 'provenienza', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].concat(campi.map(function (x) { return x[0]; }));
+      var noti = ['nome', 'email', 'sito', 'note', 'pagina', 'provenienza', 'risposta_automatica', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].concat(campi.map(function (x) { return x[0]; }));
       Object.keys(d).forEach(function (k) { if (noti.indexOf(k) < 0) campi.push([k, k]); });
       var kv = function (l, v) { return '<div class="kv"><span class="lab">' + esc(l) + '</span><span>' + v + '</span></div>'; };
       var link = /^https?:\/\//i.test(d.sito || '') ? d.sito : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(d.sito || '') ? 'https://' + d.sito : '';
@@ -593,6 +593,7 @@
         (d.sito ? kv('Sito', link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">' + esc(d.sito) + '</a>' : esc(d.sito)) : '') +
         kv('Provenienza', esc(d.provenienza || 'Non rilevata')) + (d.pagina ? kv('Pagina del modulo', esc(d.pagina)) : '') +
         kv('Email promozionali', d.consenso_marketing === 'si' ? 'Ha dato il consenso' : 'Nessun consenso') +
+        (d.risposta_automatica ? kv('Risposta automatica', esc(d.risposta_automatica)) : '') +
         '<div class="kv"><span class="lab">Brevo</span>' + (d.brevo_ok === true ? '<span class="pill verde" style="width:max-content">Ok</span>' : '<button class="btn btn-s" type="button" data-sync style="width:max-content">Riprova</button>') + '</div></div>' +
         '<div class="card card-b"><h2>Elimina</h2><p class="muted small" style="margin-top:0">Toglie il contatto dal back office per sempre. Da Brevo va tolto a parte.</p><button class="btn btn-danger" type="button" data-elimina>Elimina contatto</button></div></div></div>';
       var leggi = function () { return JSON.stringify([$('#t-fase').value, $('#t-val').value, $('#t-data').value, $('#t-nota').value]); };

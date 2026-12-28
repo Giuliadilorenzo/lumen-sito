@@ -99,6 +99,7 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 <label class="field">Budget pubblicitario al mese<select name="budget"><option>Non lo so ancora</option><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non mi servono campagne</option></select></label>
 <label class="field full">Racconta<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa non ti torna"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="https://ehilumen.com/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</span></label>
+<label class="check full"><input type="checkbox" name="marketing" value="si"><span>Accetto di ricevere email da Lumen Studio, anche commerciali (facoltativo).</span></label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia</button><p class="form-msg" role="status"></p></div>
 </form>
 </div></section>'''

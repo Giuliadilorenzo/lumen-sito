@@ -1,7 +1,10 @@
-import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, BREVO_REQUEST_LISTS, BREVO_NEWSLETTER_LIST, esc } from '../_lib/util.js';
+import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, BREVO_REQUEST_LISTS, listaConsenso, esc } from '../_lib/util.js';
 import { iscrivi } from '../_lib/iscrizioni.js';
+import { emailRichiestaStudio } from '../_lib/email-studio.js';
 
 const CONSENSO_TESTO = 'Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.';
+// Uguale alla casella del modulo in studio.py: se cambia lì, cambia anche qui.
+const CONSENSO_STUDIO = 'Accetto di ricevere email da Lumen Studio, anche commerciali (facoltativo).';
 
 // Da dove arriva la richiesta: si legge dall'indirizzo della pagina del modulo, senza salvare nulla nel browser.
 export function provenienza(referer) {
@@ -26,13 +29,13 @@ export async function onRequestPost({ request, env }) {
   const marketing = b.marketing === 'si';
   const dati = {};
   for (const [k, v] of Object.entries(b)) {
-    if (!['tipo', 'privacy', 'website', 'lumen_vuoto', 'marketing', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].includes(k)) dati[k] = clean(String(v), 3000);
+    if (!['tipo', 'privacy', 'website', 'lumen_vuoto', 'marketing', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok', 'risposta_automatica'].includes(k)) dati[k] = clean(String(v), 3000);
   }
   if (tipo === 'studio') Object.assign(dati, provenienza(request.headers.get('referer')));
   dati.consenso_marketing = marketing ? 'si' : 'no';
   if (marketing) {
     dati.consenso_marketing_data = new Date().toISOString();
-    dati.consenso_marketing_testo = CONSENSO_TESTO;
+    dati.consenso_marketing_testo = tipo === 'studio' ? CONSENSO_STUDIO : CONSENSO_TESTO;
   }
   dati.brevo_ok = false;
   if (!env.DB) return json({ ok: false, errore: 'database non collegato' }, 500);
@@ -41,8 +44,18 @@ export async function onRequestPost({ request, env }) {
   const id = result.meta.last_row_id;
   const brevo = await brevoRequestContact(env, email, tipo, marketing).catch(() => false);
   dati.brevo_ok = brevo;
-  // Con il consenso marketing la persona compare anche tra gli iscritti alla newsletter.
-  if (marketing) await iscrivi(env, { email, fonte: `modulo-${tipo}`, tag: `modulo-${tipo}`, liste: [BREVO_NEWSLETTER_LIST] });
+  // Con il consenso marketing la persona compare anche tra gli iscritti.
+  if (marketing && listaConsenso(tipo)) await iscrivi(env, { email, fonte: `modulo-${tipo}`, tag: `modulo-${tipo}`, liste: [listaConsenso(tipo)] });
+  // Conferma di ricezione, non promozionale. Al massimo una al giorno per indirizzo: il modulo non deve servire a riempire caselle altrui.
+  if (tipo === 'studio') {
+    try {
+      const altre = await env.DB.prepare("SELECT COUNT(*) n FROM richieste WHERE tipo = 'studio' AND email = ? AND id <> ? AND creato_il > datetime('now', '-1 day')").bind(email, id).first();
+      const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Lumen Studio', ...emailRichiestaStudio(nome) });
+      dati.risposta_automatica = inviata ? 'inviata' : altre.n ? 'già inviata nelle ultime 24 ore' : 'non inviata';
+    } catch {
+      dati.risposta_automatica = 'non inviata';
+    }
+  }
   try {
     await env.DB.prepare('UPDATE richieste SET dati = ? WHERE id = ?').bind(JSON.stringify(dati), id).run();
   } catch {
