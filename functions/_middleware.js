@@ -1,7 +1,9 @@
 // Porta tutte le visite sul dominio principale ehilumen.com
 // (www.ehilumen.com e lumen-sito.pages.dev vengono reindirizzati con 301).
 const PRINCIPALE = 'ehilumen.com';
-const STUDIO = 'studio.ehilumen.com';
+const STUDIO = 'marketing.ehilumen.com';
+// Indirizzo dello Studio fino a dicembre 2026: le pagine rimandano al nuovo.
+const STUDIO_VECCHIO = 'studio.ehilumen.com';
 const DA_REINDIRIZZARE = new Set(['www.ehilumen.com', 'lumen-sito.pages.dev']);
 
 export async function onRequest(context) {
@@ -11,7 +13,15 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
-  // Lumen Studio: studio.ehilumen.com mostra le pagine della cartella /studio/
+  // Vecchio indirizzo dello Studio. Moduli, link personali di Creator Desk, immagini delle email e
+  // caratteri delle copie scaricate del calcolatore continuano a funzionare da qui, senza rimando.
+  if (url.hostname === STUDIO_VECCHIO) {
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
+    if (/^\/calcolatore-reel\/?$/.test(url.pathname)) return trasferisciCalcolatore(url.search);
+    const percorso = url.pathname.startsWith('/studio/') ? url.pathname.slice(7) : url.pathname;
+    return Response.redirect('https://' + STUDIO + percorso + url.search, 301);
+  }
+  // Lumen Studio: marketing.ehilumen.com mostra le pagine della cartella /studio/
   // (moduli e risorse condivisi con il sito principale).
   if (url.hostname === STUDIO) {
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
@@ -31,4 +41,17 @@ export async function onRequest(context) {
     return Response.redirect('https://' + STUDIO + url.pathname.slice(7) + url.search, 301);
   }
   return context.next();
+}
+
+// Il calcolatore salva le collaborazioni nel browser, legate all'indirizzo: un rimando semplice le farebbe
+// sparire. Questa pagina le passa al nuovo indirizzo dopo il #, che non arriva mai al server.
+function trasferisciCalcolatore(search) {
+  const nuovo = 'https://' + STUDIO + '/calcolatore-reel/' + search;
+  const testo = JSON.stringify(nuovo).replace(/</g, '\\u003c');
+  const attributo = nuovo.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  return new Response(`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Calcolatore | Lumen Studio</title>
+<script>(function(){var u=${testo},d=null;try{d=localStorage.getItem('lumen-calcolatore-reel')}catch(e){}location.replace(u+(d?'#dati='+encodeURIComponent(d):''))})()</script></head>
+<body><p>Il calcolatore ha un nuovo indirizzo: <a href="${attributo}">aprilo qui</a>.</p></body></html>`, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },
+  });
 }

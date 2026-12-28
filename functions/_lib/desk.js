@@ -1,7 +1,9 @@
 import {brevoEmail,brevoUpsertContact,BREVO_CLIENTI_DESK_LIST,json} from './util.js'
 import {ensureSchema} from './schema.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
-export const studio='https://studio.ehilumen.com'
+export const studio='https://marketing.ehilumen.com'
+// Indirizzo precedente: chi ha la pagina ancora aperta o un link già ricevuto deve poterlo usare.
+export const studioVecchio='https://studio.ehilumen.com'
 // Guida all'uso in PDF, uguale per clienti e creator
 export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
