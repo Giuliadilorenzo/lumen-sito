@@ -5,7 +5,7 @@ STUDIO_DOMAIN = "https://marketing.ehilumen.com"
 
 STUDIO_PAGES = []
 
-ST_MENU = [("/servizi/", "Servizi"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali"), ("/#chi", "Chi c’è dietro")]
+ST_MENU = [("/servizi/", "Servizi"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali")]
 
 def studio_page(path, title, desc, body, extra=""):
     STUDIO_PAGES.append(path)
@@ -182,15 +182,6 @@ st_home = f'''<section class="nd"><div class="wrap">
 </div></div>
 <div class="cp-r" aria-live="polite"><span class="cp-g" aria-hidden="true">CPA</span><p id="cp-k">puoi spendere al massimo</p><b id="cp-n">18,00 €</b><p id="cp-s">per ogni cliente. A questa cifra vai in pari sul primo ordine, oltre ci rimetti.</p></div>
 </section>
-
-<section class="ch" id="chi"><div class="wrap ch-g">
-<div class="ch-l"><a class="ch-k" href="https://ehilumen.com/kakebo-2027/"><img src="/assets/img/kakebo-copertina.jpg" width="919" height="1388" loading="lazy" alt="Copertina del Kakebo 2027 di Lumen"></a><a class="ch-c" href="https://ehilumen.com/prodotti/caso-chiuso/"><img src="/assets/img/caso-chiuso-copertina.jpg" width="935" height="1210" loading="lazy" alt="Copertina di Caso Chiuso, libro di enigmi di Lumen"></a></div>
-<div class="ch-t"><h2 class="h">I test li faccio anche con i miei soldi</h2>
-<p>Questi due li ho fatti io. Lumen è il mio marchio di agende, libri e quaderni, e il sito, le schede prodotto, le campagne e le email li seguo in prima persona.</p>
-<p>Per questo so com’è guardare una campagna che spende e non vende, e dover decidere se spegnerla o aspettare un altro giorno.</p>
-<p>Quando lavoriamo insieme parli sempre con me, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico e ti spiego il motivo.</p>
-<a href="https://ehilumen.com/">Guarda il mio shop</a>
-</div></div></section>
 
 <section class="wrap cm"><h2 class="h h-l">Come si comincia</h2>
 <ol>

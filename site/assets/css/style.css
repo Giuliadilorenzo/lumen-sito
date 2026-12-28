@@ -1596,16 +1596,7 @@ body:has(.due-carrello[open]){overflow:hidden}
 .cp-g{position:absolute;left:22px;top:20px;font:900 clamp(140px,15vw,210px)/.8 "Big Shoulders",Impact,sans-serif;letter-spacing:-.02em;color:var(--lime)}
 @media(max-width:860px){.cp{grid-template-columns:minmax(0,1fr)}.cp-r{min-height:360px}}
 
-.ch{background:var(--lime);padding:clamp(64px,8vw,110px) 0;scroll-margin-top:0}
-.ch-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(44px,7vw,110px);align-items:center}
-.ch-l{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(14px,2vw,26px);align-items:end}
-.ch-l img{width:100%;height:auto;box-shadow:0 2px 3px rgba(31,26,28,.25),0 18px 30px -12px rgba(31,26,28,.45)}
-.ch-t{display:grid;gap:18px;font-size:19px;line-height:1.55}.ch-t p{margin:0}
-.ch-t .h{font-size:clamp(34px,3.9vw,54px);line-height:1.02;margin-bottom:8px;text-wrap:balance}
-.ch-t a{font-weight:700;justify-self:start;padding:6px 0}
-@media(max-width:860px){.ch-g{grid-template-columns:minmax(0,1fr)}.ch-l{max-width:440px}}
-
-.cm{padding-top:clamp(64px,8vw,110px);padding-bottom:clamp(64px,8vw,110px)}
+.cm{padding-top:0;padding-bottom:clamp(64px,8vw,110px)}
 .studio .cm .h-l,.studio #contatto .h-l,.studio .st-faq .h-l{font-size:clamp(34px,4vw,54px);line-height:1.02}
 .cm ol{list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0;display:grid;grid-template-columns:.8fr 1fr 1.2fr;gap:clamp(28px,5vw,70px)}
 .cm h3{margin:0 0 8px;font:700 24px/1.15 Gabarito,sans-serif;letter-spacing:-.02em}
