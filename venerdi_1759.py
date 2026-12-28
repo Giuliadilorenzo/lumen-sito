@@ -4,7 +4,7 @@ SU_AMAZON_VEN = False
 M_URL = URLS["venerdi-1759"]
 
 # (chi risponde, testo, ora). Testi del caso 08 del libro.
-M_RISPOSTE = [("Elio", "Condoglianze.", "11:07"), ("Ines", "Si può incollare?", "11:08"), ("Gino", "Undici pezzi, io lascerei perdere.", "11:09"), ("Franca", "Gino, chi ha detto undici?", "11:10")]
+M_RISPOSTE = [("Elio", "Condoglianze.", "11:07"), ("Ines", "Si può incollare?", "11:08"), ("Gino", "Io lascerei perdere.", "11:09"), ("Franca", "Che delicatezza, Gino.", "11:10")]
 # nome, reparto, dichiarazione, risposta quando lo scegli, colpevole
 M_SOSPETTI = [
     ("Elio", "logistica", "È stata Franca. Aveva le mani bagnate.",
@@ -12,7 +12,7 @@ M_SOSPETTI = [
     ("Franca", "comunicazione", "È stata Ines, l’ho vista correre.",
      "Non torna. Se fosse Franca direbbero il vero in tre: Elio, Gino e Ines. Riprova.", False),
     ("Gino", "contabilità", "Io non l’ho nemmeno sfiorata.",
-     "È stato Gino. L’unica frase vera è quella di Ines. E poi il capo non aveva mai scritto quanti fossero i pezzi. La tazza nuova dice “Capo”.", True),
+     "È stato Gino. L’unica frase vera è quella di Ines. Sfiorata no, in effetti: l’aveva presa in pieno con il gomito. La tazza nuova dice “Capo”.", True),
     ("Ines", "qualità", "Non correvo. E non sono stata io.",
      "Non torna. Se fosse Ines direbbero il vero in due: Franca e Gino. Riprova.", False)]
 m_risp = "".join(f'<p class="um-r"><b>{chi}</b><small>{o}</small><span>{t}</span></p>' for chi, t, o in M_RISPOSTE)
