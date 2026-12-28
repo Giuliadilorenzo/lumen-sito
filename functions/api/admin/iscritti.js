@@ -9,6 +9,14 @@ export async function onRequestGet({ env, request }) {
   return json({ iscritti: results });
 }
 
+// Elimina per sempre il contatto dal back office (non da Brevo né dal foglio Google).
+export async function onRequestDelete({ env, request }) {
+  if (!sameOrigin(request)) return json({ ok: false }, 403);
+  const b = await request.json().catch(() => ({}));
+  const r = await env.DB.prepare('DELETE FROM iscritti WHERE email = ?').bind(clean(b.email, 200)).run();
+  return r.meta.changes ? json({ ok: true }) : json({ ok: false, errore: 'Contatto non trovato' }, 404);
+}
+
 // Riprende una registrazione esplicitamente richiesta ma non ancora sincronizzata.
 // Non rimanda il PDF o il codice sconto e non riattiva le disiscrizioni.
 export async function onRequestPost({ env, request }) {

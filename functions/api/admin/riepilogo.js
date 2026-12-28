@@ -3,10 +3,10 @@ import { json } from '../../_lib/util.js';
 const VALIDI = "stato NOT IN ('annullato','rimborsato')";
 export async function onRequestGet({ env, data }) {
   const q = (sql) => env.DB.prepare(sql).first();
-  const [nuovi, daSpedire, richieste, iscritti, mese, oggi, sett, tot, clienti, serie] = await Promise.all([
+  const [nuovi, daSpedire, richieste, iscritti, mese, oggi, sett, tot, clienti, serie, studioNuovi, studioOggi] = await Promise.all([
     q("SELECT COUNT(*) n FROM ordini WHERE stato='ricevuto'"),
     q("SELECT COUNT(*) n FROM ordini WHERE stato IN ('ricevuto','in_lavorazione')"),
-    q("SELECT COUNT(*) n FROM richieste WHERE stato='nuova'"),
+    q("SELECT COUNT(*) n FROM richieste WHERE stato='nuova' AND tipo <> 'studio'"),
     q('SELECT COUNT(*) n FROM iscritti WHERE newsletter = 1'),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','start of month')`),
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI} AND creato_il >= date('now')`),
@@ -14,6 +14,8 @@ export async function onRequestGet({ env, data }) {
     q(`SELECT COALESCE(SUM(importo_cent),0) n, COUNT(*) c FROM ordini WHERE ${VALIDI}`),
     q("SELECT COUNT(DISTINCT lower(cliente_email)) n FROM ordini WHERE cliente_email IS NOT NULL AND cliente_email <> ''"),
     env.DB.prepare(`SELECT date(creato_il) giorno, SUM(importo_cent) cent, COUNT(*) ordini FROM ordini WHERE ${VALIDI} AND creato_il >= date('now','-29 days') GROUP BY date(creato_il)`).all(),
+    q("SELECT COUNT(*) n FROM richieste WHERE tipo='studio' AND COALESCE(fase,'nuovo')='nuovo'"),
+    q("SELECT COUNT(*) n FROM richieste WHERE tipo='studio' AND COALESCE(fase,'nuovo')<>'perso' AND ricontatta_il <= date('now')"),
   ]);
   return json({
     utente: data.user.email,
@@ -23,5 +25,6 @@ export async function onRequestGet({ env, data }) {
     settimanaCent: sett.n, ordiniSettimana: sett.c,
     totaleCent: tot.n, ordiniTotali: tot.c, clienti: clienti.n,
     serie: serie.results,
+    studioNuovi: studioNuovi.n, studioDaRicontattare: studioOggi.n,
   });
 }

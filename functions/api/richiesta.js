@@ -3,6 +3,15 @@ import { iscrivi } from '../_lib/iscrizioni.js';
 
 const CONSENSO_TESTO = 'Sì, voglio ricevere via email novità, uscite e offerte di Lumen. Il consenso è facoltativo e posso revocarlo quando voglio.';
 
+// Da dove arriva la richiesta: si legge dall'indirizzo della pagina del modulo, senza salvare nulla nel browser.
+export function provenienza(referer) {
+  let u; try { u = new URL(referer); } catch { return {}; }
+  const p = (k) => clean(u.searchParams.get(k) || '', 80);
+  const utm = [p('utm_source'), p('utm_medium'), p('utm_campaign')].filter(Boolean).join(' / ');
+  const clic = u.searchParams.has('gclid') ? 'Google Ads' : u.searchParams.has('ttclid') ? 'TikTok' : u.searchParams.has('fbclid') ? 'Facebook o Instagram' : '';
+  return { pagina: clean(u.pathname, 200), provenienza: utm || clic };
+}
+
 export async function onRequestPost({ request, env }) {
   if (!sameOrigin(request)) return json({ ok: false }, 403);
   let b;
@@ -19,6 +28,7 @@ export async function onRequestPost({ request, env }) {
   for (const [k, v] of Object.entries(b)) {
     if (!['tipo', 'privacy', 'website', 'lumen_vuoto', 'marketing', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].includes(k)) dati[k] = clean(String(v), 3000);
   }
+  if (tipo === 'studio') Object.assign(dati, provenienza(request.headers.get('referer')));
   dati.consenso_marketing = marketing ? 'si' : 'no';
   if (marketing) {
     dati.consenso_marketing_data = new Date().toISOString();

@@ -1,6 +1,7 @@
 import { json, clean, sameOrigin, isEmail, brevoRequestContact, BREVO_REQUEST_LISTS } from '../../_lib/util.js';
 export async function onRequestGet({ env }) {
-  const { results } = await env.DB.prepare('SELECT * FROM richieste ORDER BY creato_il DESC LIMIT 200').all();
+  // Le richieste dello Studio hanno la loro sezione: vedi studio.js.
+  const { results } = await env.DB.prepare("SELECT * FROM richieste WHERE tipo <> 'studio' ORDER BY creato_il DESC LIMIT 200").all();
   return json({ richieste: results });
 }
 export async function onRequestPatch({ env, request }) {
@@ -9,6 +10,14 @@ export async function onRequestPatch({ env, request }) {
   if (!['nuova', 'in_corso', 'chiusa'].includes(stato)) return json({ ok: false }, 400);
   await env.DB.prepare('UPDATE richieste SET stato = ? WHERE id = ?').bind(stato, Number(b.id)).run();
   return json({ ok: true });
+}
+
+// Elimina per sempre la richiesta dal back office (non dalle liste Brevo).
+export async function onRequestDelete({ env, request }) {
+  if (!sameOrigin(request)) return json({ ok: false }, 403);
+  const b = await request.json().catch(() => ({}));
+  const r = await env.DB.prepare('DELETE FROM richieste WHERE id = ?').bind(Number(b.id) || 0).run();
+  return r.meta.changes ? json({ ok: true }) : json({ ok: false, errore: 'Richiesta non trovata' }, 404);
 }
 
 // Riprende una richiesta salvata ma non sincronizzata; i vecchi moduli non avevano il consenso marketing.
