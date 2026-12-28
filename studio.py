@@ -4,6 +4,9 @@
 STUDIO_DOMAIN = "https://marketing.ehilumen.com"
 
 STUDIO_PAGES = []
+# Da cambiare (con una pubblicazione a parte, senza toccare style.css) se dopo un aggiornamento la cache di Cloudflare
+# ha salvato lo stile vecchio sotto la versione nuova: capita a chi apre il sito mentre la pubblicazione è in corso.
+ST_CSS = "-b"
 
 ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali")]
 
@@ -23,7 +26,7 @@ def studio_page(path, title, desc, body, extra=""):
 <meta name="theme-color" content="#FBF1E6">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
+<link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}{ST_CSS}">
 {extra}</head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
