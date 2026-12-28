@@ -24,15 +24,15 @@ def studio_page(path, title, desc, body, extra=""):
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
 <a class="logo st-logo" href="/" aria-label="Lumen Studio, home">{wordmark(label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a>
-<nav class="st-nav" aria-label="Menu principale"><a href="/#ads">Campagne</a><a href="/#siti">Siti e landing</a><a href="/#email">Email marketing</a><a href="/creator-desk/">Creator Desk</a><a class="btn btn-ink" href="/#contatto">Contattaci</a></nav>
+<nav class="st-nav" aria-label="Menu principale"><a href="/#percorso">Il percorso</a><a href="/#cosa">Cosa faccio</a><a href="/#chi">Chi c’è dietro</a><a href="/creator-desk/">Creator Desk</a><a class="btn btn-ink" href="/#contatto">Scrivimi</a></nav>
 </header>
 <main id="contenuto">
 {body}
 </main>
 <footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Campagne, siti ed email marketing per attività.</p></div>
-<div><h4>Servizi</h4><ul><li><a href="/#ads">Campagne pubblicitarie</a></li><li><a href="/#siti">Siti e landing page</a></li><li><a href="/#email">Email marketing e automazioni</a></li><li><a href="/creator-desk/">Creator Desk</a></li></ul></div>
+<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Performance marketing per chi vende online.</p></div>
+<div><h4>Servizi</h4><ul><li><a href="/#ads">Campagne pubblicitarie</a></li><li><a href="/#siti">Sito e conversione</a></li><li><a href="/#email">Email marketing e automazioni</a></li><li><a href="/creator-desk/">Creator Desk</a></li></ul></div>
 <div><h4>Studio</h4><ul><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
@@ -50,146 +50,138 @@ def studio_page(path, title, desc, body, extra=""):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
 
-# I tre servizi: (id, sigla gigante, classe colore, titolo, frase, cosa facciamo, adatto se, voce del modulo, oggetto illustrato)
-st_serv = [
-    ("ads", "ADS", "sv-blu", "Campagne pubblicitarie", "Annunci su Meta, Google, TikTok, Amazon, Pinterest e LinkedIn che portano richieste e vendite, non solo visualizzazioni.",
-     ["Scelta delle piattaforme giuste per la tua attività", "Strategia, pubblico e messaggi da testare", "Grafiche e testi degli annunci", "Pixel e conversioni impostati e verificati", "Ottimizzazione continua e report mensile"],
-     "hai un’offerta che funziona e vuoi farla vedere a più persone.", "Campagne pubblicitarie",
-     '<div class="sv-ui"><div class="st-card">Messaggio A<span class="st-bar"><i style="width:82%"></i></span></div><div class="st-card st-in">Messaggio B<span class="st-bar"><i style="width:34%"></i></span></div></div>'),
-    ("siti", "SITI", "sv-lime", "Siti e landing page", "Pagine veloci e chiare, che spiegano cosa fai e portano a un’azione sola: comprare, prenotare o scriverti.",
-     ["Siti vetrina e piccoli shop", "Landing per una campagna o un prodotto", "Testi, struttura e grafica su misura", "Moduli, pagamenti e statistiche collegati"],
-     "non hai un sito, oppure ne hai uno che nessuno usa per contattarti.", "Sito o landing page",
-     '<div class="sv-ui"><div class="sv-web"><i></i><i></i><i></i><b></b><p></p><p></p><span>Prenota</span></div></div>'),
-    ("email", "EMAIL", "sv-nero", "Email marketing e automazioni", "Newsletter e messaggi automatici che partono al momento giusto, per far tornare chi ti conosce già.",
-     ["Impostazione della piattaforma e dei moduli di iscrizione", "Benvenuto, carrello abbandonato, promemoria, richieste senza risposta", "Newsletter periodiche: testi, grafica e invio", "Segmenti e report su aperture, clic e vendite"],
-     "hai contatti e clienti che non senti da mesi.", "Email marketing e automazioni",
-     '<div class="sv-ui"><div class="st-card">Benvenuto<span class="st-sw on"></span></div><div class="st-card st-in">Carrello abbandonato<span class="st-sw on"></span></div><div class="st-card">Ci manchi<span class="st-sw on"></span></div></div>'),
+# Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, cosa faccio qui, dettagli)
+st_lampada = '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 62a42 42 0 0 1 84 0z" fill="#D6F27E"/><path d="M52 62h16l5 40H47z" fill="#FBF1E6"/><rect x="38" y="100" width="44" height="7" rx="3.5" fill="#FBF1E6"/></svg>'
+st_passi = [
+    ("ads", "martedì, 21:14", "Marta è sul divano e vede il tuo annuncio.", "Non ti stava cercando. Hai un paio di secondi per farle venire voglia di toccare lo schermo.",
+     f'<div class="pw-ad"><div class="pw-ad-i">{st_lampada}</div><p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>',
+     "Campagne pubblicitarie", ["Meta, Google, TikTok, Amazon, Pinterest e LinkedIn: scelgo dove ha senso esserci, non ovunque", "Messaggi, grafiche e pubblici da mettere a confronto", "Budget spostato su quello che vende"]),
+    ("siti", "21:15", "Tocca. Si apre il tuo sito.", "Quanto costa? Quanto è grande? Quando arriva? Se deve cercare le risposte, torna sul divano.",
+     '<div class="pw-pag"><b>Lampada Fungo</b><span>49,00 €</span><i>arriva giovedì</i><em>Aggiungi al carrello</em></div>',
+     "Sito e conversione", ["Schede prodotto e landing page: testi, struttura, foto che servono", "Velocità e versione da telefono", "Coerenza: la pagina mantiene quello che l’annuncio ha promesso"]),
+    ("carrello", "21:19", "Mette nel carrello. Poi chiude tutto.", "Alla fine è comparsa la spedizione. Nessuno gliel’aveva detto prima.",
+     '<div class="pw-car"><p><span>Lampada Fungo</span><span>49,00 €</span></p><p class="pw-ahi"><span>Spedizione</span><span>9,90 €</span></p><p><b>Totale</b><b>58,90 €</b></p><span class="hand">ecco il nodo</span></div>',
+     "Carrello e pagamento", ["I passaggi, i costi e i dubbi che fanno abbandonare", "Soglie di spedizione, valore medio dell’ordine, metodi di pagamento", "Una modifica alla volta, così si capisce cosa ha funzionato"]),
+    ("email", "mercoledì, 9:30", "Le arriva un’email. Quella giusta.", "Non «Ci manchi!!!». Una riga che risponde al motivo per cui si era fermata.",
+     '<div class="pw-mail"><small>dal tuo shop · 9:30</small><b>La lampada è ancora qui.</b><p>Da 45 € la spedizione la paghiamo noi.</p></div>',
+     "Email e automazioni", ["Benvenuto, carrello abbandonato, dopo l’acquisto, clienti fermi da mesi", "Newsletter di vendita: testi, grafica e invio", "Moduli per raccogliere contatti anche da chi oggi non compra"]),
+    ("dati", "9:42", "Ordina. E tu sai da dove è arrivata.", "Senza questo pezzo, tutto quello che c’è sopra è un’opinione.",
+     '<div class="pw-ord"><b>Nuovo ordine</b><span>49,00 €</span><small>arriva da: annuncio B, poi email carrello</small></div>',
+     "Tracciamento e numeri", ["Pixel, conversioni e statistiche installati e controllati", "I numeri delle piattaforme confrontati con gli ordini veri", "Un report al mese che si legge senza vocabolario"]),
+    ("ritorno", "un mese dopo", "Torna. Ne vuole una anche per sua sorella.", "Far tornare chi ha già comprato, di solito, costa meno che trovare un cliente nuovo. Per questo il lavoro non finisce al «grazie».",
+     "", "", []),
 ]
-def st_card(c):
-    i, sigla, cls, t, p, items, per, voce, ui = c
+def st_passo(c):
+    i, ora, t, p, ui, lab, items = c
     li = "".join(f"<li>{x}</li>" for x in items)
-    return (f'<article class="sv {cls}" id="{i}"><div class="sv-art" aria-hidden="true"><span>{sigla}</span>{ui}</div>'
-            f'<div class="sv-txt"><h3>{t}</h3><p class="sv-p">{p}</p><ul>{li}</ul><p class="sv-per"><b>Fa per te se</b> {per}</p>'
-            f'<a class="btn btn-ink" href="#contatto" data-servizio="{voce}">Chiedi un’analisi gratuita</a></div></article>')
-st_faq = [("Lavorate anche con attività piccole?", "Sì, sono quelle a cui pensiamo per prime: negozi, studi, professionisti e shop online con budget contenuti. Ti diciamo subito se il budget che hai in mente basta per avere risultati misurabili."),
-          ("Quanto budget pubblicitario serve?", "Per un primo test significativo consigliamo almeno 300-600 € al mese di budget pubblicitario, pagato da te direttamente alle piattaforme. Il nostro compenso è separato e definito prima di partire."),
-          ("Garantite i risultati?", "No, e diffida di chi lo fa. Garantiamo un metodo, obiettivi misurabili concordati all’inizio e report chiari su cosa funziona e cosa no."),
-          ("Quanto dura un incarico?", "Per le campagne proponiamo un primo periodo di test di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarsi. Siti, landing e automazioni sono progetti a preventivo."),
-          ("Posso chiedere un solo servizio?", "Sì. Puoi partire da quello che ti serve adesso, per esempio solo la landing o solo le newsletter, e aggiungere il resto quando ha senso.")]
+    lavoro = f'<div class="pw-io"><p class="pw-k">qui lavoro su</p><h4>{lab}</h4><ul>{li}</ul></div>' if items else ""
+    return (f'<li class="pw{"" if items else " pw-fine"}" id="{i}"><p class="pw-ora">{ora}</p><div class="pw-st"><h3>{t}</h3><p>{p}</p>{ui}</div>{lavoro}</li>')
+st_faq = [("Ti occupi anche dei post sui social?", "No. Uso i social per vendere, cioè per fare pubblicità: non preparo piani editoriali, non pubblico ogni giorno e non rispondo a commenti e messaggi. Se hai già chi lo fa, ci coordiniamo."),
+          ("Lavori solo con e-commerce?", "Lavoro con chi vende online: negozi, ma anche corsi, consulenze, prenotazioni e prodotti digitali. Il percorso è lo stesso, cambia cosa c’è alla fine."),
+          ("Quanto budget pubblicitario serve?", "Per un primo test che dica qualcosa consiglio almeno 300-600 € al mese, pagati da te direttamente alle piattaforme. Il mio compenso è separato e lo definiamo prima di partire."),
+          ("Garantisci i risultati?", "No, e diffida di chi lo fa. Garantisco un metodo, obiettivi misurabili decisi insieme all’inizio e report chiari su cosa funziona e cosa no."),
+          ("Posso chiederti un pezzo solo?", "Sì. Puoi partire dalle sole campagne, dalle email o da una landing. Se però il problema è da un’altra parte, te lo dico prima di iniziare."),
+          ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo.")]
 st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
 st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:10px">Parliamo del tuo progetto.</h2>
-<p class="muted" style="margin:0 0 26px">Raccontaci la tua attività e dove vuoi arrivare. Rispondiamo entro due giorni lavorativi con una prima analisi e una proposta.</p>
-<form class="form" data-form="studio" data-ok="Grazie! Abbiamo ricevuto la richiesta: ti rispondiamo entro due giorni lavorativi." novalidate>
+<h2 class="h h-l" style="margin-bottom:14px">Raccontami dove si inceppa.</h2>
+<p class="lead" style="margin:0 0 34px">Anche con parole tue, anche se non sai i numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.</p>
+<form class="form" data-form="studio" data-ok="Grazie! La richiesta è arrivata: ti rispondo entro due giorni lavorativi." novalidate>
 <input type="hidden" name="tipo" value="studio"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
-<label class="field">Nome e cognome<input name="nome" required autocomplete="name"></label>
+<label class="field">Come ti chiami<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
-<label class="field">Sito o profilo social, se ce l’hai<input name="sito" placeholder="https:// oppure @nome"></label>
-<label class="field">La tua attività<select name="settore"><option>Negozio online</option><option>Attività locale</option><option>Professionista o studio</option><option>Altro</option></select></label>
-<label class="field">Servizio che ti interessa<select name="servizio"><option>Campagne pubblicitarie</option><option>Sito o landing page</option><option>Email marketing e automazioni</option><option>Più servizi insieme</option><option>Non lo so ancora</option></select></label>
-<label class="field">Budget pubblicitario mensile previsto<select name="budget"><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non mi servono campagne</option><option>Non lo so ancora</option></select></label>
-<label class="field full">Raccontaci il progetto<textarea name="note" placeholder="Cosa fai, per chi, cosa hai già provato e cosa vorresti ottenere"></textarea></label>
-<label class="check full"><input type="checkbox" name="privacy" required> Ho letto la <a href="https://ehilumen.com/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</label>
-<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia la richiesta</button><p class="form-msg" role="status"></p></div>
+<label class="field">Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome"></label>
+<label class="field">Cosa vendi online<select name="settore"><option>Prodotti, ho un e-commerce</option><option>Un servizio o consulenze</option><option>Corsi o prodotti digitali</option><option>Sto per aprire</option><option>Altro</option></select></label>
+<label class="field">Dove pensi che sia il nodo<select name="servizio"><option>Non lo so, guardiamolo insieme</option><option>Campagne pubblicitarie</option><option>Sito, scheda prodotto o carrello</option><option>Email e automazioni</option><option>Tracciamento e numeri</option></select></label>
+<label class="field">Budget pubblicitario al mese<select name="budget"><option>Non lo so ancora</option><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non mi servono campagne</option></select></label>
+<label class="field full">Racconta<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa non ti torna"></textarea></label>
+<label class="check full"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="https://ehilumen.com/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</span></label>
+<div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia</button><p class="form-msg" role="status"></p></div>
 </form>
 </div></section>'''
 
-st_home = f'''<section class="hx3"><div class="wrap hd"><div class="hd-txt">
-<p class="st-lab">lumen studio · marketing per attività</p>
-<h1 class="h hx-h1">Più clienti per la tua attività, <span class="hd-b">senza sprecare budget.</span></h1>
-<p class="lead">Campagne pubblicitarie, siti e landing page, email marketing e automazioni. Gli stessi strumenti che usiamo ogni giorno per vendere le agende e i libri di Lumen, il nostro marchio di carta.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Parliamo del tuo progetto</a><a class="btn btn-line" href="#servizi">Vedi i servizi</a></div>
+st_home = f'''<section class="nd"><div class="wrap">
+<p class="nd-k">performance marketing per e-commerce</p>
+<h1 class="h nd-h1">Tanti clic, poche vendite? <span class="hd-b">Troviamo il nodo.</span></h1>
 </div>
-<aside class="hd-box"><span class="hx3-giant" aria-hidden="true">ADS</span><p class="hd-k">Cosa facciamo</p><ul class="hd-ads"><li>Meta Ads</li><li>Google Ads</li><li>TikTok Ads</li><li>Amazon Ads</li><li>Pinterest Ads</li><li>LinkedIn Ads</li></ul><ul><li>Siti e landing page</li><li>Newsletter e automazioni</li></ul><a href="#servizi">Vedi i servizi →</a></aside>
-</div></section>
-
-<section class="st-points"><div class="wrap">
-<div><b>01</b><span>Partiamo dai numeri: margini, costo per cliente, obiettivo</span></div>
-<div><b>02</b><span>Budget pubblicitario pagato da te, sempre sotto controllo</span></div>
-<div><b>03</b><span>Ads, sito ed email seguiti da un unico team</span></div>
-<div><b>04</b><span>Report chiari, senza gergo</span></div>
-</div></section>
-
-<section class="wrap sv-sec" id="servizi">
-<p class="st-lab">servizi</p>
-<h2 class="h h-l" style="margin:14px 0 12px">Farti trovare, farti scegliere, farli tornare.</h2>
-<p class="lead" style="margin:0 0 34px;color:var(--ink-2)">Tre servizi che puoi chiedere da soli o insieme. Prezzi su preventivo, dopo una prima analisi gratuita.</p>
-<div class="sv-list">{"".join(st_card(c) for c in st_serv)}</div>
+<div class="nd-linea" aria-hidden="true">
+<svg class="nd-d" viewBox="0 0 1280 300"><path pathLength="1" d="M10 165C21 167 54 173 76 175C99 178 121 180 143 180C165 180 187 179 209 177C231 175 254 171 276 168C298 164 320 160 342 158C364 157 386 160 409 161C431 162 463 164 475 165C487 166 478 165 480 165C481 164 484 164 486 164C489 165 492 166 494 167C496 168 498 171 499 173C499 176 498 179 496 181C494 182 489 184 486 183C483 182 477 180 476 175C475 171 474 163 478 156C481 149 489 139 500 133C510 126 526 119 541 117C556 115 575 116 588 121C601 126 614 136 620 147C625 158 625 175 620 188C614 202 600 218 585 227C570 237 547 244 529 245C512 245 491 240 479 231C467 221 459 204 459 188C459 171 467 149 480 132C493 115 515 96 536 85C557 73 584 66 605 65C625 64 647 70 659 79C672 89 679 106 678 121C678 137 668 158 655 174C641 189 619 206 598 215C578 224 552 230 532 229C512 228 492 221 480 210C468 200 461 182 461 165C462 148 471 125 483 108C496 91 518 72 539 61C559 50 587 42 608 41C629 40 651 46 665 56C678 66 688 84 689 101C690 118 683 140 671 157C660 174 639 193 619 204C600 214 574 221 554 221C535 220 514 213 502 202C491 191 484 172 485 155C486 138 496 115 510 99C524 82 547 65 568 56C589 47 617 42 638 43C660 44 682 52 697 63C711 73 722 90 726 105C730 120 727 139 721 153C714 167 701 180 689 188C677 196 661 200 648 200C636 199 623 193 616 186C608 179 603 166 604 156C604 145 609 131 617 121C626 111 639 101 653 96C667 90 684 87 700 88C716 89 733 93 747 101C760 108 772 119 780 130C787 142 792 157 791 169C791 181 785 194 777 203C769 212 755 219 742 221C728 223 711 220 697 214C684 208 669 195 661 183C653 170 649 152 651 137C654 123 663 106 676 97C689 87 710 80 730 80C750 80 775 87 794 97C813 107 833 125 843 141C854 158 859 180 858 196C856 212 845 228 833 237C820 246 798 251 780 249C762 248 740 240 724 230C709 220 694 204 687 191C680 178 679 161 682 150C685 139 695 130 705 125C715 120 731 120 743 122C755 124 769 130 778 136C787 142 794 151 798 157C802 163 803 170 802 174C802 178 798 180 795 181C793 181 789 180 787 178C785 177 784 174 784 172C784 170 785 168 787 166C788 165 791 165 794 164C796 164 798 164 800 165C802 165 794 164 805 165C816 166 845 168 865 169C885 170 905 173 925 172C945 170 965 166 985 162C1005 159 1026 155 1046 153C1066 151 1086 150 1106 150C1126 150 1146 152 1166 155C1186 157 1216 163 1226 165"/><circle cx="1240" cy="165" r="15"/></svg>
+<svg class="nd-m" viewBox="0 0 360 250"><path pathLength="1" d="M6 130C8 130 16 132 21 133C25 133 30 134 35 134C40 134 45 134 50 133C55 133 59 131 64 131C69 130 74 129 79 128C84 128 89 129 93 129C98 129 105 130 108 130C111 130 110 130 111 130C112 129 114 129 116 129C118 130 120 131 122 132C123 134 125 136 124 139C124 141 122 145 119 146C116 148 111 149 107 148C103 147 98 145 96 140C95 136 94 128 98 122C102 115 109 106 118 101C127 95 141 89 153 88C164 87 178 88 187 93C196 97 203 105 205 114C207 123 204 135 197 144C191 153 178 163 167 169C155 175 139 178 127 178C115 177 102 172 95 165C88 159 83 147 84 137C84 126 90 113 98 102C105 92 118 81 130 75C142 68 158 64 169 63C181 62 194 65 201 71C208 76 213 86 214 96C214 105 209 118 202 128C195 137 183 148 171 154C159 161 144 165 132 165C120 164 108 160 101 153C94 147 89 136 90 125C91 115 97 101 105 91C113 81 127 71 140 66C152 60 168 58 181 59C193 59 206 65 214 71C223 77 228 88 231 96C233 105 231 116 227 124C224 132 217 139 210 144C204 148 195 150 188 150C181 150 174 147 170 143C166 139 163 133 162 127C162 122 163 114 167 109C171 103 177 97 184 93C191 90 201 87 211 87C220 87 231 89 241 94C250 98 260 105 266 114C272 122 277 133 277 142C277 151 273 162 266 169C260 175 248 181 237 182C226 183 211 179 201 174C190 168 179 158 173 149C167 140 164 127 166 118C167 109 174 100 182 96C189 92 202 90 212 91C222 93 233 98 241 103C249 109 256 117 259 123C262 129 261 136 260 139C259 143 254 146 251 146C248 147 243 146 240 144C237 143 235 139 234 137C234 135 234 133 235 132C236 130 239 130 240 129C242 129 244 129 245 130C246 130 246 130 248 130C250 130 256 131 260 131C264 131 268 132 272 132C276 131 280 130 284 129C288 129 291 127 295 127C299 126 303 126 307 126C311 126 315 127 319 127C323 128 329 130 331 130"/><circle cx="342" cy="130" r="10"/></svg>
+<span class="hand nd-1">clic</span><span class="hand nd-2">di solito è qui</span><span class="hand nd-3">vendita</span>
+</div>
+<div class="wrap nd-giu"><p class="lead">Aiuto chi vende online un prodotto o un servizio. Guardo tutto quello che succede tra l’annuncio e l’ordine: ads, sito, carrello, email, numeri. Poi sistemo il punto in cui perdi clienti.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="#percorso">Segui una vendita</a></div></div>
 </section>
 
-<section class="st-dark"><div class="wrap">
-<p class="st-lab st-lab-rosa">insieme rendono di più</p>
-<h2 class="h h-l" style="margin:14px 0 34px;max-width:16em">Un annuncio da solo non basta.</h2>
-<ol class="sv-giro">
-<li><b>L’annuncio</b><span>porta la persona giusta sulla tua pagina.</span></li>
-<li><b>La pagina</b><span>le spiega perché scegliere te e la fa agire.</span></li>
-<li><b>L’email</b><span>la ricontatta se non ha deciso e la fa tornare dopo il primo acquisto.</span></li>
-</ol>
+<section class="wrap pw-sec" id="percorso">
+<div class="pw-testa"><h2 class="h h-l">Una vendita, dall’inizio.</h2>
+<p class="lead">Marta è inventata, il percorso no. Di solito lo chiamano funnel. Io preferisco pensare a una persona che alle nove di sera sta sul divano con il telefono in mano.</p></div>
+<ol class="pw-list">{"".join(st_passo(c) for c in st_passi)}</ol>
+</section>
+
+<section class="cz" id="cosa"><div class="wrap">
+<h2 class="h h-l">I social sì.<br>I post no.</h2>
+<div class="cz-g">
+<div><h3>Cosa faccio</h3><ul><li>Pubblicità su social, motori di ricerca e marketplace</li><li>Ottimizzazione di sito, schede prodotto, landing e carrello</li><li>Email di vendita e automazioni</li><li>Tracciamento, analisi e report</li></ul></div>
+<div class="cz-no"><h3>Cosa non faccio</h3><ul><li>Piani editoriali e pubblicazione quotidiana</li><li>Risposte a commenti e messaggi</li><li>«Mi fai solo un boost?»</li><li>Promesse di fatturato</li></ul></div>
+</div>
+<p class="cz-p">Si chiama performance marketing: ogni euro e ogni modifica si giudicano da quante vendite portano, non da quanti like.</p>
 </div></section>
 
-<section class="wrap st-gloss-sec">
-<p class="st-lab">glossario minimo</p>
-<h2 class="h h-l" style="margin:14px 0 30px">Tre sigle, spiegate bene.</h2>
-<div class="st-gloss">
-<div class="g-rosa"><span>CPA</span><p>Quanto paghi per ogni cliente che arriva dalle ads. È il numero da cui partiamo.</p></div>
-<div class="g-nero"><span>ROAS</span><p>Quanti euro di vendite tornano per ogni euro speso in pubblicità.</p></div>
-<div class="g-blu"><span>CTR</span><p>Su cento persone che vedono l'annuncio, quante cliccano. Dice se il messaggio funziona.</p></div>
-</div>
+<section class="wrap cp" id="conto">
+<div class="cp-t"><h2 class="h h-l">Prima domanda: quanto può costarti un cliente?</h2>
+<p class="lead">È il numero da cui parto sempre. Si chiama CPA. Prova con il tuo prodotto.</p>
+<div class="cp-f">
+<label>Prezzo di vendita, senza IVA<span><input id="cp-a" type="number" inputmode="decimal" min="0" step="0.01" value="40"> €</span></label>
+<label>Costo del prodotto<span><input id="cp-b" type="number" inputmode="decimal" min="0" step="0.01" value="14"> €</span></label>
+<label>Spedizione, imballo, commissioni<span><input id="cp-c" type="number" inputmode="decimal" min="0" step="0.01" value="8"> €</span></label>
+</div></div>
+<div class="cp-r" aria-live="polite"><span class="cp-g" aria-hidden="true">CPA</span><p id="cp-k">puoi spendere al massimo</p><b id="cp-n">18,00 €</b><p id="cp-s">per ogni cliente. A questa cifra vai in pari sul primo ordine, oltre ci rimetti.</p></div>
 </section>
 
-<section class="bg-white" id="settori"><div class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Per chi lavoriamo.</h2>
-<div class="grid">
-<div class="step c-bianco"><h3>Attività locali</h3><p>Negozi, ristoranti, centri estetici e palestre che vogliono più prenotazioni e più visite.</p></div>
-<div class="step c-bianco"><h3>Professionisti e studi</h3><p>Chi offre un servizio e cerca richieste di contatto in linea con quello che fa.</p></div>
-<div class="step c-bianco"><h3>Negozi online</h3><p>Shop che vogliono più vendite a un costo sostenibile e clienti che tornano a comprare.</p></div>
-</div>
-</div></section>
+<section class="ch" id="chi"><div class="wrap ch-g">
+<h2 class="h h-l">I test li faccio prima con i miei soldi.</h2>
+<div class="ch-t">
+<p>Lumen è il mio marchio: agende, libri e quaderni di carta, venduti online. Il sito, le schede prodotto, le campagne e le email li gestisco io.</p>
+<p>Quindi conosco anche l’altro lato. So com’è guardare una campagna che spende e non vende, e dover decidere se spegnerla o aspettare un giorno in più.</p>
+<p>Con me parli direttamente, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico, e ti spiego perché.</p>
+<a href="https://ehilumen.com/">Guarda il mio shop →</a>
+</div></div></section>
 
-<section class="wrap">
-<h2 class="h h-l" style="margin-bottom:28px">Come lavoriamo.</h2>
-<div class="timeline">
-<div><b>01</b><h3>Analisi</h3><p>Sito, offerta, prezzi e numeri attuali. Capiamo dove si perdono clienti prima di spendere in pubblicità.</p></div>
-<div><b>02</b><h3>Piano</h3><p>Obiettivo, budget e priorità: cosa fare subito, cosa può aspettare e quanto può costarti un nuovo cliente.</p></div>
-<div><b>03</b><h3>Lancio</h3><p>Mettiamo online pagine, campagne ed email e confrontiamo più messaggi. Teniamo ciò che funziona, spegniamo il resto.</p></div>
-<div><b>04</b><h3>Crescita</h3><p>Report mensile, nuove idee e decisioni chiare su dove investire.</p></div>
-</div>
-</section>
-
-<section class="wrap split">
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Lo facciamo prima su Lumen</p>
-<h2 class="h h-m">Il nostro shop è il primo banco di prova.</h2>
-<p class="lead" style="margin:0">Sito, schede prodotto, newsletter e campagne di Lumen li progettiamo e gestiamo noi. Ogni metodo che proponiamo lo abbiamo provato prima sui nostri prodotti.</p>
-</div>
-<a class="feature" href="https://ehilumen.com{K_URL}" style="flex:1 1 380px">
-<img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027" loading="lazy">
-<div class="stack"><p class="lab" style="color:var(--cobalto);margin:0">Caso studio in corso</p><h3 class="h h-m">Kakebo 2027</h3><p>Lancio con Amazon Ads, Meta Ads e newsletter.</p><span class="go">Vedi il prodotto →</span></div>
-</a>
-</section>
+<section class="wrap cm"><h2 class="h h-l">Come si comincia.</h2>
+<ol>
+<li><h3>Mi scrivi</h3><p>Cosa vendi, dove, e cosa non ti torna. Bastano poche righe.</p></li>
+<li><h3>Guardo tutto il percorso</h3><p>Faccio quello che fa Marta: annuncio, sito, carrello. Entro due giorni lavorativi ti dico cosa vedo.</p></li>
+<li><h3>Decidiamo da dove partire</h3><p>Una priorità, un budget, un numero da raggiungere. A volte la risposta è: per ora non spendere in pubblicità, sistemiamo prima il sito.</p></li>
+</ol></section>
 
 {st_form}
 
 <section class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:20px">Domande frequenti.</h2>
+<h2 class="h h-l" style="margin-bottom:20px">Domande e risposte.</h2>
 {st_faq_html}
 </section>
 <script>
-/* Dal servizio al modulo: la voce giusta è già selezionata */
-document.querySelectorAll('[data-servizio]').forEach(function(a){{a.addEventListener('click',function(){{document.querySelector('#contatto [name=servizio]').value=a.dataset.servizio}})}});
+/* Il conto del CPA: margine del primo ordine */
+(function(){{var g=function(i){{return document.getElementById(i)}},v=function(i){{return Math.max(0,parseFloat(String(g(i).value).replace(',','.'))||0)}};
+function c(){{var m=v('cp-a')-v('cp-b')-v('cp-c'),ok=m>0;
+g('cp-k').textContent=ok?'puoi spendere al massimo':'qui il margine è';
+g('cp-n').textContent=m.toLocaleString('it-IT',{{minimumFractionDigits:2,maximumFractionDigits:2}})+' €';
+g('cp-s').textContent=ok?'per ogni cliente. A questa cifra vai in pari sul primo ordine, oltre ci rimetti.':'Prima della pubblicità c’è da sistemare il prezzo, o i costi.'}}
+['cp-a','cp-b','cp-c'].forEach(function(i){{g(i).addEventListener('input',c)}})}})();
 </script>'''
 # Dati strutturati per Google: chi è lo Studio, cosa fa, domande frequenti.
 st_org_ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Lumen Studio",
     "url": f"{STUDIO_DOMAIN}/", "logo": "https://ehilumen.com/assets/brand/apple-touch-icon.png",
-    "description": "Agenzia di marketing digitale: campagne pubblicitarie, siti e landing page, email marketing e automazioni per attività, professionisti e negozi online.",
+    "description": "Performance marketing per e-commerce e per chi vende online un prodotto o un servizio: campagne pubblicitarie, sito e conversione, email e automazioni, tracciamento.",
     "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it",
     "parentOrganization": {"@type": "Organization", "name": "Lumen", "url": "https://ehilumen.com/"},
-    "knowsAbout": ["Meta Ads", "Facebook Ads", "Instagram Ads", "Google Ads", "TikTok Ads", "Amazon Ads", "Pinterest Ads", "LinkedIn Ads", "Landing page", "Siti web", "Email marketing", "Marketing automation"]}, ensure_ascii=False)
+    "knowsAbout": ["Performance marketing", "E-commerce", "Conversion rate optimization", "Meta Ads", "Facebook Ads", "Instagram Ads", "Google Ads", "TikTok Ads", "Amazon Ads", "Pinterest Ads", "LinkedIn Ads", "Landing page", "Siti web", "Email marketing", "Marketing automation"]}, ensure_ascii=False)
 st_faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in st_faq]}, ensure_ascii=False)
-studio_page("/", "Lumen Studio · Campagne, siti ed email marketing per attività",
-            "Campagne Meta, Google, TikTok e Amazon Ads, siti e landing page, newsletter e automazioni email per attività, professionisti e negozi online in Italia.", st_home,
-            f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
+studio_page("/", "Lumen Studio · Performance marketing per e-commerce",
+            "Ads, sito, carrello, email e tracciamento: seguo tutto il percorso di vendita del tuo e-commerce e sistemo il punto in cui perdi clienti. Prima analisi gratuita.", st_home,
+            f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n<link rel="preload" href="/assets/fonts/Caveat.woff2" as="font" type="font/woff2" crossorigin>\n')
 
 studio_page("/creator-desk/", "Creator Desk · Gestionale per creator | Lumen Studio", "Calendario, collaborazioni, spese e media kit in un gestionale personale per creator. Download per computer a 29,70 €, senza abbonamento.", "<div id=\"cd\" data-view-content=\"creator-desk\" data-price=\"29.70\">\n<section class=\"wrap cdhero\">\n<div><small>CREATOR DESK　/　PER CHI CREA CONTENUTI</small>\n<h1>Chi ti deve<br>ancora <em>pagare?</em></h1>\n<p>Il brief è su WhatsApp, le scadenze nelle note e il saldo in una vecchia mail. Con Creator Desk organizzi collaborazioni, contenuti e pagamenti in un solo posto.</p>\n<div class=\"actions\"><a href=\"#acquista\" class=\"buybtn\">Acquista · 29,70 €</a><a href=\"#demo\" id=\"start\">▶ Demo di 30 secondi</a></div>\n<p class=\"hint\">Pagamento unico · Per computer · Funziona anche offline</p></div>\n<div id=\"demo\">\n<div class=\"device\"><div id=\"monitor\"><iframe title=\"Schermate illustrative di Creator Desk\" id=\"screen\" tabindex=\"-1\" inert></iframe></div></div>\n<div class=\"control\"><button id=\"backSlide\" aria-label=\"Schermata precedente\">←</button><button id=\"playSlide\">▶ Avvia demo</button><button id=\"nextSlide\" aria-label=\"Schermata successiva\">→</button><button id=\"fullSlide\">Ingrandisci</button></div>\n<div id=\"steps\"></div><p id=\"caption\" aria-live=\"polite\">Anteprima con dati di esempio</p>\n<noscript>Attiva JavaScript per esplorare la demo e utilizzare il gestionale.</noscript>\n</div></section>\n<section class=\"stripe\"><div class=\"wrap split\"><div><small>FACCIAMO DUE CONTI</small><h2>Un Reel da 250 €.<br>Quanto ti resta?</h2><p>Il brand ti ha versato un acconto e hai già pagato i materiali. Prova a cambiare le cifre per vedere cosa hai incassato e quanto devi ancora ricevere.</p></div>\n<div class=\"calc\"><div class=\"trio\"><label>Compenso (€)<input type=\"number\" id=\"fee\" min=\"0\" step=\"0.01\" value=\"250\"></label><label>Incassato (€)<input type=\"number\" id=\"paid\" min=\"0\" step=\"0.01\" value=\"100\"></label><label>Spese (€)<input type=\"number\" id=\"cost\" min=\"0\" step=\"0.01\" value=\"20\"></label></div>\n<div id=\"sums\" aria-live=\"polite\"><div>Da ricevere<b id=\"pending\">150 €</b></div><div>Incassi meno spese<b id=\"cash\">80 €</b></div></div><p class=\"hint\" id=\"tip\">Esempio prima delle imposte. I dati inseriti qui non vengono salvati.</p></div></div></section>\n<section class=\"wrap cdlead\" id=\"calcolatore\"><div class=\"leadbox\"><div><small>GRATIS · CALCOLATORE PER CREATOR</small><h2>Vuoi fare i conti<br>con <em>tutte</em> le collaborazioni?</h2><p>Il calcolatore completo: aggiungi tutte le collaborazioni, scopri chi ti deve ancora pagare e quanto puoi spendere dopo aver messo da parte le tasse. Lo usi dal telefono o dal computer.</p></div><div><form class=\"inline-form\" data-form=\"newsletter\" data-download=\"/calcolatore-reel/\" data-download-label=\"Apri il calcolatore\" data-no-autodownload data-ok=\"Fatto! Ti abbiamo mandato anche il link via email.\"><input type=\"hidden\" name=\"fonte\" value=\"risorsa-calcolatore-reel\"><input type=\"text\" name=\"lumen_vuoto\" tabindex=\"-1\" autocomplete=\"off\" class=\"sr\" aria-hidden=\"true\"><label class=\"sr\" for=\"cd-email\">La tua email</label><input id=\"cd-email\" name=\"email\" type=\"email\" required placeholder=\"la-tua@email.it\" autocomplete=\"email\"><button type=\"submit\">Ricevi il calcolatore</button><p class=\"form-msg\" role=\"status\"></p></form><p class=\"hint\">Lasciando l’email ti iscrivi anche alla newsletter di Lumen (<a href=\"https://ehilumen.com/privacy/\">privacy</a>). Ti cancelli con un clic.</p></div></div></section>\n<section class=\"wrap features\"><small>DAL PRIMO MESSAGGIO ALLA CONSEGNA</small><h2>Un brand ti ha scritto.<br><em>Da dove inizi?</em></h2>\n<div class=\"trio\"><article><small>01　/　ACCORDI</small><h3>«Ci mandi un preventivo?»</h3>Annota contatto, compenso, revisioni e diritti d’uso. Se ricevi prodotti, tienili separati dai compensi in denaro.</article>\n<article><small>02　/　CALENDARIO</small><h3>«Va online giovedì.»</h3>Dal brief crea una scheda per il contenuto. Segna quando consegni la bozza e quando pubblichi. Le due date compaiono nel calendario mensile.</article>\n<article><small>03　/　MOVIMENTI</small><h3>«Il saldo arriva a fine mese.»</h3>Registra costi e incassi. Controlla le scadenze dalla dashboard e scarica le tabelle in CSV per fare il punto.</article></div></section>\n<section class=\"wrap extras split\"><div><small>INCLUSI NEI 29,70 €</small><h2>Hai anche<br>qualcosa da <em>mostrare.</em></h2><p>Ti serve una presentazione per rispondere a un brand o uno spunto per il prossimo video?</p><a class=\"buybtn\" href=\"#acquista\">Voglio Creator Desk ↓</a></div><div>\n<h3>Media kit e portfolio UGC</h3><p>Aggiungi foto, statistiche e link ai lavori. Condividi il PDF senza mostrare accordi e compensi.</p>\n<h3>50 idee per Reel e 30 aperture</h3><p>Scegli una traccia su lifestyle, beauty, viaggi, tutorial o contenuti per i brand e portala nel calendario.</p>\n<h3>4 modelli per le Storie</h3><p>Personalizza titolo e firma, scarica il PNG verticale e aggiungi le tue risposte su Instagram.</p></div></section>\n<section class=\"wrap info\"><h2>Fa per te?</h2><div class=\"split\"><p><b>Sì, se</b> gestisci le tue prime collaborazioni in autonomia e vuoi un solo file da aprire sul computer, senza account o canoni.</p><p><b>Se invece</b> lavori solo dal telefono, vuoi collaborare in tempo reale con un team o hai bisogno di fatturazione elettronica, Creator Desk non copre queste esigenze.</p></div>\n<details><summary>Serve un numero minimo di follower?</summary><p>No. Puoi usarlo anche prima della prima collaborazione pagata, per pianificare contenuti o preparare il portfolio.</p></details>\n<details><summary>Posso usarlo su Mac, Windows o dal telefono?</summary><p>È progettato per computer Mac e Windows con un browser moderno, preferibilmente Chrome. Puoi acquistarlo dal telefono e aprire il link dell’email sul computer. Non è un’app per smartphone.</p></details>\n<details><summary>Che cosa ricevo dopo il pagamento?</summary><p>Un link personale nella pagina di conferma e via email. Salva il file Creator-Desk.html in una cartella stabile e aprilo con il browser. Non servono Excel o Canva. Se il link non arriva, controlla lo spam e scrivi a ciao@ehilumen.com.</p></details>\n<details><summary>Dove finiscono i dati dei miei clienti?</summary><p>Restano nel browser sul tuo dispositivo. Apri sempre lo stesso file con lo stesso profilo del browser ed evita la navigazione privata. Lumen non riceve le informazioni che inserisci nel gestionale.</p></details>\n<details><summary>Come cambio computer senza perdere i progetti?</summary><p>Premi Backup e conserva il file JSON in un luogo sicuro. Trasferisci il gestionale e il backup, apri Creator Desk e premi Importa. Fai una copia anche prima di spostare il file o cancellare i dati del browser. Scaricare di nuovo il gestionale non recupera il tuo archivio.</p></details>\n<details><summary>Ci sono rinnovi o altre spese?</summary><p>Paghi 29,70 € una volta per la licenza individuale della versione acquistata. Puoi condividere i materiali che esporti con i brand.</p></details></section>\n<div id=\"dock\"><a class=\"buybtn\" href=\"#acquista\">Acquista Creator Desk · 29,70 €</a></div>\n<section class=\"wrap buy split\" id=\"acquista\"><div><small>LUMEN STUDIO / LICENZA PERSONALE</small><h2>Creator Desk</h2><p class=\"price\"><b>29,70 €</b><span>una volta sola<br>niente abbonamento</span></p><ul class=\"incl\"><li>Calendario, collaborazioni e movimenti</li><li>Media kit e portfolio UGC</li><li>50 idee per Reel e 30 aperture</li><li>4 modelli per le Storie</li></ul><p class=\"hint\">Per computer Mac e Windows, meglio con Chrome. Funziona anche offline.</p></div>\n<div class=\"buybox\"><h3>Prima di pagare</h3><ul class=\"know\"><li><b>Ricevi subito il file.</b> Il link per scaricarlo arriva nella pagina di conferma e via email.</li><li><b>I dati restano tuoi.</b> Sono salvati nel browser del tuo computer: scarica spesso il backup.</li><li><b>Non emette fatture.</b> È un registro per organizzarti, non un gestionale fiscale.</li></ul>\n<form method=\"post\" action=\"/api/creator-desk\" data-checkout=\"creator-desk\" data-price=\"29.70\"><label><input type=\"checkbox\" required name=\"accept\" value=\"yes\"><span>Ho letto le <a href=\"/creator-desk/condizioni/\" target=\"_blank\" rel=\"noopener\">condizioni di vendita</a> e l’<a href=\"https://ehilumen.com/privacy/\" target=\"_blank\" rel=\"noopener\">informativa privacy</a>. Chiedo di ricevere subito il contenuto digitale e so che, con l’inizio della fornitura, perdo il diritto di recesso.</span></label><button class=\"btn btn-ink\" type=\"submit\">Acquista per 29,70 € ↗</button><p class=\"secure\">Pagamento sicuro con Stripe · carta o Apple Pay</p></form></div></section>\n<dialog id=\"carrello\" aria-labelledby=\"carrello-titolo\"><div class=\"cart-head\"><h2 id=\"carrello-titolo\">Il tuo carrello</h2><button type=\"button\" id=\"cartClose\" aria-label=\"Chiudi il carrello\">×</button></div>\n<div class=\"cart-item\"><img src=\"/assets/img/creator-desk-prodotto.jpg\" width=\"520\" height=\"373\" alt=\"\"><div><h3>Creator Desk</h3><p>Licenza personale, file da scaricare</p></div></div>\n<ul><li>Calendario, collaborazioni e movimenti</li><li>Media kit e portfolio UGC</li><li>50 idee per Reel e 30 aperture</li><li>4 modelli per le Storie</li></ul>\n<div class=\"cart-tot\"><span>Totale, una volta sola</span><b>29,70 €</b></div>\n<div id=\"cartForm\"></div></dialog>\n<section class=\"wrap terms\" id=\"condizioni\"><p>Condizioni di vendita, diritto di recesso e dati del venditore: <a href=\"/creator-desk/condizioni/\" target=\"_blank\" rel=\"noopener\">leggi le condizioni</a>.</p></section>\n</div>", extra="<style>body.studio .st-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap;padding-block:20px}\n.st-top .st-nav{display:none!important}.st-top:after{content:'CREATOR DESK';font:600 12px monospace;letter-spacing:.04em}\n#cd{overflow:clip;--blue:#2b4bf2;--pink:#f7a8c8;--green:#d6f27e;--black:#1f1a1c;color:var(--black);font:500 18px/1.48 Figtree,sans-serif}\n#cd h1,#cd h2,#cd h3{font:850 clamp(36px,4.2vw,68px)/1 Gabarito,sans-serif;letter-spacing:-.043em;margin:20px 0}\n#cd h1{font-size:clamp(52px,5.6vw,89px);line-height:1.04}\n#cd h3{font-size:29px;letter-spacing:-.025em}\n#cd em{font-style:normal;background:linear-gradient(transparent 25%,var(--pink) 25% 94%,transparent 94%)}\n#cd small{font:600 13px/1.4 'Geist Mono',monospace}\n#cd p{margin:16px 0 24px}#cd .hint{font-size:15px;margin:14px 0}\n.cdhero,.split,.trio,#sums{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}\n.cdhero{grid-template-columns:.94fr 1.06fr;padding-block:62px 76px}.cdhero>* , .split>*,.trio>*{min-width:0}\n#cd .actions,.control,#steps{display:flex;gap:12px;align-items:center;flex-wrap:wrap}\n#cd .buybtn,#cd button,#start{background:var(--black);color:white;padding:16px 22px;display:inline-flex;justify-content:center;align-items:center;border-radius:60px;font:750 17px Gabarito,sans-serif;text-decoration:none;border:0;cursor:pointer}\n#start{background:none;color:var(--black);padding-inline:6px;text-decoration:underline;text-underline-offset:5px}\n#cd .buybtn:hover,#cd button:hover{background:var(--blue);color:white}\n#demo{scroll-margin:20px;text-align:center;padding:32px 24px 18px;border-radius:35px;background:#f7a8c8}\n.device{margin:0 auto 21px;width:92%;background:#1f1a1c;border-radius:17px 17px 4px 4px;padding:2%;position:relative}\n.device:after{content:'';position:absolute;top:100%;height:10px;left:-6%;width:112%;background:linear-gradient(#999,#dadada 35%,#9f9e9d);border-radius:1px 1px 20px 20px}\n#monitor{aspect-ratio:1120/790;position:relative;overflow:hidden;background:#fbf1e6}\n#screen{position:absolute;inset:0;width:1120px;height:790px;max-width:none;transform-origin:top left;border:none;pointer-events:none}\n.control,#steps{justify-content:center;gap:7px}#cd .control button{font-size:15px;padding:11px 14px}#cd #fullSlide{background:white;color:var(--black)}\n#steps{margin-top:14px}#cd #steps button{font:600 12px Figtree;padding:6px 9px;background:transparent;color:var(--black);border:1px solid #1f1a1c55}\n#cd #steps button[aria-pressed=true]{background:var(--black);color:white}#cd #caption{font-size:16px;margin:12px auto 0;min-height:48px}\n#cd #demo.large{position:fixed;inset:0;z-index:99999;overflow:auto;border-radius:0;padding:24px 12px}#demo.large .device{max-width:min(1000px,88vh);padding:8px}#demo.large #monitor{overflow:auto}#demo.large #fullSlide{position:sticky;top:0}\n.stripe{background:var(--blue);color:white;padding-block:70px}.stripe h2{color:white}\n.calc{background:white;color:var(--black);border-radius:28px;padding:28px}.trio{grid-template-columns:repeat(3,1fr);gap:14px;align-items:stretch}\n.calc label{font-size:14px;font-weight:700}.calc input{margin-top:8px;display:block;width:100%;min-width:0;background:#fbf1e6;border:0;padding:14px 10px;font:700 22px Gabarito;color:var(--black);border-radius:12px}\n#sums{gap:10px;margin-top:22px;align-items:stretch}#sums div{padding:18px;border-radius:16px;background:var(--pink);font-size:15px;overflow-wrap:anywhere}#sums div+div{background:var(--green)}#sums b{display:block;font:800 30px Gabarito}\n.features,.info{padding-block:80px}#cd .features h2{margin-bottom:38px}.features article{padding:32px;border-radius:28px;background:white}.features article+article{background:var(--pink)}.features article:last-child{background:var(--green)}\n#cd .extras{background:var(--black);color:white;border-radius:30px;padding:5%}#cd .extras h2,#cd .extras h3{color:white}#cd .extras em{background:none;color:var(--pink)}#cd .extras a{background:var(--green);color:var(--black)}#cd .extras h3{font-size:25px;margin-bottom:8px}#cd .extras p{margin-top:4px}\n#cd .info details{border-top:1px solid #1f1a1c44;padding-block:19px}#cd summary{font:700 22px Gabarito;cursor:pointer}#cd details p{max-width:70ch}\n#cd .buy{background:white;border-radius:32px;padding:5%;scroll-margin:22px;align-items:start}#cd .buy .price{display:flex;align-items:center;gap:14px;margin:8px 0 18px}#cd .buy .price b{font:850 54px/1 Gabarito,sans-serif;letter-spacing:-.03em}#cd .buy .price span{font-size:15px;line-height:1.3}#cd .incl{list-style:none;margin:0 0 8px;padding:16px 0 0;border-top:2px solid var(--black)}#cd .incl li{padding:5px 0 5px 26px;position:relative}#cd .incl li:before{content:'✦';position:absolute;left:0;color:var(--blue)}#cd .buybox{background:#fbf1e6;border-radius:24px;padding:28px}#cd .buybox h3{font-size:24px;margin:0 0 12px}#cd .know{list-style:none;margin:0 0 20px;padding:0;font-size:15px;line-height:1.45}#cd .know li{padding:10px 0;border-bottom:1px solid #1f1a1c22}#cd .know b{display:block;font-size:16px}#cd form[data-checkout] label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}#cd form[data-checkout] input[type=checkbox]{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--black)}#cd form[data-checkout] button{width:100%;margin-top:18px}#cd form[data-checkout] .secure{text-align:center;font-size:13px;margin:10px 0 0;opacity:.75}@media(max-width:900px){#cd .buybox{padding:20px}#cd .buy .price b{font-size:44px}}\n#cd .terms{font-size:15px;padding-block:48px}#cd .terms h2{font-size:30px}#dock{display:none}\n#cd .cdlead{padding-top:70px}#cd .leadbox{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;align-items:center;background:var(--green);border-radius:32px;padding:5%}#cd .leadbox h2{font-size:clamp(32px,3.6vw,56px)}#cd .leadbox form{display:flex;flex-wrap:wrap;gap:10px}#cd .leadbox input[type=email]{flex:1 1 220px;min-width:0;border:0;border-radius:60px;padding:16px 20px;font:600 17px Figtree,sans-serif;background:white}#cd .leadbox .form-msg{width:100%;margin:4px 0 0;font-weight:700}#cd .leadbox .form-msg a{background:var(--black);color:white}@media(max-width:900px){#cd .leadbox{grid-template-columns:1fr;padding:26px}#cd .cdlead{padding-top:44px}}\n@media(max-width:900px){.cdhero,.split,.features .trio{grid-template-columns:1fr;gap:24px}.cdhero{padding-block:24px 50px}.features,.info,.stripe{padding-block:44px}#cd .extras,#cd .buy{padding:26px}#cd h1{font-size:clamp(45px,11vw,70px)}#cd{font-size:17px}.st-top .st-logo{gap:6px}.st-top .wordmark{width:94px}#demo{padding:20px 10px}#cd .control button{padding:10px;font-size:14px}#cd .actions{gap:7px}#cd .actions a{font-size:15px;padding:13px 10px}.calc{padding:17px}.calc .trio{gap:6px}.calc label{font-size:12px}.calc input{padding:12px 6px;font-size:18px}#sums div{padding:13px;font-size:13px}#sums b{font-size:23px}#dock.active{position:fixed;bottom:0;left:0;right:0;background:#fbf1e6;z-index:50;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:block}#dock a{width:100%}#cd #demo.large .device{width:96%;margin-top:5px}#demo.large #monitor{height:55vh;aspect-ratio:auto}#demo.large #screen{pointer-events:none}}\n@media(max-width:380px){.st-top:after{font-size:10px}.st-top .st-tg{display:none}#cd h1{font-size:40px}#cd .actions{flex-direction:column;align-items:stretch}#cd .control{gap:3px}}\n/* carrello laterale */\nhtml:has(#carrello[open]){overflow:hidden}\n#carrello{position:fixed;inset:0 0 0 auto;width:min(460px,100%);height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:24px 28px calc(24px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;background:#fbf1e6;color:var(--black);transform:translateX(100%);transition:transform .3s ease,overlay .3s allow-discrete,display .3s allow-discrete}\n#carrello[open]{transform:none}@starting-style{#carrello[open]{transform:translateX(100%)}}\n#carrello::backdrop{background:#1f1a1c80}\n.cart-head,.cart-tot{display:flex;justify-content:space-between;align-items:center;gap:12px}#cd .cart-head h2{font-size:34px;margin:0}\n#cd #cartClose{width:46px;height:46px;padding:0;font-size:26px;background:white;color:var(--black)}#cd #cartClose:hover{background:var(--black);color:white}\n.cart-item{display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center;margin-top:20px;padding:14px;border-radius:24px;background:var(--pink)}.cart-item img{display:block;width:100%;height:auto;border-radius:12px}#cd .cart-item h3{margin:0;font-size:25px}#cd .cart-item p{margin:6px 0 0;font-size:15px;line-height:1.35}\n#carrello ul{list-style:none;margin:16px 0;padding:0;font-size:16px}#carrello li{padding:4px 0 4px 26px;position:relative}#carrello li:before{content:'✦';position:absolute;left:0;color:var(--blue)}\n.cart-tot{border-top:2px solid var(--black);padding:16px 0}.cart-tot b{white-space:nowrap;font:800 32px Gabarito,sans-serif}\n\n#carrello .cookie{position:static;margin:0 0 20px;box-shadow:none}#cd .cookie button{padding:10px 20px;font-size:15px}#cd .cookie .btn-lime{background:var(--green);color:var(--black)}#cd .cookie .btn-line{background:none}\n@media(prefers-reduced-motion:reduce){#carrello{transition:none}}\n</style><script defer src=\"/assets/js/creator-tour.js?v=3\"></script>")
 
