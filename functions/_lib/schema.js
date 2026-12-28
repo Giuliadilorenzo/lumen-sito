@@ -74,6 +74,16 @@ async function aggiorna(db) {
       db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_prove_moduli_20261221', datetime('now'))"),
     ]);
   }
+  // Una volta sola: toglie i contatti delle prove dei moduli del 28/12/2026, dopo il passaggio a marketing.ehilumen.com.
+  const proveMarketingTolte = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_prove_moduli_20261228'").first();
+  if (!proveMarketingTolte) {
+    await db.batch([
+      db.prepare("DELETE FROM richieste WHERE email = 'ciao+test-modulo@ehilumen.com'"),
+      db.prepare("DELETE FROM iscritti WHERE email IN ('ciao+test-calcolatore@ehilumen.com', 'ciao+test-desk@ehilumen.com')"),
+      db.prepare("DELETE FROM iscritti WHERE email = 'ciao@ehilumen.com' AND creato_il >= '2026-12-28 14:18:00'"),
+      db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_prove_moduli_20261228', datetime('now'))"),
+    ]);
+  }
   // Allinea una volta il vecchio prezzo di riferimento al prezzo Amazon, senza sovrascrivere modifiche successive.
   const prezzoAllineato = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_kakebo_prezzo_1690'").first();
   if (!prezzoAllineato) {
