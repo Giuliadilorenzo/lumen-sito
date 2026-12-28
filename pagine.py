@@ -120,6 +120,7 @@ def ugc_section():
 # ================= HOME =================
 # ---------- appena uscite (home) ----------
 LAB = PRODUCTS["lato-a-lato-b"]; COR = PRODUCTS["uno-due-tre-corea"]
+VIS = PRODUCTS["visualizzato-2347"]; VEN = PRODUCTS["venerdi-1759"]
 def avvisami(pid, fonte, ok):
     """Lista d'attesa che sparisce da sola quando in config.js c'è il link Amazon del prodotto."""
     return f'<div data-finche-amazon="{pid}">' + signup("Avvisami all’uscita", ok, attesa=fonte) + '</div>'
@@ -138,9 +139,10 @@ def drops_section():
     return f'''<section class="drops nd" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
 <div class="nd-grid">
+{drop_card(URLS["visualizzato-2347"], "/assets/img/" + VIS["cover"], "Copertina di Visualizzato alle 23:47, libro di enigmi di Lumen", 1020, 1530, "#E9E4FA", "Libro di enigmi", "Visualizzato alle 23:47", "Cinquanta piccoli casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", [eur(VIS["price"]), "50 enigmi"], compra("visualizzato-2347"), f'<a class="jump-link" href="{URLS["visualizzato-2347"]}">Guarda dentro</a>')}
+{drop_card(URLS["venerdi-1759"], "/assets/img/" + VEN["cover"], "Copertina di Venerdì, 17:59, libro di enigmi in ufficio di Lumen", 1020, 1530, "#DDF1E6", "Libro di enigmi", "Venerdì, 17:59", "Una lasagna sparita, un termostato a 16 gradi: cinquanta misteri d’ufficio da risolvere con la logica.", [eur(VEN["price"]), "50 enigmi"], compra("venerdi-1759"), f'<a class="jump-link" href="{URLS["venerdi-1759"]}">Guarda dentro</a>')}
 {drop_card(URLS["lato-a-lato-b"], "/assets/img/drop/agenda-lato-vinile-a.jpg", "Copertina di Lato A / Lato B, edizione Vinile", 700, 1113, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>', img_b="/assets/img/drop/agenda-lato-vinile-b.jpg")}
 {drop_card(URLS["uno-due-tre-corea"], "/assets/img/" + COR["cover"], "Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen", 700, 1081, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
-{drop_card("/linee/adesivi/", "/assets/img/adesivi/foglio-04-vita-vera.webp", "Il foglio adesivi Vita vera", 900, 1279, "#F1F7DC", "In arrivo · foglio adesivi", "Vita vera", "Tredici adesivi per pc, agenda e borraccia, su pellicola rimovibile: si staccano senza rovinare niente.", ["13 adesivi", "rimovibili"], '<a class="btn btn-blu" href="/linee/adesivi/">Avvisami all’uscita</a>', '<a class="jump-link" href="/linee/adesivi/">Guarda il foglio</a>')}
 </div></div></section>'''
 
 # ---------- home: quiz "scegli il tuo anno" ----------

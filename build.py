@@ -171,7 +171,7 @@ def header(path):
     elif path.startswith("/kakebo-2027/"):
         bar = '<a class="bar" href="https://www.amazon.it/dp/B0HWFBJ1S6" target="_blank" rel="noopener">Il Kakebo 2027 si acquista su Amazon · spedito da Amazon</a>'
     else:
-        bar = '<a class="bar" href="/#drop">Appena uscite: Lato A / Lato B e Uno, due, tre, Corea!</a>'
+        bar = '<a class="bar" href="/#drop">Appena usciti: Visualizzato alle 23:47 e Venerdì, 17:59</a>'
     return f'''{bar}
 <header class="wrap top">
 <button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
