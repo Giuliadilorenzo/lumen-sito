@@ -5,7 +5,7 @@ STUDIO_DOMAIN = "https://marketing.ehilumen.com"
 
 STUDIO_PAGES = []
 
-ST_MENU = [("/servizi/", "Servizi"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali")]
+ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali")]
 
 def studio_page(path, title, desc, body, extra=""):
     STUDIO_PAGES.append(path)
@@ -162,9 +162,11 @@ st_home = f'''<section class="nd"><div class="wrap">
 <span class="nd-1">clic</span><span class="nd-2">di solito è qui</span><span class="nd-3">vendita</span>
 </div>
 <div class="wrap nd-giu"><p class="lead">Mi occupo di performance marketing per e-commerce e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div>
-<p class="nd-sh">Hai già un negozio su Shopify? <a href="/ottimizzazione-shopify/">Guarda l’ottimizzazione a prezzo fisso</a></p></div>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div></div>
 </section>
+
+<section class="fs"><div class="wrap"><h2 class="h">Hai già un negozio su Shopify?</h2>
+<div><p>Sistemo home, pagina prodotto e carrello, senza rifare il sito. Una pagina 390 €, percorso completo 890 €.</p><a class="btn btn-ink" href="/ottimizzazione-shopify/">Guarda le due formule</a></div></div></section>
 
 <section class="wrap pw-sec" id="percorso">
 <div class="pw-testa"><h2 class="h h-l">Come va, di solito, una vendita</h2>
@@ -301,7 +303,7 @@ studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione
 def st_borsa(h):
     """Borsa di tela, disegnata; h è l'altezza della foto (la larghezza è sempre 270)."""
     s = h / 270
-    return (f'<svg viewBox="0 0 270 {h}" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#D9E0FF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#B9C5FA"/>'
+    return (f'<svg viewBox="0 0 270 {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#D9E0FF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#B9C5FA"/>'
         f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#1F1A1C" opacity=".22"/>'
         '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#B98F62" stroke-width="9"/>'
         '<path d="M60 92h150l12 144H48z" fill="#F4E7D3"/><path d="M182 92h28l12 144h-34z" fill="#E3D0B4"/><path d="M60 92h150l1.200 14H59z" fill="#E3D0B4"/>'
