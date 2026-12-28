@@ -1,7 +1,7 @@
-# Scheda di "Come da mia ultima mail" con il caso 08 giocabile. Eseguito da build.py dopo pagine.py.
-# Quando il libro è su Amazon: link in site/assets/js/config.js (amazon → ultima-mail) e SU_AMAZON_UM = True qui sotto.
-SU_AMAZON_UM = False
-M_URL = URLS["ultima-mail"]
+# Scheda di "Venerdì, 17:59" con il caso 08 giocabile. Eseguito da build.py dopo pagine.py.
+# Quando il libro è su Amazon: link in site/assets/js/config.js (amazon → venerdi-1759) e SU_AMAZON_VEN = True qui sotto.
+SU_AMAZON_VEN = False
+M_URL = URLS["venerdi-1759"]
 
 # (chi risponde, testo, ora). Testi del caso 08 del libro.
 M_RISPOSTE = [("Elio", "Condoglianze.", "11:07"), ("Ines", "Si può incollare?", "11:08"), ("Gino", "Undici pezzi, io lascerei perdere.", "11:09"), ("Franca", "Gino, chi ha detto undici?", "11:10")]
@@ -25,14 +25,14 @@ M_FAQ = [("Ci sono delitti?", "Nemmeno uno. Solo piccoli misteri quotidiani: pra
 M_PAGINE = [("pagine-riunioni", "Caso 18, Poteva essere una mail: la mail a sinistra, gli indizi e la griglia a destra", "Le griglie, per capire chi ha convocato l’allineamento sull’allineamento."),
             ("pagine-termostato", "Caso 19, Sedici gradi: la piantina dell’open space con otto scrivanie e il termostato", "Le piantine dell’open space."),
             ("pagine-foglio", "Caso 33, Il foglio di calcolo: un messaggio nascosto nelle celle", "I messaggi nascosti nei fogli di calcolo.")]
-m_pag = "".join(f'<figure><img src="/assets/img/ultima-mail/{f}.webp" alt="{a}" width="1200" height="900" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, c in M_PAGINE)
+m_pag = "".join(f'<figure><img src="/assets/img/venerdi-1759/{f}.webp" alt="{a}" width="1200" height="900" loading="lazy"><figcaption>{c}</figcaption></figure>' for f, a, c in M_PAGINE)
 m_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in UM["specs"])
 m_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in M_FAQ)
 
 um = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {UM["name"]}</p>
-<div class="pdp" data-view-content="ultima-mail" data-price="{UM["price"]}">
-<div class="product-cover"><img src="/assets/img/{UM["cover"]}" alt="Copertina di Come da mia ultima mail: una tazza rossa con due occhi che spuntano dal tè e una griglia di indizi sull’etichetta della bustina" width="1020" height="1530" fetchpriority="high"></div>
+<div class="pdp" data-view-content="venerdi-1759" data-price="{UM["price"]}">
+<div class="product-cover"><img src="/assets/img/{UM["cover"]}" alt="Copertina di Venerdì, 17:59: una tazza blu su fondo menta, due occhi che spuntano dal caffè e un’etichetta rossa con scritto 50 enigmi in ufficio" width="1020" height="1530" fetchpriority="high"></div>
 <div class="buy">
 <p class="lab">Lumen Giochi · Libro di enigmi</p>
 <h1 class="h h-l">{UM["name"]}</h1>
@@ -40,7 +40,7 @@ um = f'''<section class="wrap product-intro">
 <ul class="product-points"><li>Mail, call, note spese e bugie da smontare</li><li>Tre livelli, da “tra una mail e l’altra” a “blocca il calendario”</li><li>Una sola soluzione per ogni caso, spiegata in fondo</li></ul>
 <div class="price">{eur(UM["price"])} <span>IVA inclusa</span></div>
 <div class="purchase" id="acquista">
-{add_btn("ultima-mail", "btn btn-blu", "Acquista · " + eur(UM["price"]), "#prova", "Su Amazon a breve")}
+{add_btn("venerdi-1759", "btn btn-blu", "Acquista · " + eur(UM["price"]), "#prova", "Su Amazon a breve")}
 <a class="btn btn-line" href="#prova">Prova un caso</a>
 <p class="fine" style="margin:0">Stampato su richiesta e spedito da Amazon.</p>
 </div>
@@ -78,7 +78,7 @@ um = f'''<section class="wrap product-intro">
 m_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": UM["name"], "brand": {"@type": "Brand", "name": "Lumen"},
     "image": f"{DOMAIN}/assets/img/{UM['cover']}", "description": UM["desc"],
     "offers": {"@type": "Offer", "price": f"{UM['price']:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}{M_URL}",
-               "availability": "https://schema.org/InStock" if SU_AMAZON_UM else "https://schema.org/PreOrder"}}, ensure_ascii=False)
-pages.append(page(M_URL, "Come da mia ultima mail · 50 enigmi in ufficio | Lumen",
+               "availability": "https://schema.org/InStock" if SU_AMAZON_VEN else "https://schema.org/PreOrder"}}, ensure_ascii=False)
+pages.append(page(M_URL, "Venerdì, 17:59 · 50 enigmi in ufficio | Lumen",
                   "50 enigmi in ufficio da risolvere con la logica: mail, call, note spese e nemmeno un delitto. Prova un caso gratis. 128 pagine, 12,99 €.",
-                  um, "prodotto", "ultima-mail/og.jpg", f'<script type="application/ld+json">{m_ld}</script>\n'))
+                  um, "prodotto", "venerdi-1759/og.jpg", f'<script type="application/ld+json">{m_ld}</script>\n'))

@@ -1505,15 +1505,15 @@ body:has(.due-carrello[open]){overflow:hidden}
 }
 @media (max-width:600px){.pquiz{padding:16px;gap:10px}.pquiz b{font-size:22px}.pquiz>span:not(.lab):not(.btn){font-size:13px}.pquiz .btn{font-size:14px;padding:10px 14px}}
 
-/* Come da mia ultima mail: la mail del caso da provare (usa anche .v47-testa, .v47-gioco, .v47-s, .v47-pagine) */
-.um-prova{background:#FFEDB5}
+/* Venerdì, 17:59: la mail del caso da provare (usa anche .v47-testa, .v47-gioco, .v47-s, .v47-pagine) */
+.um-prova{background:#B9ECD2}
 .um-prova .v47-testa h2{text-wrap:balance}
 .um-prova .v47-istr{color:var(--ink)}
 .um-prova .v47-s:hover{border-color:#EE3F5C}
-.um-prova .v47-s.no{background:#FFF7DE;color:#5B4A12}
-.um-prova .v47-s.no small{color:#5B4A12}
+.um-prova .v47-s.no{background:#E9F9F0;color:#1F4A38}
+.um-prova .v47-s.no small{color:#1F4A38}
 .um-prova .v47-s.si{background:#fff}
-.um-mail{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 16px 34px rgb(90 66 0/10%)}
+.um-mail{background:#fff;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 16px 34px rgb(10 70 45/10%)}
 .um-mail dl{margin:0;padding:18px clamp(18px,2.4vw,28px);background:#2F49DC;color:#fff;display:grid;gap:5px;font-size:16px}
 .um-mail dl div{display:grid;grid-template-columns:78px 1fr;align-items:baseline}
 .um-mail dt{font-size:14px;color:#DDE3FF}
