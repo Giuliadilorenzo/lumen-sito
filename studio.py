@@ -84,7 +84,7 @@ st_faq = [("Ti occupi anche dei post sui social?", "No. Uso i social per vendere
           ("Quanto budget pubblicitario serve?", "Per un primo test che dica qualcosa consiglio almeno 300-600 € al mese, pagati da te direttamente alle piattaforme. Il mio compenso è separato e lo definiamo prima di partire."),
           ("Garantisci i risultati?", "No, perché dipendono anche dal prodotto, dal prezzo e dal mercato. All’inizio decidiamo insieme quale numero guardare, e nei report trovi cosa sta funzionando e cosa no."),
           ("Posso chiederti un pezzo solo?", "Sì. Puoi partire dalle sole campagne, dalle email o da una landing. Se però il problema è da un’altra parte, te lo dico prima di iniziare."),
-          ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo.")]
+          ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo; per i negozi Shopify ci sono due formule a prezzo fisso.")]
 st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
 st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
 <h2 class="h h-l" style="margin-bottom:14px">Raccontami dove si inceppa</h2>
@@ -162,7 +162,8 @@ st_home = f'''<section class="nd"><div class="wrap">
 <span class="nd-1">clic</span><span class="nd-2">di solito è qui</span><span class="nd-3">vendita</span>
 </div>
 <div class="wrap nd-giu"><p class="lead">Mi occupo di performance marketing per e-commerce e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div></div>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div>
+<p class="nd-sh">Hai già un negozio su Shopify? <a href="/ottimizzazione-shopify/">Guarda l’ottimizzazione a prezzo fisso</a></p></div>
 </section>
 
 <section class="wrap pw-sec" id="percorso">
@@ -343,6 +344,7 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
 <ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul></article>
 </div>
+<p class="sh-iva">Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
 <dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
 <div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
 <div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>

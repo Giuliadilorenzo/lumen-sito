@@ -79,7 +79,7 @@ CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
 </article>'''
 # ---------- catalogo: unico elenco dei prodotti in vendita, usato da shop e home ----------
 # Prima quello che si può già comprare, poi le uscite in arrivo su Amazon. Un prodotto nuovo si aggiunge qui.
-CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, card_nuova("vostro-onore"), card_nuova("visualizzato-2347"), card_nuova("venerdi-1759")]
+CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, card_nuova("visualizzato-2347"), card_nuova("venerdi-1759"), card_nuova("vostro-onore")]
 def card_quiz(href):
     return f'''<a class="pcard pquiz" data-cat="" href="{href}"><span class="lab">Tre domande</span><b class="h h-m">Non sai quale scegliere?</b><span>Fai il quiz e scopri che anno sarà il tuo 2027.</span><span class="btn btn-blu">Fai il quiz</span></a>'''
 def vetrina(schede, linea):

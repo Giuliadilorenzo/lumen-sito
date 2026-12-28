@@ -1765,6 +1765,8 @@ body:has(.due-carrello[open]){overflow:hidden}
 .sh-due li{border-top:1px solid var(--line);padding:12px 0;font-size:17px;line-height:1.4}
 .sh-tutto{background:var(--cobalto);color:#fff}.sh-tutto li{border-color:rgba(255,255,255,.35)}.sh-tutto .sh-prezzo{color:var(--lime)}
 @media(max-width:760px){.sh-due{grid-template-columns:minmax(0,1fr)}}
+.sh-iva{margin:calc(-1*clamp(24px,3vw,44px)) 0 clamp(40px,5vw,64px);font-size:17px}
+.nd-sh{grid-column:1/-1;margin:0;font-size:18px}.nd-sh a{font-weight:700;color:var(--cobalto)}
 .sh-con dt{font-size:18px}
 @media(max-width:900px){.sh-con{grid-template-columns:minmax(0,1fr)}}
 
