@@ -131,7 +131,8 @@ def head(title, desc, path, og=None, extra=""):
                     "url": f"{DOMAIN}/", "logo": f"{DOMAIN}/assets/brand/apple-touch-icon.png",
                     "sameAs": ["https://www.instagram.com/ehilumen/", "https://www.facebook.com/profile.php?id=61597402634166"],
                     "description": "Studio italiano indipendente: Kakebo 2027, agende, libri di giochi e adesivi. Cose di carta, da scrivere, giocare, regalare."}
-        site_schema = (f'<script type="application/ld+json">{json.dumps(structured_data, ensure_ascii=False)}</script>\n'
+        site_schema = ('<meta name="p:domain_verify" content="aab09c5abdcb3201f1fc8232d37fd305">\n'
+                       f'<script type="application/ld+json">{json.dumps(structured_data, ensure_ascii=False)}</script>\n'
                        f'<script type="application/ld+json">{json.dumps(org_data, ensure_ascii=False)}</script>\n')
     if og is None:
         og = "og.jpg" if path == "/prodotti/caso-chiuso/" else "og-kakebo.jpg"
