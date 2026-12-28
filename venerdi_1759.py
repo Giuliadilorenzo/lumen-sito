@@ -1,6 +1,6 @@
 # Scheda di "Venerdì, 17:59" con il caso 08 giocabile. Eseguito da build.py dopo pagine.py.
 # Quando il libro è su Amazon: link in site/assets/js/config.js (amazon → venerdi-1759) e SU_AMAZON_VEN = True qui sotto.
-SU_AMAZON_VEN = False
+SU_AMAZON_VEN = True
 M_URL = URLS["venerdi-1759"]
 
 # (chi risponde, testo, ora). Testi del caso 08 del libro.

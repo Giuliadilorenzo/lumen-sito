@@ -24,7 +24,7 @@ window.LUMEN = {
     "lato-a-lato-b": "https://www.amazon.it/dp/B0HX64Z2GK",
     "uno-due-tre-corea": "https://amzn.eu/d/03oh1Nly",
     "visualizzato-2347": "https://www.amazon.it/dp/B0HY3JRMVG",
-    "venerdi-1759": "",
+    "venerdi-1759": "https://www.amazon.it/dp/B0HY3DQY4V",
     "vostro-onore": ""
   },
   // Tag Amazon Attribution (Amazon Ads → Misurazione → Amazon Attribution), usati dalla landing delle ads.
