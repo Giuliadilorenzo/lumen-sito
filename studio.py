@@ -37,7 +37,7 @@ def studio_page(path, title, desc, body, extra=""):
 <footer class="foot">
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Performance marketing per chi vende online.</p></div>
-<div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
+<div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
 <div><h4>Studio</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
@@ -253,7 +253,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <figure class="sz-sch"><div class="sz-tel">{st_lampada}<div><b>Lampada Fungo</b><p class="n1">49,00 €, spedizione gratis da 55 €</p><p class="n2">Alta 32 cm, come una bottiglia d’acqua</p><p class="n3">Ordini oggi, arriva giovedì</p><em>Aggiungi al carrello</em></div></div>
 <ol><li><b>Il costo della spedizione si legge subito</b>, prima di arrivare al pagamento.</li><li><b>Le misure si capiscono</b> anche senza prendere il metro.</li><li><b>C’è una data</b> al posto di «24-48 ore lavorative».</li></ol>
 <figcaption>Esempio inventato di scheda prodotto rivista.</figcaption></figure>
-<dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina.</dd></div>
+<dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina. Se il negozio è su Shopify, ci sono <a href="/ottimizzazione-shopify/">due formule con il prezzo già scritto</a>.</dd></div>
 <div><dt>Cosa mi serve da te</dt><dd>L’accesso al sito e alle statistiche, le foto che hai e le domande che ti fanno più spesso i clienti.</dd></div>
 <div><dt>Quando te lo sconsiglio</dt><dd>Se le visite sono ancora pochissime: non avremmo modo di capire se le modifiche hanno cambiato qualcosa.</dd></div></dl>
 </div></section>
@@ -295,6 +295,75 @@ studio_page("/servizi/", "Servizi: campagne, sito, email e tracciamento | Lumen 
 
 studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione | Lumen Studio",
             "Tre lavori raccontati con i numeri, le fonti e i loro limiti: un e-commerce, un parco giochi e la formazione online. I nomi dei clienti restano riservati.", st_casi)
+
+# ---- Ottimizzazione Shopify: servizio a sé, con prezzo scritto. L'esempio della borsa è inventato e dichiarato. ----
+def st_borsa(h):
+    """Borsa di tela, disegnata; h è l'altezza della foto (la larghezza è sempre 270)."""
+    s = h / 270
+    return (f'<svg viewBox="0 0 270 {h}" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#D9E0FF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#B9C5FA"/>'
+        f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#1F1A1C" opacity=".22"/>'
+        '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#B98F62" stroke-width="9"/>'
+        '<path d="M60 92h150l12 144H48z" fill="#F4E7D3"/><path d="M182 92h28l12 144h-34z" fill="#E3D0B4"/><path d="M60 92h150l1.200 14H59z" fill="#E3D0B4"/>'
+        '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#D3A877" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#D3A877"/>'
+        '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#2B4BF2"/><path d="M121 164h32M121 173h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>')
+sh_faq = [("Puoi modificare anche la pagina di pagamento?", "Solo in parte, e non dipende da me. Con i piani Shopify normali lì si cambiano logo, colori, caratteri e alcune impostazioni; modifiche più profonde richiedono Shopify Plus. Per questo lavoro soprattutto su quello che viene prima."),
+          ("Quanto aumenteranno le vendite?", "Non posso saperlo prima, e non te lo prometto: contano anche il prodotto, il prezzo e chi arriva sul sito. Dopo 30 giorni guardiamo insieme cosa è cambiato, anche se non è cambiato niente."),
+          ("Il negozio ha ancora poche visite. Ha senso?", "Si possono togliere gli ostacoli evidenti, ma i dati dopo 30 giorni diranno poco. Se le visite sono pochissime te lo dico prima, e forse conviene spendere quei soldi in altro modo."),
+          ("Devo per forza fare anche pubblicità con te?", "No, il lavoro sul sito finisce lì. Se più avanti vorrai portare più persone sul negozio, ne parliamo a parte."),
+          ("Il mio negozio non è su Shopify", "Scrivimi lo stesso. Su altre piattaforme tempi e prezzo possono cambiare, quindi preparo un preventivo dopo aver guardato il sito.")]
+sh_form = st_form.replace("Raccontami dove si inceppa", "Fammi vedere il negozio").replace(
+    "Vanno bene parole tue, anche senza numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.",
+    "Provo a comprare qualcosa dal telefono, come farebbe un tuo cliente. Entro due giorni lavorativi ti scrivo cosa ho visto e quale formula ti serve, se te ne serve una. È gratis.").replace(
+    'Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome">', 'Indirizzo del negozio<input name="sito" placeholder="https://">')
+sh_form = _re.sub(r'<label class="field">Cosa vendi online.*?</label>', '<label class="field">Dove si trova<select name="piattaforma"><option>Shopify</option><option>Un’altra piattaforma</option><option>Non lo so</option></select></label>', sh_form)
+sh_form = _re.sub(r'<label class="field">Dove pensi.*?</label>\n<label class="field">Budget.*?</label>', '<label class="field full">Cosa ti interessa<select name="servizio"><option>Ottimizzazione Shopify, non so quale formula</option><option>Ottimizzazione Shopify, una pagina</option><option>Ottimizzazione Shopify, percorso completo</option></select></label>', sh_form)
+sh_form = sh_form.replace("Cosa vendi, a chi, cosa hai già provato e cosa non ti torna", "Cosa vendi, e in che punto ti sembra che le persone si fermino")
+st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo il tuo negozio Shopify senza rifarlo da capo</h1>
+<div><p class="lead">Lavoro sulle pagine in cui si decide l’acquisto: home, prodotto, carrello. È un servizio a sé, con il prezzo già scritto. Non serve fare anche pubblicità.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="#formule">Formule e prezzi</a></div></div></section>
+
+<section class="sh-es"><div class="wrap">
+<div class="sh-t"><h2 class="h">La stessa borsa, prima e dopo</h2>
+<p>Il prodotto e il prezzo sono uguali. Cambia quello che si capisce prima di dover scorrere.</p>
+<ul><li>Il nome è quello che userebbe un cliente</li><li>Spedizione e consegna stanno accanto al prezzo</li><li>C’è la risposta alla domanda che fanno tutti: ci sta il portatile?</li><li>Il pulsante si vede subito</li></ul>
+<p class="sh-nota">Esempio inventato.</p></div>
+<div class="sh-tels">
+<figure><figcaption>Prima</figcaption><div class="sh-tel">{st_borsa(310)}
+<div class="sh-in"><b class="sh-lungo">BORSA SHOPPER DONNA TELA CANVAS GRANDE TOTE BAG NATURALE</b><p class="sh-eur">38,00 €</p><p>Imposte incluse. Spese di spedizione calcolate al check-out.</p><p>Quantità</p><p class="sh-q"><span>−</span><span>1</span><span>+</span></p><em>Aggiungi al carrello</em></div></div></figure>
+<figure><figcaption>Dopo</figcaption><div class="sh-tel">{st_borsa(236)}
+<div class="sh-in"><b>Borsa grande in tela</b><p class="sh-eur">38,00 €</p><p class="sh-ok">Spedizione 4,90 €, arriva giovedì</p><p class="sh-ok">Ci sta un portatile da 15 pollici</p><p class="sh-ok">Si lava in lavatrice a 30°</p><em>Aggiungi al carrello</em><p class="sh-piu">Misure e materiali</p><p class="sh-piu">Resi e cambi</p></div></div></figure>
+<p class="sh-fine"><span>Qui finisce lo schermo</span></p>
+</div>
+</div></section>
+
+<section class="wrap sh-for" id="formule"><h2 class="h">Due formule</h2>
+<div class="sh-due">
+<article><h3>Una pagina</h3><p class="sh-prezzo" data-voce="una">390 €</p><p>Per chi vende pochi prodotti, o sa già quale pagina non funziona. Di solito è la pagina prodotto.</p>
+<ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul></article>
+<article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
+<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul></article>
+</div>
+<dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
+<div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
+<div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>
+</section>
+
+<section class="sh-come"><div class="wrap"><h2 class="h">Mentre lavoro, il negozio resta aperto</h2>
+<ol>
+<li><h3>Guardo e ti scrivo</h3><p>Ti mando una prima analisi gratuita. Se non ti serve nessuna delle due formule, te lo dico.</p></li>
+<li><h3>Mi dai un accesso limitato</h3><p>Entro come collaboratore, solo con i permessi che scegli tu. La tua password non mi serve, e l’accesso lo togli quando vuoi.</p></li>
+<li><h3>Lavoro su una copia del tema</h3><p>I clienti continuano a vedere il negozio di sempre. Tu guardi l’anteprima e mi dici cosa cambiare.</p></li>
+<li><h3>Pubblichiamo quando dici sì</h3><p>Il tema di prima resta salvato, così si può tornare indietro. Dopo 30 giorni guardiamo i dati.</p></li>
+</ol></div></section>
+
+<section class="wrap st-faq" style="max-width:900px"><h2 class="h h-l" style="margin-bottom:20px">Domande e risposte</h2>
+{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in sh_faq)}
+</section>
+
+{sh_form}
+<p class="wrap sh-marchio">Shopify è un marchio di Shopify Inc. Lumen Studio lavora in modo indipendente e non è affiliato a Shopify.</p>'''
+studio_page("/ottimizzazione-shopify/", "Ottimizzazione negozio Shopify: pagina prodotto e carrello | Lumen Studio",
+            "Sistemo home, pagina prodotto e carrello del tuo negozio Shopify, senza rifarlo da capo. Due formule con prezzo chiaro e prima analisi gratuita.", st_shopify)
 
 # ---- Prodotti digitali: per ora Creator Desk e il calcolatore gratuito ----
 st_prodotti = '''<section class="wrap pg-testa"><h1 class="h">Prodotti digitali</h1>
