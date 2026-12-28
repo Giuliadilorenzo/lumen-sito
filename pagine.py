@@ -176,18 +176,15 @@ def settimana_section():
     return f'''<section class="wk-sec" aria-labelledby="titolo-sett"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Dentro i quaderni</p><h2 class="h h-l" id="titolo-sett">Una settimana con Lumen.</h2></div><span class="hand" style="font-size:28px;color:var(--cobalto)">pagine vere, penna vera</span></div>
 <div class="wk-grid">{cards}</div></div></section>'''
-home = f'''<section class="hero5" aria-labelledby="titolo-home"><div class="wrap h5-grid">
-<div class="h5-copy stack">
-<p class="lab">Lumen · cose di carta</p>
-<h1 class="h" id="titolo-home">Il tuo anno,<br><em>su carta.</em></h1>
-<p class="lead">Agende, diari e quaderni da scrivere, giocare, regalare. Pochi pezzi, pensati pagina per pagina.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Vai allo shop</a><a class="jump-link" href="#drop">Guarda le novità</a></div>
+# Apertura della home: un prodotto, una domanda, un pulsante. Il Kakebo resta qui fino a metà gennaio,
+# poi si cambiano titolo, frase, link e copertina con il prodotto da spingere.
+home = f'''<section class="hero6" aria-labelledby="titolo-home"><div class="wrap h6-grid">
+<div class="h6-copy">
+<h1 class="h" id="titolo-home">Dove sono finiti <em>i soldi?</em></h1>
+<p class="lead">Con il Kakebo 2027 lo sai. Bastano una penna e due minuti la sera.</p>
+<div class="h6-act"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo</a><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
 </div>
-<div class="h5-art">
-<a class="h5-main" href="{K_URL}">{foto("foto-kakebo-bar", "Il Kakebo 2027 su un tavolino da bar, accanto a un matcha freddo e agli occhiali da sole", sizes="(max-width: 800px) 80vw, 36vw", eager=True)}<span class="h5-tag">Kakebo 2027 · {eur(K["price"])}</span></a>
-<a class="h5-small" href="{URLS["lato-a-lato-b"]}">{foto("foto-lato-a-croissant", "Lato A / Lato B su un tavolino di marmo, con croissant e caffè", sizes="(max-width: 800px) 40vw, 16vw", eager=True)}<span class="h5-tag h5-new">novità</span></a>
-<span class="h5-note hand" aria-hidden="true">i conti, al bar ↓</span>
-</div>
+<a class="h6-book" href="{K_URL}" tabindex="-1"><img src="/assets/img/{K["cover"]}" srcset="/assets/img/kakebo-copertina-640.jpg 640w, /assets/img/{K["cover"]} 919w" sizes="(max-width: 800px) 62vw, 400px" width="919" height="1388" alt="Copertina del Kakebo 2027 di Lumen, blu cobalto con uno scontrino" fetchpriority="high"></a>
 </div></section>
 <div class="tapes tapes-1">{tape(["Agende e planner", "Diari e scrapbook", "Libri e giochi", "Open call illustratori", "Carta, non app", "#ehilumen"]).replace('class="tape"', 'class="tape tape-2"', 1)}</div>
 {drops_section()}
