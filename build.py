@@ -344,11 +344,12 @@ pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen 
 # FOGLIO_PREZZO deve restare uguale a quello in pagine.py; prezzo e scorte veri stanno nel back office.
 FG_PREZZO = 7.90
 ad_text = "Vita vera, il foglio adesivi di Lumen: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%. Spedizione in Italia inclusa."
-ad_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in [("Formato", "foglio A5, 14,8 × 21 cm"), ("Adesivi", "13, già tagliati"), ("Materiale", "pellicola bianca rimovibile"), ("Spedizione", "inclusa, solo in Italia"), ("Arriva", "in busta con Posta Ordinaria, senza tracciamento")])
+ad_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in [("Formato", "foglio A5, 14,8 × 21 cm"), ("Adesivi", "13, già tagliati"), ("Materiale", "pellicola bianca, liscia e sottile"), ("Uso", "si attaccano una volta sola"), ("Spedizione", "inclusa, solo in Italia"), ("Arriva", "in busta con Posta Ordinaria, senza tracciamento")])
 ad_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in [
     ("Quando arriva?", "Lo spediamo entro 3 giorni lavorativi. Con Posta Ordinaria di solito arriva entro 5 giorni lavorativi dalla spedizione."),
     ("Posso seguire la spedizione?", "No, la Posta Ordinaria non ha un codice di tracciamento. Se dopo 15 giorni non è arrivato, scrivici a ciao@ehilumen.com."),
-    ("Si stacca senza lasciare segni?", "La pellicola è rimovibile, pensata per essere tolta. Su superfici delicate prova prima in un angolo."),
+    ("Si possono staccare?", "Dal computer sì: nella nostra prova non è rimasta colla. Staccandolo però l’adesivo si rovina e non si può riutilizzare, quindi scegli bene il posto."),
+    ("E sull’agenda?", "Sulla carta consideralo definitivo: staccandolo potresti rovinare la pagina."),
     ("Posso cambiare idea?", 'Sì, hai 14 giorni dalla consegna. Trovi come fare nelle <a href="/linee/adesivi/condizioni/">condizioni di vendita</a>.')])
 ad_body = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/shop/#adesivi">Adesivi</a> / Vita vera</p>
@@ -382,7 +383,7 @@ ad_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name"
 pages.append(page("/linee/adesivi/", "Vita vera · foglio adesivi | Lumen", ad_text, ad_body, "prodotto", extra=f'<script type="application/ld+json">{ad_ld}</script>\n'))
 pages.append(page("/linee/adesivi/condizioni/", "Condizioni di vendita · foglio Vita vera | Lumen", "Condizioni di vendita, spedizione, diritto di recesso e dati del venditore del foglio adesivi Vita vera.",
 '''<section class="wrap"><div class="prose"><p class="crumb"><a href="/linee/adesivi/">← Foglio Vita vera</a></p><h1 class="h h-l">condizioni di vendita</h1>
-<h2>Cosa compri</h2><p>Un foglio A5 con 13 adesivi su pellicola rimovibile. Il prezzo è quello mostrato al momento dell’acquisto e comprende la spedizione in Italia. Si paga una volta sola, con Stripe.</p>
+<h2>Cosa compri</h2><p>Un foglio A5 con 13 adesivi su pellicola bianca, liscia e sottile. Ogni adesivo si attacca una volta sola: se lo stacchi si rovina e non si può riutilizzare. Il prezzo è quello mostrato al momento dell’acquisto e comprende la spedizione in Italia. Si paga una volta sola, con Stripe.</p>
 <h2>Disponibilità</h2><p>I pezzi sono limitati. Quando inizi il pagamento il foglio resta prenotato per te: se il pagamento non viene completato torna disponibile entro 45 minuti.</p>
 <h2>Spedizione</h2><p>Spediamo solo in Italia, entro 3 giorni lavorativi dal pagamento, in busta con Posta Ordinaria e senza codice di tracciamento. Di solito arriva entro 5 giorni lavorativi dalla spedizione. Se dopo 15 giorni non hai ricevuto nulla, scrivi a ciao@ehilumen.com: ti rimborsiamo l’importo pagato.</p>
 <h2>Recesso</h2><p>Se sei un consumatore hai 14 giorni dalla consegna per cambiare idea, senza dare spiegazioni. Scrivi a ciao@ehilumen.com con nome, data dell’ordine e la volontà di recedere, poi rispedisci il foglio entro 14 giorni all’indirizzo del venditore. Il costo della restituzione è a tuo carico. Ti rimborsiamo quanto hai pagato, spedizione standard compresa, entro 14 giorni dalla tua comunicazione; possiamo attendere di aver ricevuto il foglio o la prova che l’hai spedito. Se gli adesivi sono stati usati, il rimborso può essere ridotto in base al valore perso.</p>
