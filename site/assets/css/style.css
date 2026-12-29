@@ -1882,3 +1882,13 @@ body:not(.studio) .product-intro .purchase>.btn{width:100%}
 body:not(.studio) .bg-blu .lab{color:var(--cobalto)!important}
 body:has(.amb-hero) .top{border-image:conic-gradient(var(--lilla) 0 0) fill 0/0/0 100vmax}
 @media (max-width:800px){body:not(.studio) .product-intro .product-cover:not(:has(img[src*="in-due"])) img{width:min(54vw,260px)}body:not(.studio) .product-intro .product-cover{padding-bottom:20px}}
+
+/* ---------- foglio adesivi in vendita ---------- */
+body:has([data-view-content="foglio-vita-vera"]){--apri:#E4E9FB}
+body:not(.studio) .product-intro .foglio-cover img{background:#fff;border-radius:14px;padding:12px;box-shadow:0 24px 60px rgb(30 33 64 / 16%);transform:rotate(2deg)}
+.price .fg-prezzo{font:inherit;color:inherit}
+.fg-scorte{margin:0;font-weight:700;color:var(--cobalto)}
+.fg-avviso{margin:0;font-weight:600}.fg-avviso:empty{display:none}
+.purchase form[data-checkout="foglio-vita-vera"] .btn{width:100%}
+[data-foglio-vendita][hidden],[data-foglio-finito][hidden]{display:none!important}
+.pcard .pimg-b>.cop-foglio{background:#fff;border-radius:8px;rotate:2deg}

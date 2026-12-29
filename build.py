@@ -341,19 +341,54 @@ giochi = f'''<section class="wrap product-intro linea" aria-labelledby="titolo-g
 ''' + newsletter("Quale sarà il prossimo caso?", "Ti scriviamo solo quando esce un gioco nuovo.")
 pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen Giochi", "I libri di enigmi di Lumen: Caso Chiuso, 200 giochi di logica con un mistero finale, Visualizzato alle 23:47, 50 enigmi d’amore moderno, Venerdì, 17:59, 50 enigmi in ufficio, e Vostro Onore, è stata lei, per processare le amiche.", giochi, "linea"))
 
-ad_text = "Foglio 04 · Vita vera: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%."
-ad_body = f'''<section class="wrap split" style="padding-bottom:40px;align-items:center">
-<div class="stack">
-<span class="lab">In arrivo · Foglio 04</span>
-<h1 style="margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px"><span class="wm-h" style="font-size:clamp(50px,9vw,72px)">{wordmark(label=True)}</span><span class="hand" style="font-size:clamp(44px,8vw,62px);color:var(--cobalto);transform:rotate(-4deg)">adesivi</span></h1>
-<h2 class="h h-m" style="margin:0">Vita vera.</h2>
-<p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana, pausa pranzo sacra e un “torno subito (forse)” da attaccare dove serve.</p>
-<p style="margin:0;font-size:17px">Un foglio A5 su pellicola rimovibile, pensato per pc, agenda e borraccia. Lo stiamo mandando in stampa: lascia la tua email e ti avvisiamo quando è disponibile.</p>
-<a class="btn btn-blu" href="#novita" style="align-self:flex-start">Avvisami all’uscita</a>
+# FOGLIO_PREZZO deve restare uguale a quello in pagine.py; prezzo e scorte veri stanno nel back office.
+FG_PREZZO = 7.90
+ad_text = "Vita vera, il foglio adesivi di Lumen: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%. Spedizione in Italia inclusa."
+ad_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in [("Formato", "foglio A5, 14,8 × 21 cm"), ("Adesivi", "13, già tagliati"), ("Materiale", "pellicola bianca rimovibile"), ("Spedizione", "inclusa, solo in Italia"), ("Arriva", "in busta con Posta Ordinaria, senza tracciamento")])
+ad_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in [
+    ("Quando arriva?", "Lo spediamo entro 3 giorni lavorativi. Con Posta Ordinaria di solito arriva entro 5 giorni lavorativi dalla spedizione."),
+    ("Posso seguire la spedizione?", "No, la Posta Ordinaria non ha un codice di tracciamento. Se dopo 15 giorni non è arrivato, scrivici a ciao@ehilumen.com."),
+    ("Si stacca senza lasciare segni?", "La pellicola è rimovibile, pensata per essere tolta. Su superfici delicate prova prima in un angolo."),
+    ("Posso cambiare idea?", 'Sì, hai 14 giorni dalla consegna. Trovi come fare nelle <a href="/linee/adesivi/condizioni/">condizioni di vendita</a>.')])
+ad_body = f'''<section class="wrap product-intro">
+<p class="crumb"><a href="/">Home</a> / <a href="/shop/#adesivi">Adesivi</a> / Vita vera</p>
+<div class="pdp" data-view-content="foglio-vita-vera" data-price="{FG_PREZZO:.2f}">
+<div class="product-cover foglio-cover"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" fetchpriority="high"></div>
+<div class="buy">
+<p class="lab">Lumen Adesivi · foglio A5</p>
+<h1 class="h h-l">Vita vera.</h1>
+<p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana e un “torno subito (forse)” da attaccare dove serve.</p>
+<div class="price"><span class="fg-prezzo" data-foglio-prezzo>{eur(FG_PREZZO)}</span> <span data-foglio-vendita>spedizione in Italia inclusa</span></div>
+<p class="fg-scorte" data-foglio-scorte>Quasi esauriti · 1 disponibile</p>
+<div class="purchase" id="acquista">
+<form method="post" action="/api/foglio-vita-vera" data-checkout="foglio-vita-vera" data-price="{FG_PREZZO:.2f}" data-foglio-vendita>
+<button class="btn btn-blu" type="submit">Acquista · <span data-foglio-prezzo>{eur(FG_PREZZO)}</span></button>
+</form>
+<p class="fg-avviso" role="status" data-foglio-avviso></p>
+<p class="fine" style="margin:0" data-foglio-vendita>Pagamento sicuro con Stripe. Acquistando accetti le <a href="/linee/adesivi/condizioni/">condizioni di vendita</a>.</p>
+<div data-foglio-finito hidden>{signup("Avvisami se torna", "Fatto! Ti scriviamo se il foglio torna disponibile.", attesa="linea-adesivi")}</div>
 </div>
-<figure style="margin:0;justify-self:center;max-width:440px;width:100%;background:#fff;border-radius:var(--r-lg);box-shadow:0 24px 60px rgb(30 33 64 / 14%);padding:18px;rotate:2deg"><img src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera: batteria sociale 12%, 37 schede aperte, boh., ctrl Z, pausa pranzo sacra, bevi poi vedi, torno subito (forse), wi-fi emotivo, non rispondo sto vivendo, lavoro da casa, piano piano" width="900" height="1279" style="width:100%;height:auto;display:block" loading="lazy"></figure>
-</section>''' + newsletter("Avvisami quando esce il foglio Vita vera", "Una sola email al lancio, con l'anteprima e lo sconto per i primi.", attesa="linea-adesivi")
-pages.append(page("/linee/adesivi/", "Adesivi · lumen", ad_text, ad_body, "linea"))
+</div>
+</div>
+</section>
+<section class="wrap product-details">
+<h2 class="h h-m">Dettagli e domande.</h2>
+<div class="details-grid"><table class="specs"><tbody>{ad_specs}</tbody></table><div>{ad_faq}</div></div>
+</section>
+<script src="/assets/js/foglio.js?v={ver("assets/js/foglio.js")}" defer></script>''' + newsletter()
+ad_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "Foglio adesivi Vita vera", "brand": {"@type": "Brand", "name": "Lumen"},
+    "image": f"{DOMAIN}/assets/img/adesivi/foglio-04-vita-vera.webp", "description": ad_text,
+    "offers": {"@type": "Offer", "price": f"{FG_PREZZO:.2f}", "priceCurrency": "EUR", "url": f"{DOMAIN}/linee/adesivi/", "availability": "https://schema.org/LimitedAvailability"}}, ensure_ascii=False)
+pages.append(page("/linee/adesivi/", "Vita vera · foglio adesivi | Lumen", ad_text, ad_body, "prodotto", extra=f'<script type="application/ld+json">{ad_ld}</script>\n'))
+pages.append(page("/linee/adesivi/condizioni/", "Condizioni di vendita · foglio Vita vera | Lumen", "Condizioni di vendita, spedizione, diritto di recesso e dati del venditore del foglio adesivi Vita vera.",
+'''<section class="wrap"><div class="prose"><p class="crumb"><a href="/linee/adesivi/">← Foglio Vita vera</a></p><h1 class="h h-l">condizioni di vendita</h1>
+<h2>Cosa compri</h2><p>Un foglio A5 con 13 adesivi su pellicola rimovibile. Il prezzo è quello mostrato al momento dell’acquisto e comprende la spedizione in Italia. Si paga una volta sola, con Stripe.</p>
+<h2>Disponibilità</h2><p>I pezzi sono limitati. Quando inizi il pagamento il foglio resta prenotato per te: se il pagamento non viene completato torna disponibile entro 45 minuti.</p>
+<h2>Spedizione</h2><p>Spediamo solo in Italia, entro 3 giorni lavorativi dal pagamento, in busta con Posta Ordinaria e senza codice di tracciamento. Di solito arriva entro 5 giorni lavorativi dalla spedizione. Se dopo 15 giorni non hai ricevuto nulla, scrivi a ciao@ehilumen.com: ti rimborsiamo l’importo pagato.</p>
+<h2>Recesso</h2><p>Se sei un consumatore hai 14 giorni dalla consegna per cambiare idea, senza dare spiegazioni. Scrivi a ciao@ehilumen.com con nome, data dell’ordine e la volontà di recedere, poi rispedisci il foglio entro 14 giorni all’indirizzo del venditore. Il costo della restituzione è a tuo carico. Ti rimborsiamo quanto hai pagato, spedizione standard compresa, entro 14 giorni dalla tua comunicazione; possiamo attendere di aver ricevuto il foglio o la prova che l’hai spedito. Se gli adesivi sono stati usati, il rimborso può essere ridotto in base al valore perso.</p>
+<h2>Garanzia</h2><p>Resta ferma la garanzia legale di conformità. Se il foglio arriva rovinato o diverso da come descritto, scrivi a ciao@ehilumen.com con una foto.</p>
+<h2>I tuoi dati</h2><p>Usiamo nome, email e indirizzo solo per spedire, assisterti e rispettare gli obblighi di legge. Pagamento ed email passano da Stripe e Brevo. L’acquisto non ti iscrive alla newsletter. Dettagli nell’<a href="/privacy/">informativa privacy</a>.</p>
+<h2>Venditore</h2><p>Lumen di Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, <a href="mailto:ciao@ehilumen.com">ciao@ehilumen.com</a>.</p></div></section>''', "legale"))
 
 # ---------------- MATRIMONIO ----------------
 matr = f'''<section class="wrap split">
@@ -417,23 +452,23 @@ pages.append(page("/grazie/", "Grazie per il tuo ordine · lumen", "Conferma d'o
 NOTE_PRIVACY = '<p class="todo" style="padding:12px 14px;border-radius:12px">Per informazioni sul trattamento e sui dati identificativi del titolare, scrivi a ciao@ehilumen.com.</p>'
 legal = {
  "termini-di-vendita": ("Termini di vendita", [
-  ("Come si acquista", "Libri, agende e quaderni si comprano su Amazon.it: le nostre schede ti portano alla pagina giusta. I prodotti digitali, come Kakebo in due, si comprano invece direttamente su ehilumen.com, con pagamento tramite Stripe, e hanno le loro <a href=\"/prodotti/kakebo-in-due/condizioni/\">condizioni di vendita</a>. Quello che segue vale per gli acquisti su Amazon."),
+  ("Come si acquista", "Libri, agende e quaderni si comprano su Amazon.it: le nostre schede ti portano alla pagina giusta. I prodotti digitali, come Kakebo in due, si comprano invece direttamente su ehilumen.com, con pagamento tramite Stripe, e hanno le loro <a href=\"/prodotti/kakebo-in-due/condizioni/\">condizioni di vendita</a>. Anche il foglio adesivi Vita vera si compra qui e ha le sue <a href=\"/linee/adesivi/condizioni/\">condizioni di vendita</a>. Quello che segue vale per gli acquisti su Amazon."),
   ("Venditore e condizioni", "Prima di acquistare, verifica sulla scheda Amazon il venditore e le condizioni applicabili al tuo ordine. L'acquisto si conclude su Amazon."),
   ("Prodotti e prezzi", "Le schede Lumen descrivono i prodotti e indicano un prezzo di riferimento. Il prezzo definitivo, la disponibilità e le eventuali promozioni sono quelli mostrati su Amazon al momento dell'acquisto."),
   ("Ordine e pagamento", "Completa l'ordine su Amazon con i metodi di pagamento disponibili al checkout. La conferma dell'ordine e gli aggiornamenti sulla consegna sono forniti tramite Amazon."),
   ("Consegna, resi e assistenza", "Consulta le informazioni su spedizione, resi e rimborsi prima di confermare l'ordine su Amazon. Per un ordine già effettuato, apri la sezione I miei ordini del tuo account Amazon e segui le opzioni di assistenza disponibili."),
   ("Contatti Lumen", "Lumen — P. IVA 04611870983. Per informazioni sui prodotti, sulle collaborazioni e sul sito, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "spedizioni-e-resi": ("Spedizioni e resi", [
-  ("Dove acquistare", "I libri Lumen sono disponibili su Amazon.it. I prodotti digitali, come Kakebo in due, si comprano su ehilumen.com e arrivano via email subito dopo il pagamento: nessuna spedizione."),
+  ("Dove acquistare", "I libri Lumen sono disponibili su Amazon.it. I prodotti digitali, come Kakebo in due, si comprano su ehilumen.com e arrivano via email subito dopo il pagamento: nessuna spedizione. Il foglio adesivi Vita vera lo spediamo noi: tempi, resi e recesso sono nelle sue <a href=\"/linee/adesivi/condizioni/\">condizioni di vendita</a>. Quello che segue vale per Amazon."),
   ("Tempi e costi di consegna", "Amazon mostra le date stimate di consegna, i costi e le opzioni disponibili per l'indirizzo selezionato. Controlla il riepilogo prima di confermare l'ordine: non è attiva alcuna soglia di spedizione gratuita offerta da Lumen."),
   ("Un regalo", "Puoi indicare su Amazon l'indirizzo della persona a cui vuoi regalare il libro, secondo le opzioni disponibili al momento dell'acquisto."),
   ("Resi, rimborsi e prodotti danneggiati", "Se hai ricevuto un articolo errato o danneggiato o vuoi richiedere un reso, accedi a I miei ordini su Amazon e consulta le opzioni e le condizioni riferite al tuo acquisto."),
   ("Domande sui prodotti", "Per informazioni sui libri e sulle novità Lumen, scrivici a <a href=\"mailto:ciao@ehilumen.com\">ciao@ehilumen.com</a>.")]),
  "privacy": ("Privacy policy", [
   ("Titolare del trattamento", "Lumen — P. IVA 04611870983. Contatto per la privacy: ciao@ehilumen.com."),
-  ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), le preferenze che esprimi e, solo con il tuo consenso, dati di navigazione raccolti da Google Analytics e Meta Pixel. I libri si comprano su Amazon. Per i prodotti digitali comprati su ehilumen.com riceviamo nome, email, indirizzo di fatturazione e dettagli dell'ordine; i dati della carta li gestisce Stripe e non passano da noi."),
-  ("Finalità e basi giuridiche", "Rispondere alle richieste (misure precontrattuali o gestione della richiesta), consegnare e assistere gli acquisti digitali (esecuzione del contratto), inviare newsletter e comunicazioni commerciali solo con il consenso, misurare le visite al sito e le campagne pubblicitarie con il consenso, adempiere agli obblighi di legge."),
-  ("Fornitori", "Brevo (gestione contatti e invio email), Stripe (pagamenti dei prodotti digitali), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting e database), Google (copia di sicurezza dei contatti in Google Fogli). Acquistando su Amazon, i dati dell'ordine e del pagamento vengono gestiti secondo le informative di Amazon."),
+  ("Dati raccolti", "Dati che ci fornisci nei moduli (nome, email, messaggio), le preferenze che esprimi e, solo con il tuo consenso, dati di navigazione raccolti da Google Analytics e Meta Pixel. I libri si comprano su Amazon. Per i prodotti comprati su ehilumen.com riceviamo nome, email, indirizzo di fatturazione o di spedizione e dettagli dell'ordine; i dati della carta li gestisce Stripe e non passano da noi."),
+  ("Finalità e basi giuridiche", "Rispondere alle richieste (misure precontrattuali o gestione della richiesta), consegnare e assistere gli acquisti fatti sul sito (esecuzione del contratto), inviare newsletter e comunicazioni commerciali solo con il consenso, misurare le visite al sito e le campagne pubblicitarie con il consenso, adempiere agli obblighi di legge."),
+  ("Fornitori", "Brevo (gestione contatti e invio email), Stripe (pagamenti sul sito), Google Analytics e Meta Platforms (solo con consenso), Cloudflare (hosting e database), Google (copia di sicurezza dei contatti in Google Fogli). Acquistando su Amazon, i dati dell'ordine e del pagamento vengono gestiti secondo le informative di Amazon."),
   ("Conservazione", "I contatti della newsletter vengono conservati fino alla revoca del consenso, fatta salva la conservazione dei dati strettamente necessari per rispettare la revoca e gli obblighi applicabili. I dati delle richieste vengono conservati per il tempo necessario a gestirle e a rispettare gli obblighi applicabili."),
   ("I tuoi diritti", "Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento scrivendo a ciao@ehilumen.com. Puoi anche presentare reclamo al Garante per la protezione dei dati personali.")]),
  "cookie": ("Cookie policy", [

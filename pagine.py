@@ -51,7 +51,18 @@ def tcard(href, title, text, art, cat="arrivo"):
 </article>'''
 
 def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viaggi, ricordi e collezioni.", '<span class="cop" style="background:#F6BFD3"><span class="cop-foto"></span><span class="hand">ricordi</span></span>', "arrivo diari")
-def TEASER_ADESIVI(): return tcard("/linee/adesivi/", "Adesivi · Vita vera", "13 adesivi per pc, agenda e borraccia.", '<img class="cop-adesivo" src="/assets/img/adesivi/boh.webp" alt="" loading="lazy">', "arrivo adesivi")
+# Foglio adesivi Vita vera: venduto e spedito da Lumen (functions/api/foglio-vita-vera.js). Prezzo e scorte veri stanno nel back office:
+# foglio.js li aggiorna qui. FOGLIO_PREZZO è quello scritto nella pagina prima dell'aggiornamento. Senza data-pid, come Kakebo in due.
+FOGLIO_URL, FOGLIO_PREZZO = "/linee/adesivi/", 7.90
+CARD_FOGLIO = f'''<article class="pcard" data-cat="adesivi">
+<a class="pimg pimg-b" href="{FOGLIO_URL}" tabindex="-1"><img class="cop-foglio" src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera" width="900" height="1279" loading="lazy"></a>
+<p class="lab">Adesivi</p>
+<h3 class="h h-s"><a href="{FOGLIO_URL}">Foglio Vita vera</a></h3>
+<p>13 adesivi per pc, agenda e borraccia</p>
+<p class="due-lancio" data-foglio-scorte>Quasi esauriti · 1 disponibile</p>
+<div class="prow"><b class="pprice" data-foglio-prezzo>{eur(FOGLIO_PREZZO)}</b><a class="btn btn-ink pbtn" href="{FOGLIO_URL}#acquista" data-foglio-compra>Acquista</a></div>
+</article>'''
+FOGLIO_JS = f'<script src="/assets/js/foglio.js?v={ver("assets/js/foglio.js")}" defer></script>'
 def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri per i preparativi.", '<span class="cop cop-si" style="background:#2B4BF2"><span class="hand">sì.</span></span>', "arrivo matrimonio")
 
 # Scheda senza data-pid, come Kakebo in due: compare nello shop anche se il prodotto non è nel backoffice.
@@ -79,7 +90,7 @@ CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
 </article>'''
 # ---------- catalogo: unico elenco dei prodotti in vendita, usato da shop e home ----------
 # Prima quello che si può già comprare, poi le uscite in arrivo su Amazon. Un prodotto nuovo si aggiunge qui.
-CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, card_nuova("visualizzato-2347"), card_nuova("venerdi-1759"), card_nuova("vostro-onore")]
+CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, CARD_FOGLIO, card_nuova("visualizzato-2347"), card_nuova("venerdi-1759"), card_nuova("vostro-onore")]
 def card_quiz(href):
     return f'''<a class="pcard pquiz" data-cat="" href="{href}"><span class="lab">Tre domande</span><b class="h h-m">Non sai quale scegliere?</b><span>Fai il quiz e scopri che anno sarà il tuo 2027.</span><span class="btn btn-blu">Fai il quiz</span></a>'''
 def vetrina(schede, linea):
@@ -333,7 +344,7 @@ VIS = PRODUCTS["visualizzato-2347"]
 VO = PRODUCTS["vostro-onore"]
 UM = PRODUCTS["venerdi-1759"]
 VO_NOME = VO["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")   # nei titoli si va a capo solo dopo la virgola
-CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("arrivo", "In arrivo")]
+CATEGORIE = [("", "Tutto"), ("per-i-soldi", "Per i soldi"), ("agende", "Agende e planner"), ("giochi", "Giochi"), ("digitali", "Prodotti digitali"), ("adesivi", "Adesivi"), ("arrivo", "In arrivo")]
 filtri_html = "".join(f'<button type="button" data-filter="{k}" aria-pressed="{"false" if k else "true"}">{t}<small></small></button>' for k, t in CATEGORIE)
 # Carrello laterale di Kakebo in due: lo aprono i link con data-due (site/assets/js/due.js).
 DUE_CARRELLO = f'''<dialog class="due-carrello" id="due-carrello" aria-labelledby="due-titolo" data-passo="1">
@@ -352,7 +363,7 @@ DUE_CARRELLO = f'''<dialog class="due-carrello" id="due-carrello" aria-labelledb
 <div class="due-p3"><p class="lead">Apri il foglio con il tuo account Google e premi “Crea una copia”. Poi invita l’altra persona: ne basta una per tutti e due.</p><p data-attesa>Preparo il tuo link…</p><a class="btn btn-blu" data-copia hidden target="_blank" rel="noopener">Crea la mia copia</a><p class="fine">Ti mandiamo lo stesso link anche via email.</p></div>
 </dialog>
 <script src="/assets/js/due.js?v={ver("assets/js/due.js")}" defer></script>'''
-SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "I libri e le agende si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”. Kakebo in due è un file digitale: si compra qui sul sito e arriva subito via email."),
+SHOP_FAQ = [("Dove si comprano i prodotti Lumen?", "I libri e le agende si comprano su Amazon: il pulsante Acquista di ogni scheda ti porta direttamente alla pagina giusta. Le novità arrivano su Amazon nei giorni dopo l’uscita: finché il link non c’è, il pulsante dice “Su Amazon a breve”. Kakebo in due è un file digitale: si compra qui sul sito e arriva subito via email. Il foglio adesivi Vita vera si compra qui e lo spediamo noi."),
             ("Posso mandarlo in regalo a un’altra persona?", "Sì. Su Amazon, al momento dell’ordine, puoi inserire l’indirizzo di chi lo riceve e scegliere l’opzione regalo."),
             ("Come sono stampati?", "I quaderni sono stampati su richiesta, uno per ordine: niente magazzini pieni e niente copie buttate."),
             ("Le agende sono datate?", "Il Kakebo 2027 segue l’anno 2027. Lato A / Lato B è non datata: puoi iniziarla in qualsiasi mese."),
@@ -362,11 +373,11 @@ shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tut
 <div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
 <div class="filters" role="group" aria-label="Categorie">{filtri_html}</div>
 <div class="shop-grid">{"".join(CATALOGO)}{card_quiz("/#quiz")}</div>
-<div class="arrivi"><h2 class="h h-s">In arrivo.</h2><div class="shop-grid arrivi-grid" data-linea="arrivo">{TEASER_ADESIVI()}{TEASER_DIARI()}{TEASER_MATR()}</div></div>
+<div class="arrivi"><h2 class="h h-s">In arrivo.</h2><div class="shop-grid arrivi-grid" data-linea="arrivo">{TEASER_DIARI()}{TEASER_MATR()}</div></div>
 </section>
 <section class="wrap sec-trust" aria-label="Perché comprare da Lumen"><ul class="trust">
 <li>{bollino("#2B4BF2", spark("#FFF8F2", 18), "bollino", 46)}<b>Progettato in Italia</b><span>ogni pagina disegnata da Lumen</span></li>
-<li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>la carta su Amazon, i digitali con Stripe</span></li>
+<li>{bollino("#F7A8C8", spark("#141414", 18), "bollino", 46)}<b>Acquisto sicuro</b><span>i libri su Amazon, il resto con Stripe</span></li>
 <li>{bollino("#D6F27E", spark("#141414", 18), "bollino", 46)}<b>Da regalare</b><span>spedisci a chi vuoi, con l’opzione regalo</span></li>
 <li>{bollino("#141414", spark("#D6F27E", 18), "bollino", 46)}<b>Stampato su richiesta</b><span>niente copie buttate</span></li>
 </ul></section>
@@ -380,7 +391,7 @@ shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tut
 <div class="prow"><b class="pprice">{eur(DUE_PREZZO)}<small class="due-lancio">{DUE_LANCIO}</small></b><a class="btn btn-blu" href="{DUE_URL}" data-due>Acquista</a></div></div></article>
 </div></section>
 <section class="wrap shop-faq" aria-labelledby="t-faq"><h2 class="h h-m" id="t-faq">Domande sullo shop.</h2><div class="faq">{shop_faq_html}</div></section>
-{recensioni_section()}{DUE_CARRELLO}''' + newsletter()
+{recensioni_section()}{DUE_CARRELLO}{FOGLIO_JS}''' + newsletter()
 pages.append(page("/shop/", "Shop · agende, planner e libri | Lumen", "Tutti i prodotti Lumen: il Kakebo 2027, agende e planner, diari e scrapbook, giochi e la linea matrimonio.", shop, "shop"))
 # Cornice per le schede dei prodotti creati dal backoffice (functions/p/[id].js ci inserisce il prodotto). Non va nella sitemap.
 page("/prodotto/", "Prodotto | Lumen", "Cose di carta, da scrivere, giocare, regalare.", '<!--PRODOTTO-->' + newsletter(), "prodotto", extra='<meta name="robots" content="noindex">\n')
