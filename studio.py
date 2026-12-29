@@ -3,16 +3,17 @@
 # quando la visita arriva da marketing.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
 STUDIO_DOMAIN = "https://marketing.ehilumen.com"
 
+import unicodedata as _ud
 STUDIO_PAGES = []
 # Da cambiare (con una pubblicazione a parte, senza toccare style.css) se dopo un aggiornamento la cache di Cloudflare
 # ha salvato lo stile vecchio sotto la versione nuova: capita a chi apre il sito mentre la pubblicazione è in corso.
 ST_CSS = "-b"
 
-ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/prodotti-digitali/", "Prodotti digitali")]
+ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli"), ("/prodotti-digitali/", "Prodotti digitali")]
 
-def studio_page(path, title, desc, body, extra=""):
+def studio_page(path, title, desc, body, extra="", tipo="website"):
     STUDIO_PAGES.append(path)
-    voce = "/prodotti-digitali/" if path.startswith(("/creator-desk/", "/calcolatore/")) else path
+    voce = "/prodotti-digitali/" if path.startswith(("/creator-desk/", "/calcolatore/")) else "/articoli/" if path.startswith("/articoli/") else path
     menu = "".join(f'<a href="{u}"{" aria-current=page" if u == voce else ""}>{t}</a>' for u, t in ST_MENU)
     html = f'''<!doctype html>
 <html lang="it">
@@ -22,7 +23,7 @@ def studio_page(path, title, desc, body, extra=""):
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
-<meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:type" content="{tipo}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta name="theme-color" content="#FBF1E6">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
@@ -41,7 +42,7 @@ def studio_page(path, title, desc, body, extra=""):
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Lumen Studio, home">{wordmark("#F7A8C8", label=False)}<i class="st-tg" aria-hidden="true"></i><span>studio</span></a><p style="margin:0">Performance marketing per chi vende online.</p></div>
 <div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
-<div><h4>Studio</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li><li><a href="https://ehilumen.com/">Lumen, agende e libri</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="https://ehilumen.com/privacy/">Privacy</a></li><li><a href="https://ehilumen.com/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} Lumen Studio · <span data-piva>P.IVA 04611870983</span></span></div>
@@ -367,6 +368,8 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 {"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in sh_faq)}
 </section>
 
+<section class="wrap ar-dopo"><h2>Se vuoi provarci prima da te</h2><ul><li><a href="/articoli/shopify-visite-ma-nessuna-vendita/">Visite ma nessuna vendita: cosa controllare</a></li><li><a href="/articoli/carrelli-abbandonati-shopify/">Carrelli abbandonati: perché succede e cosa sistemare</a></li><li><a href="/articoli/scheda-prodotto-cosa-scrivere/">Scheda prodotto: cosa scrivere</a></li></ul></section>
+
 {sh_form}
 <p class="wrap sh-marchio">Shopify è un marchio di Shopify Inc. Lumen Studio lavora in modo indipendente e non è affiliato a Shopify.</p>'''
 studio_page("/ottimizzazione-shopify/", "Ottimizzazione negozio Shopify: pagina prodotto e carrello | Lumen Studio",
@@ -439,6 +442,190 @@ calc_body = """<div id="cl"><section class="wrap clhero"><div><small>GRATIS · P
 function c(){var f=n('cf'),p=n('cp'),s=p-n('cc');g('r1').textContent=e(Math.max(0,f-p));g('r2').textContent=e(s);g('r3').textContent=e(Math.max(0,s*.75))}
 ['cf','cp','cc'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>"""
 studio_page("/calcolatore/", "Quanto ti resta di un Reel? Calcolatore gratuito per creator | Lumen Studio", "Calcolatore gratuito per creator: scopri chi ti deve ancora pagare e quanto ti resta di ogni collaborazione, tolte spese e tasse.", calc_body, extra=calc_css)
+
+# ---- Articoli: guide per chi ha un negozio Shopify. Per aggiungerne una basta un elemento in st_articoli. ----
+# Regole: esempi inventati e dichiarati, fonti collegate nel testo, obiettivo "vendere di più" e mai una promessa.
+ar_conta = '''<figure class="ar-conta" id="conta">
+<figcaption><b>Dove si fermano, su 100 visite</b><span>Questi sono numeri inventati: metti i tuoi. Restano nel tuo browser.</span></figcaption>
+<div class="ar-in"><label>Visite<input id="ac-v" type="number" inputmode="numeric" min="0" value="1000"></label><label>Con aggiunta al carrello<input id="ac-c" type="number" inputmode="numeric" min="0" value="60"></label><label>Arrivate al pagamento<input id="ac-p" type="number" inputmode="numeric" min="0" value="32"></label><label>Ordini<input id="ac-o" type="number" inputmode="numeric" min="0" value="14"></label></div>
+<div class="ar-punti" id="ac-d" aria-hidden="true">''' + "".join(f'<i class="{"o" if n < 1 else "p" if n < 3 else "c" if n < 6 else ""}"></i>' for n in range(100)) + '''</div>
+<ul class="ar-leg" aria-live="polite"><li class="c"><b id="ac-1">6 su 100</b> visite riempiono il carrello</li><li class="p"><b id="ac-2">53 su 100</b> carrelli arrivano al pagamento</li><li class="o"><b id="ac-3">44 su 100</b> pagamenti iniziati diventano ordini</li></ul>
+<p class="ar-nota" id="ac-n">In tutto, 1,4 ordini ogni 100 visite.</p>
+</figure>
+<script>(function(){var g=function(i){return document.getElementById(i)},v=function(i){return Math.max(0,parseFloat(g(i).value)||0)},d=g('ac-d').children,
+q=function(a,b){if(!b)return 'n.d.';var x=a/b*100;return x.toLocaleString('it-IT',{maximumFractionDigits:x<10?1:0})+' su 100'};
+function c(){var V=v('ac-v'),C=v('ac-c'),P=v('ac-p'),O=v('ac-o');g('ac-1').textContent=q(C,V);g('ac-2').textContent=q(P,C);g('ac-3').textContent=q(O,P);
+var ok=V>0&&C<=V&&P<=C&&O<=P,r=function(x){return ok?Math.round(x/V*100):0};
+for(var i=0;i<100;i++)d[i].className=i<r(O)?'o':i<r(P)?'p':i<r(C)?'c':'';
+g('ac-n').textContent=!ok?'Ricontrolla i numeri: di solito ogni passaggio è più piccolo di quello prima.':'In tutto, '+(O/V*100).toLocaleString('it-IT',{maximumFractionDigits:1})+' ordini ogni 100 visite.'+(O<10?' Con così pochi ordini le percentuali cambiano molto da un mese all’altro: prendile come un indizio.':'')}
+['ac-v','ac-c','ac-p','ac-o'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>'''
+ar_scontrino = '''<figure class="ar-scon"><div><p><span>Candela al fico, 180 g</span><span>24,00 €</span></p><p class="s"><span>Spedizione</span><span>7,90 €</span></p><p class="t"><b>Totale</b><b>31,90 €</b></p></div>
+<figcaption>Per chi compra, la candela è passata da 24 a quasi 32 €. Se lo scopre solo qui, sembra un aumento di un terzo. Esempio inventato.</figcaption></figure>'''
+ar_motivi = '''<figure class="ar-mot"><figcaption><b>Perché lasciano il pagamento a metà</b></figcaption><ul>''' + "".join(
+    f'<li style="--q:{q / 40 * 100:.0f}%"><span>{t}</span><b>{q}%</b></li>' for t, q in [("Costi in più troppo alti: spedizione, tasse, commissioni", 40), ("Consegna troppo lenta", 20), ("Poca fiducia nel lasciare i dati della carta", 19), ("Obbligo di creare un account", 18), ("Pagamento lungo o complicato", 17), ("Errori o blocchi del sito", 17), ("Condizioni di reso poco convincenti", 13), ("Totale non chiaro fin dall’inizio", 12)]) + '''</ul>
+<p class="ar-nota">Fonte: <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a>, consumatori negli Stati Uniti, più risposte possibili. È escluso chi stava solo guardando. In Italia le quote possono essere diverse.</p></figure>'''
+ar_tazza = '''<figure class="ar-pd"><div><p class="ar-k">Prima</p><h3>TAZZA CERAMICA ARTIGIANALE FATTA A MANO BLU IDEA REGALO</h3><p>Splendida tazza in ceramica di altissima qualità, realizzata con cura e passione. Perfetta per ogni occasione, renderà unici i tuoi momenti di relax. Un must have per gli amanti del bello.</p></div>
+<div class="d"><p class="ar-k">Dopo</p><h3>Tazza blu da colazione, 350 ml</h3><p>Ci sta un cappuccino abbondante, e il manico è largo abbastanza per tre dita.</p><ul><li>Alta 9 cm, larga 10</li><li>Va in lavastoviglie e in microonde</li><li>Tornita a mano: il blu cambia un po’ da una tazza all’altra</li><li>Spedizione 5,90 €, arriva in 2 o 3 giorni in una scatola rinforzata</li><li>Se arriva rotta, mandaci una foto e la sostituiamo</li></ul></div>
+<figcaption>Prodotto e testi inventati.</figcaption></figure>'''
+st_articoli = [
+ dict(slug="shopify-visite-ma-nessuna-vendita", data="2026-12-29", data_it="29 dicembre 2026",
+  titolo="Il negozio Shopify riceve visite ma non vende: cosa controllare",
+  seo="Shopify: visite ma nessuna vendita, cosa controllare",
+  desc="Come capire dove si fermano i visitatori del tuo negozio Shopify: quali numeri guardare, quante visite servono e cosa sistemare per primo.",
+  lead="Prima di cambiare tema o spendere di più in pubblicità, conviene capire in quale punto le persone se ne vanno. I dati per farlo li hai già.",
+  testo=f'''<h2>Le visite sono abbastanza per giudicare?</h2>
+<p>Se il negozio ha ricevuto 80 visite e nessun ordine, può essere un problema del sito oppure solo un caso. Facciamo finta che il tuo negozio funzioni discretamente e venda a 2 visitatori su 100. Anche così, ogni tanto resteresti a zero:</p>
+<table class="ar-tab"><thead><tr><th scope="col">Visite ricevute</th><th scope="col">Probabilità di zero ordini</th></tr></thead><tbody><tr><td>50</td><td>36%</td></tr><tr><td>100</td><td>13%</td></tr><tr><td>200</td><td>2%</td></tr><tr><td>300</td><td>meno dell’1%</td></tr></tbody></table>
+<p class="ar-nota">Calcolo teorico, con visite indipendenti tra loro e un tasso di conversione del 2% scelto come ipotesi.</p>
+<p>Sotto le 100 visite, quindi, è presto per trarre conclusioni. Dopo 300 visite di persone davvero interessate e zero ordini, è molto probabile che ci sia qualcosa da sistemare.</p>
+<p>Togli dal conto le tue visite, quelle di amici e parenti e quelle che arrivano da paesi in cui non spedisci.</p>
+
+<h2>Trova il punto in cui si fermano</h2>
+<p>In Shopify apri <strong>Analisi</strong>, poi <strong>Report</strong>, e cerca <strong>Dettaglio del tasso di conversione</strong>. Trovi quattro numeri: tutte le sessioni, quelle con un’aggiunta al carrello, quelle arrivate al check-out e quelle concluse con un acquisto. Cosa conta ogni voce è spiegato nella <a href="https://help.shopify.com/it/manual/reports-and-analytics/shopify-reports/report-types/default-reports/behaviour-reports" rel="noopener">guida di Shopify ai report</a>. Scegli gli ultimi 30 giorni, o 90 se le visite sono poche, e copiali qui.</p>
+{ar_conta}
+<p>Che molte visite non arrivino al carrello è normale: tanti stanno solo guardando. Il confronto più utile è con il tuo mese scorso, più che con le medie trovate in rete, che mescolano negozi, prezzi e paesi molto diversi.</p>
+
+<h2>Se quasi nessuno riempie il carrello</h2>
+<p>Il problema è prima del pagamento: nella pagina prodotto, nel prezzo o nel tipo di persone che arrivano. Controlla in quest’ordine.</p>
+<ol><li><strong>Chi arriva.</strong> Nel report «Sessioni per landing page» guarda da quale pagina entrano. Se un annuncio parla di un prodotto e porta alla home, chi clicca deve ricominciare a cercare.</li>
+<li><strong>Il primo schermo.</strong> Apri la pagina dal telefono e non scorrere. Si capisce cos’è, quanto costa, quando arriva e dove si compra?</li>
+<li><strong>La domanda più frequente.</strong> Cerca nei messaggi dei clienti quella che ti fanno sempre: misure, compatibilità, lavaggio. Se la risposta non è vicino al pulsante, chi non ti scrive se ne va con il dubbio.</li>
+<li><strong>Il prezzo.</strong> Cerca lo stesso prodotto come farebbe un cliente. Se altrove costa meno, la pagina deve spiegare che cosa hai in più.</li></ol>
+<p>Per riscrivere la pagina puoi partire dalla guida su <a href="/articoli/scheda-prodotto-cosa-scrivere/">cosa scrivere in una scheda prodotto</a>.</p>
+
+<h2>Se riempiono il carrello ma non arrivano al pagamento</h2>
+<p>Qui di solito stanno facendo i conti. Aggiungi un prodotto al carrello e verifica se si legge quanto costa la spedizione, quanto manca a quella gratuita e quando arriva il pacco. Se trovi solo «spese calcolate al check-out», la risposta che cercano non c’è ancora.</p>
+<p>Prova anche a togliere un prodotto, cambiare la quantità e tornare indietro. Una finestra che copre il pulsante, o un’app che ne apre un’altra, sul computer si nota appena e sul telefono può bloccare tutto.</p>
+
+<h2>Se arrivano al pagamento e si fermano lì</h2>
+<p>Chi è arrivato fin qui voleva comprare, quindi è il punto da guardare con più urgenza. Le cause vanno da un costo inatteso a una carta rifiutata, e Shopify in parte te le mostra. Ne parlo in <a href="/articoli/carrelli-abbandonati-shopify/">carrelli abbandonati su Shopify</a>.</p>
+<p>Se i pagamenti iniziati sono parecchi e gli ordini zero, fai subito un acquisto vero dal telefono, con la connessione dati e senza essere collegato al tuo account. Poi annullalo e rimborsati: il gestore dei pagamenti potrebbe trattenere una commissione. La <a href="https://help.shopify.com/it/manual/checkout-settings/test-orders" rel="noopener">modalità di prova</a> estesa a tutto il negozio, invece, blocca gli ordini dei clienti finché resta accesa.</p>
+
+<h2>Da dove cominciare</h2>
+<p>Scegli il passaggio in cui ne perdi di più rispetto a prima, cambia una cosa sola e segnati la data. Dopo qualche settimana, con un numero di visite simile, riguarda gli stessi quattro numeri. Se cambi tema, prezzi e annunci nello stesso giorno non saprai mai quale dei tre ha funzionato.</p>
+<p>E finché non hai trovato il punto, non aumentare la pubblicità: porterebbe altre persone a fermarsi dove si fermano adesso.</p>'''),
+ dict(slug="carrelli-abbandonati-shopify", data="2026-12-29", data_it="29 dicembre 2026",
+  titolo="Carrelli abbandonati su Shopify: perché succede e cosa sistemare",
+  seo="Carrelli abbandonati su Shopify: cause e cosa fare",
+  desc="Aggiungono al carrello ma non comprano? Dove vedere i check-out abbandonati su Shopify, come leggerli e cosa sistemare prima delle email.",
+  lead="Mettono il prodotto nel carrello, magari lasciano anche l’email, e poi spariscono. Una parte è inevitabile. Il resto spesso si può leggere, e correggere.",
+  testo=f'''<h2>Quanto è normale perderli</h2>
+<p>La media di 50 studi raccolti dal <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a> dice che circa 70 carrelli su 100 non diventano un ordine. Molti non sono clienti persi: negli Stati Uniti il 42% dice di aver lasciato un carrello perché stava solo guardando.</p>
+<p>Portare l’abbandono a zero, quindi, non è un obiettivo. Lo è togliere gli ostacoli a chi aveva già deciso di comprare.</p>
+
+<h2>Carrello e check‑out abbandonato sono due cose diverse</h2>
+<p>Shopify chiama <strong>check-out abbandonato</strong> quello di chi ha già scritto l’email e dopo più di 10 minuti non ha pagato. Chi si ferma prima, nel carrello, in quell’elenco non c’è.</p>
+<p>La differenza serve a capire dove lavorare. Se si fermano nel carrello, guarda costi, tempi di consegna e pagina. Se hanno già lasciato l’email, guarda pagamento, spedizione e fiducia.</p>
+
+<h2>Leggi gli ultimi dieci, uno per uno</h2>
+<p>Vai in <strong>Ordini</strong>, poi <strong>Check-out abbandonati</strong>. Aprine dieci e scorri fino alla <strong>Cronologia</strong>, dove compaiono gli eventi di pagamento. Shopify sta aggiornando questa sezione, quindi nel tuo negozio alcune voci possono avere un altro nome. Per ognuno segna tre cose:</p>
+<ul><li>ha provato a pagare, e il pagamento è stato rifiutato?</li><li>dove si trova, e quanto gli costava la spedizione?</li><li>cosa c’era nel carrello, e per quale importo?</li></ul>
+<p>Dieci casi non fanno una statistica, ma se sette hanno lo stesso prodotto o la stessa regione hai già una pista. Fallo ogni mese: Shopify <a href="https://help.shopify.com/it/manual/promoting-marketing/create-marketing/abandoned-checkouts" rel="noopener">elimina quelli più vecchi di tre mesi</a>.</p>
+
+<h2>Le cause più frequenti</h2>
+{ar_motivi}
+<p>Al primo posto ci sono i costi che si aggiungono al prezzo, e per un piccolo negozio di solito vuol dire spedizione.</p>
+
+<h2>La spedizione va detta prima</h2>
+{ar_scontrino}
+<p>Non sempre puoi abbassarla, ma puoi scriverla prima: sotto il prezzo nella pagina prodotto, e di nuovo nel carrello. Basta una riga come «Spedizione 7,90 €, gratis da 60 €. Arriva in 2 o 3 giorni».</p>
+<p>C’è anche una ragione legale. Il <a href="https://www.brocardi.it/codice-del-consumo/parte-iii/titolo-iii/capo-i/sezione-ii/art49.html" rel="noopener">Codice del consumo, articolo 49</a>, chiede di informare sulle spese di consegna prima dell’acquisto, e se non lo fai il cliente non è tenuto a pagarle. Per il tuo caso specifico, chiedi a un consulente.</p>
+<p>Prima di regalare la spedizione fai il conto sul margine. Una soglia poco sopra il tuo ordine medio può avere senso, ma solo se l’ordine più grande copre davvero il costo del corriere.</p>
+
+<h2>Poi controlla queste quattro cose</h2>
+<ul><li><strong>Account obbligatorio.</strong> Nelle impostazioni del check-out verifica che si possa comprare senza doversi registrare.</li>
+<li><strong>Metodi di pagamento.</strong> Prova dal telefono quelli che i tuoi clienti si aspettano, per esempio PayPal, e controlla che funzionino davvero.</li>
+<li><strong>Resi e contatti.</strong> Devono essere chiari prima del pagamento, con un indirizzo email a cui risponde una persona.</li>
+<li><strong>Codice sconto.</strong> Se la casella è in vista e nessuno ha un codice, qualcuno uscirà a cercarlo.</li></ul>
+<p>Tieni presente che, con i piani Shopify normali, la pagina di pagamento si modifica solo in parte: logo, colori, caratteri e alcune impostazioni. Quasi tutto il lavoro si fa nelle pagine prima.</p>
+
+<h2>L’email di recupero viene dopo</h2>
+<p>Shopify può mandare da solo un’email a chi ha lasciato il check-out a metà. Funziona meglio quando risponde a un dubbio. Ecco un testo da adattare:</p>
+<blockquote><p><strong>Oggetto:</strong> La tua candela è ancora qui</p><p>Ciao, hai lasciato il pagamento a metà e ti ho tenuto da parte il link per riprenderlo.</p><p>Se eri in dubbio: la spedizione costa 7,90 €, il pacco parte entro un giorno e hai 14 giorni per ripensarci. Se invece qualcosa non ha funzionato, rispondi a questa email e lo guardiamo insieme.</p></blockquote>
+<p>Scrivi solo tempi e condizioni che rispetti davvero. E aspetta a mettere lo sconto nella prima email: chi compra spesso impara in fretta che basta abbandonare il carrello per riceverlo.</p>
+<p>Se hai dubbi anche sul resto del percorso, parti da <a href="/articoli/shopify-visite-ma-nessuna-vendita/">visite ma nessuna vendita: cosa controllare</a>.</p>'''),
+ dict(slug="scheda-prodotto-cosa-scrivere", data="2026-12-29", data_it="29 dicembre 2026",
+  titolo="Scheda prodotto: cosa scrivere per far decidere chi compra",
+  seo="Scheda prodotto e-commerce: cosa scrivere, con esempio",
+  desc="Cosa scrivere in una scheda prodotto: un esempio prima e dopo, l’ordine delle informazioni sul telefono e uno schema da copiare.",
+  lead="Chi compra online non può toccare, provare o chiedere al banco. La scheda prodotto deve rispondere al posto tuo, e deve farlo sullo schermo di un telefono.",
+  testo=f'''<h2>La stessa tazza, scritta in due modi</h2>
+{ar_tazza}
+<p>Il primo testo potrebbe stare sotto qualunque tazza. Il secondo vale solo per questa, e chi lo legge sa se gli serve. C’è anche un difetto apparente, il colore che cambia: detto prima, diventa un’informazione invece di un reso.</p>
+
+<h2>Parti dalle domande, prima di scrivere</h2>
+<p>Apri i messaggi degli ultimi mesi, le recensioni e i motivi dei resi. Copia le domande con le parole usate dai clienti e mettile in ordine di frequenza. Le prime tre devono avere risposta vicino al pulsante di acquisto.</p>
+<p>Se vendi da poco e non hai ancora domande, fai vedere la pagina a una persona che non conosce il prodotto. Chiedile di dirti quanto è grande, quando arriva e cosa succede se non va bene. Dove esita, manca qualcosa.</p>
+
+<h2>In che ordine mettere le informazioni</h2>
+<p>Sul telefono si legge dall’alto e ci si ferma presto. Questo ordine va bene per la maggior parte dei prodotti:</p>
+<ol><li><strong>Nome</strong>, con le parole di chi cerca: cos’è e la caratteristica che lo distingue.</li>
+<li><strong>Prezzo</strong>, con accanto spedizione e tempi di consegna.</li>
+<li><strong>Una frase</strong> che dice per chi è o cosa risolve.</li>
+<li><strong>Le risposte ai tre dubbi principali</strong>, in poche parole.</li>
+<li><strong>Il pulsante</strong>, visibile senza dover scorrere a lungo.</li>
+<li><strong>I dettagli</strong>: misure, materiali, cura, provenienza.</li>
+<li><strong>Resi e garanzia</strong>, scritti in modo comprensibile.</li></ol>
+
+<h2>Sostituisci gli aggettivi con un fatto</h2>
+<p>«Alta qualità» lo scrivono tutti, quindi non aiuta nessuno a scegliere. Per ogni aggettivo chiediti da cosa si vede.</p>
+<table class="ar-tab"><thead><tr><th scope="col">Invece di</th><th scope="col">Prova con</th></tr></thead><tbody><tr><td>Resistente</td><td>Tela da 340 grammi, cuciture doppie sui manici</td></tr><tr><td>Comoda</td><td>Ci sta un portatile da 15 pollici con la custodia</td></tr><tr><td>Spedizione veloce</td><td>Ordini entro le 12, parte oggi</td></tr><tr><td>Idea regalo perfetta</td><td>Arriva in una scatola, senza prezzo e con un biglietto</td></tr></tbody></table>
+<p>Vale solo se è vero. Se non sai il peso della tela, chiedilo al fornitore prima di scriverlo.</p>
+
+<h2>Le foto devono rispondere alle stesse domande</h2>
+<p>Bastano spesso quattro immagini: il prodotto intero, in mano o indossato per capire la misura, un dettaglio del materiale e tutto quello che arriva nella scatola. Se una misura crea dubbi, scrivila anche nella foto.</p>
+
+<h2>E Google?</h2>
+<p>Usa nel titolo il nome con cui le persone cercano il prodotto, e scrivi una descrizione tua. Se rivendi articoli di altri, il testo del produttore compare già su molti negozi: anche <a href="https://help.shopify.com/it/manual/products/details/product-descriptions/write" rel="noopener">Shopify consiglia di non copiarlo</a>. Una scheda che risponde alle domande dei clienti contiene già buona parte delle parole che servono.</p>
+
+<h2>Lo schema da copiare</h2>
+<blockquote><p>[Cos’è] + [caratteristica che lo distingue]</p><p>[Prezzo]. Spedizione [costo], arriva [quando].</p><p>Per chi [situazione], perché [cosa risolve].</p><p>[Risposta al dubbio 1]<br>[Risposta al dubbio 2]<br>[Risposta al dubbio 3]</p><p>Misure: [altezza, larghezza, peso]. Materiale: [quale]. Si pulisce [come].</p><p>Se non va bene: [cosa fare, entro quando, chi paga il reso].</p></blockquote>
+<p>Comincia dal prodotto che riceve più visite e vende poco. Riscrivi solo quello, segnati la data e guarda se cambiano le aggiunte al carrello. Per leggere quel numero c’è la guida su <a href="/articoli/shopify-visite-ma-nessuna-vendita/">visite ma nessuna vendita</a>.</p>'''),
+]
+def ar_indice(testo):
+    """Dà un id a ogni h2 e restituisce testo e indice."""
+    voci = []
+    def h(m):
+        i = _re.sub(r"[^a-z0-9]+", "-", _ud.normalize("NFD", m.group(1).lower()).encode("ascii", "ignore").decode()).strip("-")
+        voci.append((i, m.group(1)))
+        return f'<h2 id="{i}">{m.group(1)}</h2>'
+    return _re.sub(r"<h2>(.*?)</h2>", h, testo), "".join(f'<li><a href="#{i}">{t}</a></li>' for i, t in voci)
+def ar_url(a): return f"/articoli/{a['slug']}/"
+for a in st_articoli:
+    a["min"] = max(2, round(len(_re.sub(r"<script.*?</script>|<[^>]+>", " ", a["testo"], flags=_re.S).split()) / 200))
+def ar_ld(*x): return "".join(f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **v}, ensure_ascii=False)}</script>\n' for v in x)
+
+ar_primo, ar_altri = st_articoli[0], st_articoli[1:]
+studio_page("/articoli/", "Articoli per chi ha un negozio Shopify | Lumen Studio",
+    "Guide pratiche per chi vende online con Shopify: visite che non diventano vendite, carrelli abbandonati, schede prodotto. Con esempi e schemi da copiare.",
+    f'''<section class="wrap pg-testa"><h1 class="h">Articoli</h1>
+<p class="lead">Guide per chi ha un negozio online e vuole vendere di più con le visite che riceve già. Si possono applicare anche senza di me.</p></section>
+<section class="wrap ar-el">
+<a class="ar-g" href="{ar_url(ar_primo)}"><div class="ar-punti" aria-hidden="true">{"".join(f'<i class="{"o" if n < 1 else "p" if n < 3 else "c" if n < 6 else ""}"></i>' for n in range(100))}</div><div><h2>{ar_primo["titolo"]}</h2><p>{ar_primo["lead"]}</p><span>{ar_primo["min"]} minuti di lettura</span></div></a>
+{"".join(f'<a class="ar-p" href="{ar_url(a)}"><h2>{a["titolo"]}</h2><p>{a["lead"]}</p><span>{a["min"]} minuti di lettura</span></a>' for a in ar_altri)}
+</section>''',
+    ar_ld({"@type": "Blog", "name": "Articoli di Lumen Studio", "url": f"{STUDIO_DOMAIN}/articoli/", "inLanguage": "it",
+           "blogPost": [{"@type": "BlogPosting", "headline": a["titolo"], "url": STUDIO_DOMAIN + ar_url(a), "datePublished": a["data"]} for a in st_articoli]}))
+for a in st_articoli:
+    testo, indice = ar_indice(a["testo"])
+    img = f'{STUDIO_DOMAIN}/assets/img/studio-articoli/{a["slug"]}.png'
+    altri = "".join(f'<li><a href="{ar_url(x)}">{x["titolo"]}</a></li>' for x in st_articoli if x is not a)
+    studio_page(ar_url(a), f'{a["seo"]} | Lumen Studio', a["desc"], f'''<article>
+<header class="wrap ar-testa"><p class="ar-br"><a href="/articoli/">Articoli</a></p><h1 class="h">{a["titolo"]}</h1>
+<p class="lead">{a["lead"]}</p><p class="ar-meta">Lumen Studio, <time datetime="{a["data"]}">{a["data_it"]}</time>. {a["min"]} minuti di lettura.</p></header>
+<div class="ar-corpo"><div class="wrap"><nav class="ar-ind" aria-label="In questo articolo"><details open><summary>In questo articolo</summary><ol>{indice}</ol></details><script>if(innerWidth<961)document.querySelector(".ar-ind details").open=false</script></nav>
+<div class="ar-testo">{testo}</div></div></div>
+</article>
+<section class="ar-cta"><div class="wrap"><h2 class="h">Vuoi che lo guardi io?</h2>
+<div><p>Ottimizzo negozi Shopify con un obiettivo: farli vendere di più con le visite che hanno già. Provo a comprare dal telefono e ti scrivo cosa ho visto, gratis, entro due giorni lavorativi.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="/ottimizzazione-shopify/#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="/ottimizzazione-shopify/">Formule e prezzi</a></div></div></div></section>
+<section class="wrap ar-dopo"><h2>Continua da qui</h2><ul>{altri}</ul></section>''',
+        f'<meta property="og:image" content="{img}"><meta property="og:url" content="{STUDIO_DOMAIN}{ar_url(a)}"><meta property="article:published_time" content="{a["data"]}"><meta name="twitter:card" content="summary_large_image">\n'
+        + ar_ld({"@type": "BlogPosting", "headline": a["titolo"], "description": a["desc"], "image": img, "datePublished": a["data"], "dateModified": a.get("agg", a["data"]), "inLanguage": "it",
+                 "author": {"@type": "Organization", "name": "Lumen Studio", "url": f"{STUDIO_DOMAIN}/"}, "publisher": {"@type": "Organization", "name": "Lumen Studio", "url": f"{STUDIO_DOMAIN}/"},
+                 "mainEntityOfPage": STUDIO_DOMAIN + ar_url(a)},
+                {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Articoli", "item": f"{STUDIO_DOMAIN}/articoli/"}, {"@type": "ListItem", "position": 2, "name": a["titolo"], "item": STUDIO_DOMAIN + ar_url(a)}]}),
+        tipo="article")
 
 # File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di marketing.ehilumen.com da questa cartella.
 open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
