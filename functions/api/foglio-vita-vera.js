@@ -60,7 +60,7 @@ export async function onRequest({request:r,env}){
   try{
    const x=await stripe(env,'/'+ordine),s=await x.json()
    if(x.ok&&s.id===ordine&&s.metadata?.item===item&&(await registraFoglio(s,env)).ok)
-    return html('Fatto. È tuo.','<p class="lead">Il pagamento è confermato. Il foglio Vita vera parte entro 3 giorni lavorativi, in busta con Posta Ordinaria.</p><p>Ti abbiamo mandato un’email con il riepilogo.</p><p><a class="btn btn-blu" href="/shop/">Torna allo shop</a></p>'+pixel(ordine,(s.amount_total/100).toFixed(2)))
+    return html('Fatto. È tuo.','<p class="lead">Il pagamento è confermato. Il foglio Vita vera parte entro 1 giorno lavorativo, in busta con Posta Ordinaria.</p><p>Ti abbiamo mandato un’email con il riepilogo.</p><p><a class="btn btn-blu" href="/shop/">Torna allo shop</a></p>'+pixel(ordine,(s.amount_total/100).toFixed(2)))
   }catch(e){console.error('Foglio Vita vera, conferma:',String(e&&e.message))}
   return html('Un momento.','<p class="lead">Aspettiamo la conferma di Stripe. <a href="">Ricontrolla</a></p><p>Se hai già pagato non pagare di nuovo: scrivi a ciao@ehilumen.com.</p>',202)
  }
