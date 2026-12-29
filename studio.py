@@ -55,7 +55,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 </body>
 </html>'''
-    out = os.path.join(ROOT, "studio", path.strip("/"), "index.html")
+    out = os.path.join(ROOT, "studio", path.strip("/"), "" if path.endswith(".html") else "index.html").rstrip("/")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
 
@@ -626,6 +626,14 @@ for a in st_articoli:
                  "mainEntityOfPage": STUDIO_DOMAIN + ar_url(a)},
                 {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Articoli", "item": f"{STUDIO_DOMAIN}/articoli/"}, {"@type": "ListItem", "position": 2, "name": a["titolo"], "item": STUDIO_DOMAIN + ar_url(a)}]}),
         tipo="article")
+
+# Indirizzi sbagliati: il middleware risponde 404 con questa pagina. Non va nella sitemap.
+studio_page("/404.html", "Pagina non trovata | Lumen Studio", "Questo indirizzo non esiste, o la pagina è stata spostata.",
+    '''<section class="wrap pg-testa"><h1 class="h">Questa pagina non c’è</h1>
+<p class="lead">L’indirizzo è sbagliato, oppure la pagina è stata spostata. Forse cercavi una di queste.</p></section>
+<section class="wrap ar-dopo" style="padding-top:0"><ul><li><a href="/">Home</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione di negozi Shopify</a></li><li><a href="/servizi/">Servizi</a></li><li><a href="/articoli/">Articoli</a></li></ul></section>''',
+    '<meta name="robots" content="noindex">\n')
+STUDIO_PAGES.remove("/404.html")
 
 # File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di marketing.ehilumen.com da questa cartella.
 open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
