@@ -96,7 +96,7 @@
     var h = a.getAttribute('href') || '';
     if (!/(amazon\.[a-z.]+|amzn\.eu)\//i.test(h)) return;
     var id = a.getAttribute('data-amz-go') || a.getAttribute('data-add') || a.getAttribute('data-buy') || (h.indexOf('B0HWFBJ1S6') > -1 ? 'kakebo-2027' : h.indexOf('B0HW9FXXVY') > -1 ? 'caso-chiuso' : '');
-    var price = parseFloat(a.getAttribute('data-price') || ({ 'kakebo-2027': 16.9, 'caso-chiuso': 13.99 })[id] || 0);
+    var price = parseFloat(a.getAttribute('data-price') || ({ 'kakebo-2027': 17.9, 'caso-chiuso': 13.99 })[id] || 0);
     track('InitiateCheckout', { content_ids: id ? [id] : [], content_type: 'product', value: price, currency: 'EUR' });
   }, true);
   var vc = document.querySelector('[data-view-content]');
