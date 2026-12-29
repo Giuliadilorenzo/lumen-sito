@@ -30,7 +30,9 @@ export async function onRequest(context) {
     const asset = new URL(url); asset.pathname = '/studio' + url.pathname;
     const res = await context.env.ASSETS.fetch(new Request(asset, context.request));
     if (res.status !== 404) return res;
-    return context.env.ASSETS.fetch(new Request(new URL('/studio/', url), context.request));
+    // Indirizzo inesistente: pagina dedicata con stato 404, così Google non la scambia per la home.
+    const nonTrovata = await context.env.ASSETS.fetch(new URL('/studio/404', url));
+    return new Response(nonTrovata.body, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   }
   // La vecchia pagina Ads per autori non c'è più: rimanda allo Studio.
   if (url.hostname === PRINCIPALE && /^\/lancia-il-tuo-libro\/?$/.test(url.pathname)) {
