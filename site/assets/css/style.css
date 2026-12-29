@@ -1892,3 +1892,5 @@ body:not(.studio) .product-intro .foglio-cover img{background:#fff;border-radius
 .purchase form[data-checkout="foglio-vita-vera"] .btn{width:100%}
 [data-foglio-vendita][hidden],[data-foglio-finito][hidden]{display:none!important}
 .pcard .pimg-b>.cop-foglio{background:#fff;border-radius:8px;rotate:2deg}
+.fg-sped{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600}
+.fg-sped li::before{content:"✦";color:var(--cobalto);margin-right:7px}

@@ -343,8 +343,8 @@ pages.append(page("/linee/giochi/", "Libri di enigmi e giochi di logica | Lumen 
 
 # FOGLIO_PREZZO deve restare uguale a quello in pagine.py; prezzo e scorte veri stanno nel back office.
 FG_PREZZO = 7.90
-ad_text = "Vita vera, il foglio adesivi di Lumen: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%. Spedizione in Italia inclusa."
-ad_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in [("Formato", "foglio A5, 14,8 × 21 cm"), ("Adesivi", "13, già tagliati"), ("Materiale", "pellicola bianca, liscia e sottile"), ("Uso", "si attaccano una volta sola"), ("Spedizione", "inclusa, solo in Italia"), ("Arriva", "di solito in circa 5 giorni lavorativi, con Posta Ordinaria senza tracciamento")])
+ad_text = "Vita vera, il foglio adesivi di Lumen: 13 adesivi per pc, agenda e borraccia, per le giornate da batteria sociale al 12%. Spedizione gratuita in Italia."
+ad_specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in [("Formato", "foglio A5, 14,8 × 21 cm"), ("Adesivi", "13, già tagliati"), ("Materiale", "pellicola bianca, liscia e sottile"), ("Uso", "si attaccano una volta sola"), ("Spedizione", "gratuita, solo in Italia"), ("Arriva", "di solito in circa 5 giorni lavorativi, con Posta Ordinaria senza tracciamento")])
 ad_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in [
     ("Quando arriva?", "Lo spediamo entro 1 giorno lavorativo. Di solito arriva in circa 5 giorni lavorativi con Posta Ordinaria."),
     ("Posso seguire la spedizione?", "No, la Posta Ordinaria non ha un codice di tracciamento. Se dopo 15 giorni non è arrivato, scrivici a ciao@ehilumen.com."),
@@ -359,12 +359,13 @@ ad_body = f'''<section class="wrap product-intro">
 <p class="lab">Lumen Adesivi · foglio A5</p>
 <h1 class="h h-l">Vita vera.</h1>
 <p class="lead">Tredici adesivi per le giornate normali: batteria sociale al 12%, 37 schede aperte, ctrl+Z sulla settimana e un “torno subito (forse)” da attaccare dove serve.</p>
-<div class="price"><span class="fg-prezzo" data-foglio-prezzo>{eur(FG_PREZZO)}</span> <span data-foglio-vendita>spedizione in Italia inclusa</span></div>
+<div class="price"><span class="fg-prezzo" data-foglio-prezzo>{eur(FG_PREZZO)}</span></div>
 <p class="fg-scorte" data-foglio-scorte>Quasi esauriti · 1 disponibile</p>
 <div class="purchase" id="acquista">
 <form method="post" action="/api/foglio-vita-vera" data-checkout="foglio-vita-vera" data-price="{FG_PREZZO:.2f}" data-foglio-vendita>
 <button class="btn btn-blu" type="submit">Acquista · <span data-foglio-prezzo>{eur(FG_PREZZO)}</span></button>
 </form>
+<ul class="fg-sped" data-foglio-vendita><li>Spedizione gratuita in Italia</li><li>Spediamo entro 1 giorno lavorativo</li></ul>
 <p class="fg-avviso" role="status" data-foglio-avviso></p>
 <p class="fine" style="margin:0" data-foglio-vendita>Pagamento sicuro con Stripe. Acquistando accetti le <a href="/linee/adesivi/condizioni/">condizioni di vendita</a>.</p>
 <div data-foglio-finito hidden>{signup("Avvisami se torna", "Fatto! Ti scriviamo se il foglio torna disponibile.", attesa="linea-adesivi")}</div>
@@ -383,7 +384,7 @@ ad_ld = json.dumps({"@context": "https://schema.org", "@type": "Product", "name"
 pages.append(page("/linee/adesivi/", "Vita vera · foglio adesivi | Lumen", ad_text, ad_body, "prodotto", extra=f'<script type="application/ld+json">{ad_ld}</script>\n'))
 pages.append(page("/linee/adesivi/condizioni/", "Condizioni di vendita · foglio Vita vera | Lumen", "Condizioni di vendita, spedizione, diritto di recesso e dati del venditore del foglio adesivi Vita vera.",
 '''<section class="wrap"><div class="prose"><p class="crumb"><a href="/linee/adesivi/">← Foglio Vita vera</a></p><h1 class="h h-l">condizioni di vendita</h1>
-<h2>Cosa compri</h2><p>Un foglio A5 con 13 adesivi su pellicola bianca, liscia e sottile. Ogni adesivo si attacca una volta sola: se lo stacchi si rovina e non si può riutilizzare. Il prezzo è quello mostrato al momento dell’acquisto e comprende la spedizione in Italia. Si paga una volta sola, con Stripe.</p>
+<h2>Cosa compri</h2><p>Un foglio A5 con 13 adesivi su pellicola bianca, liscia e sottile. Ogni adesivo si attacca una volta sola: se lo stacchi si rovina e non si può riutilizzare. Il prezzo è quello mostrato al momento dell’acquisto e la spedizione in Italia è gratuita. Si paga una volta sola, con Stripe.</p>
 <h2>Disponibilità</h2><p>I pezzi sono limitati. Quando inizi il pagamento il foglio resta prenotato per te: se il pagamento non viene completato torna disponibile entro 45 minuti.</p>
 <h2>Spedizione</h2><p>Spediamo solo in Italia, entro 1 giorno lavorativo dal pagamento, in busta con Posta Ordinaria e senza codice di tracciamento. Di solito arriva in circa 5 giorni lavorativi. Se dopo 15 giorni non hai ricevuto nulla, scrivi a ciao@ehilumen.com: ti rimborsiamo l’importo pagato.</p>
 <h2>Recesso</h2><p>Se sei un consumatore hai 14 giorni dalla consegna per cambiare idea, senza dare spiegazioni. Scrivi a ciao@ehilumen.com con nome, data dell’ordine e la volontà di recedere, poi rispedisci il foglio entro 14 giorni all’indirizzo del venditore. Il costo della restituzione è a tuo carico. Ti rimborsiamo quanto hai pagato, spedizione standard compresa, entro 14 giorni dalla tua comunicazione; possiamo attendere di aver ricevuto il foglio o la prova che l’hai spedito. Se gli adesivi sono stati usati, il rimborso può essere ridotto in base al valore perso.</p>
