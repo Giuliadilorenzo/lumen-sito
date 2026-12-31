@@ -90,26 +90,40 @@
   }
 })();
 
-/* Quiz della home "Che anno sarà il tuo 2027?" */
+/* Quiz della home "Che anno sarà il tuo 2027?"
+   Vince la risposta più scelta, a pari merito l'ultima. Chi vuole giocare ("g") in una delle prime due domande
+   sceglie il libro nella terza: quella risposta decide da sola, tranne "altro" che torna all'altra preferenza. */
 (function () {
   var box = document.querySelector('[data-quiz]'); if (!box) return;
-  var qs = box.querySelectorAll('.qz-q'), voti = [], i = 0;
-  function mostra(n) { qs.forEach(function (q, j) { q.classList.toggle('on', j === n); }); }
+  var qs = box.querySelectorAll('.qz-q:not([data-giochi])'), giochi = box.querySelector('[data-giochi]');
+  var altro = giochi.querySelector('[data-v="altro"]'), voti = [], amazon = (window.LUMEN || {}).amazon || {};
+  box.querySelectorAll('[data-se-amazon]').forEach(function (o) { if (!amazon[o.getAttribute('data-se-amazon')]) o.remove(); });
+  function mostra(q) { box.querySelectorAll('.qz-q').forEach(function (x) { x.classList.toggle('on', x === q); }); }
+  function domanda() {
+    var i = voti.length, g = voti.filter(function (v) { return v === 'g'; }).length;
+    if (i === 2 && g) { altro.hidden = g === 2; return giochi; }
+    return qs[i];
+  }
+  function vincitore() {
+    var ultimo = voti[2];
+    if (ultimo === 'altro') return voti[0] === 'g' ? voti[1] : voti[0];
+    if (voti.indexOf('g') > -1) return ultimo;
+    return voti[0] === voti[1] ? voti[0] : ultimo;
+  }
   function fine() {
-    var c = { k: 0, ab: 0, kr: 0 }; voti.forEach(function (v) { c[v]++; });
-    var best = voti[voti.length - 1]; Object.keys(c).forEach(function (k) { if (c[k] > c[best]) best = k; });
-    mostra(-1);
+    var best = vincitore();
+    mostra(null);
     box.querySelectorAll('.qz-res').forEach(function (r) { r.hidden = r.getAttribute('data-res') !== best; });
     if (window.gtag) try { window.gtag('event', 'quiz_home', { risultato: best }); } catch (e) {}
   }
   box.addEventListener('click', function (e) {
     var o = e.target.closest('.qz-o');
-    if (o) { voti.push(o.getAttribute('data-v')); i++; if (i < qs.length) mostra(i); else fine(); return; }
+    if (o) { voti.push(o.getAttribute('data-v')); if (voti.length < 3) mostra(domanda()); else fine(); return; }
     if (e.target.closest('[data-qz-reset]')) {
-      voti = []; i = 0; box.querySelectorAll('.qz-res').forEach(function (r) { r.hidden = true; }); mostra(0);
+      voti = []; box.querySelectorAll('.qz-res').forEach(function (r) { r.hidden = true; }); mostra(qs[0]);
     }
   });
-  mostra(0);
+  mostra(qs[0]);
 })();
 
 /* Open call illustratori: la copertina bianca su cui si disegna davvero */

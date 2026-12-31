@@ -1017,6 +1017,9 @@ body[data-page="landing"] .top { justify-content: center; }
 .qz-res{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:24px;align-items:center;animation:qzin .4s ease}
 .qz-res[hidden]{display:none}
 .qz-res img{width:100%;height:auto;border-radius:3px 8px 8px 3px;box-shadow:6px 14px 30px rgb(20 20 20 / 25%);transform:rotate(-4deg)}
+.qz-o[hidden]{display:none}
+.qz-due{margin:4px 0 0;font-size:16px}
+.qz-due a{font-weight:700;text-decoration:underline}
 .qz-again{background:none;border:0;padding:0;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline}
 .qz-deco{position:absolute;right:-18px;top:-22px;transform:rotate(12deg)}
 @keyframes qzin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

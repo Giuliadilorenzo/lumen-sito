@@ -151,19 +151,31 @@ def drops_section():
 </div></div></section>'''
 
 # ---------- home: quiz "scegli il tuo anno" ----------
-QUIZ = [("Il 2027, per te, è l’anno in cui…", [("k", "metto in ordine i conti"), ("ab", "mi organizzo, ma senza rinunciare a niente"), ("kr", "finalmente parto")]),
-        ("Sabato mattina ti trovo…", [("k", "al mercato, con la lista"), ("ab", "al brunch con le amiche"), ("kr", "a confrontare voli e ostelli")]),
-        ("L’app che apri di più è…", [("k", "quella della banca"), ("ab", "calendario e note"), ("kr", "mappe, con mille posti salvati")])]
+# Ogni risposta vale un voto (v). Chi sceglie "g" (giocare) in una delle prime due domande riceve QUIZ_GIOCHI
+# come terza domanda, e lì la risposta è già il libro. Logica in assets/js/v3.js.
+QUIZ = [("Il 2027, per te, è l’anno in cui…", [("k", "metto in ordine i conti"), ("ab", "mi organizzo, ma senza rinunciare a niente"), ("kr", "finalmente parto"), ("g", "rido di più e mi prendo meno sul serio")]),
+        ("Sabato mattina ti trovo…", [("k", "al mercato, con la lista"), ("ab", "al brunch con le amiche"), ("kr", "a confrontare voli e ostelli"), ("g", "sul divano, a scoprire chi è stato")]),
+        ("L’app che apri di più è…", [("k", "quella della banca"), ("ab", "calendario e note"), ("kr", "mappe, con mille posti salvati"), ("vis", "la chat con le amiche, per i retroscena")])]
+# "altro" compare solo a chi ha dato risposte miste e porta al prodotto dell'altra risposta.
+# Vostro Onore compare da solo quando in config.js c'è il suo link Amazon.
+QUIZ_GIOCHI = ("Con chi giochi?", [("cc", "per conto mio, in santa pace"), ("vis", "con le amiche, analizzando ogni chat"), ("ven", "con i colleghi, in pausa caffè"),
+                                   ("vo", "in gruppo, con un’amica sotto processo"), ("altro", "quest’anno gioco poco, ho altri piani")])
 QUIZ_RIS = {"k": ("kakebo-2027", "Sei da Kakebo.", "Due minuti la sera e a fine mese sai dove sono finiti i soldi. Il resto viene da sé.", "/assets/img/" + K["cover"]),
             "ab": ("lato-a-lato-b", "Sei da Lato A / Lato B.", "Da un lato le cose da fare, dall’altro quelle da vivere. Le giri entrambe, ogni settimana.", "/assets/img/drop/agenda-lato-vinile-a.jpg"),
-            "kr": ("uno-due-tre-corea", "Sei da Uno, due, tre, Corea!", "Trenta giorni da riempire di timbri, quattro scatti e posti da non dimenticare.", "/assets/img/" + COR["cover"])}
+            "kr": ("uno-due-tre-corea", "Sei da Uno, due, tre, Corea!", "Trenta giorni da riempire di timbri, quattro scatti e posti da non dimenticare.", "/assets/img/" + COR["cover"]),
+            "cc": ("caso-chiuso", "Sei da Caso Chiuso.", "Duecento enigmi gialli e un caso finale a Villa Ferri. Il telefono può restare in un’altra stanza.", "/assets/img/" + CC["cover"]),
+            "vis": ("visualizzato-2347", "Sei da Visualizzato alle 23:47.", "Cinquanta casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", "/assets/img/" + VIS["cover"]),
+            "ven": ("venerdi-1759", "Sei da Venerdì, 17:59.", "Cinquanta misteri d’ufficio, a partire da una lasagna sparita. Nessun delitto, solo colleghi.", "/assets/img/" + VEN["cover"]),
+            "vo": ("vostro-onore", "Sei da Vostro Onore, è stata lei.", "Quaranta processi per amiche con molte prove e poca pietà. Si gioca almeno in tre.", "/assets/img/" + PRODUCTS["vostro-onore"]["cover"])}
+QUIZ_EXTRA = {"k": f'<p class="qz-due">I conti li fate in coppia? C’è <a href="{DUE_URL}">Kakebo in due</a>, da compilare insieme anche dal telefono.</p>'}
 def quiz_section():
-    qs = "".join(f'''<fieldset class="qz-q" data-q="{i}"><legend><span class="qz-n">{i+1}/3</span>{q}</legend><div class="qz-opts">'''
-                 + "".join(f'<button type="button" class="qz-o" data-v="{v}">{t}</button>' for v, t in opts) + '</div></fieldset>'
-                 for i, (q, opts) in enumerate(QUIZ))
+    def domanda(n, q, opts, giochi=""):
+        bottoni = "".join(f'<button type="button" class="qz-o" data-v="{v}"{" data-se-amazon=" + chr(34) + "vostro-onore" + chr(34) if v == "vo" else ""}>{t}</button>' for v, t in opts)
+        return f'''<fieldset class="qz-q"{giochi}><legend><span class="qz-n">{n}/3</span>{q}</legend><div class="qz-opts">{bottoni}</div></fieldset>'''
+    qs = "".join(domanda(i + 1, q, opts) for i, (q, opts) in enumerate(QUIZ)) + domanda(3, *QUIZ_GIOCHI, " data-giochi")
     ris = "".join(f'''<div class="qz-res" data-res="{k}" hidden><img src="{img}" alt="Copertina di {PRODUCTS[pid]["name"]}" width="200" height="310" loading="lazy">
 <div class="stack" style="gap:12px"><p class="hand" style="margin:0;font-size:28px;color:var(--cobalto)">il tuo 2027:</p><h3 class="h h-m" style="margin:0">{tit}</h3><p style="margin:0">{txt}</p>
-<div class="drop-actions"><a class="btn btn-blu" href="{URLS[pid]}">Scoprilo</a><button type="button" class="jump-link qz-again" data-qz-reset>Rifai il quiz</button></div></div></div>'''
+<div class="drop-actions"><a class="btn btn-blu" href="{URLS[pid]}">Scoprilo</a><button type="button" class="jump-link qz-again" data-qz-reset>Rifai il quiz</button></div>{QUIZ_EXTRA.get(k, "")}</div></div>'''
                   for k, (pid, tit, txt, img) in QUIZ_RIS.items())
     return f'''<section class="qz-sec" id="quiz" aria-labelledby="titolo-quiz"><div class="wrap"><div class="qz-box" data-quiz>
 <div class="qz-head stack" style="gap:8px"><p class="lab" style="margin:0">Tre domande, dieci secondi</p><h2 class="h h-l" id="titolo-quiz">Che anno sarà<br>il tuo 2027?</h2></div>
