@@ -1,65 +1,55 @@
 import {json} from './util.js';
 // Solo amministratori autenticati dal middleware Access. Nessun destinatario fornito dal client.
-const emails=[
-  [
-    1,
-    "Quest’anno, per cosa vuoi mettere da parte i soldi?",
-    "Una riga prima di cominciare",
-    "Apri il quaderno e completa «Quest’anno vorrei avere abbastanza per…». Prova a essere precisa. Due biglietti del treno per un weekend a Torino sono più facili da immaginare di un generico «viaggiare di più».",
-    "Questa sera scrivi la prima spesa e scegli tra necessità, optional, cultura ed extra. Non hai speso niente? Scrivi zero. Ci ritroviamo domenica.",
-    "Inizia il giorno 1"
-  ],
-  [
-    3,
-    "La prima domenica bastano tre giorni di conti",
-    "Quale spesa rifaresti domani?",
-    "Metti sul tavolo gli scontrini dal 1° a oggi. Se hai cominciato stamattina, uno solo va benissimo. Somma le spese di ogni categoria e cerchia quella che rifaresti senza pensarci.",
-    "Una colazione con un’amica può valere più di tante piccole spese fatte per abitudine. Se vuoi, raccontaci la tua nelle storie con #ehilumen. Tieni per te cifre e ricevute.",
-    "Fai il primo bilancio"
-  ],
-  [
-    10,
-    "Il totale che avevi in mente era quello giusto?",
-    "Prima indovina. Poi somma.",
-    "Copri il fondo della pagina con una mano. Quanto pensi di aver speso dal 4 al 10 gennaio? Scrivi la tua stima. Ora somma le quattro categorie e guarda la differenza.",
-    "Se un totale ti sorprende, scegli un esperimento da fare una volta sola. Per esempio, controlla il frigo prima di ordinare la cena. Domenica prossima vediamo com’è andata.",
-    "Apri la seconda domenica"
-  ],
-  [
-    17,
-    "Una parola accanto allo scontrino",
-    "Fretta, noia o voglia di festeggiare?",
-    "Due cene a domicilio possono costare uguale e raccontare storie diverse. Una l’hai condivisa con gli amici. L’altra è arrivata dopo una giornata lunghissima.",
-    "Fai le somme dall’11 al 17 e scrivi una parola accanto a una spesa. Se hai saltato qualche sera, riparti dalle righe che hai. Quale situazione vorresti rendere più semplice?",
-    "Apri il giorno 17"
-  ],
-  [
-    24,
-    "Un piccolo piacere da tenere a febbraio",
-    "Questa la tengo.",
-    "Somma le spese dal 18 al 24. Scegline due. Accanto alla prima scrivi «la tengo», accanto alla seconda «ci ripenso». Per esempio, potresti tenere il cinema del venerdì e rivedere un abbonamento che non usi da mesi.",
-    "Ora controlla gli impegni fino al 31. Quanto resta per le giornate che mancano? Sabato ci ritroviamo per chiudere i 30 giorni.",
-    "Fai i conti della settimana"
-  ],
-  [
-    30,
-    "Trenta giorni dopo, cosa hai scoperto?",
-    "Rileggi la prima riga.",
-    "Riprendi l’obiettivo di gennaio. Somma le entrate effettive e sottrai le spese fisse e variabili, contando ogni uscita una sola volta. Quanto è rimasto? Anche se la cifra è diversa da quella che speravi, ora sai da dove ripartire.",
-    "Completa «A febbraio voglio fare più spazio a…». Se vuoi chiudere tutto gennaio, domani aggiungi le ultime spese. Questa è l’ultima email della challenge. Grazie per aver fatto i conti con noi.",
-    "Chiudi i tuoi 30 giorni"
-  ]
+// Una mail = una cosa da fare. [giorno, oggetto, anteprima, titolo, passi, riga finale, pulsante]
+export const emails=[
+ [1,'Stasera scrivi la prima spesa','Bastano due minuti e una penna.','Giorno 1.<br>Si parte.',
+  ['Scrivi per cosa vuoi mettere da parte i soldi, e quanto.','Stasera segna cosa hai speso.'],'Non hai speso niente? Scrivi zero.','Apri il giorno 1'],
+ [3,'Quale spesa rifaresti domani?','Cerchiane una. Anche se è un optional.','Quale spesa rifaresti domani?',
+  ['Somma le spese dei primi tre giorni.','Cerchia quella che rifaresti subito.'],'Raccontacela nelle storie con #ehilumen. Senza cifre.','Apri il giorno 3'],
+ [10,'Indovina quanto hai speso','Prima la stima, poi la somma vera.','Prima indovina.<br>Poi somma.',
+  ['Scrivi quanto pensi di aver speso dal 4 al 10 gennaio.','Fai la somma vera.','Guarda la differenza.'],'','Apri il giorno 10'],
+ [17,'Fretta, gioia o noia?','Scegli una spesa e scrivi perché.','Perché l’hai comprato?',
+  ['Somma le spese dall’11 al 17.','Scegline una e scrivi accanto il perché: fretta, gioia, noia.'],'Hai saltato qualche sera? Riparti da oggi.','Apri il giorno 17'],
+ [24,'Una spesa da tenere, una da rivedere','Mancano sei giorni alla fine.','Questa la tengo.<br>Questa no.',
+  ['Somma le spese dal 18 al 24.','Scegli una spesa da tenere e una da rivedere.'],'Sabato chiudiamo i conti.','Apri il giorno 24'],
+ [30,'Quanto ti è rimasto?','Ultimo giorno: facciamo i conti.','Giorno 30.<br>Quanto ti è rimasto?',
+  ['Prendi le entrate di gennaio e togli tutte le spese.','Confronta il risultato con l’obiettivo del giorno 1.','Scrivi una cosa da cambiare a febbraio.'],'Questa è l’ultima mail. Grazie per aver fatto i conti con noi.','Apri il giorno 30']
 ];
 const root='https://ehilumen.com';
-export function campaign([day,subject,title,first,second,cta],email) {
+export const pdf=root+'/risorse/file/un-mese-di-kakebo-lumen.pdf';
+const colori=[['#2B4BF2','#ffffff'],['#F6BFD3','#1E2140'],['#C9E36B','#1E2140']];
+export function mail({anteprima,titolo,passi,finale,cta,link,piede}){
+ return `<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"></head>
+<body style="margin:0;padding:0;background:#FFF8F2;">
+<div style="display:none;max-height:0;overflow:hidden;">${anteprima}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF8F2;"><tr><td align="center" style="padding:28px 20px 30px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;font-family:Helvetica,Arial,sans-serif;color:#1E2140;">
+<tr><td style="padding:0 0 26px;"><img src="${root}/assets/img/email/lumen-logo.png" width="96" alt="lumen" style="display:block;border:0;"></td></tr>
+<tr><td style="padding:0 0 22px;"><h1 style="margin:0;font-size:38px;line-height:1.08;font-weight:800;letter-spacing:-1.2px;color:#2B4BF2;">${titolo}</h1></td></tr>
+<tr><td><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${passi.map((t,i)=>`
+<tr><td width="48" valign="top" style="padding:9px 0;"><div style="width:32px;height:32px;line-height:32px;border-radius:16px;background:${colori[i][0]};color:${colori[i][1]};font-size:16px;font-weight:700;text-align:center;">${i+1}</div></td><td style="padding:9px 0;font-size:19px;line-height:1.4;">${t}</td></tr>`).join('')}
+</table></td></tr>${finale?`
+<tr><td style="padding:14px 0 0;font-size:17px;line-height:1.5;color:#5A5650;">${finale}</td></tr>`:''}
+<tr><td style="padding:26px 0 0;"><a href="${link}" style="display:block;background:#2B4BF2;color:#ffffff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 16px;border-radius:40px;text-align:center;">${cta}</a></td></tr>
+<tr><td style="padding:28px 0 0;font-size:17px;font-weight:700;">Lumen &#10022;</td></tr>
+<tr><td style="padding:24px 0 0;font-size:13px;line-height:1.55;color:#5A5650;"><div style="border-top:1px solid #DDD8DA;padding-top:14px;">${piede}</div></td></tr>
+</table></td></tr></table></body></html>`;
+}
+const a=(href,t)=>`<a href="${href}" style="color:#5A5650;">${t}</a>`;
+const chi='Lumen · P. IVA 04611870983 · ciao@ehilumen.com';
+export function mailKit(){
+ return mail({anteprima:'Dieci pagine da stampare, due minuti a sera.',titolo:'Ecco il tuo Kakebo.',
+  passi:['Scarica e stampa le 10 pagine.','Dal 1° al 30 gennaio, ogni sera scrivi cosa hai speso.','La domenica fai le somme. Te lo ricordiamo noi.'],
+  finale:'Gennaio è già iniziato? Parti da oggi.',cta:'Scarica il PDF',link:pdf,
+  piede:`${a(root+'/gennaio/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=gennaio27#giorni','Vedi i 30 giorni')} · ${a(root+'/gennaio/gennaio.ics','Salva le date')} · ${a(root+'/privacy/','Privacy')}<br>Ricevi questa mail perché partecipi alla challenge di gennaio. ${chi}`});
+}
+export function campaign([day,subject,anteprima,titolo,passi,finale,cta],email) {
  const d=String(day).padStart(2,'0');
  return {name:'Lumen | Gennaio 2027 | '+d+' | Kakebo',sender:{name:'Lumen',email},subject,
   scheduledAt:'2027-01-'+d+'T08:00:00.000Z',recipients:{listIds:[12]}, // niente «tag»: il piano Brevo attuale lo rifiuta (405)
-  htmlContent:`<!doctype html><html lang="it"><body style="margin:0;background:#fff8f2"><div style="max-width:560px;margin:0 auto;font:17px/1.55 Arial,sans-serif;color:#141414">
-<div style="padding:24px;background:#2b4bf2;color:#fff8f2"><b style="color:#d6f27e;letter-spacing:1px">lumen ✦ ${d} GENNAIO 2027</b><h1 style="font-size:34px;line-height:1.04;margin:20px 0 0">${title}</h1></div>
-<div style="padding:24px"><p>${first}</p><p>${second}</p><p style="margin:26px 0"><a style="display:inline-block;background:#2b4bf2;color:white;border-radius:28px;padding:13px 22px;text-decoration:none;font-weight:bold" href="${root}/gennaio/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=gennaio27&amp;utm_content=g${day}#g${day}">${cta} →</a></p>
-<p style="font-size:15px"><a href="${root}/risorse/file/un-mese-di-kakebo-lumen.pdf" style="color:#2b4bf2">Scarica di nuovo il PDF</a></p><p>Un abbraccio,<br>Lumen</p>
-<p style="border-top:1px solid #ccc;padding-top:16px;font-size:13px">Ricevi questa email perché hai scelto di partecipare a Gennaio, facciamo i conti. Lumen · P. IVA 04611870983 · ciao@ehilumen.com<br><a href="${root}/privacy/">Privacy</a> · <a href="{{ unsubscribe }}">Disiscriviti</a></p></div></div></body></html>`};
+  htmlContent:mail({anteprima,titolo,passi,finale,cta,
+   link:`${root}/gennaio/?utm_source=brevo&amp;utm_medium=email&amp;utm_campaign=gennaio27&amp;utm_content=g${day}#g${day}`,
+   piede:`${a(pdf,'Scarica il PDF')} · ${a(root+'/privacy/','Privacy')} · ${a('{{ unsubscribe }}','Disiscriviti')}<br>Ricevi questa mail perché partecipi alla challenge di gennaio. ${chi}`})};
 }
 export async function schedule(env,write){
  async function api(endpoint,payload){
