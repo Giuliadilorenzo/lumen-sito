@@ -485,19 +485,29 @@ matr = f'''<section class="wrap split">
 pages.append(page("/matrimonio/", "Agende, libri e manuali per il matrimonio · in arrivo | Lumen", "La linea matrimonio di Lumen è in arrivo: agende per organizzare il matrimonio e libri e manuali da consultare durante i preparativi. Lascia i tuoi dati per essere avvisata al lancio.", matr, "matrimonio"))
 
 # ---------------- CHI SIAMO ----------------
-chi = f'''<section class="wrap split">
-<div class="stack">
-<p class="lab" style="color:var(--cobalto);margin:0">Ciao, sono Giulia.</p>
-<h1 class="h h-l">Tutto è cominciato da una pagina.</h1>
-<p class="lead">Mi piace quando una pagina ti rimane in testa anche dopo aver chiuso il libro. È la sensazione da cui sono partita quando ho immaginato Caso Chiuso, il mio primo libro.</p>
-<p class="lead">Da quelle prime pagine mi è venuta voglia di inventare altre cose da tenere a portata di mano: un’agenda da riempire, un libro da regalare, una piccola illustrazione da incollare dove capita. A un certo punto, tutte quelle idee avevano bisogno di un nome. È nato Lumen.</p>
-<p class="lead">Il primo quaderno nato davvero come Lumen è il <a href="/kakebo-2027/">Kakebo 2027</a>, il quaderno giapponese dei conti di casa. Da qui Lumen cresce con una linea di agende, planner, diari e scrapbook da usare e da mostrare. E cerca illustratrici e illustratori con cui disegnare le prossime.</p>
-<p class="lead">Oggi mi piace immaginare dove finiranno quelle pagine: su un tavolo accanto al caffè, in fondo a una borsa o aperte sul comodino, mentre qualcuno si promette che leggerà soltanto un’altra pagina prima di dormire.</p>
-<div class="drop-actions"><a class="btn btn-blu" href="/shop/">Esplora lo shop</a><a class="jump-link" href="/illustratori/">Open call illustratori</a></div>
-</div>
-<div>{foto("foto-caffe-travertino", "Una tazza di caffè blu, scontrini con una molletta e due penne su un tavolo di travertino al sole", sizes="(max-width: 800px) 100vw, 50vw")}</div>
-</section>''' + newsletter()
-pages.append(page("/chi-siamo/", "La storia di Lumen | Dai primi libri ai progetti di carta", "Scopri la storia di Giulia e di Lumen, lo studio indipendente nato dal desiderio di creare un libro e cresciuto con agende, adesivi e altre idee su carta.", chi, "chi"))
+chi = f'''<section class="meta" aria-labelledby="t-c1"><img class="photo" src="/assets/img/beige-caso.jpg" alt="Il libro Caso Chiuso su fondo beige chiaro" width="1350" height="1688">
+<div><h1 class="h" id="t-c1">Tutto è cominciato da una pagina.</h1>
+<p>Era la pagina di un libro di enigmi, di quelle che restano in testa anche dopo aver spento la luce. Ci è venuta voglia di farne altre.</p>
+<a class="btn" href="/shop/">Guarda cosa è uscito</a></div></section>
+
+<section class="chi-cose" aria-labelledby="t-c2"><h2 class="h" id="t-c2">Da allora facciamo cose di carta per</h2>
+<ul>
+<li><a href="/kakebo-2027/">chi il 27 è ricco e il 30 no</a></li>
+<li><a href="/prodotti/lato-a-lato-b/">chi compra un’agenda ogni gennaio</a></li>
+<li><a href="/prodotti/uno-due-tre-corea/">chi sta già guardando i voli per Seoul</a></li>
+<li><a href="/prodotti/venerdi-17-59/">chi il venerdì alle 17:59 riceve una mail</a></li>
+<li><a href="/prodotti/visualizzato-alle-23-47/">chi ha visto che ha visto</a></li>
+</ul></section>
+
+<section class="meta inv" aria-labelledby="t-c3">{foto("beige-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo beige chiaro", sizes="(max-width: 800px) 100vw, 50vw")}
+<div><h2 class="h" id="t-c3">Se salti tre giorni, va bene lo stesso.</h2>
+<p>Le nostre pagine non danno voti. Si scrivono a penna, si macchiano di caffè, finiscono in fondo alla borsa. Poi un giorno le riapri, e dentro c’è un pezzo del tuo anno.</p></div></section>
+
+<section class="larga" aria-labelledby="t-c4">{foto("foto-caffe-travertino", "Una tazza di caffè blu, scontrini con una molletta e due penne su un tavolo di travertino al sole", sizes="100vw")}
+<div><h2 class="h" id="t-c4">La prossima la disegniamo insieme?</h2>
+<p>Cerchiamo illustratrici e illustratori per le prossime agende e i prossimi diari.</p>
+<a class="btn" href="/illustratori/">Open call illustratori</a></div></section>''' + newsletter()
+pages.append(page("/chi-siamo/", "Chi siamo | Lumen, cose di carta", "Lumen fa cose di carta per la vita di tutti i giorni: agende, diari e libri da scrivere, giocare, regalare. Tutto è cominciato da una pagina.", chi, "chi"))
 
 # ---------------- GRAZIE ----------------
 grazie = '''<section class="wrap center" style="min-height:50vh;justify-content:center">
