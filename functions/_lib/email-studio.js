@@ -25,7 +25,7 @@ export function emailRichiestaStudio(nome) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr><td style="background:#ffffff;border-radius:22px;padding:12px 22px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:16px;line-height:1.45;">${passo(1, '#2B4BF2', '#ffffff', 'Leggo e guardo', 'Il sito, gli annunci e il percorso d’acquisto, per quello che c’è già.')}${passo(2, '#2B4BF2', '#ffffff', 'Ti scrivo una prima analisi', 'È gratuita: cosa funziona, dove si perde qualcosa e da dove partirei.')}${passo(3, '#2B4BF2', '#ffffff', 'Decidi con calma', 'Se vuoi continuare, ti preparo un preventivo. Altrimenti l’analisi resta tua.')}</table></td></tr></table>
 <p style="margin:0 0 16px;">Hai dimenticato un dettaglio? Rispondi a questa email e lo aggiungo alla tua richiesta.</p>
 <p style="margin:26px 0 0;">A presto,<br>Lumen Studio &#10022;</p></td></tr>
-<tr><td style="padding:30px 6px 0;font-size:13px;line-height:1.5;color:#5A5650;">Ricevi questa email perché il tuo indirizzo è stato scritto nel modulo di <a href="https://marketing.ehilumen.com/" style="color:#5A5650;">marketing.ehilumen.com</a>. Se non l’hai fatto tu, puoi ignorarla.</td></tr>
+<tr><td style="padding:30px 6px 0;font-size:13px;line-height:1.5;color:#5A5650;">Ricevi questa email perché il tuo indirizzo è stato scritto nel modulo di <a href="https://dilorenzogiulia.com/" style="color:#5A5650;">dilorenzogiulia.com</a>. Se non l’hai fatto tu, puoi ignorarla.</td></tr>
 </table></td></tr></table></body></html>`,
   };
 }

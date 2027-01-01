@@ -18,8 +18,8 @@ export const CATALOGO = [
   ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
   ['lato-a-lato-b', 'Lato A / Lato B', 'agende', 1699, 'Agenda non datata a due facciate · edizione Vinile', '/assets/img/drop/agenda-lato-vinile-a.jpg', 'attivo', '/prodotti/lato-a-lato-b/', 0],
   ['uno-due-tre-corea', 'Uno, due, tre, Corea!', 'agende', 1399, 'Diario di viaggio per la Corea del Sud', '/assets/img/corea/corea-copertina.jpg', 'attivo', '/prodotti/uno-due-tre-corea/', 0],
-  // Prodotto digitale venduto su marketing.ehilumen.com: nascosto nello shop, serve per ordini e conteggio venduti.
-  ['creator-desk', 'Creator Desk', 'digitale', 2970, 'Gestionale per creator · download digitale su Lumen Studio', '/assets/img/creator-desk-prodotto.jpg', 'nascosto', 'https://marketing.ehilumen.com/creator-desk/', 0],
+  // Prodotto digitale venduto su dilorenzogiulia.com: nascosto nello shop, serve per ordini e conteggio venduti.
+  ['creator-desk', 'Creator Desk', 'digitale', 2970, 'Gestionale per creator · download digitale su Lumen Studio', '/assets/img/creator-desk-prodotto.jpg', 'nascosto', 'https://dilorenzogiulia.com/creator-desk/', 0],
 ];
 
 let pronto = null;
@@ -87,6 +87,14 @@ async function aggiorna(db) {
       db.prepare("DELETE FROM iscritti WHERE email IN ('ciao+test-calcolatore@ehilumen.com', 'ciao+test-desk@ehilumen.com')"),
       db.prepare("DELETE FROM iscritti WHERE email = 'ciao@ehilumen.com' AND creato_il >= '2026-12-28 14:18:00'"),
       db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_prove_moduli_20261228', datetime('now'))"),
+    ]);
+  }
+  // Una volta sola: la pagina di Creator Desk segue il sito nel passaggio a dilorenzogiulia.com.
+  const paginaDesk = await db.prepare("SELECT 1 FROM impostazioni WHERE chiave = 'migr_dominio_dilorenzogiulia'").first();
+  if (!paginaDesk) {
+    await db.batch([
+      db.prepare("UPDATE prodotti SET pagina = 'https://dilorenzogiulia.com/creator-desk/' WHERE id = 'creator-desk' AND pagina LIKE 'https://%.ehilumen.com/creator-desk/'"),
+      db.prepare("INSERT OR IGNORE INTO impostazioni (chiave, valore) VALUES ('migr_dominio_dilorenzogiulia', datetime('now'))"),
     ]);
   }
   // Allinea una volta il vecchio prezzo di riferimento al prezzo Amazon, senza sovrascrivere modifiche successive.

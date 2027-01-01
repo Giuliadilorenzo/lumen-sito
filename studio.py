@@ -1,7 +1,7 @@
-# Lumen Studio: sito separato su marketing.ehilumen.com.
+# Lumen Studio: sito separato su dilorenzogiulia.com.
 # Le pagine vengono scritte in site/studio/; functions/_middleware.js serve quella cartella
-# quando la visita arriva da marketing.ehilumen.com (stesso progetto Cloudflare, stessi moduli).
-STUDIO_DOMAIN = "https://marketing.ehilumen.com"
+# quando la visita arriva da dilorenzogiulia.com (stesso progetto Cloudflare, stessi moduli).
+STUDIO_DOMAIN = "https://dilorenzogiulia.com"
 
 import unicodedata as _ud
 STUDIO_PAGES = []
@@ -638,7 +638,7 @@ studio_page("/404.html", "Pagina non trovata | Lumen Studio", "Questo indirizzo 
     '<meta name="robots" content="noindex">\n')
 STUDIO_PAGES.remove("/404.html")
 
-# File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di marketing.ehilumen.com da questa cartella.
+# File di servizio dello Studio: il middleware serve /robots.txt e /sitemap.xml di dilorenzogiulia.com da questa cartella.
 open(os.path.join(ROOT, "studio", "robots.txt"), "w").write(f"User-agent: *\nDisallow: /api/\nSitemap: {STUDIO_DOMAIN}/sitemap.xml\n")
 open(os.path.join(ROOT, "studio", "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
     + "".join(f"<url><loc>{STUDIO_DOMAIN}{p}</loc></url>" for p in STUDIO_PAGES) + '</urlset>\n')
