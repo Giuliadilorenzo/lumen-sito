@@ -147,10 +147,10 @@ def drops_section():
     return f'''<section class="drops nd" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
 <div class="nd-grid">
-{drop_card(URLS["visualizzato-2347"], "/assets/img/soft-visualizzato.jpg", "Visualizzato alle 23:47, libro di enigmi di Lumen, in piedi su fondo grigio", 864, 1080, "#E9E4FA", "Libro di enigmi", "Visualizzato alle 23:47", "Cinquanta piccoli casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", [eur(VIS["price"]), "50 enigmi"], compra("visualizzato-2347"), f'<a class="jump-link" href="{URLS["visualizzato-2347"]}">Guarda dentro</a>')}
-{drop_card(URLS["venerdi-1759"], "/assets/img/soft-venerdi.jpg", "Venerdì, 17:59, libro di enigmi in ufficio di Lumen, in piedi su fondo grigio", 864, 1080, "#DDF1E6", "Libro di enigmi", "Venerdì, 17:59", "Una lasagna sparita, un termostato a 16 gradi: cinquanta misteri d’ufficio da risolvere con la logica.", [eur(VEN["price"]), "50 enigmi"], compra("venerdi-1759"), f'<a class="jump-link" href="{URLS["venerdi-1759"]}">Guarda dentro</a>')}
-{drop_card(URLS["lato-a-lato-b"], "/assets/img/soft-lato.jpg", "Agenda Lato A / Lato B, edizione Vinile, in piedi su fondo grigio", 864, 1080, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>')}
-{drop_card(URLS["uno-due-tre-corea"], "/assets/img/soft-corea.jpg", "Diario di viaggio Uno, due, tre, Corea! di Lumen, in piedi su fondo grigio", 864, 1080, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
+{drop_card(URLS["visualizzato-2347"], "/assets/img/beige-visualizzato.jpg", "Visualizzato alle 23:47, libro di enigmi di Lumen, in piedi su fondo grigio", 864, 1080, "#E9E4FA", "Libro di enigmi", "Visualizzato alle 23:47", "Cinquanta piccoli casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", [eur(VIS["price"]), "50 enigmi"], compra("visualizzato-2347"), f'<a class="jump-link" href="{URLS["visualizzato-2347"]}">Guarda dentro</a>')}
+{drop_card(URLS["venerdi-1759"], "/assets/img/beige-venerdi.jpg", "Venerdì, 17:59, libro di enigmi in ufficio di Lumen, in piedi su fondo grigio", 864, 1080, "#DDF1E6", "Libro di enigmi", "Venerdì, 17:59", "Una lasagna sparita, un termostato a 16 gradi: cinquanta misteri d’ufficio da risolvere con la logica.", [eur(VEN["price"]), "50 enigmi"], compra("venerdi-1759"), f'<a class="jump-link" href="{URLS["venerdi-1759"]}">Guarda dentro</a>')}
+{drop_card(URLS["lato-a-lato-b"], "/assets/img/beige-lato.jpg", "Agenda Lato A / Lato B, edizione Vinile, in piedi su fondo grigio", 864, 1080, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>')}
+{drop_card(URLS["uno-due-tre-corea"], "/assets/img/beige-corea.jpg", "Diario di viaggio Uno, due, tre, Corea! di Lumen, in piedi su fondo grigio", 864, 1080, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
 </div></div></section>'''
 
 # ---------- home: quiz "scegli il tuo anno" ----------
@@ -192,9 +192,9 @@ def porte_section():
     return f'''<section class="wrap porte" id="linee" aria-labelledby="titolo-cat"><h2 class="lead" id="titolo-cat">Per cosa ti serve?</h2><ul>{voci}</ul></section>'''
 
 # ---------- home: dentro i quaderni ----------
-SETT = [("soft-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo", K_URL, "Kakebo 2027"),
-        ("soft-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone", URLS["lato-a-lato-b"], "Lato A / Lato B"),
-        ("soft-dentro-corea", "Il diario Uno, due, tre, Corea! aperto sul primo giorno, su fondo grigio", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
+SETT = [("beige-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo", K_URL, "Kakebo 2027"),
+        ("beige-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone", URLS["lato-a-lato-b"], "Lato A / Lato B"),
+        ("beige-dentro-corea", "Il diario Uno, due, tre, Corea! aperto sul primo giorno, su fondo grigio", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
 def settimana_section():
     foto3 = "".join(f'<a href="{u}">{foto(f, alt, sizes="(max-width: 800px) 80vw, 33vw")}<b>{nome}</b></a>' for f, alt, u, nome in SETT)
     return f'''<section class="dentro-foto" aria-labelledby="titolo-sett"><h2 class="wrap h h-l" id="titolo-sett">Una penna e si comincia.</h2><div class="striscia">{foto3}</div></section>'''
@@ -222,7 +222,7 @@ VOCI = [("di carta", "Facciamo cose di carta per la vita di tutti i giorni: i so
 voci_html = "".join(f'<div class="voce"><h3><button type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="voce-{i}">{n}</button></h3><div id="voce-{i}"{"" if i == 0 else " hidden"}><p>{t}</p><a class="btn" href="{u}">{c}</a></div></div>' for i, (n, t, c, u) in enumerate(VOCI))
 
 home = f'''<section class="apre" aria-labelledby="titolo-home">
-<picture><source media="(max-width: 800px)" srcset="/assets/img/soft-apertura-m.jpg" width="1080" height="1800"><img src="/assets/img/soft-apertura.jpg" width="2400" height="1260" alt="Un Kakebo 2027 gigante appoggiato alla parete, con una scala di legno davanti" fetchpriority="high"></picture>
+<picture><source media="(max-width: 800px)" srcset="/assets/img/beige-apertura-m.jpg" width="1080" height="1800"><img src="/assets/img/beige-apertura.jpg" width="2400" height="1260" alt="Un Kakebo 2027 gigante appoggiato alla parete, con una scala di legno davanti" fetchpriority="high"></picture>
 <div class="apre-t"><h1 class="h" id="titolo-home">dove sono finiti i soldi?</h1><a class="btn" href="{K_URL}">Scopri il Kakebo 2027</a></div></section>
 
 <section class="scorre" id="drop" aria-label="I prodotti Lumen"><div class="binario" tabindex="0">{SCHEDE_HOME}</div>{FRECCE}</section>
@@ -230,10 +230,10 @@ home = f'''<section class="apre" aria-labelledby="titolo-home">
 <section class="larga" aria-labelledby="titolo-sera">{foto("soft-sera", "Una persona sdraiata sul letto con un cuscino sul viso, le mani con lo smalto rosso appoggiate sopra", sizes="100vw")}
 <div><h2 class="h" id="titolo-sera">com’è andata oggi?</h2><p>Scrivilo, poi dormi. Agende, diari e quaderni per tenere quello che conta.</p><a class="btn" href="/linee/agende/">Vedi le agende</a></div></section>
 
-<section class="meta" id="linee" aria-labelledby="t-m1">{foto("soft-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo")}
+<section class="meta" id="linee" aria-labelledby="t-m1">{foto("beige-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo")}
 <div><h2 class="h" id="t-m1">due minuti la sera</h2><p>Scrivi cosa hai speso, la domenica fai le somme. A fine mese sai dove sono finiti i soldi, e decidi tu dove vanno i prossimi.</p><a class="btn" href="{K_URL}">Sfoglia il Kakebo</a></div></section>
 
-<section class="meta inv" aria-labelledby="t-m2">{foto("soft-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone")}
+<section class="meta inv" aria-labelledby="t-m2">{foto("beige-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone")}
 <div><h2 class="h" id="t-m2">gira l’agenda</h2><p>Lato A, le cose da fare. Lato B, quelle da vivere. Non è datata: comincia il giorno in cui la apri.</p><a class="btn" href="{URLS["lato-a-lato-b"]}">Scopri Lato A / Lato B</a></div></section>
 
 <section class="scorre vite" aria-labelledby="t-vita"><div class="vite-t"><h2 class="h" id="t-vita">la vita, più o meno</h2><a class="btn" data-social="instagram" href="https://www.instagram.com/ehilumen/">Seguici su Instagram</a></div>

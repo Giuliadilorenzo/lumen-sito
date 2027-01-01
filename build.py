@@ -39,7 +39,7 @@ def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
 
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
 FOTO = {**{f"vita-{n}": (900, 1200) for n in ("vasca", "divano-rosso", "gelato", "vestiti")}, "vita-martini": (1600, 2398), "vita-giornale": (1100, 1375),
-        "soft-sera": (2400, 1200), "soft-dentro-kakebo": (1080, 1350), "soft-dentro-lato": (1080, 1350), "soft-dentro-corea": (1080, 1350),
+        "soft-sera": (2400, 1200), "beige-dentro-kakebo": (1080, 1350), "beige-dentro-lato": (1080, 1350), "beige-dentro-corea": (1080, 1350),
         "foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
         "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175),
@@ -52,8 +52,8 @@ def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=F
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}>')
 
 # Scene 3D delle copertine vere (stile lifestyle, gennaio 2027): schede, catalogo e home.
-SCENE = {"kakebo-2027": "soft-kakebo", "caso-chiuso": "soft-caso", "visualizzato-2347": "soft-visualizzato", "venerdi-1759": "soft-venerdi",
-         "vostro-onore": "soft-vostro", "lato-a-lato-b": "soft-lato", "uno-due-tre-corea": "soft-corea"}
+SCENE = {"kakebo-2027": "beige-kakebo", "caso-chiuso": "beige-caso", "visualizzato-2347": "beige-visualizzato", "venerdi-1759": "beige-venerdi",
+         "vostro-onore": "beige-vostro", "lato-a-lato-b": "beige-lato", "uno-due-tre-corea": "beige-corea"}
 # Una parola per prodotto: cosa ci fai. Sta in alto sulla scheda, in home e nello shop.
 VERBI = {"kakebo-2027": "conta", "lato-a-lato-b": "vivi", "uno-due-tre-corea": "parti", "caso-chiuso": "indaga", "visualizzato-2347": "sospetta",
          "venerdi-1759": "stacca", "vostro-onore": "giudica", "kakebo-in-due": "dividi", "vita-vera": "attacca"}

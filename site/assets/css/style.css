@@ -1951,7 +1951,7 @@ body:not(.studio) .product-intro .foglio-cover img{background:#fff;border-radius
    Stile lifestyle (gennaio 2027, PROVA): racconto per foto, fondi osso e grigio caldo,
    Figtree leggero al posto dei titoli pesanti, cobalto come colore principale, lime e rosa solo come accenti. Non tocca body.studio.
    ============================================================ */
-body:not(.studio,[data-page="gennaio"]){--latte:#F4F2EF;--lilla:#E6E3DD;--lime:#D6F27E;--gomma:#F7A8C8;--apri:#F4F2EF!important;--ink:#2A2A2C;--notte:#2A2A2C;--ink-2:#5C5954;--muted:#5C5954;--line:#DAD6CF;--r-lg:0px;--wrap:1640px}
+body:not(.studio,[data-page="gennaio"]){--latte:#F7F2E9;--lilla:#EFE6D8;--lime:#D6F27E;--gomma:#F7A8C8;--apri:#F7F2E9!important;--ink:#2A2A2C;--notte:#2A2A2C;--ink-2:#625A4E;--muted:#625A4E;--line:#E4DACA;--r-lg:0px;--wrap:1640px}
 body:not(.studio,[data-page="gennaio"]) .bar{background:#D6F27E!important;color:#2A2A2C!important;font-weight:500;font-size:13px}
 body:not(.studio,[data-page="gennaio"]) .wm-spark{display:none}
 body:not(.studio,[data-page="gennaio"]) .nav{font-weight:500;font-size:15px}
@@ -1964,7 +1964,7 @@ body:not(.studio,[data-page="gennaio"]) .jump-link:hover{color:var(--cobalto)}
 body:not(.studio,[data-page="gennaio"]) :is(.btn,.btn:hover){box-shadow:none;font-weight:600;font-size:16px}
 body:not(.studio,[data-page="gennaio"]) .newsletter .btn{background:var(--cobalto)}
 
-.h7{position:relative;display:grid;background:#BDBBB6}
+.h7{position:relative;display:grid;background:#E9DFCF}
 .h7>*{grid-area:1/1}
 .h7-foto img{display:block;width:100%;height:clamp(560px,calc(100svh - 112px),900px);object-fit:cover;object-position:78% 50%}
 .h7-copy{position:relative;width:100%;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:32px;pointer-events:none}
@@ -1973,7 +1973,7 @@ body:not(.studio,[data-page="gennaio"]) .newsletter .btn{background:var(--cobalt
 .h7-copy .lead{margin:0;max-width:330px;font-size:18px;color:#2A2A2C}
 @media (max-width:800px){.h7-foto img{height:clamp(600px,calc(100svh - 110px),780px);object-position:50% 50%}.h7-copy{align-self:stretch;justify-content:space-between;padding-block:26px 28px}.h7-copy h1{font-size:36px;margin-bottom:10px}.h7-copy .lead{font-size:16px;max-width:290px}}
 
-body:not(.studio,[data-page="gennaio"]) .nd-art{aspect-ratio:4/5;background:#BDBAB4}
+body:not(.studio,[data-page="gennaio"]) .nd-art{aspect-ratio:4/5;background:#E9DFCF}
 body:not(.studio,[data-page="gennaio"]) .nd-art img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 body:not(.studio,[data-page="gennaio"]) .nd-card:hover .nd-art img{transform:scale(1.025)}
 body:not(.studio,[data-page="gennaio"]) .nd-grid{gap:40px 4px}
@@ -2021,7 +2021,7 @@ body:not(.studio,[data-page="gennaio"]) .price{font-weight:500;font-family:"Figt
 @media (max-width:860px){body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena) .pdp{grid-template-columns:1fr;gap:0}body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover:has(.scena) img.scena{width:100%!important;min-height:0;max-height:none;height:auto;aspect-ratio:5/6}body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover:has(.scena){margin-inline:calc(50% - 50vw)}}
 
 /* catalogo */
-body:not(.studio,[data-page="gennaio"]) .pcard .pimg{border-radius:0;background:#BDBAB4;border:0}
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg{border-radius:0;background:#E9DFCF;border:0}
 body:not(.studio,[data-page="gennaio"]) .pcard .pimg img.scena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
 body:not(.studio,[data-page="gennaio"]) .pcard .pimg:hover img.scena{transform:scale(1.025)}
 body:not(.studio,[data-page="gennaio"]) .shop-grid{column-gap:4px}
@@ -2029,14 +2029,14 @@ body:not(.studio,[data-page="gennaio"]) .h-s{font-size:20px}
 body:not(.studio,[data-page="gennaio"]) .pbtn{background:var(--cobalto)}
 
 /* via i pastelli dai riquadri: tutto su grigio caldo */
-body:not(.studio,[data-page="gennaio"]) .aperto,body:not(.studio,[data-page="gennaio"]) .v47-prova,body:not(.studio,[data-page="gennaio"]) .due-band,body:not(.studio,[data-page="gennaio"]) .scelta .sc-due,body:not(.studio,[data-page="gennaio"]) .scelta .sc-carta,body:not(.studio,[data-page="gennaio"]) .feature{background:#E6E3DD}
-body:not(.studio,[data-page="gennaio"]) .v47-chat{background:#D6D2CA}
-body:not(.studio,[data-page="gennaio"]) .v47-tit{border-color:#BDB8AE}
+body:not(.studio,[data-page="gennaio"]) .aperto,body:not(.studio,[data-page="gennaio"]) .v47-prova,body:not(.studio,[data-page="gennaio"]) .due-band,body:not(.studio,[data-page="gennaio"]) .scelta .sc-due,body:not(.studio,[data-page="gennaio"]) .scelta .sc-carta,body:not(.studio,[data-page="gennaio"]) .feature{background:#EFE6D8}
+body:not(.studio,[data-page="gennaio"]) .v47-chat{background:#E9DFCF}
+body:not(.studio,[data-page="gennaio"]) .v47-tit{border-color:#D3C6B2}
 body:not(.studio,[data-page="gennaio"]) :is(.v47-tit small,.v47-istr){color:var(--ink-2)}
-body:not(.studio,[data-page="gennaio"]) .v47-s:hover{border-color:#BDB8AE}
-body:not(.studio,[data-page="gennaio"]) .v47-s.no{background:#EFEDE8;color:#77736C}
+body:not(.studio,[data-page="gennaio"]) .v47-s:hover{border-color:#D3C6B2}
+body:not(.studio,[data-page="gennaio"]) .v47-s.no{background:#F7F2E9;color:#7D7466}
 body:not(.studio,[data-page="gennaio"]) .v47-regola{font-family:"Figtree",system-ui,sans-serif;font-weight:500}
-body:not(.studio,[data-page="gennaio"]) .pcard .pimg-tel{background:#BDBAB4}
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg-tel{background:#E9DFCF}
 body:not(.studio,[data-page="gennaio"]) section:first-child:not(.hero6):not(:has(.product-cover .scena)){padding-top:clamp(32px,4vw,56px)}
 body:not(.studio,[data-page="gennaio"]) .shop-grid .pcard:not(.pquiz)>:not(.pimg){padding-right:16px}
 body:not(.studio,[data-page="gennaio"]) .pbtn.btn-line{background:none;border-color:var(--ink);color:var(--ink)}
