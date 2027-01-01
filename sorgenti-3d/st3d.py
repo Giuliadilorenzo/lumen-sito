@@ -153,9 +153,9 @@ if scene in('nodo','nodom'):
     else:cam((.1,-4.4,11.6),(.1,.95,0),62)
 if scene in('lampada','lampadab'):
     notte=scene=='lampada';S.render.resolution_x,S.render.resolution_y=(1200,900) if notte else (1200,860)
-    fl=mat('fl','#cdb89e' if notte else '#eadfcd',rough=.55 if notte else .85,bump=.03,bscale=40);wl=mat('wl','#bfa98f' if notte else '#efe6d8',rough=.95)
+    fl=mat('fl','#cdb89e' if notte else '#a9cbec',rough=.55 if notte else .85,bump=.03,bscale=40);wl=mat('wl','#bfa98f' if notte else '#bad6f1',rough=.95)
     mesh('f',[(-20,-20,0),(20,-20,0),(20,3,0),(-20,3,0)],[(0,1,2,3)],fl);mesh('w',[(-20,3,0),(20,3,0),(20,3,20),(-20,3,20)],[(0,1,2,3)],wl)
-    pk=mat('pk','#F29ABD',rough=.22,coat=.6)
+    pk=mat('pk','#F29ABD' if notte else '#FF3A1A',rough=.22,coat=.6)
     def giro(pr,m):
         n=96;v=[];f=[]
         for a in range(n):

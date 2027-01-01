@@ -28,11 +28,11 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
 <meta property="og:type" content="{tipo}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#3A0A1B">
 <link rel="icon" href="/assets/img/studio/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}{ST_CSS}">
-<link rel="stylesheet" href="/assets/css/studio-premium.css?v={ver("assets/css/studio-premium.css")}">
+<link rel="stylesheet" href="/assets/css/giulia.css?v={ver("assets/css/giulia.css")}">
 {extra}</head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
@@ -66,7 +66,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
     open(out, "w", encoding="utf-8").write(html)
 
 # Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, servizio, ancora nella pagina Servizi)
-st_lampada = '<img src="/assets/img/studio/lampada.jpg" alt="" width="900" height="645" loading="lazy">'
+st_lampada = '<img src="/assets/img/studio/lampada-rossa.jpg" alt="" width="1080" height="774" loading="lazy">'
 st_passi = [
     ("ads", "Martedì, 21:14", "Marta è sul divano e vede il tuo annuncio", "Stava guardando tutt’altro. Se in un paio di secondi non capisce cos’è e perché le piace, continua a scorrere.",
      f'<div class="pw-ad">{st_lampada}<p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>', "Campagne pubblicitarie", "campagne"),
@@ -166,14 +166,13 @@ st_chi = '''<section class="chi" id="chi-sono">
 <p>Con me parli direttamente, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico, e ti spiego perché.</p>
 <a class="btn btn-line" href="#contatto">Scrivimi</a></div>
 </section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
-st_home = f'''<section class="nd">
-<picture><source media="(max-width:760px)" srcset="/assets/img/studio/nodo-m.jpg" width="972" height="1188"><img src="/assets/img/studio/nodo.jpg" alt="Una corda blu che parte dritta, si annoda a metà strada e arriva a una pallina lime" width="2112" height="1038" fetchpriority="high"></picture>
-<h1 class="h nd-h1">Tanti clic, poche vendite? <span class="nd-a">Troviamo il nodo.</span></h1>
-<div class="nd-et" aria-hidden="true"><span class="nd-1">clic</span><span class="nd-2">di solito è qui</span><span class="nd-3">vendita</span></div>
-</section>
-
-<section class="nd-giu"><p class="lead">Mi occupo di performance marketing per e-commerce e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div>
+st_home = f'''<section class="ap">
+<div class="ap-t"><h1 class="h"><span>Tanti clic, poche vendite?</span> <span>Troviamo il nodo.</span></h1>
+<div class="ap-g"><p>Mi occupo di performance marketing per <span style="white-space:nowrap">e-commerce</span> e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
+<div class="ap-b"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div></div></div>
+<div class="ap-f"><canvas id="fili" role="img" aria-label="Cento fili azzurri arrivano da sinistra, si stringono in un nodo e quasi tutti cadono. Solo due, rossi, arrivano in fondo."></canvas>
+<p class="ap-1"><b>100 clic</b>Esempio inventato</p><p class="ap-2" aria-live="polite"><b id="fili-n">2 ordini</b></p>
+<button type="button" id="sciogli">Sciogli il nodo</button></div>
 </section>
 
 <section class="fs"><div class="wrap"><h2 class="h">Hai già un negozio su Shopify?</h2>
@@ -212,6 +211,7 @@ st_home = f'''<section class="nd">
 <h2 class="h h-l" style="margin-bottom:20px">Domande e risposte</h2>
 {st_faq_html}
 </section>
+<script src="/assets/js/fili.js?v={ver("assets/js/fili.js")}"></script>
 <script>
 /* Il conto del CPA: margine del primo ordine */
 (function(){{var g=function(i){{return document.getElementById(i)}},v=function(i){{return Math.max(0,parseFloat(String(g(i).value).replace(',','.'))||0)}};
@@ -314,12 +314,12 @@ studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione
 def st_borsa(h):
     """Borsa di tela, disegnata; h è l'altezza della foto (la larghezza è sempre 270)."""
     s = h / 270
-    return (f'<svg viewBox="0 0 270 {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#D9E0FF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#B9C5FA"/>'
-        f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#1F1A1C" opacity=".22"/>'
-        '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#B98F62" stroke-width="9"/>'
-        '<path d="M60 92h150l12 144H48z" fill="#F4E7D3"/><path d="M182 92h28l12 144h-34z" fill="#E3D0B4"/><path d="M60 92h150l1.200 14H59z" fill="#E3D0B4"/>'
-        '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#D3A877" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#D3A877"/>'
-        '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#2B4BF2"/><path d="M121 164h32M121 173h20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g></svg>')
+    return (f'<svg viewBox="0 0 270 {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#FFFFFF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#E9E3E5"/>'
+        f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#1C0910" opacity=".22"/>'
+        '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#26060F" stroke-width="9"/>'
+        '<path d="M60 92h150l12 144H48z" fill="#FF4B2B"/><path d="M182 92h28l12 144h-34z" fill="#D93A1E"/><path d="M60 92h150l1.200 14H59z" fill="#D93A1E"/>'
+        '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#3A0A1B" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#3A0A1B"/>'
+        '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#BAD6F1"/><path d="M121 164h32M121 173h20" stroke="#3A0A1B" stroke-width="3" stroke-linecap="round"/></g></svg>')
 sh_faq = [("Puoi modificare anche la pagina di pagamento?", "Solo in parte, e non dipende da me. Con i piani Shopify normali lì si cambiano logo, colori, caratteri e alcune impostazioni; modifiche più profonde richiedono Shopify Plus. Per questo lavoro soprattutto su quello che viene prima."),
           ("Quanto aumenteranno le vendite?", "Non posso saperlo prima, e non te lo prometto: contano anche il prodotto, il prezzo e chi arriva sul sito. Dopo 30 giorni guardiamo insieme cosa è cambiato, anche se non è cambiato niente."),
           ("Il negozio ha ancora poche visite. Ha senso?", "Si possono togliere gli ostacoli evidenti, ma i dati dopo 30 giorni diranno poco. Se le visite sono pochissime te lo dico prima, e forse conviene spendere quei soldi in altro modo."),
