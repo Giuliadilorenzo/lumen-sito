@@ -25,7 +25,7 @@ export function sameOrigin(request) {
 export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10, studio: 14, ambassador: 15, illustratori: 16 });
 export const BREVO_NEWSLETTER_LIST = 3;
 export const BREVO_CLIENTI_DESK_LIST = 21; // chi ha comprato Creator Desk
-// Chi dal modulo Studio accetta le email di Lumen Studio: separata dalla newsletter di Lumen (agende e libri).
+// Chi dal modulo Studio accetta le email di Giulia Di Lorenzo (sito Marketing): separata dalla newsletter di Lumen (agende e libri).
 export const BREVO_STUDIO_EMAIL_LIST = 22; // «Email · Lumen Studio»
 // Lista promozionale in cui entra chi dà il consenso da un modulo di richiesta.
 export const listaConsenso = (tipo) => (tipo === 'studio' ? BREVO_STUDIO_EMAIL_LIST : BREVO_NEWSLETTER_LIST);

@@ -13,6 +13,11 @@ export async function onRequest(context) {
     url.protocol = 'https:';
     return Response.redirect(url.toString(), 301);
   }
+  // Solo anteprime dei rami: partendo da una pagina /studio/ i link del menu restano nel sito Marketing.
+  if (url.hostname.endsWith('.lumen-sito.pages.dev') && !/^\/(studio|api|assets|admin)(\/|$)/.test(url.pathname)) {
+    let da = ''; try { da = new URL(context.request.headers.get('referer')).pathname; } catch {}
+    if (da.startsWith('/studio/')) return Response.redirect(url.origin + '/studio' + url.pathname + url.search, 302);
+  }
   // Vecchio indirizzo dello Studio. Moduli, link personali di Creator Desk, immagini delle email e
   // caratteri delle copie scaricate del calcolatore continuano a funzionare da qui, senza rimando.
   if (url.hostname === STUDIO_VECCHIO) {

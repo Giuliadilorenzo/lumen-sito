@@ -1,4 +1,4 @@
-/* lumen studio · stile a riquadri (gennaio 2027). Solo marketing.ehilumen.com, caricato dopo style.css. */
+/* sito Marketing, Giulia Di Lorenzo · stile a riquadri (gennaio 2027). Solo marketing.ehilumen.com, caricato dopo style.css. */
 body.studio.studio{--g:12px;--rg:10px;--paper:#F7F2E9;--latte:#F7F2E9;--sabbia:#EFE6D8;--line:#E0D5C4;--ink:#2A2A2C;--nero:#2A2A2C;--ink-2:#5F574B;--muted:#6E6558;--pad:clamp(20px,2.6vw,40px);--wrap:none;background:#fff;color:var(--ink)}
 body.studio.studio :not(code){font-family:Figtree,system-ui,sans-serif}
 body.studio.studio :is(h1,h2,h3,.h){font-weight:500;letter-spacing:-.035em;line-height:1.08;color:inherit}
@@ -16,10 +16,8 @@ body.studio.studio .btn-ink:hover{background:var(--cobalto);color:#fff}
 
 /* testata */
 body.studio.studio .st-top{position:sticky;top:0;z-index:40;margin:var(--g) var(--g) 0;padding:12px var(--pad);border-radius:var(--rg);background:var(--paper);flex-wrap:nowrap}
-body.studio.studio .wm-spark,body.studio.studio .st-tg{display:none}
 body.studio.studio .st-logo{gap:0;align-items:baseline}
-body.studio.studio .st-top .st-logo svg{height:25px;width:auto;margin-right:-4px}
-body.studio.studio .st-logo span{font:500 25px/1 Figtree,sans-serif;letter-spacing:-.045em}
+body.studio.studio .st-logo span{font:500 25px/1 Figtree,sans-serif;letter-spacing:-.04em;white-space:nowrap}
 body.studio.studio .st-nav{gap:clamp(18px,2.3vw,34px);font-size:15px;font-weight:500;flex-wrap:nowrap}
 body.studio.studio .st-nav a:not(.btn):hover{color:var(--cobalto)}
 body.studio.studio .st-nav a[aria-current]{text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:currentColor}
@@ -122,7 +120,7 @@ body.studio.studio .ar-ind{top:96px}
 body.studio.studio .ar-testo>h2,body.studio.studio main [id]{scroll-margin-top:96px}
 body.studio.studio main img{border-radius:var(--rg)}
 
-/* piè di pagina chiaro, con il logo grande */
+/* piè di pagina chiaro, con il nome grande */
 body.studio.studio .foot{margin:0 var(--g) var(--g);border-radius:var(--rg);background:var(--paper);color:var(--ink);padding-block:clamp(36px,4.4vw,64px) 26px}
 body.studio.studio .foot .wrap{padding-inline:var(--pad)}
 body.studio.studio .foot :is(h4,a,p,span){color:var(--ink)}
@@ -130,8 +128,7 @@ body.studio.studio .foot h4{font-weight:600}
 body.studio.studio .foot .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
 body.studio.studio .foot .cols>div:first-child{grid-column:1/-1;gap:22px!important;margin-bottom:clamp(16px,2vw,30px)}
 body.studio.studio .foot .logo-foot{color:var(--cobalto)}
-body.studio.studio .foot .logo-foot svg{height:auto;width:clamp(150px,33vw,560px);margin-right:-.5%}
-body.studio.studio .foot .logo-foot span{font-size:clamp(50px,11.1vw,188px);color:var(--cobalto);line-height:.8}
+body.studio.studio .foot .logo-foot span{font-size:calc((100vw - 2*var(--g) - 2*var(--pad))*.1525);letter-spacing:-.055em;margin-left:-.05em;color:var(--cobalto);line-height:.9}
 body.studio.studio .foot .legal{border-color:var(--line);color:var(--muted)}
 
 /* Creator Desk e calcolatore gratuito: stessi riquadri e caratteri */
@@ -162,10 +159,10 @@ body.studio.studio .nd-1{top:67%}body.studio.studio .nd-2{left:40%;top:91%}body.
 body.studio.studio .foot .cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
 body.studio.studio .st-logo span{display:inline}
-body.studio.studio .st-top .st-logo svg{height:21px}body.studio.studio .st-top .st-logo span{font-size:21px}
+body.studio.studio .st-top .st-logo span{font-size:21px}
 body.studio.studio .st-nav{gap:10px}body.studio.studio .st-nav .btn{padding:8px 15px;font-size:15px;min-height:44px}
-body.studio.studio .foot .logo-foot svg{width:41vw}body.studio.studio .foot .logo-foot span{font-size:13.8vw}}
-@media(max-width:350px){body.studio.studio .st-top .st-logo span{display:none}}
+}
+@media(max-width:380px){body.studio.studio .st-top .st-logo span{font-size:18px}body.studio.studio .st-top{padding-inline:14px}body.studio.studio .st-nav{gap:8px}body.studio.studio .st-nav .btn{padding-inline:12px}}
 body.studio.studio main .terms :is(h1,h2){font-family:Figtree,sans-serif!important;font-weight:500!important;letter-spacing:-.035em!important}
 body.studio.studio main .terms p{max-width:46em}
 body.studio.studio #cd :is(.cdlead>div,.trio article){border-radius:var(--rg)}
