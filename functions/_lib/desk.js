@@ -7,7 +7,7 @@ export const studiVecchi=['https://marketing.ehilumen.com','https://studio.ehilu
 // Email pubblica del sito Marketing. Da cambiare insieme a ST_EMAIL in studio.py.
 export const STUDIO_EMAIL='ciao@ehilumen.com'
 // Guida all'uso in PDF, uguale per clienti e creator
-export const guida=studio+'/assets/file/creator-desk-guida.pdf'
+export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
 export const pixelId='1525568139508109'
 export const price='29.70'
