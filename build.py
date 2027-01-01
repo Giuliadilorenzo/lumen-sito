@@ -182,7 +182,7 @@ def head(title, desc, path, og=None, extra=""):
 {"" if path == "/gennaio/" else STRUTTURA_CSS}{site_schema}{extra}</head>'''
 
 NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
-       ("/creator/", "Sei creator?"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis"), ("https://dilorenzogiulia.com/", "Marketing")]
+       ("/creator/", "Sei creator?"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis")]
 # Pagine che nel menu accendono la voce "Sei creator?"
 NAV_FIGLIE = {"/creator/": ("/ambassador/", "/illustratori/")}
 
@@ -206,9 +206,9 @@ def header(path):
 <div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello">{CART_ICON}<span class="cart-count" data-cart-count hidden>0</span></button></div>
 </header>'''
 
-# Menu nuovo: tre voci a sinistra, logo al centro, tre a destra. Sotto "Shop" si apre un pannello con categorie e prodotti.
-MENU_SX = [("/shop/", "Shop"), ("/chi-siamo/", "Chi siamo"), ("/creator/", "Creator")]
-MENU_DX = [("/#quiz", "Quiz"), ("https://dilorenzogiulia.com/", "Marketing")]
+# Menu nuovo: due voci a sinistra, logo al centro, due a destra. Sotto "Shop" si apre un pannello con categorie e prodotti.
+MENU_SX = [("/shop/", "Shop"), ("/chi-siamo/", "Chi siamo")]
+MENU_DX = [("/creator/", "Creator"), ("/#quiz", "Quiz")]
 MENU_SHOP = [("/shop/", "Tutto"), ("/shop/#per-i-soldi", "Per i soldi"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"), ("/shop/#digitali", "Digitali"), ("/linee/adesivi/", "Adesivi")]
 MENU_PROD = [("/kakebo-2027/", "kakebo-2027"), ("/prodotti/lato-a-lato-b/", "lato-a-lato-b"), ("/prodotti/uno-due-tre-corea/", "uno-due-tre-corea"), ("/prodotti/visualizzato-alle-23-47/", "visualizzato-2347"), ("/prodotti/venerdi-17-59/", "venerdi-1759")]
 def header_r(path):
@@ -251,7 +251,7 @@ FOOTER = f'''<footer class="foot">
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot" href="/" aria-label="lumen, home">{wordmark("#2B4BF2", label=False)}</a><p style="margin:0">Piccole idee, su carta.<br>Agende, libri e quaderni da scrivere, giocare, regalare.</p></div>
 <div><h4>Shop</h4><ul><li><a href="/kakebo-2027/">Kakebo 2027</a></li><li><a href="/shop/#per-i-soldi">Per i soldi</a></li><li><a href="/linee/agende/">Agende e planner</a></li><li><a href="/linee/diari/">Diari e scrapbook</a></li><li><a href="/linee/giochi/">Giochi</a></li><li><a href="/matrimonio/">Matrimonio</a></li><li><a href="/linee/adesivi/">Adesivi</a></li><li><a href="/shop/#digitali">Prodotti digitali</a></li></ul></div>
-<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/risorse/">Risorse gratis</a></li><li><a href="/creator/">Per creator</a></li><li><a href="/ambassador/">Programma ambassador</a></li><li><a href="/illustratori/">Open call illustratori</a></li><li><a href="https://dilorenzogiulia.com/">Lumen Studio, marketing</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="facebook" href="#">Facebook</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>lumen</h4><ul><li><a href="/chi-siamo/">Chi siamo</a></li><li><a href="/blog/">Blog</a></li><li><a href="/risorse/">Risorse gratis</a></li><li><a href="/creator/">Per creator</a></li><li><a href="/ambassador/">Programma ambassador</a></li><li><a href="/illustratori/">Open call illustratori</a></li><li><a data-social="instagram" href="#">Instagram</a></li><li><a data-social="facebook" href="#">Facebook</a></li><li><a data-social="tiktok" href="#">TikTok</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/spedizioni-e-resi/">Spedizioni e resi</a></li><li><a href="/termini-di-vendita/">Termini di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap foot-giant" aria-hidden="true">{wordmark("#2B4BF2", label=False)}</div>
