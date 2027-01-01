@@ -24,10 +24,11 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
 <meta property="og:type" content="{tipo}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#FBF1E6">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/BigShoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}{ST_CSS}">
+<link rel="stylesheet" href="/assets/css/studio-premium.css?v={ver("assets/css/studio-premium.css")}">
 {extra}</head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
@@ -60,12 +61,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
     open(out, "w", encoding="utf-8").write(html)
 
 # Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, servizio, ancora nella pagina Servizi)
-st_lampada = ('<svg viewBox="0 0 340 230" aria-hidden="true"><defs><radialGradient id="lp-a" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>'
-    '<linearGradient id="lp-b" x1="0" x2="1"><stop offset="0" stop-color="#F6C8D9"/><stop offset=".55" stop-color="#F7A8C8"/><stop offset="1" stop-color="#C9698F"/></linearGradient></defs>'
-    '<path d="M0 0h340v230H0z" fill="#1E36B8"/><path d="M0 176h340v54H0z" fill="#6E4630"/><path d="M0 176h340v5H0z" fill="#93624A"/><ellipse cx="150" cy="122" rx="165" ry="112" fill="url(#lp-a)"/>'
-    '<ellipse cx="156" cy="194" rx="60" ry="8" fill="#3F2517" opacity=".55"/><path d="M137 104c2 34-1 60-11 82 12 7 36 7 48 0-10-22-13-48-11-82z" fill="url(#lp-b)"/><ellipse cx="150" cy="106" rx="58" ry="10" fill="#FFF3CF"/>'
-    '<path d="M76 104c-3-44 33-70 74-70s77 26 74 70c-22 10-126 10-148 0z" fill="url(#lp-b)"/><path d="M95 82c6-20 21-30 38-34" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>'
-    '<path d="M252 152h44l-4 36h-36z" fill="#FBF1E6"/><path d="M294 160c18-3 18 20-1 18" fill="none" stroke="#FBF1E6" stroke-width="5"/><path d="M280 152h16l-4 36h-10z" fill="#D9C7B4"/></svg>')
+st_lampada = '<img src="/assets/img/studio/lampada.jpg" alt="" width="900" height="645" loading="lazy">'
 st_passi = [
     ("ads", "Martedì, 21:14", "Marta è sul divano e vede il tuo annuncio", "Stava guardando tutt’altro. Se in un paio di secondi non capisce cos’è e perché le piace, continua a scorrere.",
      f'<div class="pw-ad">{st_lampada}<p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>', "Campagne pubblicitarie", "campagne"),
@@ -157,16 +153,22 @@ st_casi_breve = '''<section class="cb" id="casi"><div class="wrap">
 <a class="btn btn-line" href="/casi-studio/">Leggi i casi per intero</a>
 </div></section>'''
 
-st_home = f'''<section class="nd"><div class="wrap">
+# "Chi sono": compare nella home solo quando c'è la foto vera (site/assets/img/studio/giulia.jpg, verticale 4:5)
+st_chi = '''<section class="chi" id="chi-sono">
+<img src="/assets/img/studio/giulia.jpg" alt="Giulia" width="1080" height="1350" loading="lazy">
+<div><h2 class="h h-l">Ciao, sono Giulia.</h2>
+<p>Vendo online anche prodotti miei. Sito, schede, campagne ed email li gestisco io, quindi so com’è guardare una campagna che spende e non vende, e dover decidere se spegnerla o aspettare un giorno in più.</p>
+<p>Con me parli direttamente, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico, e ti spiego perché.</p>
+<a class="btn btn-line" href="#contatto">Scrivimi</a></div>
+</section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
+st_home = f'''<section class="nd">
+<picture><source media="(max-width:760px)" srcset="/assets/img/studio/nodo-m.jpg" width="972" height="1188"><img src="/assets/img/studio/nodo.jpg" alt="Una corda blu che parte dritta, si annoda a metà strada e arriva a una pallina lime" width="2112" height="1038" fetchpriority="high"></picture>
 <h1 class="h nd-h1">Tanti clic, poche vendite? <span class="nd-a">Troviamo il nodo.</span></h1>
-</div>
-<div class="nd-linea" aria-hidden="true">
-<svg class="nd-d" viewBox="0 0 1280 300"><path pathLength="1" d="M10 165C21 167 54 173 76 175C99 178 121 180 143 180C165 180 187 179 209 177C231 175 254 171 276 168C298 164 320 160 342 158C364 157 386 160 409 161C431 162 463 164 475 165C487 166 478 165 480 165C481 164 484 164 486 164C489 165 492 166 494 167C496 168 498 171 499 173C499 176 498 179 496 181C494 182 489 184 486 183C483 182 477 180 476 175C475 171 474 163 478 156C481 149 489 139 500 133C510 126 526 119 541 117C556 115 575 116 588 121C601 126 614 136 620 147C625 158 625 175 620 188C614 202 600 218 585 227C570 237 547 244 529 245C512 245 491 240 479 231C467 221 459 204 459 188C459 171 467 149 480 132C493 115 515 96 536 85C557 73 584 66 605 65C625 64 647 70 659 79C672 89 679 106 678 121C678 137 668 158 655 174C641 189 619 206 598 215C578 224 552 230 532 229C512 228 492 221 480 210C468 200 461 182 461 165C462 148 471 125 483 108C496 91 518 72 539 61C559 50 587 42 608 41C629 40 651 46 665 56C678 66 688 84 689 101C690 118 683 140 671 157C660 174 639 193 619 204C600 214 574 221 554 221C535 220 514 213 502 202C491 191 484 172 485 155C486 138 496 115 510 99C524 82 547 65 568 56C589 47 617 42 638 43C660 44 682 52 697 63C711 73 722 90 726 105C730 120 727 139 721 153C714 167 701 180 689 188C677 196 661 200 648 200C636 199 623 193 616 186C608 179 603 166 604 156C604 145 609 131 617 121C626 111 639 101 653 96C667 90 684 87 700 88C716 89 733 93 747 101C760 108 772 119 780 130C787 142 792 157 791 169C791 181 785 194 777 203C769 212 755 219 742 221C728 223 711 220 697 214C684 208 669 195 661 183C653 170 649 152 651 137C654 123 663 106 676 97C689 87 710 80 730 80C750 80 775 87 794 97C813 107 833 125 843 141C854 158 859 180 858 196C856 212 845 228 833 237C820 246 798 251 780 249C762 248 740 240 724 230C709 220 694 204 687 191C680 178 679 161 682 150C685 139 695 130 705 125C715 120 731 120 743 122C755 124 769 130 778 136C787 142 794 151 798 157C802 163 803 170 802 174C802 178 798 180 795 181C793 181 789 180 787 178C785 177 784 174 784 172C784 170 785 168 787 166C788 165 791 165 794 164C796 164 798 164 800 165C802 165 794 164 805 165C816 166 845 168 865 169C885 170 905 173 925 172C945 170 965 166 985 162C1005 159 1026 155 1046 153C1066 151 1086 150 1106 150C1126 150 1146 152 1166 155C1186 157 1216 163 1226 165"/><circle cx="1240" cy="165" r="15"/></svg>
-<svg class="nd-m" viewBox="0 0 360 250"><path pathLength="1" d="M6 130C8 130 16 132 21 133C25 133 30 134 35 134C40 134 45 134 50 133C55 133 59 131 64 131C69 130 74 129 79 128C84 128 89 129 93 129C98 129 105 130 108 130C111 130 110 130 111 130C112 129 114 129 116 129C118 130 120 131 122 132C123 134 125 136 124 139C124 141 122 145 119 146C116 148 111 149 107 148C103 147 98 145 96 140C95 136 94 128 98 122C102 115 109 106 118 101C127 95 141 89 153 88C164 87 178 88 187 93C196 97 203 105 205 114C207 123 204 135 197 144C191 153 178 163 167 169C155 175 139 178 127 178C115 177 102 172 95 165C88 159 83 147 84 137C84 126 90 113 98 102C105 92 118 81 130 75C142 68 158 64 169 63C181 62 194 65 201 71C208 76 213 86 214 96C214 105 209 118 202 128C195 137 183 148 171 154C159 161 144 165 132 165C120 164 108 160 101 153C94 147 89 136 90 125C91 115 97 101 105 91C113 81 127 71 140 66C152 60 168 58 181 59C193 59 206 65 214 71C223 77 228 88 231 96C233 105 231 116 227 124C224 132 217 139 210 144C204 148 195 150 188 150C181 150 174 147 170 143C166 139 163 133 162 127C162 122 163 114 167 109C171 103 177 97 184 93C191 90 201 87 211 87C220 87 231 89 241 94C250 98 260 105 266 114C272 122 277 133 277 142C277 151 273 162 266 169C260 175 248 181 237 182C226 183 211 179 201 174C190 168 179 158 173 149C167 140 164 127 166 118C167 109 174 100 182 96C189 92 202 90 212 91C222 93 233 98 241 103C249 109 256 117 259 123C262 129 261 136 260 139C259 143 254 146 251 146C248 147 243 146 240 144C237 143 235 139 234 137C234 135 234 133 235 132C236 130 239 130 240 129C242 129 244 129 245 130C246 130 246 130 248 130C250 130 256 131 260 131C264 131 268 132 272 132C276 131 280 130 284 129C288 129 291 127 295 127C299 126 303 126 307 126C311 126 315 127 319 127C323 128 329 130 331 130"/><circle cx="342" cy="130" r="10"/></svg>
-<span class="nd-1">clic</span><span class="nd-2">di solito è qui</span><span class="nd-3">vendita</span>
-</div>
-<div class="wrap nd-giu"><p class="lead">Mi occupo di performance marketing per e-commerce e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div></div>
+<div class="nd-et" aria-hidden="true"><span class="nd-1">clic</span><span class="nd-2">di solito è qui</span><span class="nd-3">vendita</span></div>
+</section>
+
+<section class="nd-giu"><p class="lead">Mi occupo di performance marketing per e-commerce e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div>
 </section>
 
 <section class="fs"><div class="wrap"><h2 class="h">Hai già un negozio su Shopify?</h2>
@@ -179,6 +181,7 @@ st_home = f'''<section class="nd"><div class="wrap">
 </section>
 
 {st_casi_breve}
+{st_chi}
 
 <section class="wrap cp" id="conto">
 <div class="cp-t"><h2 class="h h-l">Quanto puoi spendere per un cliente?</h2>
