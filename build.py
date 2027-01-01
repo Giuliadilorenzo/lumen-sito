@@ -38,7 +38,8 @@ def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
             f'<span class="bollino-in">{inner}</span></span>')
 
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
-FOTO = {"soft-sera": (2400, 1200), "soft-dentro-kakebo": (1080, 1350), "soft-dentro-lato": (1080, 1350), "soft-dentro-corea": (1080, 1350),
+FOTO = {**{f"vita-{n}": (900, 1200) for n in ("vasca", "divano-rosso", "gelato", "vestiti")}, "vita-martini": (1600, 2398), "vita-giornale": (1100, 1375),
+        "soft-sera": (2400, 1200), "soft-dentro-kakebo": (1080, 1350), "soft-dentro-lato": (1080, 1350), "soft-dentro-corea": (1080, 1350),
         "foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
         "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175),
@@ -53,6 +54,10 @@ def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=F
 # Scene 3D delle copertine vere (stile lifestyle, gennaio 2027): schede, catalogo e home.
 SCENE = {"kakebo-2027": "soft-kakebo", "caso-chiuso": "soft-caso", "visualizzato-2347": "soft-visualizzato", "venerdi-1759": "soft-venerdi",
          "vostro-onore": "soft-vostro", "lato-a-lato-b": "soft-lato", "uno-due-tre-corea": "soft-corea"}
+# Una parola per prodotto: cosa ci fai. Sta in alto sulla scheda, in home e nello shop.
+VERBI = {"kakebo-2027": "conta", "lato-a-lato-b": "vivi", "uno-due-tre-corea": "parti", "caso-chiuso": "indaga", "visualizzato-2347": "sospetta",
+         "venerdi-1759": "stacca", "vostro-onore": "giudica", "kakebo-in-due": "dividi", "vita-vera": "attacca"}
+def verbo(pid): return f'<span class="verbo" aria-hidden="true">{VERBI[pid]}</span>'
 def scena(pid, alt, hero=False):
     n = SCENE[pid]
     load = 'fetchpriority="high"' if hero else 'loading="lazy"'
@@ -141,6 +146,9 @@ PRODUCTS = {
     },
 }
 
+# Struttura a riquadri (gennaio 2027): un foglio di stile a parte, che non tocca /gennaio/ né il sito Marketing.
+STRUTTURA_CSS = f'<link rel="stylesheet" href="/assets/css/struttura.css?v={ver("assets/css/struttura.css")}">\n'
+
 def head(title, desc, path, og=None, extra=""):
     site_schema = ""
     if path == "/":
@@ -171,7 +179,7 @@ def head(title, desc, path, og=None, extra=""):
 <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/Gabarito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}">
-{site_schema}{extra}</head>'''
+{"" if path == "/gennaio/" else STRUTTURA_CSS}{site_schema}{extra}</head>'''
 
 NAV = [("/shop/", "Shop"), ("/kakebo-2027/", "Kakebo 2027"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"),
        ("/creator/", "Sei creator?"), ("/blog/", "Blog"), ("/risorse/", "Risorse gratis"), ("https://studio.ehilumen.com/", "Marketing")]
@@ -196,6 +204,25 @@ def header(path):
 <a class="logo" href="/" aria-label="lumen, home">{wordmark(label=False)}</a>
 <nav class="nav" id="menu" aria-label="Menu principale">{items}</nav>
 <div class="tools"><button class="cart-btn" type="button" data-cart-open aria-label="Apri il carrello">{CART_ICON}<span class="cart-count" data-cart-count hidden>0</span></button></div>
+</header>'''
+
+# Menu nuovo: tre voci a sinistra, logo al centro, tre a destra. Sotto "Shop" si apre un pannello con categorie e prodotti.
+MENU_SX = [("/shop/", "Shop"), ("/chi-siamo/", "Chi siamo"), ("/creator/", "Creator")]
+MENU_DX = [("/#quiz", "Quiz"), ("https://studio.ehilumen.com/", "Marketing")]
+MENU_SHOP = [("/shop/", "Tutto"), ("/shop/#per-i-soldi", "Per i soldi"), ("/linee/agende/", "Agende e planner"), ("/linee/giochi/", "Giochi"), ("/shop/#digitali", "Digitali"), ("/linee/adesivi/", "Adesivi")]
+MENU_PROD = [("/kakebo-2027/", "kakebo-2027"), ("/prodotti/lato-a-lato-b/", "lato-a-lato-b"), ("/prodotti/uno-due-tre-corea/", "uno-due-tre-corea"), ("/prodotti/visualizzato-alle-23-47/", "visualizzato-2347"), ("/prodotti/venerdi-17-59/", "venerdi-1759")]
+def header_r(path):
+    def voci(l): return "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith((h, *NAV_FIGLIE.get(h, ()))) else ""}>{t}</a>' for h, t in l)
+    bar = _re.search(r'<a class="bar".*?</a>', header(path))[0]
+    prod = "".join(f'<a href="{u}"><img src="/assets/img/{SCENE[i]}-640.jpg" alt="" width="640" height="800" loading="lazy"><b>{PRODUCTS[i]["name"]}</b><span>{PRODUCTS[i]["subtitle"].split(" · ")[0]}</span></a>' for u, i in MENU_PROD)
+    return f'''{bar}
+<header class="top">
+<button class="burger" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><span></span><span></span><span></span></button>
+<nav class="m-sx" aria-label="Menu principale">{voci(MENU_SX)}</nav>
+<a class="logo" href="/" aria-label="lumen, home">{wordmark(label=False)}</a>
+<div class="m-dx">{voci(MENU_DX)}<button class="carrello-btn" type="button" data-cart-open aria-label="Apri il carrello">Carrello<span class="cart-count" data-cart-count hidden>0</span></button></div>
+<nav class="nav" id="menu" aria-label="Menu">{voci(NAV + [("/chi-siamo/", "Chi siamo")])}</nav>
+<div class="m-shop"><div class="m-cat">{"".join(f'<a href="{h}">{t}</a>' for h, t in MENU_SHOP)}</div><div class="m-prod">{prod}</div></div>
 </header>'''
 
 DRAWER = '''<div class="drawer" hidden><aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Carrello">
@@ -239,13 +266,24 @@ FOOTER = f'''<footer class="foot">
 {WELCOME}
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 <script src="/assets/js/v3.js?v={ver("assets/js/v3.js")}" defer></script>
+<script src="/assets/js/struttura.js?v={ver("assets/js/struttura.js")}" defer></script>
 <script src="/assets/js/carrello.js?v={ver("assets/js/carrello.js")}"></script>
 <script src="/assets/js/shop-live.js?v={ver("assets/js/shop-live.js")}" defer></script>
 </body>
 </html>'''
 
+# Piè di pagina nuovo: logo gigante, newsletter e link nello stesso riquadro.
+_NL = _re.compile(r'<section class="bg-blu newsletter" id="novita">.*?</section>\s*$', _re.S)
+def footer_r(news):
+    giant = _re.search(r'<div class="wrap foot-giant".*?</svg></div>\n', FOOTER, _re.S)[0]
+    return FOOTER.replace(giant, "").replace('<footer class="foot">\n', f'<footer class="foot">\n{giant}{news}\n', 1)
+
 def page(path, title, desc, body, key="", og=None, extra=""):
-    html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + (_re.sub(r'<div class="welcome" hidden>.*?(?=<script src="/assets/js/main)', '', FOOTER, flags=_re.S) if key == 'gennaio' else FOOTER)
+    if key != "gennaio":
+        m = _NL.search(body); news = m[0] if m else ""
+        if m: body = body[:m.start()]
+        html = head(title, desc, path, og, extra) + f'\n<body class="r" data-page="{key}">\n' + header_r(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + footer_r(news)
+    else: html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + (_re.sub(r'<script src="/assets/js/struttura[^\n]*\n|<div class="welcome" hidden>.*?(?=<script src="/assets/js/main)', '', FOOTER, flags=_re.S) if key == 'gennaio' else FOOTER)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     if key == "gennaio":  # pagina delle inserzioni della challenge: resta com'era finché la campagna è attiva

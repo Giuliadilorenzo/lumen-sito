@@ -31,10 +31,10 @@ def add_btn(pid, cls="btn btn-blu", label="Aggiungi al carrello", fallback=None,
 
 def pcard(pid):
     p = PRODUCTS[pid]; live = p.get("stato", "attivo") == "attivo"
-    badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid in NUOVE else ""
+    badge = '<span class="tag">novità</span>' if pid in NUOVE else ""
     btn = (add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello", URLS[pid], "Su Amazon a breve") if pid in NUOVE else add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello")) if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-pid="{pid}" data-cat="{" ".join(x for x in (p["line"], EXTRA_CAT.get(pid), "" if live else "arrivo") if x)}">
-<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{badge}{scena(pid, "Copertina di " + p["name"])}</a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{verbo(pid)}{badge}{scena(pid, "Copertina di " + p["name"])}</a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
 <p>{p["subtitle"]}</p>
@@ -55,7 +55,7 @@ def TEASER_DIARI(): return tcard("/linee/diari/", "Diari e scrapbook", "Per viag
 # foglio.js li aggiorna qui. FOGLIO_PREZZO è quello scritto nella pagina prima dell'aggiornamento. Senza data-pid, come Kakebo in due.
 FOGLIO_URL, FOGLIO_PREZZO = "/linee/adesivi/", 7.90
 CARD_FOGLIO = f'''<article class="pcard" data-cat="adesivi">
-<a class="pimg pimg-b" href="{FOGLIO_URL}" tabindex="-1"><img class="cop-foglio" src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera" width="900" height="1279" loading="lazy"></a>
+<a class="pimg pimg-b" href="{FOGLIO_URL}" tabindex="-1">{verbo("vita-vera")}<img class="cop-foglio" src="/assets/img/adesivi/foglio-04-vita-vera.webp" alt="Il foglio adesivi Vita vera" width="900" height="1279" loading="lazy"></a>
 <p class="lab">Adesivi</p>
 <h3 class="h h-s"><a href="{FOGLIO_URL}">Foglio Vita vera</a></h3>
 <p>13 adesivi per pc, agenda e borraccia</p>
@@ -69,7 +69,7 @@ def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri pe
 def card_nuova(pid):
     p = PRODUCTS[pid]
     return f'''<article class="pcard" data-cat="giochi">
-<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino("#F7A8C8", "novità", "bollino badge-b", 74)}{scena(pid, "Copertina di " + p["name"])}</a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{verbo(pid)}<span class="tag">novità</span>{scena(pid, "Copertina di " + p["name"])}</a>
 <p class="lab">Giochi</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")}</a></h3>
 <p>{p["subtitle"]}</p>
@@ -81,7 +81,7 @@ DUE_URL, DUE_PREZZO, DUE_DOPO = "/prodotti/kakebo-in-due/", 6.70, 9.90
 DUE_LANCIO = f"Prezzo di lancio fino al 15 gennaio, poi {eur(DUE_DOPO)}" if DUE_PREZZO < DUE_DOPO else ""
 # Scheda senza data-pid: lo shop automatico nasconderebbe i prodotti che il backoffice non pubblica.
 CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
-<a class="pimg pimg-b pimg-tel" href="{DUE_URL}" tabindex="-1"><img src="/assets/img/in-due/telefono.webp" alt="Kakebo in due aperto sul telefono" width="600" height="1130" loading="lazy"></a>
+<a class="pimg pimg-b pimg-tel" href="{DUE_URL}" tabindex="-1">{verbo("kakebo-in-due")}<img src="/assets/img/in-due/telefono.webp" alt="Kakebo in due aperto sul telefono" width="600" height="1130" loading="lazy"></a>
 <p class="lab">Prodotti digitali</p>
 <h3 class="h h-s"><a href="{DUE_URL}">Kakebo in due</a></h3>
 <p>Le spese di coppia, scritte insieme</p>
@@ -91,6 +91,9 @@ CARD_DUE = f'''<article class="pcard" data-cat="digitali per-i-soldi">
 # ---------- catalogo: unico elenco dei prodotti in vendita, usato da shop e home ----------
 # Prima quello che si può già comprare, poi le uscite in arrivo su Amazon. Un prodotto nuovo si aggiunge qui.
 CATALOGO = [pcard("kakebo-2027"), pcard("lato-a-lato-b"), pcard("uno-due-tre-corea"), pcard("caso-chiuso"), CARD_DUE, CARD_FOGLIO, card_nuova("visualizzato-2347"), card_nuova("venerdi-1759"), card_nuova("vostro-onore")]
+def card_foto(href, img, alt, frase, cta):
+    """Riquadro con foto a tutta scheda dentro la griglia dello shop (compare solo in "Tutto")."""
+    return f'''<a class="pcard pquiz pfoto" data-cat="" href="{href}">{foto(img, alt, sizes="(max-width: 800px) 100vw, 33vw")}<b class="h h-m">{frase}</b><span class="btn">{cta}</span></a>'''
 def card_quiz(href):
     return f'''<a class="pcard pquiz" data-cat="" href="{href}"><span class="lab">Tre domande</span><b class="h h-m">Non sai quale scegliere?</b><span>Fai il quiz e scopri che anno sarà il tuo 2027.</span><span class="btn btn-blu">Fai il quiz</span></a>'''
 def vetrina(schede, linea):
@@ -197,25 +200,48 @@ def settimana_section():
     return f'''<section class="dentro-foto" aria-labelledby="titolo-sett"><h2 class="wrap h h-l" id="titolo-sett">Una penna e si comincia.</h2><div class="striscia">{foto3}</div></section>'''
 # Apertura della home: un prodotto, una domanda, un pulsante. Il Kakebo resta qui fino a metà gennaio,
 # poi si cambiano titolo, frase, link e copertina con il prodotto da spingere.
-home = f'''<section class="hero6 h7" aria-labelledby="titolo-home">
-<a class="h7-foto" href="{K_URL}" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/soft-apertura-m.jpg" width="1080" height="1800"><img src="/assets/img/soft-apertura.jpg" width="2400" height="1260" alt="Un Kakebo 2027 gigante appoggiato alla parete, con una scala di legno davanti" fetchpriority="high"></picture></a>
-<div class="wrap h7-copy">
-<div><h1 class="h" id="titolo-home">dove sono finiti<br>i soldi?</h1>
-<p class="lead">Con il Kakebo 2027 lo sai. Bastano una penna e due minuti la sera.</p></div>
-<div class="h6-act"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo</a><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
-</div></section>
-{drops_section()}
+# Struttura della home (gennaio 2027): riquadri arrotondati uno sotto l'altro. Apertura con foto, prodotti che scorrono
+# (una parola ciascuno), foto larga, due riquadri metà foto e metà testo, scene di vita, quiz, tre voci su Lumen, piè di pagina con newsletter.
+def scheda_h(href, pid, img, nome, sotto, prezzo, btn, nuovo=False):
+    tag = '<span class="tag">novità</span>' if nuovo else ""
+    return f'''<article class="sch"><a class="sch-img" href="{href}" tabindex="-1">{verbo(pid)}{tag}{img}</a>
+<div class="sch-t"><h3><a href="{href}">{nome}</a></h3><b>{prezzo}</b><p>{sotto}</p></div>{btn}</article>'''
+def scheda_p(pid, nuovo=False):
+    p = PRODUCTS[pid]
+    return scheda_h(URLS[pid], pid, scena(pid, "Copertina di " + p["name"]), p["name"], p["subtitle"].split(" · ")[0], eur(p["price"]), add_btn(pid, "btn", "Acquista", URLS[pid], "Su Amazon a breve"), nuovo)
+SCHEDE_HOME = (scheda_p("kakebo-2027") + scheda_p("lato-a-lato-b", True) + scheda_p("visualizzato-2347", True) + scheda_p("uno-due-tre-corea", True) + scheda_p("venerdi-1759", True)
+    + scheda_h(DUE_URL, "kakebo-in-due", '<img class="sch-tel" src="/assets/img/in-due/telefono.webp" alt="Kakebo in due aperto sul telefono" width="600" height="1130" loading="lazy">', "Kakebo in due", "Le spese di coppia, scritte insieme", eur(DUE_PREZZO), f'<a class="btn" href="{DUE_URL}">Scoprilo</a>')
+    + scheda_p("caso-chiuso"))
+FRECCE = '<div class="frecce"><button type="button" data-scorri="-1" aria-label="Indietro">←</button><button type="button" data-scorri="1" aria-label="Avanti">→</button></div>'
+VITA = [("vasca", "Due gambe che escono da una vasca da bagno", "sto arrivando!!", "giu"), ("divano-rosso", "Una persona a faccia in giù su un divano rosso", "ho risposto a una mail.", ""),
+        ("vestiti", "Un divano sommerso dai vestiti", "non ho niente da mettermi.", ""), ("gelato", "Un cono gelato rovesciato", "tutto sotto controllo.", "giu scuro"), ("martini", "Un martini con le olive su un tavolo scuro", "uno e vado.", "")]
+vita_html = "".join(f'<figure class="vita {c}">{foto("vita-" + f, alt, sizes="(max-width: 800px) 72vw, 30vw")}<figcaption>{t}</figcaption></figure>' for f, alt, t, c in VITA)
+VOCI = [("di carta", "Facciamo cose di carta per la vita di tutti i giorni: i soldi, le giornate, i viaggi, le serate con le amiche.", "Chi siamo", "/chi-siamo/"),
+        ("una copia alla volta", "Ogni libro si stampa quando lo ordini. Niente magazzini pieni, niente copie buttate.", "Vai allo shop", "/shop/"),
+        ("insieme", "Disegni, racconti, hai un’idea da mettere su carta? Lavoriamo con illustratori e creator.", "Lavora con noi", "/creator/")]
+voci_html = "".join(f'<div class="voce"><h3><button type="button" aria-expanded="{"true" if i == 0 else "false"}" aria-controls="voce-{i}">{n}</button></h3><div id="voce-{i}"{"" if i == 0 else " hidden"}><p>{t}</p><a class="btn" href="{u}">{c}</a></div></div>' for i, (n, t, c, u) in enumerate(VOCI))
 
-<section class="foto-piena" aria-labelledby="titolo-sera"><a href="/shop/">
-{foto("soft-sera", "Una persona sdraiata sul letto con un cuscino sul viso, le mani con lo smalto rosso appoggiate sopra", sizes="100vw")}
-<span class="wrap"><span class="fp-txt"><h2 class="h h-l" id="titolo-sera">com’è andata oggi? scrivilo, poi dormi.</h2><span class="jump-link">Scegli dallo shop</span></span></span>
-</a></section>
+home = f'''<section class="apre" aria-labelledby="titolo-home">
+<picture><source media="(max-width: 800px)" srcset="/assets/img/soft-apertura-m.jpg" width="1080" height="1800"><img src="/assets/img/soft-apertura.jpg" width="2400" height="1260" alt="Un Kakebo 2027 gigante appoggiato alla parete, con una scala di legno davanti" fetchpriority="high"></picture>
+<div class="apre-t"><h1 class="h" id="titolo-home">dove sono finiti i soldi?</h1><a class="btn" href="{K_URL}">Scopri il Kakebo 2027</a></div></section>
 
-{porte_section()}
+<section class="scorre" id="drop" aria-label="I prodotti Lumen"><div class="binario" tabindex="0">{SCHEDE_HOME}</div>{FRECCE}</section>
 
-{settimana_section()}
+<section class="larga" aria-labelledby="titolo-sera">{foto("soft-sera", "Una persona sdraiata sul letto con un cuscino sul viso, le mani con lo smalto rosso appoggiate sopra", sizes="100vw")}
+<div><h2 class="h" id="titolo-sera">com’è andata oggi?</h2><p>Scrivilo, poi dormi. Agende, diari e quaderni per tenere quello che conta.</p><a class="btn" href="/linee/agende/">Vedi le agende</a></div></section>
+
+<section class="meta" id="linee" aria-labelledby="t-m1">{foto("soft-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo")}
+<div><h2 class="h" id="t-m1">due minuti la sera</h2><p>Scrivi cosa hai speso, la domenica fai le somme. A fine mese sai dove sono finiti i soldi, e decidi tu dove vanno i prossimi.</p><a class="btn" href="{K_URL}">Sfoglia il Kakebo</a></div></section>
+
+<section class="meta inv" aria-labelledby="t-m2">{foto("soft-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone")}
+<div><h2 class="h" id="t-m2">gira l’agenda</h2><p>Lato A, le cose da fare. Lato B, quelle da vivere. Non è datata: comincia il giorno in cui la apri.</p><a class="btn" href="{URLS["lato-a-lato-b"]}">Scopri Lato A / Lato B</a></div></section>
+
+<section class="scorre vite" aria-labelledby="t-vita"><div class="vite-t"><h2 class="h" id="t-vita">la vita, più o meno</h2><a class="btn" data-social="instagram" href="https://www.instagram.com/ehilumen/">Seguici su Instagram</a></div>
+<div class="binario" tabindex="0">{vita_html}</div>{FRECCE}</section>
 
 {quiz_section()}
+
+<section class="voci" aria-label="Lumen in breve"><div class="voci-t">{voci_html}</div>{foto("vita-giornale", "Una persona a tavola, nascosta dietro un giornale aperto")}</section>
 {recensioni_section()}{ugc_section()}''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
 pages.append(page("/", "Lumen | Kakebo 2027, agende, planner e libri di carta",
                   "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri di giochi. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",
@@ -383,7 +409,7 @@ shop_faq_html = "".join(f'<details><summary>{q}</summary><p>{a}</p></details>' f
 shop = f'''<section class="wrap product-intro" id="tutto" aria-labelledby="t-tutto">
 <div class="row-head"><h1 class="h h-m" id="t-tutto">Tutto il catalogo.</h1></div>
 <div class="filters" role="group" aria-label="Categorie">{filtri_html}</div>
-<div class="shop-grid">{"".join(CATALOGO)}{card_quiz("/#quiz")}</div>
+<div class="shop-grid">{"".join(CATALOGO[:4])}{card_foto("/linee/giochi/", "vita-martini", "Un martini con le olive su un tavolo scuro", "stasera si gioca.", "Vedi i giochi")}{"".join(CATALOGO[4:])}{card_quiz("/#quiz")}</div>
 <div class="arrivi"><h2 class="h h-s">In arrivo.</h2><div class="shop-grid arrivi-grid" data-linea="arrivo">{TEASER_DIARI()}{TEASER_MATR()}</div></div>
 </section>
 <section class="wrap sec-trust" aria-label="Perché comprare da Lumen"><ul class="trust">
