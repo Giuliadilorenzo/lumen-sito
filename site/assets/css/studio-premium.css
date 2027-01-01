@@ -1,4 +1,4 @@
-/* sito Marketing, Giulia Di Lorenzo · stile a riquadri (gennaio 2027). Solo marketing.ehilumen.com, caricato dopo style.css. */
+/* sito Marketing, Giulia Di Lorenzo · stile a riquadri (gennaio 2027). Solo www.dilorenzogiulia.com, caricato dopo style.css. */
 body.studio.studio{--g:12px;--rg:10px;--paper:#F7F2E9;--latte:#F7F2E9;--sabbia:#EFE6D8;--line:#E0D5C4;--ink:#2A2A2C;--nero:#2A2A2C;--ink-2:#5F574B;--muted:#6E6558;--pad:clamp(20px,2.6vw,40px);--wrap:none;background:#fff;color:var(--ink)}
 body.studio.studio :not(code){font-family:Figtree,system-ui,sans-serif}
 body.studio.studio :is(h1,h2,h3,.h){font-weight:500;letter-spacing:-.035em;line-height:1.08;color:inherit}
@@ -162,6 +162,7 @@ body.studio.studio .st-logo span{display:inline}
 body.studio.studio .st-top .st-logo span{font-size:21px}
 body.studio.studio .st-nav{gap:10px}body.studio.studio .st-nav .btn{padding:8px 15px;font-size:15px;min-height:44px}
 }
+@media(max-width:340px){body.studio.studio .st-top .st-logo span{font-size:16px!important}body.studio.studio .st-top{gap:4px}}
 @media(max-width:380px){body.studio.studio .st-top .st-logo span{font-size:18px}body.studio.studio .st-top{padding-inline:14px}body.studio.studio .st-nav{gap:8px}body.studio.studio .st-nav .btn{padding-inline:12px}}
 body.studio.studio main .terms :is(h1,h2){font-family:Figtree,sans-serif!important;font-weight:500!important;letter-spacing:-.035em!important}
 body.studio.studio main .terms p{max-width:46em}

@@ -18,8 +18,8 @@ export const CATALOGO = [
   ['kakebo-2027', 'Kakebo 2027', 'agende', 1690, 'Il quaderno dei conti di casa', '/assets/img/kakebo-copertina.jpg', 'attivo', '/kakebo-2027/', 1],
   ['lato-a-lato-b', 'Lato A / Lato B', 'agende', 1699, 'Agenda non datata a due facciate · edizione Vinile', '/assets/img/drop/agenda-lato-vinile-a.jpg', 'attivo', '/prodotti/lato-a-lato-b/', 0],
   ['uno-due-tre-corea', 'Uno, due, tre, Corea!', 'agende', 1399, 'Diario di viaggio per la Corea del Sud', '/assets/img/corea/corea-copertina.jpg', 'attivo', '/prodotti/uno-due-tre-corea/', 0],
-  // Prodotto digitale venduto su marketing.ehilumen.com: nascosto nello shop, serve per ordini e conteggio venduti.
-  ['creator-desk', 'Creator Desk', 'digitale', 2970, 'Gestionale per creator · download digitale su Lumen Studio', '/assets/img/creator-desk-prodotto.jpg', 'nascosto', 'https://marketing.ehilumen.com/creator-desk/', 0],
+  // Prodotto digitale venduto su www.dilorenzogiulia.com: nascosto nello shop, serve per ordini e conteggio venduti.
+  ['creator-desk', 'Creator Desk', 'digitale', 2970, 'Gestionale per creator · download digitale su Lumen Studio', '/assets/img/creator-desk-prodotto.jpg', 'nascosto', 'https://www.dilorenzogiulia.com/creator-desk/', 0],
 ];
 
 let pronto = null;
