@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="it" data-ambito="marketing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Backoffice · marketing</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/admin.css?v=3">
+</head>
+<body>
+<header class="topbar">
+<button class="tb-menu" type="button" data-nav-toggle aria-label="Apri il menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<a class="tb-logo" href="#/" aria-label="Home del backoffice"><span>marketing</span><svg width="14" height="14" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50C66 54 54 66 50 100C46 66 34 54 0 50C34 46 46 34 50 0Z" fill="#D6F27E"/></svg><em>admin</em></a>
+<label class="tb-search"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m14 14 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Cerca</span><input type="search" id="cerca" placeholder="Cerca contatti, ordini, clienti" autocomplete="off"></label>
+<div class="tb-user"><span class="avatar" id="avatar">G</span><span id="utente" class="tb-mail"></span><a href="/cdn-cgi/access/logout">Esci</a></div>
+</header>
+<div class="layout">
+<nav class="side" aria-label="Sezioni del backoffice">
+<a href="#/" data-nav="home"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+<a href="#/ordini" data-nav="ordini"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12l-1 14H5zM7 7h6M7 10h6"/></svg>Ordini<b class="badge" id="b-ordini" hidden></b></a>
+<a href="#/clienti" data-nav="clienti"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5"/></svg>Clienti</a>
+<p class="side-lab">Contatti</p>
+<a href="#/studio" data-nav="studio"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h14v10H3zM7 6.5V4h6v2.5M3 11h14"/></svg>Clienti Studio<b class="badge" id="b-studio" hidden></b></a>
+<a href="#/iscritti" data-nav="iscritti"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v10H3zM3 5l7 6 7-6"/></svg>Contatti email</a>
+<a href="#/impostazioni" data-nav="impostazioni" class="side-bottom"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.5"/><path d="M10 2v2.5M10 15.5V18M2 10h2.5M15.5 10H18M4.3 4.3l1.8 1.8M13.9 13.9l1.8 1.8M4.3 15.7l1.8-1.8M13.9 6.1l1.8-1.8"/></svg>Impostazioni</a>
+</nav>
+<main class="main" id="main" tabindex="-1"><p class="empty">Caricamento…</p></main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/admin.js?v=7"></script>
+</body>
+</html>

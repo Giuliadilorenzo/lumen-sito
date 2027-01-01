@@ -1,5 +1,6 @@
 // Prodotti del negozio: elenco, creazione, modifica, eliminazione.
 import { json, clean, sameOrigin } from '../../_lib/util.js';
+import { ambitoDi, soloAmbito } from '../../_lib/ambito.js';
 
 const STATI = ['attivo', 'in_arrivo', 'nascosto'];
 const CAMPI = 'p.*, (SELECT COUNT(*) FROM ordini o WHERE o.prodotto_id = p.id OR o.note LIKE \'%× \' || p.nome || \'%\') AS venduti_ordini';
@@ -42,7 +43,7 @@ export async function onRequestGet({ env, request }) {
     const p = await env.DB.prepare(`SELECT ${CAMPI} FROM prodotti p WHERE p.id = ?`).bind(id).first();
     return p ? json({ prodotto: p }) : json({ ok: false }, 404);
   }
-  const { results } = await env.DB.prepare(`SELECT ${CAMPI} FROM prodotti p ORDER BY p.ordine, p.creato_il`).all();
+  const { results } = await env.DB.prepare(`SELECT ${CAMPI} FROM prodotti p WHERE ${soloAmbito(ambitoDi(request), 'p.id')} ORDER BY p.ordine, p.creato_il`).all();
   return json({ prodotti: results });
 }
 
