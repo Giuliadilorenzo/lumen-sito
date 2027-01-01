@@ -34,6 +34,8 @@ export async function onRequest(context) {
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
     if (url.pathname.startsWith('/studio/')) { url.pathname = url.pathname.slice(7); return Response.redirect(url.toString(), 301); }
     if (/^\/autori\/?$/.test(url.pathname)) return Response.redirect('https://' + STUDIO + '/' + url.search, 302);
+    // Back office del marketing: l'accesso protetto (Cloudflare Access) è su ehilumen.com, qui basta una scorciatoia.
+    if (/^\/admin(\/|$)/.test(url.pathname)) return Response.redirect('https://' + PRINCIPALE + '/admin/marketing/', 302);
     const asset = new URL(url); asset.pathname = '/studio' + url.pathname;
     const res = await context.env.ASSETS.fetch(new Request(asset, context.request));
     if (res.status !== 404) return res;

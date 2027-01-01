@@ -28,9 +28,9 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{STUDIO_DOMAIN}{path}">
 <meta property="og:type" content="{tipo}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta name="theme-color" content="#3A0A1B">
+<meta name="theme-color" content="#F3F1EF">
 <link rel="icon" href="/assets/img/studio/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="/assets/fonts/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v={ver("assets/css/style.css")}{ST_CSS}">
 <link rel="stylesheet" href="/assets/css/giulia.css?v={ver("assets/css/giulia.css")}">
 {extra}</head>
@@ -54,10 +54,10 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 </footer>
 <div class="cookie" role="dialog" aria-label="Preferenze cookie">
 <p style="margin:0">Usiamo cookie tecnici per far funzionare il sito e, solo con il tuo consenso, cookie di statistica (Google Analytics) e di marketing (Meta) per capire come usi il sito e misurare le nostre campagne. <a href="/cookie/">Dettagli</a></p>
-<div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#FFF8F2;border-color:#FFF8F2" data-consent="no" type="button">Solo necessari</button></div>
+<div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#fff;border-color:#fff" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
-<script>LUMEN.email="{ST_EMAIL}"</script>
+<script>LUMEN.email="{ST_EMAIL}";(function(t,f){{f=function(){{t.classList.toggle('giu',scrollY>24)}};addEventListener('scroll',f,{{passive:true}});f()}})(document.querySelector('.st-top'))</script>
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 </body>
 </html>'''
@@ -66,7 +66,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
     open(out, "w", encoding="utf-8").write(html)
 
 # Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, servizio, ancora nella pagina Servizi)
-st_lampada = '<img src="/assets/img/studio/lampada-rossa.jpg" alt="" width="1080" height="774" loading="lazy">'
+st_lampada = '<img src="/assets/img/studio/lampada.jpg" alt="" width="1080" height="848" loading="lazy">'
 st_passi = [
     ("ads", "Martedì, 21:14", "Marta è sul divano e vede il tuo annuncio", "Stava guardando tutt’altro. Se in un paio di secondi non capisce cos’è e perché le piace, continua a scorrere.",
      f'<div class="pw-ad">{st_lampada}<p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>', "Campagne pubblicitarie", "campagne"),
@@ -92,7 +92,7 @@ st_faq = [("Ti occupi anche dei post sui social?", "No. Uso i social per vendere
           ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo; per i negozi Shopify ci sono due formule a prezzo fisso.")]
 st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
 st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
-<h2 class="h h-l" style="margin-bottom:14px">Raccontami dove si inceppa</h2>
+<h2 class="h h-l" style="margin-bottom:14px">Raccontami il tuo negozio</h2>
 <p class="lead" style="margin:0 0 34px">Vanno bene parole tue, anche senza numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.</p>
 <form class="form" data-form="studio" data-ok="Grazie! La richiesta è arrivata: ti rispondo entro due giorni lavorativi." novalidate>
 <input type="hidden" name="tipo" value="studio"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
@@ -100,7 +100,7 @@ st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="m
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome"></label>
 <label class="field">Cosa vendi online<select name="settore"><option>Prodotti, ho un e-commerce</option><option>Un servizio o consulenze</option><option>Corsi o prodotti digitali</option><option>Sto per aprire</option><option>Altro</option></select></label>
-<label class="field">Dove pensi che sia il nodo<select name="servizio"><option>Non lo so, guardiamolo insieme</option><option>Campagne pubblicitarie</option><option>Sito, scheda prodotto o carrello</option><option>Email e automazioni</option><option>Tracciamento e numeri</option></select></label>
+<label class="field">Dove pensi che sia il problema<select name="servizio"><option>Non lo so, guardiamolo insieme</option><option>Campagne pubblicitarie</option><option>Sito, scheda prodotto o carrello</option><option>Email e automazioni</option><option>Tracciamento e numeri</option></select></label>
 <label class="field">Budget pubblicitario al mese<select name="budget"><option>Non lo so ancora</option><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non mi servono campagne</option></select></label>
 <label class="field full">Racconta<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa non ti torna"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</span></label>
@@ -167,16 +167,21 @@ st_chi = '''<section class="chi" id="chi-sono">
 <a class="btn btn-line" href="#contatto">Scrivimi</a></div>
 </section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
 st_home = f'''<section class="ap">
-<div class="ap-t"><h1 class="h"><span>Tanti clic, poche vendite?</span> <span>Troviamo il nodo.</span></h1>
-<div class="ap-g"><p>Mi occupo di performance marketing per <span style="white-space:nowrap">e-commerce</span> e per chi vende online. Ripercorro la strada che fanno i tuoi clienti, dall’annuncio all’ordine, e sistemo il punto in cui li perdi.</p>
-<div class="ap-b"><a class="btn btn-ink" href="#contatto">Raccontami il tuo shop</a><a class="btn btn-line" href="/servizi/">Cosa posso fare</a></div></div></div>
-<div class="ap-f"><canvas id="fili" role="img" aria-label="Cento fili azzurri arrivano da sinistra, si stringono in un nodo e quasi tutti cadono. Solo due, rossi, arrivano in fondo."></canvas>
-<p class="ap-1"><b>100 clic</b>Esempio inventato</p><p class="ap-2" aria-live="polite"><b id="fili-n">2 ordini</b></p>
-<button type="button" id="sciogli">Sciogli il nodo</button></div>
+<picture><source media="(max-width:700px)" srcset="/assets/img/studio/home-m.jpg" width="994" height="1096"><img src="/assets/img/studio/home.jpg" width="2040" height="1275" fetchpriority="high" alt="Due telefoni: davanti la pagina di un negozio con una borsa in vendita, dietro l’elenco degli ordini di oggi."></picture>
+<div class="ap-t"><h1 class="h">Performance marketing per <span>e-commerce</span></h1>
+<p>Sito, campagne ed email per chi vende online. Lavoro di persona su ogni negozio.</p>
+<a class="btn btn-ink" href="#contatto">Parliamo del tuo negozio</a></div>
+<p class="ap-n">Negozio inventato</p>
 </section>
 
-<section class="fs"><div class="wrap"><h2 class="h">Hai già un negozio su Shopify?</h2>
-<div><p>Sistemo home, pagina prodotto e carrello, senza rifare il sito. Una pagina 390 €, percorso completo 890 €.</p><a class="btn btn-ink" href="/ottimizzazione-shopify/">Guarda le due formule</a></div></div></section>
+<section class="fr"><p>Sono Giulia. Guardo il tuo negozio come lo guarda chi compra, e sistemo quello che non funziona.</p></section>
+
+<section class="tl" aria-label="Servizi">
+<a href="/ottimizzazione-shopify/" style="background-image:url(/assets/img/studio/borsa.jpg)"><h2>Negozi Shopify</h2><p>Home, pagina prodotto e carrello. Da 390 €.</p></a>
+<a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><p>Meta, Google, TikTok e le altre piattaforme.</p></a>
+<a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email e automazioni</h2><p>Carrelli lasciati a metà, primo ordine, clienti che tornano.</p></a>
+<a class="tl-s" href="/servizi/#numeri" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Numeri</h2><p>Per sapere da dove arrivano davvero gli ordini.</p></a>
+</section>
 
 <section class="wrap pw-sec" id="percorso">
 <div class="pw-testa"><h2 class="h h-l">Come va, di solito, una vendita</h2>
@@ -186,6 +191,10 @@ st_home = f'''<section class="ap">
 
 {st_casi_breve}
 {st_chi}
+
+<section class="fs"><div class="fs-t"><h2 class="h">Hai già un negozio su Shopify?</h2>
+<p>Sistemo home, pagina prodotto e carrello, senza rifare il sito. Una pagina 390 €, percorso completo 890 €.</p><a class="btn btn-ink" href="/ottimizzazione-shopify/">Guarda le due formule</a></div>
+<img src="/assets/img/studio/borsa-scura.jpg" alt="" width="900" height="1125" loading="lazy"></section>
 
 <section class="wrap cp" id="conto">
 <div class="cp-t"><h2 class="h h-l">Quanto puoi spendere per un cliente?</h2>
@@ -211,7 +220,6 @@ st_home = f'''<section class="ap">
 <h2 class="h h-l" style="margin-bottom:20px">Domande e risposte</h2>
 {st_faq_html}
 </section>
-<script src="/assets/js/fili.js?v={ver("assets/js/fili.js")}"></script>
 <script>
 /* Il conto del CPA: margine del primo ordine */
 (function(){{var g=function(i){{return document.getElementById(i)}},v=function(i){{return Math.max(0,parseFloat(String(g(i).value).replace(',','.'))||0)}};
@@ -314,18 +322,18 @@ studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione
 def st_borsa(h):
     """Borsa di tela, disegnata; h è l'altezza della foto (la larghezza è sempre 270)."""
     s = h / 270
-    return (f'<svg viewBox="0 0 270 {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#FFFFFF"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#E9E3E5"/>'
-        f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#1C0910" opacity=".22"/>'
-        '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#26060F" stroke-width="9"/>'
-        '<path d="M60 92h150l12 144H48z" fill="#FF4B2B"/><path d="M182 92h28l12 144h-34z" fill="#D93A1E"/><path d="M60 92h150l1.200 14H59z" fill="#D93A1E"/>'
-        '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#3A0A1B" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#3A0A1B"/>'
-        '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#BAD6F1"/><path d="M121 164h32M121 173h20" stroke="#3A0A1B" stroke-width="3" stroke-linecap="round"/></g></svg>')
+    return (f'<svg viewBox="0 0 270 {h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h270v{h}H0z" fill="#EADDD5"/><path d="M0 {h * .8:.0f}h270v{h * .2 + 1:.0f}H0z" fill="#D9C6BC"/>'
+        f'<g transform="translate({135 - 135 * s:.1f} 0) scale({s:.3f})"><ellipse cx="137" cy="238" rx="86" ry="8" fill="#3B3431" opacity=".22"/>'
+        '<path d="M94 104C94 22 176 22 176 104" fill="none" stroke="#43302A" stroke-width="9"/>'
+        '<path d="M60 92h150l12 144H48z" fill="#A9786A"/><path d="M182 92h28l12 144h-34z" fill="#8F6155"/><path d="M60 92h150l1.200 14H59z" fill="#8F6155"/>'
+        '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#5A4138" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#5A4138"/>'
+        '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#EADDD5"/><path d="M121 164h32M121 173h20" stroke="#5A4138" stroke-width="3" stroke-linecap="round"/></g></svg>')
 sh_faq = [("Puoi modificare anche la pagina di pagamento?", "Solo in parte, e non dipende da me. Con i piani Shopify normali lì si cambiano logo, colori, caratteri e alcune impostazioni; modifiche più profonde richiedono Shopify Plus. Per questo lavoro soprattutto su quello che viene prima."),
           ("Quanto aumenteranno le vendite?", "Non posso saperlo prima, e non te lo prometto: contano anche il prodotto, il prezzo e chi arriva sul sito. Dopo 30 giorni guardiamo insieme cosa è cambiato, anche se non è cambiato niente."),
           ("Il negozio ha ancora poche visite. Ha senso?", "Si possono togliere gli ostacoli evidenti, ma i dati dopo 30 giorni diranno poco. Se le visite sono pochissime te lo dico prima, e forse conviene spendere quei soldi in altro modo."),
           ("Devo per forza fare anche pubblicità con te?", "No, il lavoro sul sito finisce lì. Se più avanti vorrai portare più persone sul negozio, ne parliamo a parte."),
           ("Il mio negozio non è su Shopify", "Scrivimi lo stesso. Su altre piattaforme tempi e prezzo possono cambiare, quindi preparo un preventivo dopo aver guardato il sito.")]
-sh_form = st_form.replace("Raccontami dove si inceppa", "Fammi vedere il negozio").replace(
+sh_form = st_form.replace("Raccontami il tuo negozio", "Fammi vedere il negozio").replace(
     "Vanno bene parole tue, anche senza numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.",
     "Provo a comprare qualcosa dal telefono, come farebbe un tuo cliente. Entro due giorni lavorativi ti scrivo cosa ho visto e quale formula ti serve, se te ne serve una. È gratis.").replace(
     'Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome">', 'Indirizzo del negozio<input name="sito" placeholder="https://">')
