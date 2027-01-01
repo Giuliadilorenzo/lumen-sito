@@ -5,6 +5,9 @@
   'use strict';
   var main = document.getElementById('main');
   var C = window.LUMEN || {};
+  // Stessa app per due back office separati: /admin/ (Lumen) e /admin/marketing/.
+  var MKT = document.documentElement.dataset.ambito === 'marketing';
+  function url(path) { return '/api/admin/' + path + (MKT ? (path.indexOf('?') > -1 ? '&' : '?') + 'ambito=marketing' : ''); }
 
   // ---------- utilità ----------
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -27,7 +30,7 @@
   function toast(t, err) { var el = $('#toast'); el.textContent = t; el.className = 'toast show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(function () { el.className = 'toast'; }, 2800); }
 
   function api(path, opt) {
-    return fetch('/api/admin/' + path, Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, opt || {}))
+    return fetch(url(path), Object.assign({ credentials: 'same-origin', headers: { 'content-type': 'application/json' } }, opt || {}))
       .then(function (r) {
         if (r.status === 401) { main.innerHTML = emptyBox('Accesso scaduto', 'Ricarica la pagina per entrare di nuovo.'); throw new Error('401'); }
         return r.json().then(function (d) { if (!r.ok && d && d.errore) throw new Error(d.errore); return d; });
@@ -65,8 +68,8 @@
       $('#utente').textContent = r.utente || '';
       $('#avatar').textContent = (r.utente || 'L').charAt(0).toUpperCase();
       var bo = $('#b-ordini'); bo.textContent = r.daSpedire; bo.hidden = !r.daSpedire;
-      var br = $('#b-richieste'); br.textContent = r.richiesteNuove; br.hidden = !r.richiesteNuove;
-      var bs = $('#b-studio'); bs.textContent = r.studioNuovi; bs.hidden = !r.studioNuovi;
+      var br = $('#b-richieste'); if (br) br.textContent = r.richiesteNuove; if (br) br.hidden = !r.richiesteNuove;
+      var bs = $('#b-studio'); if (bs) bs.textContent = r.studioNuovi; if (bs) bs.hidden = !r.studioNuovi;
       return r;
     });
   }
@@ -84,9 +87,9 @@
       var todo = [];
       if (r.ordiniNuovi) todo.push(['#/ordini?f=ricevuto', 'var(--lime)', r.ordiniNuovi, r.ordiniNuovi === 1 ? 'ordine da evadere' : 'ordini da evadere']);
       var prep = r.daSpedire - r.ordiniNuovi; if (prep > 0) todo.push(['#/ordini?f=in_lavorazione', 'var(--cobalto-soft)', prep, prep === 1 ? 'ordine in preparazione da spedire' : 'ordini in preparazione da spedire']);
-      if (r.studioNuovi) todo.push(['#/studio?f=nuovo', 'var(--lime)', r.studioNuovi, r.studioNuovi === 1 ? 'nuovo contatto per lo Studio' : 'nuovi contatti per lo Studio']);
-      if (r.studioDaRicontattare) todo.push(['#/studio?f=ricontattare', 'var(--mand-soft)', r.studioDaRicontattare, r.studioDaRicontattare === 1 ? 'contatto dello Studio da risentire' : 'contatti dello Studio da risentire']);
-      if (r.richiesteNuove) todo.push(['#/richieste', 'var(--gomma-soft)', r.richiesteNuove, r.richiesteNuove === 1 ? 'richiesta nuova a cui rispondere' : 'richieste nuove a cui rispondere']);
+      if (MKT && r.studioNuovi) todo.push(['#/studio?f=nuovo', 'var(--lime)', r.studioNuovi, r.studioNuovi === 1 ? 'nuovo contatto per lo Studio' : 'nuovi contatti per lo Studio']);
+      if (MKT && r.studioDaRicontattare) todo.push(['#/studio?f=ricontattare', 'var(--mand-soft)', r.studioDaRicontattare, r.studioDaRicontattare === 1 ? 'contatto dello Studio da risentire' : 'contatti dello Studio da risentire']);
+      if (!MKT && r.richiesteNuove) todo.push(['#/richieste', 'var(--gomma-soft)', r.richiesteNuove, r.richiesteNuove === 1 ? 'richiesta nuova a cui rispondere' : 'richieste nuove a cui rispondere']);
       esauriti.forEach(function (p) { todo.push(['#/prodotti/' + encodeURIComponent(p.id), 'var(--mand-soft)', '!', esc(p.nome) + ' è esaurito']); });
       bassi.forEach(function (p) { todo.push(['#/prodotti/' + encodeURIComponent(p.id), '#FFF1C2', p.scorte, 'pezzi rimasti di ' + esc(p.nome)]); });
 
@@ -100,11 +103,15 @@
         '<div class="card"><div class="card-h" style="padding-bottom:6px"><h2>Da fare</h2></div><div class="todo">' +
         (todo.length ? todo.map(function (t) { return '<a href="' + t[0] + '"><span class="ic" style="background:' + t[1] + '">' + esc(t[2]) + '</span><span>' + t[3] + '</span><span class="go">›</span></a>'; }).join('') : '<p class="muted" style="padding:6px 18px 16px;margin:0">Tutto in ordine. Nessun ordine da evadere ✦</p>') +
         '</div></div>' +
+        (MKT ? '<div class="card card-b"><h2>I contatti</h2>' +
+        '<div class="kv"><span class="muted small">Nuovi dal modulo</span><b>' + r.studioNuovi + '</b></div>' +
+        '<div class="kv"><span class="muted small">Contatti email</span><b>' + r.iscritti + '</b></div>' +
+        '<hr class="hr"><a class="btn" href="#/studio">Apri i contatti</a></div>' :
         '<div class="card card-b"><h2>Il negozio</h2>' +
         '<div class="kv"><span class="muted small">Prodotti in vendita</span><b>' + prodotti.filter(function (p) { return p.stato === 'attivo'; }).length + ' attivi · ' + prodotti.filter(function (p) { return p.stato === 'in_arrivo'; }).length + ' in arrivo</b></div>' +
         '<div class="kv"><span class="muted small">Iscritti alla newsletter</span><b>' + r.iscritti + '</b></div>' +
         '<div class="kv"><span class="muted small">Carrello e pagamenti sul sito</span><b>' + (C.checkout === true ? '<span class="pill verde">Attivi</span>' : '<span class="pill giallo">Spenti</span> <span class="muted small">i pulsanti portano ad Amazon</span>') + '</b></div>' +
-        '<hr class="hr"><a class="btn" href="#/prodotti/nuovo">Aggiungi un prodotto</a></div>' +
+        '<hr class="hr"><a class="btn" href="#/prodotti/nuovo">Aggiungi un prodotto</a></div>') +
         '</div></div>';
       main.innerHTML = html;
 
@@ -120,7 +127,7 @@
           '<div class="kpi"><span>' + p[0] + '</span><b>' + eur(p[1]) + '</b></div>' +
           '<div class="kpi"><span>Ordini</span><b>' + p[2] + '</b></div>' +
           '<div class="kpi"><span>Valore medio ordine</span><b>' + (p[2] ? eur(p[1] / p[2]) : '–') + '</b></div>' +
-          '<div class="kpi"><span>Clienti</span><b>' + r.clienti + '</b><small>' + r.iscritti + (r.iscritti === 1 ? ' iscritto' : ' iscritti') + ' alla newsletter</small></div>';
+          '<div class="kpi"><span>Clienti</span><b>' + r.clienti + '</b><small>' + r.iscritti + (r.iscritti === 1 ? ' iscritto' : ' iscritti') + (MKT ? ' via email' : ' alla newsletter') + '</small></div>';
       }
       kpi(2);
       $('.periodi').addEventListener('click', function (e) { var b = e.target.closest('[data-periodo]'); if (!b) return; $$('[data-periodo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); kpi(Number(b.dataset.periodo)); });
@@ -164,7 +171,7 @@
   // ORDINI
   // =====================================================================
   function tabellaOrdini(list, compatta) {
-    if (!list.length) return emptyBox('Ancora nessun ordine', 'Appena qualcuno compra dallo shop, l’ordine compare qui.');
+    if (!list.length) return emptyBox('Ancora nessun ordine', MKT ? 'Appena qualcuno compra Creator Desk, l’ordine compare qui.' : 'Appena qualcuno compra dallo shop, l’ordine compare qui.');
     return '<div class="tbl-wrap"><table class="t"><thead><tr><th>Ordine</th><th>Data</th><th>Cliente</th><th class="num">Totale</th><th>Pagamento</th><th>Evasione</th>' + (compatta ? '' : '<th>Articoli</th>') + '</tr></thead><tbody>' +
       list.map(function (o) {
         return '<tr data-href="#/ordini/' + o.id + '"><td class="strong"><a href="#/ordini/' + o.id + '">#' + (1000 + o.id) + '</a></td><td class="muted">' + quando(o.creato_il) + '</td><td>' + esc(o.cliente_nome || o.cliente_email || '–') + '</td>' +
@@ -178,7 +185,7 @@
       var all = r.ordini, f = q.f || '', cerca = q.q || '';
       var tabs = [['', 'Tutti'], ['ricevuto', 'Da evadere'], ['in_lavorazione', 'In preparazione'], ['spedito', 'Spediti'], ['consegnato', 'Consegnati'], ['annullato', 'Annullati']];
       var count = function (k) { return k ? all.filter(function (o) { return o.stato === k; }).length : all.length; };
-      main.innerHTML = header('Ordini', '<a class="btn" href="' + '/api/admin/ordini?formato=csv' + '">Esporta CSV</a>') +
+      main.innerHTML = header('Ordini', '<a class="btn" href="' + url('ordini?formato=csv') + '">Esporta CSV</a>') +
         '<div class="card"><div class="tabs" role="group" aria-label="Filtra per stato">' + tabs.map(function (t) { var n = count(t[0]); return '<button type="button" data-f="' + t[0] + '" aria-pressed="' + (t[0] === f) + '">' + t[1] + (n && t[0] ? '<span class="n">' + n + '</span>' : '') + '</button>'; }).join('') + '</div>' +
         '<div class="filterbar"><input type="search" id="q" placeholder="Cerca per numero, cliente, email o prodotto" value="' + esc(cerca) + '" aria-label="Cerca negli ordini"></div><div id="lista"></div></div>';
       function draw() {
@@ -205,7 +212,7 @@
       var digitale = o.prodotto_linea === 'digitale';
       main.className = 'main narrow';
       main.innerHTML = header('#' + (1000 + o.id) + ' ' + pagamento(o) + ' ' + pill(STATI_O, o.stato), '<a class="btn" href="#/ordini/' + o.id + '" data-print>Stampa</a>', '#/ordini') +
-        '<p class="sub">' + quando(o.creato_il) + ' · dallo shop online</p>' +
+        '<p class="sub">' + quando(o.creato_il) + (MKT ? ' · Creator Desk</p>' : ' · dallo shop online</p>') +
         '<div class="grid2"><div>' +
         '<div class="card card-b"><h2>' + pill(STATI_O, o.stato) + '</h2>' +
         o.righe.map(function (l) { return '<div class="line">' + thumb(foto) + '<div><b>' + esc(l.nome) + '</b></div><span class="q">× ' + l.qty + '</span></div>'; }).join('') +
@@ -494,7 +501,7 @@
   }
   function vRichieste() {
     return api('richieste').then(function (r) {
-      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: ambassador, illustratori, sposi. Le richieste dello Studio sono in <a href="#/studio">Clienti Studio</a>.</p><div class="card">' +
+      main.innerHTML = header('Richieste') + '<p class="sub">Moduli dal sito: ambassador, illustratori, sposi.</p><div class="card">' +
         (!r.richieste.length ? emptyBox('Nessuna richiesta per ora', 'Qui arrivano i moduli compilati sul sito.') :
           '<div class="tbl-wrap"><table class="t"><thead><tr><th>Data</th><th>Tipo</th><th>Chi</th><th>Dettagli</th><th>Brevo</th><th>Stato</th></tr></thead><tbody>' +
           r.richieste.map(function (q) {
@@ -519,7 +526,7 @@
   function nomiListe(i) { return (i.liste || (i.newsletter ? '3' : '')).split(',').filter(Boolean).map(function (n) { return '<span class="pill' + (n === '3' ? ' lime' : '') + '">' + esc(LISTE[n] || 'Lista ' + n) + '</span>'; }).join(' '); }
   function vIscritti() {
     return api('iscritti').then(function (r) {
-      main.innerHTML = header('Newsletter', '<a class="btn" href="' + '/api/admin/iscritti?formato=csv' + '">Scarica CSV</a>') + '<p class="sub">' + r.iscritti.filter(function (i) { return i.newsletter; }).length + ' iscritti alla newsletter, ' + r.iscritti.length + ' contatti in tutto con liste d’attesa e challenge. Le email partono da Brevo.</p><div class="card">' +
+      main.innerHTML = header(MKT ? 'Contatti email' : 'Newsletter', '<a class="btn" href="' + url('iscritti?formato=csv') + '">Scarica CSV</a>') + '<p class="sub">' + (MKT ? r.iscritti.length + ' contatti tra calcolatore ed email di Lumen Studio.' : r.iscritti.filter(function (i) { return i.newsletter; }).length + ' iscritti alla newsletter, ' + r.iscritti.length + ' contatti in tutto con liste d’attesa e challenge.') + ' Le email partono da Brevo.</p><div class="card">' +
         (!r.iscritti.length ? emptyBox('Nessun iscritto ancora', '') :
           '<div class="filterbar"><input type="search" id="q" placeholder="Cerca email" aria-label="Cerca iscritti"></div><div class="tbl-wrap"><table class="t"><thead><tr><th>Email</th><th>Da pagina</th><th>Liste</th><th>Brevo</th><th>Data</th><th></th></tr></thead><tbody>' +
           r.iscritti.map(function (i) { return '<tr data-e="' + esc(i.email) + '"><td><b>' + esc(i.email) + '</b></td><td class="muted small">' + esc((i.fonte || '').replace(/^https?:\/\/[^/]+/, '')) + '</td><td>' + nomiListe(i) + '</td><td>' + (i.brevo_ok ? '<span class="pill verde">Ok</span>' : '<button class="btn btn-s" type="button" data-sync-iscritto="' + esc(i.email) + '">Riprova</button>') + '</td><td class="muted">' + giorno(i.creato_il) + '</td><td style="text-align:right"><button class="link small" type="button" data-elimina-iscritto>Elimina</button></td></tr>'; }).join('') + '</tbody></table></div>') + '</div>';
@@ -630,7 +637,7 @@
         riga(v.STRIPE_WEBHOOK_SECRET, 'Stripe, ricezione ordini', 'Salva gli ordini qui appena qualcuno paga.') +
         riga(d.brevo && d.brevo.ok, 'Brevo, email', 'Conferme d’ordine, email di spedizione, newsletter.') +
         riga(!!v.NOTIFICHE_EMAIL, 'Avviso nuovi ordini', v.NOTIFICHE_EMAIL ? 'Arriva a ' + esc(v.NOTIFICHE_EMAIL) : 'Indirizzo a cui avvisarti a ogni ordine.') +
-        riga(C.checkout === true, 'Carrello sul sito', C.checkout === true ? 'I clienti pagano direttamente sul sito.' : 'Spento: i pulsanti portano ad Amazon. Lo accendo io quando Stripe è pronto.') +
+        (MKT ? '' : riga(C.checkout === true, 'Carrello sul sito', C.checkout === true ? 'I clienti pagano direttamente sul sito.' : 'Spento: i pulsanti portano ad Amazon. Lo accendo io quando Stripe è pronto.')) +
         '</div><div class="card card-b"><h2>Prova le email</h2><p class="muted" style="margin-top:0">Manda un’email di prova all’indirizzo degli avvisi.</p><button class="btn" type="button" data-prova>Invia email di prova</button></div>';
       $('[data-prova]').addEventListener('click', function (e) { e.target.disabled = true; send('diagnostica', 'POST', {}).then(function (x) { toast(x.ok ? 'Email inviata' : 'Invio non riuscito', !x.ok); e.target.disabled = false; }).catch(function () { toast('Invio non riuscito', true); e.target.disabled = false; }); });
     });
@@ -641,13 +648,15 @@
   // =====================================================================
   function vCerca(q) {
     var t = (q.q || '').toLowerCase();
-    return Promise.all([api('ordini'), api('prodotti'), api('clienti')]).then(function (res) {
+    return Promise.all([api('ordini'), MKT ? api('studio') : api('prodotti'), api('clienti')]).then(function (res) {
       var o = res[0].ordini.filter(function (x) { return ('#' + (1000 + x.id) + ' ' + x.cliente_nome + ' ' + x.cliente_email + ' ' + articoli(x)).toLowerCase().indexOf(t) > -1; }).slice(0, 10);
-      var p = res[1].prodotti.filter(function (x) { return (x.nome + ' ' + x.linea).toLowerCase().indexOf(t) > -1; });
+      var s = (res[1].contatti || []).filter(function (x) { return ((x.nome || '') + ' ' + x.email + ' ' + (datiDi(x).sito || '')).toLowerCase().indexOf(t) > -1; });
+      var p = (res[1].prodotti || []).filter(function (x) { return (x.nome + ' ' + x.linea).toLowerCase().indexOf(t) > -1; });
       var c = res[2].clienti.filter(function (x) { return ((x.nome || '') + ' ' + x.email).toLowerCase().indexOf(t) > -1; }).slice(0, 10);
       main.innerHTML = header('Risultati per «' + esc(q.q || '') + '»') +
         '<div class="card"><div class="card-h" style="padding-bottom:12px"><h2>Ordini</h2></div>' + tabellaOrdini(o, true) + '</div>' +
-        '<div class="card card-b"><h2>Prodotti</h2>' + (p.length ? p.map(function (x) { return '<a class="line" style="text-decoration:none;color:inherit" href="#/prodotti/' + encodeURIComponent(x.id) + '">' + thumb(x.foto) + '<b>' + esc(x.nome) + '</b><span class="q">' + pill(STATI_P, x.stato) + '</span></a>'; }).join('') : '<span class="muted">Nessuno</span>') + '</div>' +
+        (MKT ? '<div class="card card-b"><h2>Clienti Studio</h2>' + (s.length ? s.map(function (x) { return '<a class="line" style="text-decoration:none;color:inherit" href="#/studio/' + x.id + '"><b>' + esc(x.nome || x.email) + '</b><span class="q">' + pill(FASI, x.fase) + '</span></a>'; }).join('') : '<span class="muted">Nessuno</span>') + '</div>' :
+        '<div class="card card-b"><h2>Prodotti</h2>' + (p.length ? p.map(function (x) { return '<a class="line" style="text-decoration:none;color:inherit" href="#/prodotti/' + encodeURIComponent(x.id) + '">' + thumb(x.foto) + '<b>' + esc(x.nome) + '</b><span class="q">' + pill(STATI_P, x.stato) + '</span></a>'; }).join('') : '<span class="muted">Nessuno</span>') + '</div>') +
         '<div class="card card-b"><h2>Clienti</h2>' + (c.length ? c.map(function (x) { return '<a class="line" style="text-decoration:none;color:inherit" href="#/clienti/' + encodeURIComponent(x.email) + '"><b>' + esc(x.nome || x.email) + '</b><span class="q">' + esc(x.email) + '</span></a>'; }).join('') : '<span class="muted">Nessuno</span>') + '</div>';
     });
   }
@@ -663,6 +672,9 @@
   }
   function route() {
     var r = parse(), s = r.seg;
+    // Vecchi link ai contatti del marketing: ora hanno il loro back office.
+    if (!MKT && s[0] === 'studio') { location.replace('/admin/marketing/' + location.hash); return; }
+    if (MKT && ['prodotti', 'sconti', 'richieste'].indexOf(s[0]) > -1) s = [];
     leaveGuard = null;
     var nav = s[0] || 'home';
     if (nav === 'cerca') nav = '';
@@ -680,8 +692,8 @@
       s[0] === 'impostazioni' ? vImpostazioni() : s[0] === 'cerca' ? vCerca(r.q) : vHome();
     v.then(function () {
       main.addEventListener('click', function (e) { var tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a,button,input,select')) location.hash = tr.dataset.href; });
-      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: 'Newsletter', studio: 'Clienti Studio', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
-      document.title = (t || 'Backoffice') + ' · lumen';
+      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: MKT ? 'Contatti email' : 'Newsletter', studio: 'Clienti Studio', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
+      document.title = (t || 'Backoffice') + (MKT ? ' · marketing' : ' · lumen');
       window.scrollTo(0, 0);
     }).catch(function (e) { if (e && e.message !== '401') main.innerHTML = '<div class="card">' + emptyBox('Qualcosa non ha funzionato', esc(e.message || 'Riprova tra poco.')) + '</div>'; });
   }

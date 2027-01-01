@@ -89,6 +89,7 @@ e carica le modifiche su GitHub.
   - `POST /api/richiesta` salva ogni richiesta nel database, la sincronizza con la lista CRM Brevo dedicata (7 matrimonio, 8 pubblicazione, 9 servizi autori, 10 collaborazioni) e aggiunge alla lista Newsletter lumen (#3) solo chi sceglie il consenso marketing facoltativo; conserva testo e data del consenso nei dati della richiesta.
   - `POST /api/stripe-webhook` salva gli ordini pagati (evento `checkout.session.completed`)
   - `/api/admin/*` dati del backoffice, solo per utenti autorizzati
+- **Backoffice:** due viste separate sullo stesso database, `/admin/` (solo Lumen) e `/admin/marketing/` (contatti Studio, Creator Desk, calcolatore). Cosa va dove è deciso in `functions/_lib/ambito.js`.
 - **Backoffice:** `/admin/`, protetto da **Cloudflare Access** (entri con la tua email e un codice). Le API admin verificano anche il token di Access.
 
 ### Variabili e segreti (Pages → lumen-sito → Impostazioni → Variabili e segreti)
