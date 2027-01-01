@@ -11,7 +11,7 @@ ST_CSS = "-b"
 # Marchio del sito, separato da Lumen: niente link, nomi o newsletter dello shop in queste pagine.
 ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
-ST_EMAIL = "ciao@ehilumen.com"
+ST_EMAIL = "ciao@dilorenzogiulia.com"
 
 ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli"), ("/prodotti-digitali/", "Prodotti digitali")]
 

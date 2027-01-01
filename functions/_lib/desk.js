@@ -5,7 +5,7 @@ export const studio='https://www.dilorenzogiulia.com'
 // Indirizzi precedenti: chi ha la pagina ancora aperta o un link già ricevuto deve poterli usare.
 export const studiVecchi=['https://marketing.ehilumen.com','https://studio.ehilumen.com']
 // Email pubblica del sito Marketing. Da cambiare insieme a ST_EMAIL in studio.py.
-export const STUDIO_EMAIL='ciao@ehilumen.com'
+export const STUDIO_EMAIL='ciao@dilorenzogiulia.com'
 // Guida all'uso in PDF, uguale per clienti e creator
 export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
