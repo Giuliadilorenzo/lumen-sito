@@ -1,3 +1,4 @@
+/* beige chiaro, 2/1/2027 */
 /* lumen · struttura a riquadri arrotondati (gennaio 2027). Vale su tutte le pagine di ehilumen.com tranne /gennaio/. */
 body.r.r.r{--g:12px;--rg:10px;--osso:#F7F2E9;--pad:clamp(20px,2.4vw,36px);--wrap:none;background:#fff}
 body.r.r.r .bar{margin:var(--g) var(--g) 0;border-radius:var(--rg);padding:10px 16px}
