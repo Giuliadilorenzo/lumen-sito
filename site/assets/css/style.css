@@ -1946,3 +1946,103 @@ body:not(.studio) .product-intro .foglio-cover img{background:#fff;border-radius
 .pcard .pimg-b>.cop-foglio{background:#fff;border-radius:8px;rotate:2deg}
 .fg-sped{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600}
 .fg-sped li::before{content:"✦";color:var(--cobalto);margin-right:7px}
+
+/* ============================================================
+   Stile lifestyle (gennaio 2027, PROVA): racconto per foto, fondi osso e grigio caldo,
+   Figtree leggero al posto dei titoli pesanti, cobalto come colore principale, lime e rosa solo come accenti. Non tocca body.studio.
+   ============================================================ */
+body:not(.studio,[data-page="gennaio"]){--latte:#F4F2EF;--lilla:#E6E3DD;--lime:#D6F27E;--gomma:#F7A8C8;--apri:#F4F2EF!important;--ink:#2A2A2C;--notte:#2A2A2C;--ink-2:#5C5954;--muted:#5C5954;--line:#DAD6CF;--r-lg:0px;--wrap:1640px}
+body:not(.studio,[data-page="gennaio"]) .bar{background:#D6F27E!important;color:#2A2A2C!important;font-weight:500;font-size:13px}
+body:not(.studio,[data-page="gennaio"]) .wm-spark{display:none}
+body:not(.studio,[data-page="gennaio"]) .nav{font-weight:500;font-size:15px}
+body:not(.studio,[data-page="gennaio"]) .top{border-image:none;background:none}
+body:not(.studio,[data-page="gennaio"]) :is(.h,.qz-q legend,.hand){font-family:"Figtree",system-ui,sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.08}
+body:not(.studio,[data-page="gennaio"]) .h-l{font-size:clamp(28px,2.9vw,42px)}
+body:not(.studio,[data-page="gennaio"]) .lab{font-weight:500;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink-2)!important}
+body:not(.studio,[data-page="gennaio"]) .jump-link{color:var(--ink);font-weight:500;text-decoration-thickness:1px}
+body:not(.studio,[data-page="gennaio"]) .jump-link:hover{color:var(--cobalto)}
+body:not(.studio,[data-page="gennaio"]) :is(.btn,.btn:hover){box-shadow:none;font-weight:600;font-size:16px}
+body:not(.studio,[data-page="gennaio"]) .newsletter .btn{background:var(--cobalto)}
+
+.h7{position:relative;display:grid;background:#BDBBB6}
+.h7>*{grid-area:1/1}
+.h7-foto img{display:block;width:100%;height:clamp(560px,calc(100svh - 112px),900px);object-fit:cover;object-position:78% 50%}
+.h7-copy{position:relative;width:100%;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:32px;pointer-events:none}
+.h7-copy a{pointer-events:auto}
+.h7-copy h1{font-size:clamp(38px,4.3vw,64px);line-height:1.04;margin:0 0 18px;color:#2A2A2C}
+.h7-copy .lead{margin:0;max-width:330px;font-size:18px;color:#2A2A2C}
+@media (max-width:800px){.h7-foto img{height:clamp(600px,calc(100svh - 110px),780px);object-position:50% 50%}.h7-copy{align-self:stretch;justify-content:space-between;padding-block:26px 28px}.h7-copy h1{font-size:36px;margin-bottom:10px}.h7-copy .lead{font-size:16px;max-width:290px}}
+
+body:not(.studio,[data-page="gennaio"]) .nd-art{aspect-ratio:4/5;background:#BDBAB4}
+body:not(.studio,[data-page="gennaio"]) .nd-art img{width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+body:not(.studio,[data-page="gennaio"]) .nd-card:hover .nd-art img{transform:scale(1.025)}
+body:not(.studio,[data-page="gennaio"]) .nd-grid{gap:40px 4px}
+body:not(.studio,[data-page="gennaio"]) .drops .nd-body{padding-right:18px}
+body:not(.studio,[data-page="gennaio"]) .nd-body h3{font-size:20px}
+body:not(.studio,[data-page="gennaio"]) .nd-txt{font-size:15.5px}
+body:not(.studio,[data-page="gennaio"]) .facts{gap:0}
+body:not(.studio,[data-page="gennaio"]) .facts span,body:not(.studio,[data-page="gennaio"]) .facts span:first-child{background:none;padding:0;color:var(--ink);font-weight:500;font-size:15px}
+body:not(.studio,[data-page="gennaio"]) .facts span+span::before{content:"·";margin:0 8px}
+
+body:not(.studio,[data-page="gennaio"]) .foto-piena .photo{aspect-ratio:2/1;object-position:50% 50%}
+body:not(.studio,[data-page="gennaio"]) .foto-piena .wrap{position:static;display:block;padding-block:24px 0}
+body:not(.studio,[data-page="gennaio"]) .fp-txt{max-width:none;flex-direction:row;justify-content:space-between;align-items:baseline;gap:14px}
+@media (max-width:800px){body:not(.studio,[data-page="gennaio"]) .foto-piena .photo{aspect-ratio:4/5}body:not(.studio,[data-page="gennaio"]) .fp-txt{flex-direction:column}}
+
+body:not(.studio,[data-page="gennaio"]) .porte a{font-size:clamp(30px,4vw,58px);padding:.28em 0;border-bottom:1px solid var(--line)}
+body:not(.studio,[data-page="gennaio"]) .porte a span{color:var(--ink)}
+body:not(.studio,[data-page="gennaio"]) .striscia b{font-weight:500}
+
+body:not(.studio,[data-page="gennaio"]) .qz-n{background:none;color:var(--ink-2);padding:0;font-weight:500;font-size:15px}
+body:not(.studio,[data-page="gennaio"]) .qz-o{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:none;font-weight:500;padding:18px 0}
+body:not(.studio,[data-page="gennaio"]) .qz-o:hover{background:none;box-shadow:none;transform:none;color:var(--cobalto);border-color:var(--cobalto)}
+body:not(.studio,[data-page="gennaio"]) .qz-opts{gap:0}
+body:not(.studio,[data-page="gennaio"]) .qz-res .hand{font-size:18px!important;color:var(--ink-2)!important}
+body:not(.studio,[data-page="gennaio"]) .qz-res img{transform:none;border-radius:2px}
+body:not(.studio,[data-page="gennaio"]) .foot-giant{overflow:hidden}
+body:not(.studio,[data-page="gennaio"]) .foot-giant svg{width:111.5%;max-width:none}
+
+/* accenti: lime su prezzi e barra, rosa su newsletter e bollini "novità" */
+body:not(.studio,[data-page="gennaio"]) .facts span:first-child{background:var(--lime);padding:3px 10px;border-radius:99px}
+body:not(.studio,[data-page="gennaio"]) .facts span+span::before{display:none}
+body:not(.studio,[data-page="gennaio"]) .facts span+span{padding:3px 0 3px 10px}
+body:not(.studio,[data-page="gennaio"]) .newsletter{background:var(--gomma);padding-block:clamp(48px,6vw,84px)}
+body:not(.studio,[data-page="gennaio"]) .newsletter .btn{background:#2A2A2C}
+body:not(.studio,[data-page="gennaio"]) .pprice{background:var(--lime);padding:3px 10px;border-radius:99px;font-weight:500!important}
+
+/* apertura delle schede: la scena a sinistra da bordo a bordo, l'acquisto a destra */
+body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena){padding-top:0;padding-bottom:0;position:relative}
+body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena) .crumb{position:absolute;z-index:2;margin:0;top:22px}
+body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena) .pdp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;gap:clamp(36px,6vw,96px);align-items:center}
+body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover:has(.scena){padding:0;margin:0 0 0 calc(-1*max(0px,(100vw - var(--wrap))/2) - var(--pad));align-self:stretch;display:block}
+body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover img.scena{width:100%;height:100%;max-height:calc(100svh - 100px);min-height:560px;object-fit:cover;border-radius:0;transform:none;box-shadow:none}
+body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena) .buy{padding-block:40px;max-width:520px}
+body:not(.studio,[data-page="gennaio"]) .price{font-weight:500;font-family:"Figtree",system-ui,sans-serif}
+@media (max-width:860px){body:not(.studio,[data-page="gennaio"]) .product-intro:has(.product-cover .scena) .pdp{grid-template-columns:1fr;gap:0}body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover:has(.scena) img.scena{width:100%!important;min-height:0;max-height:none;height:auto;aspect-ratio:5/6}body:not(.studio,[data-page="gennaio"]) .product-intro .product-cover:has(.scena){margin-inline:calc(50% - 50vw)}}
+
+/* catalogo */
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg{border-radius:0;background:#BDBAB4;border:0}
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg img.scena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;box-shadow:none}
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg:hover img.scena{transform:scale(1.025)}
+body:not(.studio,[data-page="gennaio"]) .shop-grid{column-gap:4px}
+body:not(.studio,[data-page="gennaio"]) .h-s{font-size:20px}
+body:not(.studio,[data-page="gennaio"]) .pbtn{background:var(--cobalto)}
+
+/* via i pastelli dai riquadri: tutto su grigio caldo */
+body:not(.studio,[data-page="gennaio"]) .aperto,body:not(.studio,[data-page="gennaio"]) .v47-prova,body:not(.studio,[data-page="gennaio"]) .due-band,body:not(.studio,[data-page="gennaio"]) .scelta .sc-due,body:not(.studio,[data-page="gennaio"]) .scelta .sc-carta,body:not(.studio,[data-page="gennaio"]) .feature{background:#E6E3DD}
+body:not(.studio,[data-page="gennaio"]) .v47-chat{background:#D6D2CA}
+body:not(.studio,[data-page="gennaio"]) .v47-tit{border-color:#BDB8AE}
+body:not(.studio,[data-page="gennaio"]) :is(.v47-tit small,.v47-istr){color:var(--ink-2)}
+body:not(.studio,[data-page="gennaio"]) .v47-s:hover{border-color:#BDB8AE}
+body:not(.studio,[data-page="gennaio"]) .v47-s.no{background:#EFEDE8;color:#77736C}
+body:not(.studio,[data-page="gennaio"]) .v47-regola{font-family:"Figtree",system-ui,sans-serif;font-weight:500}
+body:not(.studio,[data-page="gennaio"]) .pcard .pimg-tel{background:#BDBAB4}
+body:not(.studio,[data-page="gennaio"]) section:first-child:not(.hero6):not(:has(.product-cover .scena)){padding-top:clamp(32px,4vw,56px)}
+body:not(.studio,[data-page="gennaio"]) .shop-grid .pcard:not(.pquiz)>:not(.pimg){padding-right:16px}
+body:not(.studio,[data-page="gennaio"]) .pbtn.btn-line{background:none;border-color:var(--ink);color:var(--ink)}
+body:not(.studio,[data-page="gennaio"]) :is(h1,h2,h3,h4,legend,summary::after,.pprice,.cats-nav b,.trust b,.steps-mini b,.timeline b,.due-tot,.vo-tab,.vo-voce b,.vo-tot,.vo-num,.vo-pena,.cc-dentro figcaption b,.hub-head,.hub-band b,.amb-slot,.amb-n){font-family:"Figtree",system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.02em}
+body:not(.studio,[data-page="gennaio"]) .due-passi li::before{font:500 40px/1 "Figtree",sans-serif}
+body:not(.studio,[data-page="gennaio"]) .h-xl{font-size:clamp(38px,5.2vw,76px)}
+body:not(.studio,[data-page="gennaio"]) :is(.amb-hand,.hand){transform:none}
+body:not(.studio,[data-page="gennaio"]) :is(.res-cta,.bg-ink) .lab{color:var(--lime)!important}
+body:not(.studio,[data-page="gennaio"]) .pprice{width:fit-content;align-self:flex-start}

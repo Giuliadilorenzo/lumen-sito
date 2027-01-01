@@ -35,7 +35,7 @@ def v_compra(cls="btn btn-blu"): return add_btn("visualizzato-2347", cls, "Acqui
 vis = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {VIS["name"]}</p>
 <div class="pdp" data-view-content="visualizzato-2347" data-price="{VIS["price"]}">
-<div class="product-cover"><img src="/assets/img/{VIS["cover"]}" alt="Copertina di Visualizzato alle 23:47: l’orario in blu con due occhi al posto dei due punti, una chat censurata e una griglia di indizi" width="1020" height="1530" fetchpriority="high"></div>
+<div class="product-cover">{scena("visualizzato-2347", "Copertina di Visualizzato alle 23:47: l’orario in blu con due occhi al posto dei due punti, una chat censurata e una griglia di indizi", True)}</div>
 <div class="buy">
 <p class="lab">Lumen Giochi · Libro di enigmi</p>
 <h1 class="h h-l">{VIS["name"]}</h1>

@@ -34,7 +34,7 @@ def pcard(pid):
     badge = bollino("#F7A8C8", "novità", "bollino badge-b", 74) if pid in NUOVE else ""
     btn = (add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello", URLS[pid], "Su Amazon a breve") if pid in NUOVE else add_btn(pid, "btn btn-ink pbtn", "Aggiungi al carrello")) if live else f'<a class="btn btn-line pbtn" href="{URLS[pid]}#acquista">Avvisami all’uscita</a>'
     return f'''<article class="pcard" data-pid="{pid}" data-cat="{" ".join(x for x in (p["line"], EXTRA_CAT.get(pid), "" if live else "arrivo") if x)}">
-<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{badge}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" loading="lazy"></a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{badge}{scena(pid, "Copertina di " + p["name"])}</a>
 <p class="lab">{CAT.get(p["line"], p["line"].capitalize())}{"" if live else " · in arrivo"}</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"]}</a></h3>
 <p>{p["subtitle"]}</p>
@@ -69,7 +69,7 @@ def TEASER_MATR(): return tcard("/matrimonio/", "Matrimonio", "Agende e libri pe
 def card_nuova(pid):
     p = PRODUCTS[pid]
     return f'''<article class="pcard" data-cat="giochi">
-<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino("#F7A8C8", "novità", "bollino badge-b", 74)}<img src="/assets/img/{p["cover"]}" alt="Copertina di {p["name"]}" width="1020" height="1530" loading="lazy"></a>
+<a class="pimg pimg-b" href="{URLS[pid]}" tabindex="-1">{bollino("#F7A8C8", "novità", "bollino badge-b", 74)}{scena(pid, "Copertina di " + p["name"])}</a>
 <p class="lab">Giochi</p>
 <h3 class="h h-s"><a href="{URLS[pid]}">{p["name"].replace("è stata lei", "è&nbsp;stata&nbsp;lei")}</a></h3>
 <p>{p["subtitle"]}</p>
@@ -144,10 +144,10 @@ def drops_section():
     return f'''<section class="drops nd" id="drop" aria-labelledby="titolo-drop"><div class="wrap">
 <div class="row-head"><div class="stack" style="gap:8px"><p class="lab" style="margin:0;color:var(--cobalto)">Novità</p><h2 class="h h-l" id="titolo-drop">Appena uscite.</h2></div><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
 <div class="nd-grid">
-{drop_card(URLS["visualizzato-2347"], "/assets/img/" + VIS["cover"], "Copertina di Visualizzato alle 23:47, libro di enigmi di Lumen", 1020, 1530, "#E9E4FA", "Libro di enigmi", "Visualizzato alle 23:47", "Cinquanta piccoli casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", [eur(VIS["price"]), "50 enigmi"], compra("visualizzato-2347"), f'<a class="jump-link" href="{URLS["visualizzato-2347"]}">Guarda dentro</a>')}
-{drop_card(URLS["venerdi-1759"], "/assets/img/" + VEN["cover"], "Copertina di Venerdì, 17:59, libro di enigmi in ufficio di Lumen", 1020, 1530, "#DDF1E6", "Libro di enigmi", "Venerdì, 17:59", "Una lasagna sparita, un termostato a 16 gradi: cinquanta misteri d’ufficio da risolvere con la logica.", [eur(VEN["price"]), "50 enigmi"], compra("venerdi-1759"), f'<a class="jump-link" href="{URLS["venerdi-1759"]}">Guarda dentro</a>')}
-{drop_card(URLS["lato-a-lato-b"], "/assets/img/drop/agenda-lato-vinile-a.jpg", "Copertina di Lato A / Lato B, edizione Vinile", 700, 1113, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>', img_b="/assets/img/drop/agenda-lato-vinile-b.jpg")}
-{drop_card(URLS["uno-due-tre-corea"], "/assets/img/" + COR["cover"], "Copertina di Uno, due, tre, Corea!, diario di viaggio di Lumen", 700, 1081, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
+{drop_card(URLS["visualizzato-2347"], "/assets/img/soft-visualizzato.jpg", "Visualizzato alle 23:47, libro di enigmi di Lumen, in piedi su fondo grigio", 864, 1080, "#E9E4FA", "Libro di enigmi", "Visualizzato alle 23:47", "Cinquanta piccoli casi d’amore moderno: leggi le chat, incroci gli orari, scopri chi mente.", [eur(VIS["price"]), "50 enigmi"], compra("visualizzato-2347"), f'<a class="jump-link" href="{URLS["visualizzato-2347"]}">Guarda dentro</a>')}
+{drop_card(URLS["venerdi-1759"], "/assets/img/soft-venerdi.jpg", "Venerdì, 17:59, libro di enigmi in ufficio di Lumen, in piedi su fondo grigio", 864, 1080, "#DDF1E6", "Libro di enigmi", "Venerdì, 17:59", "Una lasagna sparita, un termostato a 16 gradi: cinquanta misteri d’ufficio da risolvere con la logica.", [eur(VEN["price"]), "50 enigmi"], compra("venerdi-1759"), f'<a class="jump-link" href="{URLS["venerdi-1759"]}">Guarda dentro</a>')}
+{drop_card(URLS["lato-a-lato-b"], "/assets/img/soft-lato.jpg", "Agenda Lato A / Lato B, edizione Vinile, in piedi su fondo grigio", 864, 1080, "#FCE6EE", "Agenda non datata", "Lato A / Lato B", "Da un lato le cose da fare, dall’altro quelle da vivere. Quando vuoi cambiare lato, giri l’agenda.", [eur(LAB["price"]), "208 pagine"], compra("lato-a-lato-b"), f'<a class="jump-link" href="{URLS["lato-a-lato-b"]}">Guarda dentro</a>')}
+{drop_card(URLS["uno-due-tre-corea"], "/assets/img/soft-corea.jpg", "Diario di viaggio Uno, due, tre, Corea! di Lumen, in piedi su fondo grigio", 864, 1080, "#E6EBFC", "Diario di viaggio", "Uno, due, tre, Corea!", "Trenta giorni su doppia pagina, i quattro scatti della cabina foto e un timbro per ogni posto.", [eur(COR["price"]), "128 pagine"], compra("uno-due-tre-corea"), f'<a class="jump-link" href="{URLS["uno-due-tre-corea"]}">Guarda dentro</a>')}
 </div></div></section>'''
 
 # ---------- home: quiz "scegli il tuo anno" ----------
@@ -183,33 +183,32 @@ def quiz_section():
 </div></div></section>'''
 
 # ---------- home: porte verso le categorie ----------
-PORTE = [("Per i conti", "/shop/#per-i-soldi"), ("Per le giornate", "/linee/agende/"), ("Per giocare", "/linee/giochi/"), ("Per partire", URLS["uno-due-tre-corea"])]
+PORTE = [("per i conti", "/shop/#per-i-soldi"), ("per le giornate", "/linee/agende/"), ("per giocare", "/linee/giochi/"), ("per partire", URLS["uno-due-tre-corea"])]
 def porte_section():
     voci = "".join(f'<li><a class="h" href="{u}">{t}<span aria-hidden="true">→</span></a></li>' for t, u in PORTE)
     return f'''<section class="wrap porte" id="linee" aria-labelledby="titolo-cat"><h2 class="lead" id="titolo-cat">Per cosa ti serve?</h2><ul>{voci}</ul></section>'''
 
 # ---------- home: dentro i quaderni ----------
-SETT = [("foto-kakebo-aperto", "Due mani compilano la pagina di gennaio del Kakebo 2027, con un caffè e un evidenziatore lime", K_URL, "Kakebo 2027"),
-        ("foto-lato-a-settimana", "La settimana di Lato A / Lato B compilata a mano, con una tazza di caffè sul tavolo", URLS["lato-a-lato-b"], "Lato A / Lato B"),
-        ("foto-corea-giorno", "Il primo giorno del diario Uno, due, tre, Corea! compilato, con le foto della cabina e il timbro di Bukchon", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
+SETT = [("soft-dentro-kakebo", "Il Kakebo 2027 aperto sulla pagina di gennaio, su fondo grigio caldo", K_URL, "Kakebo 2027"),
+        ("soft-dentro-lato", "L’agenda Lato A / Lato B aperta sulla settimana, su fondo marrone", URLS["lato-a-lato-b"], "Lato A / Lato B"),
+        ("soft-dentro-corea", "Il diario Uno, due, tre, Corea! aperto sul primo giorno, su fondo grigio", URLS["uno-due-tre-corea"], "Uno, due, tre, Corea!")]
 def settimana_section():
     foto3 = "".join(f'<a href="{u}">{foto(f, alt, sizes="(max-width: 800px) 80vw, 33vw")}<b>{nome}</b></a>' for f, alt, u, nome in SETT)
     return f'''<section class="dentro-foto" aria-labelledby="titolo-sett"><h2 class="wrap h h-l" id="titolo-sett">Una penna e si comincia.</h2><div class="striscia">{foto3}</div></section>'''
 # Apertura della home: un prodotto, una domanda, un pulsante. Il Kakebo resta qui fino a metà gennaio,
 # poi si cambiano titolo, frase, link e copertina con il prodotto da spingere.
-home = f'''<section class="hero6" aria-labelledby="titolo-home"><div class="wrap h6-grid">
-<div class="h6-copy">
-<h1 class="h" id="titolo-home">Dove sono finiti <em>i soldi?</em></h1>
-<p class="lead">Con il Kakebo 2027 lo sai. Bastano una penna e due minuti la sera.</p>
+home = f'''<section class="hero6 h7" aria-labelledby="titolo-home">
+<a class="h7-foto" href="{K_URL}" tabindex="-1"><picture><source media="(max-width: 800px)" srcset="/assets/img/soft-apertura-m.jpg" width="1080" height="1800"><img src="/assets/img/soft-apertura.jpg" width="2400" height="1260" alt="Un Kakebo 2027 gigante appoggiato alla parete, con una scala di legno davanti" fetchpriority="high"></picture></a>
+<div class="wrap h7-copy">
+<div><h1 class="h" id="titolo-home">dove sono finiti<br>i soldi?</h1>
+<p class="lead">Con il Kakebo 2027 lo sai. Bastano una penna e due minuti la sera.</p></div>
 <div class="h6-act"><a class="btn btn-blu" href="{K_URL}">Scopri il Kakebo</a><a class="jump-link" href="/shop/">Tutto lo shop</a></div>
-</div>
-<a class="h6-book" href="{K_URL}" tabindex="-1"><img src="/assets/img/{K["cover"]}" srcset="/assets/img/kakebo-copertina-640.jpg 640w, /assets/img/{K["cover"]} 919w" sizes="(max-width: 800px) 62vw, 400px" width="919" height="1388" alt="Copertina del Kakebo 2027 di Lumen, blu cobalto con uno scontrino" fetchpriority="high"></a>
 </div></section>
 {drops_section()}
 
-<section class="foto-piena" aria-labelledby="titolo-regalo"><a href="/shop/">
-{foto("foto-regalo", "Il Kakebo 2027 e Caso Chiuso legati da un nastro rosa, tra luci e rametti di abete, con un caffè", sizes="100vw")}
-<span class="wrap"><span class="fp-txt"><h2 class="h h-l" id="titolo-regalo">Un regalo che si usa tutto l’anno.</h2><span class="jump-link">Scegli dallo shop</span></span></span>
+<section class="foto-piena" aria-labelledby="titolo-sera"><a href="/shop/">
+{foto("soft-sera", "Una persona sdraiata sul letto con un cuscino sul viso, le mani con lo smalto rosso appoggiate sopra", sizes="100vw")}
+<span class="wrap"><span class="fp-txt"><h2 class="h h-l" id="titolo-sera">com’è andata oggi? scrivilo, poi dormi.</h2><span class="jump-link">Scegli dallo shop</span></span></span>
 </a></section>
 
 {porte_section()}
@@ -251,7 +250,7 @@ k_status = "Lumen Agende · disponibile" if K_LIVE else "Lumen Agende · in arri
 kakebo = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/agende/">Agende e planner</a> / Kakebo 2027</p>
 <div class="pdp" data-view-content="kakebo-2027" data-price="{K["price"]}">
-<div class="product-cover k-cover"><img src="/assets/img/{K["cover"]}" alt="Copertina del Kakebo 2027: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate" width="919" height="1388" fetchpriority="high"></div>
+<div class="product-cover k-cover">{scena("kakebo-2027", "Copertina del Kakebo 2027: titolo bianco e lime su fondo blu e uno scontrino con le spese colorate", True)}</div>
 <div class="buy">
 <p class="lab">{k_status}</p>
 <h1 class="h h-l">Kakebo 2027.</h1>
@@ -421,7 +420,7 @@ def nuova_pdp(pid, crumb, lab, lead, points, alt_cover, cw, ch, pages_imgs, faq,
     body = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/agende/">Agende e planner</a> / {p["name"]}</p>
 <div class="pdp" data-view-content="{pid}" data-price="{p["price"]}">
-<div class="product-cover"><img src="/assets/img/{p["cover"]}" alt="{alt_cover}" width="{cw}" height="{ch}" fetchpriority="high"></div>
+<div class="product-cover">{scena(pid, alt_cover, True)}</div>
 <div class="buy">
 <p class="lab">{lab}</p>
 <h1 class="h h-l">{p["name"]}</h1>

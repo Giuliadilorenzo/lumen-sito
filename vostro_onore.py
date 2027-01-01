@@ -31,7 +31,7 @@ o_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a 
 vo = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {VO["name"]}</p>
 <div class="pdp" data-view-content="vostro-onore" data-price="{VO["price"]}">
-<div class="product-cover"><img src="/assets/img/{VO["cover"]}" alt="Copertina di Vostro Onore, è stata lei: un fascicolo rosa con la foto di una felpa, l’elenco delle accuse e il timbro “colpevole”" width="1020" height="1530" fetchpriority="high"></div>
+<div class="product-cover">{scena("vostro-onore", "Copertina di Vostro Onore, è stata lei: un fascicolo rosa con la foto di una felpa, l’elenco delle accuse e il timbro “colpevole”", True)}</div>
 <div class="buy">
 <p class="lab">Lumen Giochi · Libro gioco</p>
 <h1 class="h h-l">{VO_NOME}</h1>

@@ -32,7 +32,7 @@ m_faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a 
 um = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {UM["name"]}</p>
 <div class="pdp" data-view-content="venerdi-1759" data-price="{UM["price"]}">
-<div class="product-cover"><img src="/assets/img/{UM["cover"]}" alt="Copertina di Venerdì, 17:59: una tazza blu su fondo menta, due occhi che spuntano dal caffè e un’etichetta rossa con scritto 50 enigmi in ufficio" width="1020" height="1530" fetchpriority="high"></div>
+<div class="product-cover">{scena("venerdi-1759", "Copertina di Venerdì, 17:59: una tazza blu su fondo menta, due occhi che spuntano dal caffè e un’etichetta rossa con scritto 50 enigmi in ufficio", True)}</div>
 <div class="buy">
 <p class="lab">Lumen Giochi · Libro di enigmi</p>
 <h1 class="h h-l">{UM["name"]}</h1>

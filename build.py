@@ -38,7 +38,8 @@ def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
             f'<span class="bollino-in">{inner}</span></span>')
 
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
-FOTO = {"foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
+FOTO = {"soft-sera": (2400, 1200), "soft-dentro-kakebo": (1080, 1350), "soft-dentro-lato": (1080, 1350), "soft-dentro-corea": (1080, 1350),
+        "foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
         "foto-caffe-scontrini": (1100, 1375), "foto-kakebo-tavolo-v": (940, 1175),
         **{n: (1100, 1375) for n in ("foto-corea-caffe", "foto-corea-giorno", "foto-corea-passaporto", "foto-lato-a-settimana", "foto-lato-a-croissant", "foto-lato-a-scrivania", "foto-lato-b-serate", "foto-lato-b-divano")}}
@@ -48,6 +49,23 @@ def foto(name, alt, cls="photo", sizes="(max-width: 800px) 100vw, 50vw", eager=F
     load = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
     return (f'<img class="{cls}" src="/assets/img/{name}.jpg" srcset="/assets/img/{name}-800.jpg {small}w, /assets/img/{name}.jpg {w}w" '
             f'sizes="{sizes}" width="{w}" height="{h}" alt="{alt}" {load}>')
+
+# Scene 3D delle copertine vere (stile lifestyle, gennaio 2027): schede, catalogo e home.
+SCENE = {"kakebo-2027": "soft-kakebo", "caso-chiuso": "soft-caso", "visualizzato-2347": "soft-visualizzato", "venerdi-1759": "soft-venerdi",
+         "vostro-onore": "soft-vostro", "lato-a-lato-b": "soft-lato", "uno-due-tre-corea": "soft-corea"}
+def scena(pid, alt, hero=False):
+    n = SCENE[pid]
+    load = 'fetchpriority="high"' if hero else 'loading="lazy"'
+    return (f'<img class="scena" src="/assets/img/{n}.jpg" srcset="/assets/img/{n}-640.jpg 640w, /assets/img/{n}.jpg 1350w" '
+            f'sizes="(max-width: 860px) {"100vw" if hero else "50vw"}, {"50vw" if hero else "25vw"}" width="1350" height="1688" alt="{alt}" {load}>')
+# Titoli di sezione in minuscolo: cambia solo la prima lettera, i nomi propri restano.
+NOMI = ("Kakebo", "Lato", "Uno,", "Caso", "Vostro", "Venerdì", "Visualizzato", "Google", "Marta", "Luca", "Villa", "Gennaio,", "Corea", "Foglio", "Vita", "Creator", "Lumen")
+def titoli_minuscoli(html):
+    def f(m):
+        t = m[2]
+        t = _re.sub(r'(?<=[.?!] )(?!%s)[A-ZÈ]' % "|".join(NOMI), lambda x: x[0].lower(), t)
+        return m[1] + (t if t.startswith(NOMI) else t[0].lower() + t[1:])
+    return _re.sub(r'(<h[123] (?:id="[^"]*" )?class="(?:[^"]* )?h(?: [^"]*)?"[^>]*>[«“]?)([^<]+)', f, html)
 
 PRODUCTS = {
     "kakebo-2027": {
@@ -165,7 +183,7 @@ CART_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke=
 def header(path):
     items = "".join(f'<a href="{h}"{" aria-current=\"page\"" if path.startswith((h, *NAV_FIGLIE.get(h, ()))) else ""}>{t}</a>' for h, t in NAV)
     if path in ("/", "/risorse/"):
-        bar = '<a class="bar" href="/gennaio/">Gennaio, facciamo i conti. ✦ 30 giorni gratis →</a>'
+        bar = '<a class="bar" href="/gennaio/">Gennaio, facciamo i conti. 30 giorni gratis →</a>'
     elif path == "/gennaio/":
         bar = '<a class="bar" href="#giorni">Vai al calendario dei 30 giorni ↓</a>'
     elif path.startswith("/kakebo-2027/"):
@@ -230,8 +248,10 @@ def page(path, title, desc, body, key="", og=None, extra=""):
     html = head(title, desc, path, og, extra) + f'\n<body data-page="{key}">\n' + header(path) + '\n<main id="contenuto">\n' + body + '\n</main>\n' + (_re.sub(r'<div class="welcome" hidden>.*?(?=<script src="/assets/js/main)', '', FOOTER, flags=_re.S) if key == 'gennaio' else FOOTER)
     out = os.path.join(ROOT, path.strip("/"), "index.html") if path != "/404" else os.path.join(ROOT, "404.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    # versione soft: i bollini disegnati in linea prendono i pastelli più chiari (come le variabili in style.css)
-    html = html.replace('fill="#F7A8C8"', 'fill="#F6BFD3"').replace('fill="#D6F27E"', 'fill="#E4F3AE"')
+    if key == "gennaio":  # pagina delle inserzioni della challenge: resta com'era finché la campagna è attiva
+        html = html.replace('fill="#F7A8C8"', 'fill="#F6BFD3"').replace('fill="#D6F27E"', 'fill="#E4F3AE"')
+    else:
+        html = titoli_minuscoli(html)
     open(out, "w", encoding="utf-8").write(html)
     return path
 
@@ -285,7 +305,7 @@ specs = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in P["
 pdp = f'''<section class="wrap product-intro">
 <p class="crumb"><a href="/">Home</a> / <a href="/linee/giochi/">Giochi</a> / {P["name"]}</p>
 <div class="pdp" data-view-content="caso-chiuso" data-price="{P["price"]}">
-<div class="product-cover"><img src="/assets/img/{P["cover"]}" alt="Copertina di Caso Chiuso: titolo nero e impronta digitale su fondo giallo" width="935" height="1210" fetchpriority="high"></div>
+<div class="product-cover">{scena("caso-chiuso", "Copertina di Caso Chiuso: titolo nero e impronta digitale su fondo giallo", True)}</div>
 <div class="buy">
 <p class="lab">Lumen Giochi · Libro di enigmi</p>
 <h1 class="h h-l">{P["name"]}</h1>
