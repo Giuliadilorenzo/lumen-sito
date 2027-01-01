@@ -1,4 +1,5 @@
 import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, BREVO_REQUEST_LISTS, listaConsenso, esc } from '../_lib/util.js';
+import { STUDIO_EMAIL } from '../_lib/desk.js';
 import { iscrivi } from '../_lib/iscrizioni.js';
 import { emailRichiestaStudio } from '../_lib/email-studio.js';
 
@@ -50,7 +51,7 @@ export async function onRequestPost({ request, env }) {
   if (tipo === 'studio') {
     try {
       const altre = await env.DB.prepare("SELECT COUNT(*) n FROM richieste WHERE tipo = 'studio' AND email = ? AND id <> ? AND creato_il > datetime('now', '-1 day')").bind(email, id).first();
-      const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', ...emailRichiestaStudio(nome) });
+      const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: STUDIO_EMAIL, ...emailRichiestaStudio(nome) });
       dati.risposta_automatica = inviata ? 'inviata' : altre.n ? 'già inviata nelle ultime 24 ore' : 'non inviata';
     } catch {
       dati.risposta_automatica = 'non inviata';

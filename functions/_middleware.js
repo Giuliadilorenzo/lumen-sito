@@ -28,7 +28,7 @@ export async function onRequest(context) {
     const percorso = url.pathname.startsWith('/studio/') ? url.pathname.slice(7) : url.pathname;
     return Response.redirect('https://' + STUDIO + percorso + url.search, 301);
   }
-  // Lumen Studio: www.dilorenzogiulia.com mostra le pagine della cartella /studio/
+  // Sito Marketing: www.dilorenzogiulia.com mostra le pagine della cartella /studio/
   // (moduli e risorse condivisi con il sito principale).
   if (url.hostname === STUDIO) {
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
@@ -58,7 +58,7 @@ function trasferisciCalcolatore(search) {
   const nuovo = 'https://' + STUDIO + '/calcolatore-reel/' + search;
   const testo = JSON.stringify(nuovo).replace(/</g, '\\u003c');
   const attributo = nuovo.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
-  return new Response(`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Calcolatore | Lumen Studio</title>
+  return new Response(`<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Calcolatore | Giulia Di Lorenzo</title>
 <script>(function(){var u=${testo},d=null;try{d=localStorage.getItem('lumen-calcolatore-reel')}catch(e){}location.replace(u+(d?'#dati='+encodeURIComponent(d):''))})()</script></head>
 <body><p>Il calcolatore ha un nuovo indirizzo: <a href="${attributo}">aprilo qui</a>.</p></body></html>`, {
     headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' },

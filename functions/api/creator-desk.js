@@ -1,4 +1,4 @@
-import {studio,studiVecchi,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
+import {studio,STUDIO_EMAIL,studiVecchi,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
 const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',...headers}})
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
 // eventID = id della sessione Stripe, lo stesso dell'evento lato server: Meta tiene un solo acquisto.
@@ -15,7 +15,7 @@ export async function onRequest({request:r,env}){
  if(!open||!env.STRIPE_SECRET_KEY||!env.STRIPE_WEBHOOK_SECRET||!env.BREVO_API_KEY||!env.BREVO_SENDER||!(await db.prepare('SELECT version FROM desk_files WHERE version=?').bind(version).first()))return reply('Vendita non disponibile',503)
  const fd=await r.formData()
  if(fd.get('accept')!=='yes')return reply('Verifica le condizioni',400)
- const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':'creator-desk-v1','metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':'2970','line_items[0][price_data][product_data][name]':'Creator Desk • Lumen Studio','line_items[0][quantity]':'1',success_url:studio+'/api/creator-desk?order={CHECKOUT_SESSION_ID}',cancel_url:studio+'/creator-desk/','billing_address_collection':'required'})
+ const f=new URLSearchParams({mode:'payment','allowed_payment_method_types[0]':'card','metadata[item]':'creator-desk-v1','metadata[terms]':'v1','line_items[0][price_data][currency]':'eur','line_items[0][price_data][unit_amount]':'2970','line_items[0][price_data][product_data][name]':'Creator Desk','line_items[0][quantity]':'1',success_url:studio+'/api/creator-desk?order={CHECKOUT_SESSION_ID}',cancel_url:studio+'/creator-desk/','billing_address_collection':'required'})
  // Solo con il consenso ai cookie di marketing: dati per inviare l'acquisto a Meta (Conversions API) dopo il pagamento.
  if(fd.get('mk')==='si'){
   f.set('metadata[mk]','si')
@@ -44,8 +44,8 @@ export async function onRequest({request:r,env}){
     if(response.ok){const s=await response.json();if(s.id===id&&s.status==='complete'){await deliver(s,env);row=await lookup()}}
    }catch{}
  }
- if(row)return reply('<meta charset=utf-8><title>Lumen Studio</title><main style="font:22px system-ui;padding:8%"><h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p><a href="'+guida+'" target="_blank" rel="noopener">Apri la guida all’uso (PDF)</a></p><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+pixel(id),200,{'Content-Type':'text/html;charset=utf-8'})
- return reply('<meta charset=utf-8><title>Lumen Studio</title><p>Attendiamo la conferma di Stripe. <button onclick="location.reload()">Ricontrolla</button></p><p>Controlla la tua email. Se hai già pagato, non pagare di nuovo e scrivi a ciao@ehilumen.com.</p>',202,{'Content-Type':'text/html;charset=utf-8'})
+ if(row)return reply('<meta charset=utf-8><title>Creator Desk | Giulia Di Lorenzo</title><main style="font:22px system-ui;padding:8%"><h1>Pagamento ricevuto.</h1><a href="?key='+row.token+'">Scarica Creator Desk</a><p><a href="'+guida+'" target="_blank" rel="noopener">Apri la guida all’uso (PDF)</a></p><p>Apri il file sul computer e conserva il backup dei dati.</p></main>'+pixel(id),200,{'Content-Type':'text/html;charset=utf-8'})
+ return reply('<meta charset=utf-8><title>Creator Desk | Giulia Di Lorenzo</title><p>Attendiamo la conferma di Stripe. <button onclick="location.reload()">Ricontrolla</button></p><p>Controlla la tua email. Se hai già pagato, non pagare di nuovo e scrivi a '+STUDIO_EMAIL+'.</p>',202,{'Content-Type':'text/html;charset=utf-8'})
  }
  if(!p.has('key'))return reply('Link richiesto',404)
  const row=await db.prepare("SELECT f.content FROM desk_sales s JOIN desk_files f ON s.version=f.version JOIN ordini o ON o.stripe_session=s.session WHERE s.token=? AND o.stato NOT IN ('annullato','rimborsato')").bind(p.get('key')).first()

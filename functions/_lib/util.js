@@ -56,12 +56,13 @@ export async function brevoRequestContact(env, email, tipo, marketing = false) {
   return brevoUpsertContact(env, email, {}, [listId, ...(marketing && listaConsenso(tipo) ? [listaConsenso(tipo)] : [])]);
 }
 
-export async function brevoEmail(env, { to, name, subject, html, mittente = 'lumen' }) {
+// da: indirizzo del mittente, se diverso da quello di Lumen (il sito Marketing usa BREVO_SENDER_STUDIO, da impostare dopo aver autenticato il dominio).
+export async function brevoEmail(env, { to, name, subject, html, mittente = 'lumen', da, rispondi }) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !to) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: { email: env.BREVO_SENDER, name: mittente }, to: [{ email: to, name: name || to }], subject, htmlContent: html }),
+    body: JSON.stringify({ sender: { email: da || env.BREVO_SENDER, name: mittente }, ...(rispondi ? { replyTo: { email: rispondi } } : {}), to: [{ email: to, name: name || to }], subject, htmlContent: html }),
   });
   return r.ok;
 }

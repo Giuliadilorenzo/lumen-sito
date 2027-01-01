@@ -177,3 +177,8 @@ body.studio.studio .chi h2{font-size:clamp(36px,4.6vw,72px);letter-spacing:-.045
 body.studio.studio .chi p{margin:0;font-size:clamp(17px,1.3vw,20px);line-height:1.5;max-width:30em}
 body.studio.studio .chi .btn{margin-top:10px}
 @media(max-width:760px){body.studio.studio main>.chi{grid-template-columns:1fr}body.studio.studio .chi h2{margin-bottom:8px}}
+
+/* privacy e cookie */
+body.studio.studio main>.lg h1{font-size:clamp(38px,5vw,76px);margin:0 0 clamp(30px,4vw,56px)}
+body.studio.studio main>.lg h2{font-size:22px;letter-spacing:-.02em;margin:30px 0 8px}
+body.studio.studio main>.lg p{max-width:44em;margin:0;color:var(--ink-2)}
