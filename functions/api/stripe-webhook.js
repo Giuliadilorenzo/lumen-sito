@@ -5,6 +5,7 @@ import { ITEM as SERVIZIO, registraServizio } from '../_lib/servizi.js';
 // Riceve da Stripe la conferma di pagamento e salva l'ordine.
 // Variabile richiesta: STRIPE_WEBHOOK_SECRET (whsec_...).
 import { json, brevoEmail, brevoAddContact, esc } from '../_lib/util.js';
+import { mailOrdine } from '../_lib/mail-testi.js';
 import { ensureSchema } from '../_lib/schema.js';
 
 async function verify(body, header, secret) {
@@ -65,8 +66,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (cd.email) {
     await brevoEmail(env, {
-      to: cd.email, name: cd.name, subject: 'Abbiamo ricevuto il tuo ordine ✦',
-      html: `<p>Ciao ${esc(cd.name || '')},</p><p>grazie per il tuo ordine${prodotto ? ` di <b>${esc(prodotto.nome)}</b>` : ''}! Lo stiamo preparando e ti scriviamo appena parte, con il numero di tracking.</p><p>A presto,<br>Lumen ✦</p>`,
+      to: cd.email, name: cd.name, ...mailOrdine(cd.name, prodotto && prodotto.nome),
     }).catch(() => {});
     if (s.consent && s.consent.promotions === 'opt_in') await brevoAddContact(env, cd.email).catch(() => {});
   }

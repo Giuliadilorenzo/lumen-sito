@@ -57,7 +57,7 @@ export async function brevoRequestContact(env, email, tipo, marketing = false) {
 }
 
 // da: indirizzo del mittente, se diverso da quello di Lumen (il sito Marketing usa BREVO_SENDER_STUDIO, da impostare dopo aver autenticato il dominio).
-export async function brevoEmail(env, { to, name, subject, html, mittente = 'lumen', da, rispondi }) {
+export async function brevoEmail(env, { to, name, subject, html, mittente = 'Lumen', da, rispondi }) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !to) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',

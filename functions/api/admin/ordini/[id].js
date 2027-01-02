@@ -1,4 +1,5 @@
-import { json, clean, brevoEmail, esc } from '../../../_lib/util.js';
+import { json, clean, brevoEmail } from '../../../_lib/util.js';
+import { mailSpedito } from '../../../_lib/mail-testi.js';
 const STATI = ['ricevuto', 'in_lavorazione', 'spedito', 'consegnato', 'annullato', 'rimborsato'];
 
 export async function onRequestPatch({ env, request, params }) {
@@ -16,8 +17,7 @@ export async function onRequestPatch({ env, request, params }) {
   if (prima.prodotto_linea !== 'digitale' && stato === 'spedito' && prima.stato !== 'spedito' && prima.cliente_email) {
     const t = tracking || prima.tracking;
     emailInviata = await brevoEmail(env, {
-      to: prima.cliente_email, name: prima.cliente_nome, subject: 'Il tuo ordine è partito ✦',
-      html: `<p>Ciao ${esc(prima.cliente_nome || '')},</p><p>il tuo ordine${prima.prodotto_nome ? ` di <b>${esc(prima.prodotto_nome)}</b>` : ''} è in viaggio!${t ? ` Puoi seguirlo con questo codice: <b>${esc(t)}</b>.` : ''}</p><p>Quando arriva, se ti va, fai una foto e taggaci con <b>#ehilumen</b>.</p><p>Lumen ✦</p>`,
+      to: prima.cliente_email, name: prima.cliente_nome, ...mailSpedito(prima.cliente_nome, prima.prodotto_nome, t),
     }).catch(() => false);
   }
   return json({ ok: true, emailInviata });
