@@ -93,7 +93,7 @@ async function pagato(p, request, env) {
     for (const [k] of domande) dati[k] = clean(b.get(k), 2000);
     dati.risposte_il = new Date().toISOString();
     await env.DB.prepare('UPDATE richieste SET dati = ? WHERE id = ?').bind(JSON.stringify(dati), c.id).run();
-    if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: p.cliente_email, subject: 'Risposte prima di iniziare: ' + p.titolo,
+    if (env.NOTIFICHE_EMAIL) await brevoEmail(env, { to: env.NOTIFICHE_EMAIL, mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: p.cliente_email, subject: 'Risposte prima di iniziare: ' + p.titolo,
       html: `<p>${esc(p.cliente_nome)} (${esc(p.cliente_email)})</p>` + domande.map(([k, l]) => `<p><b>${esc(l)}</b><br>${esc(dati[k] || 'Nessuna risposta').replace(/\n/g, '<br>')}</p>`).join('') }).catch(() => false);
   }
   if (dati.risposte_il) return pagina('Risposte ricevute', `<h1>Ho ricevuto le tue risposte</h1><p>${agenda ? 'Se non l’hai ancora fatto, scegli quando vederci.' : ora ? 'Ti scrivo entro due giorni lavorativi con l’orario e il link della videochiamata.' : 'Ti scrivo entro due giorni lavorativi con i prossimi passi.'}</p>${prenota}<p class="nota">Vuoi aggiungere qualcosa? Scrivimi a <a href="mailto:${STUDIO_EMAIL}">${STUDIO_EMAIL}</a>.</p>`);

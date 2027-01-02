@@ -51,7 +51,7 @@ export async function onRequestPost({ request, env }) {
   if (tipo === 'studio') {
     try {
       const altre = await env.DB.prepare("SELECT COUNT(*) n FROM richieste WHERE tipo = 'studio' AND email = ? AND id <> ? AND creato_il > datetime('now', '-1 day') AND COALESCE(json_extract(dati, '$.pagina'), '') <> '/check-up/'").bind(email, id).first();
-      const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: STUDIO_EMAIL, ...emailRichiestaStudio(nome) });
+      const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL, ...emailRichiestaStudio(nome) });
       dati.risposta_automatica = inviata ? 'inviata' : altre.n ? 'già inviata nelle ultime 24 ore' : 'non inviata';
     } catch {
       dati.risposta_automatica = 'non inviata';
