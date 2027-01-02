@@ -13,7 +13,7 @@ export const ITEM = 'servizio-v1';
 // diretto: si compra anche dal sito (api/acquista.js). Senza prezzo il pulsante resta spento.
 // studio.py legge i prezzi da qui: dopo una modifica eseguire python3 build.py.
 export const SERVIZI = [
-  { id: 'consulenza', diretto: true, nome: 'Consulenza di un’ora', cent: null, dettagli: 'Un’ora in videochiamata su sito, annunci e numeri. Entro due giorni lavorativi ricevi un riepilogo scritto con le priorità.' },
+  { id: 'consulenza', diretto: true, nome: 'Consulenza di un’ora', cent: 9000, dettagli: 'Un’ora in videochiamata su sito, annunci e numeri. Entro due giorni lavorativi ricevi un riepilogo scritto con le priorità.' },
   { id: 'shopify-una', diretto: true, nome: 'Ottimizzazione Shopify, una pagina', cent: 39000, dettagli: 'Una pagina riordinata su telefono e computer, testi rivisti per un prodotto, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
   { id: 'shopify-tutto', diretto: true, meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
   { id: 'campagne', nome: 'Campagne pubblicitarie', cent: 30000, mensile: true, dettagli: '' },
