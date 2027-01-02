@@ -16,7 +16,7 @@ export async function onRequest(context) {
   // Senza www: di norma rimanda già il pannello del dominio; vale se un giorno arrivasse qui.
   if ('www.' + url.hostname === STUDIO) { url.hostname = STUDIO; url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
   // Solo anteprime dei rami: partendo da una pagina /studio/ i link del menu restano nel sito Marketing.
-  if (url.hostname.endsWith('.lumen-sito.pages.dev') && !/^\/(studio|api|assets|admin)(\/|$)/.test(url.pathname)) {
+  if (url.hostname.endsWith('.lumen-sito.pages.dev') && !/^\/(studio|api|assets|admin|paga)(\/|$)/.test(url.pathname)) {
     let da = ''; try { da = new URL(context.request.headers.get('referer')).pathname; } catch {}
     if (da.startsWith('/studio/')) return Response.redirect(url.origin + '/studio' + url.pathname + url.search, 302);
   }
@@ -31,7 +31,7 @@ export async function onRequest(context) {
   // Sito Marketing: www.dilorenzogiulia.com mostra le pagine della cartella /studio/
   // (moduli e risorse condivisi con il sito principale).
   if (url.hostname === STUDIO) {
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/assets/')) return context.next();
+    if (/^\/(api|assets|paga)\//.test(url.pathname)) return context.next();
     if (url.pathname.startsWith('/studio/')) { url.pathname = url.pathname.slice(7); return Response.redirect(url.toString(), 301); }
     if (/^\/autori\/?$/.test(url.pathname)) return Response.redirect('https://' + STUDIO + '/' + url.search, 302);
     // Back office del marketing: l'accesso protetto (Cloudflare Access) è su ehilumen.com, qui basta una scorciatoia.
@@ -47,6 +47,8 @@ export async function onRequest(context) {
   if (url.hostname === PRINCIPALE && /^\/lancia-il-tuo-libro\/?$/.test(url.pathname)) {
     return Response.redirect('https://' + STUDIO + '/' + url.search, 302);
   }
+  // I link di pagamento dei servizi vivono solo sul sito Marketing.
+  if (url.hostname === PRINCIPALE && url.pathname.startsWith('/paga/')) return Response.redirect('https://' + STUDIO + url.pathname, 302);
   // Sul dominio principale la cartella /studio/ rimanda al sito dello Studio.
   if (url.hostname === PRINCIPALE && url.pathname.startsWith('/studio/')) {
     return Response.redirect('https://' + STUDIO + url.pathname.slice(7) + url.search, 301);

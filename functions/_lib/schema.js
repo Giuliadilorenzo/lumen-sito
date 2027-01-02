@@ -104,5 +104,6 @@ export function righeOrdine(o) {
   if (o.note && o.note.indexOf('Carrello: ') === 0) {
     return o.note.slice(10).split(', ').map((s) => { const m = s.match(/^(\d+)× (.+)$/); return m ? { qty: Number(m[1]), nome: m[2] } : { qty: 1, nome: s }; });
   }
+  if (o.prodotto_id === 'servizi' && o.note) return [{ qty: 1, nome: o.note.replace(/^Servizio: /, '') }];
   return [{ qty: 1, nome: o.prodotto_nome || o.prodotto_id || 'Prodotto' }];
 }

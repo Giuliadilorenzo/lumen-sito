@@ -116,6 +116,9 @@ Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/ap
 - Sito Marketing (Giulia Di Lorenzo): **https://www.dilorenzogiulia.com**. I vecchi `marketing.ehilumen.com` e `studio.ehilumen.com` devono restare collegati al progetto Pages: rimandano le pagine al nuovo indirizzo e tengono vivi link personali, immagini delle email e caratteri.
 - Backoffice: https://ehilumen.com/admin, protetto da Cloudflare Access (app "Lumen backoffice", team `long-hill-633f`).
 
+## Link di pagamento dei servizi (sito Marketing)
+Back office marketing → **Pagamenti**: si crea un link personale `www.dilorenzogiulia.com/paga/…`, il cliente paga con Stripe Checkout e il webhook segna l'incasso, sposta il contatto in «Cliente» e invia le email. Usa `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET` già impostate (permesso Checkout Sessions in scrittura). Servizi e prezzi fissi stanno in `functions/_lib/servizi.js`.
+
 ## Carrello e pagamenti (Stripe Checkout)
 
 Il carrello vive nel browser; al pagamento `functions/api/checkout.js` ricalcola tutto dai prezzi del database
