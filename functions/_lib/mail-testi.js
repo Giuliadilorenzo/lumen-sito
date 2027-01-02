@@ -4,6 +4,8 @@ import { esc } from './util.js';
 const root = 'https://ehilumen.com';
 const RISORSA = 'Ricevi questa mail perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi disiscriverti dal link nelle nostre newsletter.';
 const ORDINE = 'Ricevi questa mail perché hai fatto un ordine su ehilumen.com.';
+// Deve corrispondere alla descrizione dell'addebito impostata su Stripe (Impostazioni > Dati pubblici).
+const ADDEBITO = 'Sull’estratto conto troverai Giulia Di Lorenzo.';
 const ciao = (nome) => (nome ? `Ciao ${esc(nome)},` : 'Ciao,');
 
 export const mailSfondi = (file) => ({
@@ -24,12 +26,12 @@ export const mailPdfKakebo = (file) => ({
   }),
 });
 
-export const mailOrdine = (nome, prodotto) => ({
+export const mailOrdine = (nome, prodotto, pagato = true) => ({
   subject: 'Abbiamo ricevuto il tuo ordine',
   html: mail({
     anteprima: 'Lo stiamo preparando.', titolo: 'ordine ricevuto.',
     testo: [ciao(nome), `grazie per il tuo ordine${prodotto ? ` di <b>${esc(prodotto)}</b>` : ''}. Lo stiamo preparando: ti scriviamo appena parte.`],
-    nota: 'Per qualsiasi domanda rispondi a questa mail.', piede: ORDINE,
+    nota: `${pagato ? ADDEBITO + ' ' : ''}Per qualsiasi domanda rispondi a questa mail.`, piede: ORDINE,
   }),
 });
 
@@ -49,7 +51,7 @@ export const mailFoglio = (nome, totale, indirizzo, condizioni) => ({
     anteprima: 'Lo spediamo entro 1 giorno lavorativo.', titolo: 'Vita vera è tuo.',
     testo: [ciao(nome), `il pagamento di ${totale} è confermato. Spediamo il foglio adesivi entro 1 giorno lavorativo a:`, `${esc(nome)}<br>${indirizzo}`,
       'Viaggia in busta con Posta Ordinaria, senza codice di tracciamento. Di solito arriva in circa 5 giorni lavorativi.'],
-    nota: `L’indirizzo è da correggere? Rispondi a questa mail. Hai 14 giorni dalla consegna per ripensarci: trovi tutto nelle <a href="${condizioni}" style="color:#6B665E;">condizioni di vendita</a>.`, piede: ORDINE,
+    nota: `${ADDEBITO}<br><br>L’indirizzo è da correggere? Rispondi a questa mail. Hai 14 giorni dalla consegna per ripensarci: trovi tutto nelle <a href="${condizioni}" style="color:#6B665E;">condizioni di vendita</a>.`, piede: ORDINE,
   }),
 });
 
@@ -60,7 +62,7 @@ export const mailInDue = (nome, link) => ({
     testo: [ciao(nome), 'il pagamento è confermato. Ecco il vostro foglio.'],
     passi: ['Apri il link con il tuo account Google e premi “Crea una copia”.', 'Nella pagina “Inizia qui” scrivi i vostri nomi e l’anno.', 'Premi Condividi e aggiungi l’altra persona come Editor. Basta una copia per tutti e due.'],
     cta: 'Crea la tua copia', link,
-    nota: `Conserva questa mail: il link serve anche per fare una copia nuova l’anno prossimo. È personale, non inoltrarlo. Se qualcosa non torna, rispondi qui.<br><br>Confermiamo la tua richiesta di ricevere subito il contenuto digitale e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura. Resta ferma la garanzia legale di conformità. Venditore e condizioni complete: <a href="${root}/prodotti/kakebo-in-due/condizioni/" style="color:#6B665E;">condizioni di vendita</a>.`,
+    nota: `${ADDEBITO}<br><br>Conserva questa mail: il link serve anche per fare una copia nuova l’anno prossimo. È personale, non inoltrarlo. Se qualcosa non torna, rispondi qui.<br><br>Confermiamo la tua richiesta di ricevere subito il contenuto digitale e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura. Resta ferma la garanzia legale di conformità. Venditore e condizioni complete: <a href="${root}/prodotti/kakebo-in-due/condizioni/" style="color:#6B665E;">condizioni di vendita</a>.`,
     piede: ORDINE,
   }),
 });

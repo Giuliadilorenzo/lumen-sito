@@ -66,7 +66,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (cd.email) {
     await brevoEmail(env, {
-      to: cd.email, name: cd.name, ...mailOrdine(cd.name, prodotto && prodotto.nome),
+      to: cd.email, name: cd.name, ...mailOrdine(cd.name, prodotto && prodotto.nome, s.amount_total > 0),
     }).catch(() => {});
     if (s.consent && s.consent.promotions === 'opt_in') await brevoAddContact(env, cd.email).catch(() => {});
   }
