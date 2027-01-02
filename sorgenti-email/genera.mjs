@@ -16,7 +16,7 @@ const codice = [
 ].map(([chiave, quando, m]) => ({ chiave, quando, oggetto: m.subject, html: m.html }));
 const gennaio = g.mailKit().includes('l-logo.png') ? [
   { chiave: 'gennaio-kit', quando: 'Subito, chi si iscrive alla challenge', oggetto: 'Ecco il tuo Kakebo da stampare', html: g.mailKit() },
-  ...g.emails.filter((e) => e[0] >= 10).map((e) => { const c = g.campaign(e, 'ciao@ehilumen.com'); return { chiave: 'gennaio-' + e[0], quando: e[0] + ' gennaio, ore 9', oggetto: c.subject, html: c.htmlContent }; }),
+  ...g.emails.filter((e) => e[0] >= 3).map((e) => { const c = g.campaign(e, 'ciao@ehilumen.com'); return { chiave: 'gennaio-' + e[0], quando: e[0] + ' gennaio, ore 9', oggetto: c.subject, html: c.htmlContent }; }),
 ] : [];
 const tutte = [...brevo, ...codice, ...gennaio];
 for (const m of tutte) writeFileSync(`${dir}/${m.chiave}.html`, m.html);
