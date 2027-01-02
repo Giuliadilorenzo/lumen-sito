@@ -48,7 +48,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="{ST_NOME}, home"><span>{ST_NOME}</span></a><p style="margin:0">Performance marketing per chi vende online.</p><p class="ft-shop">Il mio shop di agende e libri: <a href="https://ehilumen.com/" target="_blank" rel="noopener">Lumen</a></p></div>
 <div><h4>Servizi</h4><ul><li><a href="/consulenza/">Consulenza di un’ora</a></li><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
-<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/check-up/">Check-up gratuito</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/servizi/condizioni/">Condizioni dei servizi</a></li><li><a href="/creator-desk/condizioni/">Condizioni Creator Desk</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} {ST_NOME} · <span data-piva>P.IVA 04611870983</span></span></div>
@@ -170,6 +170,8 @@ st_home = f'''<section class="hb"><h1 class="h"><span>Campagne <i aria-hidden="t
 <a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email</h2><div><span>Scopri</span></div></a>
 </section>
 
+<section class="co" id="check-up" style="background:#e9e5e2"><div><h2 class="h">Fai i conti del tuo negozio</h2><p>Quanto puoi spendere per un cliente, quanto deve rendere la pubblicità e da dove conviene partire. È gratuito e bastano un paio di minuti.</p></div>
+<a class="btn btn-ink" href="/check-up/">Inizia il check-up</a></section>
 {st_corso}
 <section class="nm" id="casi"><div class="nm-t"><h2 class="h h-l">Alcuni lavori</h2><a class="btn btn-line" href="/casi-studio/">Leggi i casi studio</a></div>
 <ul>
@@ -483,6 +485,146 @@ function c(){var f=n('cf'),p=n('cp'),s=p-n('cc');g('r1').textContent=e(Math.max(
 ['cf','cp','cc'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>"""
 studio_page("/calcolatore/", "Quanto ti resta di un Reel? Calcolatore gratuito per creator | Giulia Di Lorenzo", "Calcolatore gratuito per creator: scopri chi ti deve ancora pagare e quanto ti resta di ogni collaborazione, tolte spese e tasse.", calc_body, extra=calc_css)
 
+# ---- Check-up dei numeri: gratuito, per chi ha già un negozio. I conti stanno in functions/_lib/checkup.js, usati anche dall'email. ----
+ck_conti = _re.sub(r"^export ", "", open(os.path.join(os.path.dirname(ROOT.rstrip("/")), "functions", "_lib", "checkup.js"), encoding="utf-8").read(), flags=_re.M)
+ck_conti = _re.sub(r"^\s*//.*\n", "", ck_conti, flags=_re.M)
+# L'invito finale segue la pagina della consulenza, quando esiste.
+ck_cons = globals().get("ST_CONSULENZA", "#contatto")
+ck_cons = "/#contatto" if ck_cons.startswith("#") else ck_cons
+def ck_campo(i, testo, aiuto="", unita="€", ph="", attr="required"):
+    return f'<div class="ck-c"><label for="ck-{i}">{testo}</label><span class="ck-i"><input id="ck-{i}" name="{i}" type="text" inputmode="{"decimal" if unita else "numeric"}" autocomplete="off" placeholder="{ph}" {attr}{f""" aria-describedby="ck-{i}-a" """ if aiuto else ""}>{f"<i>{unita}</i>" if unita else ""}</span>{f"""<small id="ck-{i}-a">{aiuto}</small>""" if aiuto else ""}</div>'
+ck_css = """<style>
+body.studio.studio main>.ck{padding-top:0}
+.ck form{margin:0}
+.ck-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ck-p{background:#e9e5e2;border-radius:var(--pan);padding:clamp(20px,2.4vw,40px);border:0;margin:0;min-width:0}
+.ck-p legend{float:left;width:100%;padding:0;margin:0 0 clamp(18px,2vw,30px);font-size:clamp(25px,2.2vw,36px);letter-spacing:-.045em;line-height:1.05}
+.ck-c{clear:both;display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:2px 20px;align-items:center;padding:14px 0;border-top:1px solid #3b343126}
+.ck-c label{font-size:18px;line-height:1.25}.ck-c small{font-size:14.5px;line-height:1.35;color:var(--ink-2);grid-column:1}
+.ck-i{position:relative;grid-column:2;grid-row:1/3}.ck-c:not(:has(small)) .ck-i{grid-row:1}
+.ck-i :is(input,select){width:100%;height:54px;border:0;border-radius:14px;background-color:#fff;color:var(--ink);font-size:20px;padding:0 34px 0 14px;text-align:right;letter-spacing:-.02em}
+.ck-i select{font-size:17px;text-align:left;padding:0 34px 0 14px;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%233B3431' stroke-width='1.6'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;text-overflow:ellipsis}.ck-i input::placeholder{color:#a39a95}
+.ck-i i{position:absolute;right:14px;top:0;line-height:54px;font-style:normal;color:var(--muted);pointer-events:none}
+.ck-i input[aria-invalid=true]{box-shadow:inset 0 0 0 2px #a3402c}
+.ck-v{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:26px 0 0}.ck-v p{margin:0;font-size:16px;color:var(--ink-2);max-width:34em}
+body.studio.studio .ck-v .ck-e{color:#8f3422;font-weight:500}.ck-e:empty{display:none}
+body.studio.studio main>.ck-r{width:calc(100% - 24px);margin:0 12px 12px;border-radius:var(--pan);background:var(--cielo);padding-block:clamp(36px,5vw,84px)}
+.ck-r[hidden],.ck-dopo[hidden]{display:none!important}
+.ck-r h2{outline:0}
+.ck-t{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px clamp(32px,6vw,110px);align-items:end}
+body.studio.studio .ck-t h2{font-size:clamp(44px,6.4vw,118px);line-height:.95;margin:0;text-transform:lowercase}
+.ck-t p{margin:0;font-size:clamp(18px,1.4vw,22px);line-height:1.42}
+.ck-note{margin:22px 0 0;padding:0;list-style:none;font-size:16px;color:var(--ink-2);max-width:46em}.ck-note:empty{display:none}
+.ck-s{margin-top:clamp(36px,5vw,76px)}
+body.studio.studio .ck-r h3{font-size:clamp(21px,1.7vw,27px);margin:0 0 16px}
+.ck-b{display:flex;gap:3px;height:clamp(92px,9vw,140px)}.ck-b i{display:block;min-width:0;border-radius:12px;flex:0 1 auto;transition:flex-grow .4s}
+.ck-iva{background:#fff9}.ck-pro{background:#c9aa9c}.ck-spe{background:#a9786a}.ck-mar{background:var(--vino)}
+.ck-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 20px;margin:18px 0 0;padding:0;list-style:none;font-size:16px}
+.ck-l li{display:grid;grid-template-columns:14px 1fr;gap:0 10px;align-items:baseline}.ck-l i{width:14px;height:14px;border-radius:5px;align-self:center}
+.ck-l b{grid-column:2;font-weight:400;font-size:25px;letter-spacing:-.04em}
+.ck-n{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:0}
+.ck-n div{background:#f3f1ef;border-radius:var(--pan);padding:clamp(18px,1.8vw,30px);display:flex;flex-direction:column;gap:10px}
+body.studio.studio .ck-n dt{font-weight:400;font-size:17px;letter-spacing:-.015em}.ck-n dd{margin:0;font-size:15.5px;line-height:1.4;color:var(--ink-2)}
+.ck-n .ck-x{font-size:clamp(44px,5vw,86px);line-height:.95;letter-spacing:-.065em;color:var(--ink);white-space:nowrap;order:0}
+.ck-vis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px clamp(32px,6vw,110px);align-items:center}
+.ck-q{display:grid;gap:14px}.ck-q p{margin:0;display:grid;gap:6px;font-size:16px}.ck-q p span{display:flex;justify-content:space-between;gap:12px}.ck-q p i{display:block;height:34px;border-radius:10px;min-width:4px;transition:width .4s}
+.ck-cl{display:flex;align-items:center;justify-content:space-between;gap:16px}.ck-cl label{font-size:18px;line-height:1.3}.ck-cl .ck-i{flex:0 0 124px}.ck-vis small{display:block;margin-top:12px;font-size:15px;line-height:1.4;color:var(--ink-2)}
+.ck-d{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(20px,3vw,50px);margin:0;padding:0;list-style:none}.ck-d li{border-top:1px solid #3b343159;padding-top:14px;font-size:17.5px;line-height:1.42}
+body.studio.studio main>.ck-dopo>.wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-inline:12px}
+.ck-m,.ck-o{border-radius:var(--pan);padding:clamp(22px,2.8vw,48px);display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.ck-m{background:#e9e5e2}.ck-o{background:var(--vino);color:#fff;justify-content:space-between}
+body.studio.studio .ck-dopo h2{font-size:clamp(32px,3.3vw,56px);margin:0;text-transform:lowercase}.ck-dopo p{margin:0;font-size:17px;line-height:1.45;max-width:32em}
+body.studio.studio .ck-o .btn{background:#fff;color:var(--ink)}
+.ck-m form{width:100%;display:grid;gap:14px;margin:0}.ck-m .field{font-weight:400;font-size:16px}
+body.studio.studio .ck-m .field input{border:0;box-shadow:none;border-radius:14px;min-height:54px;font-size:18px}
+.ck-m .check{font-size:16px;line-height:1.4}.ck-m .form-msg{font-weight:500}.ck-m .form-msg:empty{display:none}.ck-m .btn{justify-self:start}.ck-m small{font-size:14.5px;line-height:1.4;color:var(--ink-2)}
+body.studio.studio .ck-come>h2{grid-row:1/30}
+.ck-come details p{max-width:42em}
+@media(max-width:860px){.ck-g,.ck-t,.ck-vis,body.studio.studio main>.ck-dopo>.wrap,.ck-n,.ck-d{grid-template-columns:minmax(0,1fr)}.ck-l{grid-template-columns:1fr 1fr}
+body.studio.studio main>.ck .wrap,body.studio.studio main>.ck-dopo .wrap{padding-inline:8px}body.studio.studio main>.ck-r{width:calc(100% - 16px);margin:0 8px 8px}.ck-v{padding-inline:10px}
+.ck-n div{display:grid;gap:6px}.ck-c{grid-template-columns:minmax(0,1fr) 128px;gap:2px 14px}.ck-c label{font-size:17px}.ck-o{min-height:300px}}
+@media(prefers-reduced-motion:reduce){.ck-b i,.ck-q i{transition:none}}
+</style>
+"""
+ck_js = """<script>(function(){
+""" + ck_conti + """
+var g=function(i){return document.getElementById(i)},f=g('ck-f'),visto=false,campi=['prezzo','prodotto','spedizione','visite','ordini','ads'];
+function leggi(){var d={iva:Number(g('ck-iva').value),clic:ckNumero(g('ck-clic').value)};campi.forEach(function(k){var v=g('ck-'+k).value.trim();d[k]=k==='ads'&&!v?0:ckNumero(v)});return d}
+function lista(el,voci){el.textContent='';voci.forEach(function(v){var li=document.createElement('li');li.textContent=v;el.appendChild(li)})}
+function errore(x){campi.concat('clic').forEach(function(k){g('ck-'+k).removeAttribute('aria-invalid')});g('ck-err').textContent=g('ck-err2').textContent='';
+if(x){(x.campo==='clic'?g('ck-err2'):g('ck-err')).textContent=x.testo;if(x.campo!=='iva')g('ck-'+x.campo).setAttribute('aria-invalid','true')}}
+function mostra(){var d=leggi(),r=ckConti(d);errore(r.errore);if(r.errore)return r;
+var t=ckTesti(r),e=ckEuro,pos=r.margine>0;
+g('ck-h').textContent=t.titolo;g('ck-perche').textContent=t.perche;lista(g('ck-note'),t.note);lista(g('ck-passi'),t.passi);
+[['iva',r.iva],['pro',d.prodotto],['spe',d.spedizione],['mar',Math.max(0,r.margine)]].forEach(function(x){g('ck-b-'+x[0]).style.flexGrow=x[1];g('ck-b-'+x[0]).style.display=x[1]>0?'':'none';g('ck-l-'+x[0]).textContent=e(x[0]==='mar'?r.margine:x[1])});
+g('ck-cpa').textContent=pos?e(r.margine):'0 €';g('ck-cpa-t').textContent=pos?'Con questa cifra vai in pari sul primo ordine. Per guadagnare devi spendere meno.':'Il primo ordine non lascia spazio per la pubblicità.';
+g('ck-roas').textContent=pos?ckRoas(r.roas):'n.d.';g('ck-roas-t').textContent=pos?'Gli euro di vendite che servono per ogni euro di annunci, se la piattaforma conta gli ordini IVA inclusa'+(d.iva?'. Senza IVA diventa '+ckRoas(r.roasNetto)+'.':'.')+' Spesso si chiama ROAS.':'Con un margine a zero o negativo non c’è una resa che basti.';
+g('ck-cr').textContent=d.visite?ckCento(r.quota):'n.d.';g('ck-cr-t').textContent=!d.visite?'Servono le visite del mese per calcolarlo.':r.serve?'Per andare in pari con gli annunci ne servirebbero '+ckCento(r.serve)+', con clic da '+e(r.clic)+'.':'È il tasso di conversione del tuo negozio.';
+var mx=Math.max(r.visita||0,r.clic);g('ck-vis').hidden=!pos||!d.visite;g('ck-q1').textContent=e(r.visita||0);g('ck-q2').textContent=e(r.clic);g('ck-w1').style.width=(r.visita||0)/mx*100+'%';g('ck-w2').style.width=r.clic/mx*100+'%';
+g('ck-mese').textContent=d.ordini||d.ads?(r.resta<0?'Nel mese, tolti i costi degli ordini e la pubblicità, mancano '+e(-r.resta):'Nel mese, tolti i costi degli ordini e la pubblicità, restano '+e(r.resta))+', prima di tasse e spese fisse.':'';
+g('ck-r').hidden=g('ck-dopo').hidden=false;visto=true;return r}
+f.addEventListener('submit',function(ev){ev.preventDefault();var r=mostra();if(r.errore){g(r.errore.campo==='clic'?'ck-clic':'ck-'+r.errore.campo).focus();return}
+g('ck-h').focus({preventScroll:true});g('ck-r').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
+f.addEventListener('input',function(){if(visto)mostra()});g('ck-clic').addEventListener('input',mostra);
+var m=g('ck-mail'),msg=m.querySelector('.form-msg'),b=m.querySelector('button');
+m.addEventListener('submit',function(ev){ev.preventDefault();if(!m.checkValidity()){m.reportValidity();return}
+if(mostra().errore){msg.textContent='C’è un numero da ricontrollare qui sopra.';return}
+var d=leggi();new FormData(m).forEach(function(v,k){d[k]=v});d.lumen_vuoto='';b.disabled=true;msg.textContent='Invio in corso…';
+fetch('/api/checkup',{method:'POST',headers:{'content-type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json().catch(function(){return{}}).then(function(x){if(!r.ok||!x.ok)throw x;return x})})
+.then(function(){msg.textContent='Fatto, il riepilogo è in arrivo. Se non lo vedi, guarda anche nello spam.'+(d.condividi?' Ho ricevuto anche i tuoi numeri.':'');if(window.lumenTrack)lumenTrack('Lead',{content_name:'checkup'});m.reset()})
+.catch(function(x){msg.textContent=x&&x.errore||'L’invio non è riuscito. Riprova tra poco, il risultato resta qui sopra.'}).then(function(){b.disabled=false})});
+})();</script>"""
+ck_faq = [("Perché proprio sito, margine o campagne?", f"Confronto due cifre: quanto ti può costare al massimo una visita e quanto costa un clic. Se la prima è più alta, c’è spazio per le campagne. Se è più bassa, guardo quanti ordini ogni 100 visite servirebbero per andare in pari: fino a 3 proverei a migliorare il sito, oltre 3 lavorerei prima sul margine."),
+          ("Perché la soglia è di 3 ordini ogni 100 visite?", "È una scelta mia, basata su un dato. Secondo Littledata, <a href=\"https://www.shopify.com/blog/ecommerce-benchmarks\" rel=\"noopener\">citata da Shopify</a> a novembre 2026, i negozi Shopify ricevono in media 1,3 ordini ogni 100 visite e solo uno su cinque arriva a 2,8. Nel tuo settore può essere diverso."),
+          ("Cosa resta fuori dal conto?", "Resi, tasse, affitti, abbonamenti e il tuo tempo. Resta fuori anche chi compra più di una volta: se i tuoi clienti tornano, puoi permetterti di spendere di più per il primo ordine. E chi arriva da un annuncio può comprare meno di chi ti conosce già."),
+          ("Chi vede i miei numeri?", "Il conto si fa nel tuo browser. I numeri partono solo se chiedi il riepilogo via email, e io li vedo solo se spunti la casella per condividerli. Trovi i dettagli nella <a href=\"/privacy/\">privacy policy</a>.")]
+ck_body = f"""<section class="wrap pg-testa"><h1 class="h">I conti del tuo negozio</h1>
+<p class="lead">Un check-up gratuito per chi vende online. Con i numeri di un mese vedi quanto puoi spendere per un cliente, quanto deve rendere la pubblicità e da dove conviene partire. Bastano un paio di minuti e il risultato appare subito.</p></section>
+<section class="ck"><div class="wrap"><form id="ck-f" novalidate><div class="ck-g">
+<fieldset class="ck-p"><legend>Un ordine medio</legend>
+{ck_campo("prezzo", "Quanto paga il cliente", "IVA inclusa, senza la spedizione", ph="48,80")}
+<div class="ck-c"><label for="ck-iva">IVA sui tuoi prodotti</label><span class="ck-i"><select id="ck-iva" name="iva"><option value="22">22%</option><option value="10">10%</option><option value="5">5%</option><option value="4">4%</option><option value="0">Non la applico</option></select></span><small>«Non la applico» se sei in regime forfettario</small></div>
+{ck_campo("prodotto", "Quanto costano a te i prodotti", "Senza IVA, se la detrai", ph="14,00")}
+{ck_campo("spedizione", "Spedizione, imballo, commissioni", "Solo la parte che paghi tu", ph="8,00")}
+</fieldset>
+<fieldset class="ck-p"><legend>L’ultimo mese</legend>
+{ck_campo("visite", "Visite al negozio", "Su Shopify si chiamano sessioni", unita="", ph="2.000")}
+{ck_campo("ordini", "Ordini ricevuti", "Dello stesso mese", unita="", ph="24")}
+{ck_campo("ads", "Spesa in pubblicità", "Lascia vuoto se non ne hai fatta", ph="0", attr="")}
+</fieldset></div>
+<div class="ck-v"><button class="btn btn-ink" type="submit">Guarda il risultato</button><p>I numeri restano nel tuo browser finché non decidi di inviarli.</p><p class="ck-e" id="ck-err" role="alert"></p></div>
+</form></div></section>
+
+<section class="ck-r" id="ck-r" hidden><div class="wrap">
+<div class="ck-t"><h2 id="ck-h" tabindex="-1"></h2><p id="ck-perche"></p></div>
+<ul class="ck-note" id="ck-note"></ul>
+<div class="ck-s"><h3>Dove va a finire un ordine</h3>
+<div class="ck-b" aria-hidden="true"><i class="ck-iva" id="ck-b-iva"></i><i class="ck-pro" id="ck-b-pro"></i><i class="ck-spe" id="ck-b-spe"></i><i class="ck-mar" id="ck-b-mar"></i></div>
+<ul class="ck-l"><li><i class="ck-iva"></i>IVA<b id="ck-l-iva"></b></li><li><i class="ck-pro"></i>Prodotti<b id="ck-l-pro"></b></li><li><i class="ck-spe"></i>Spedizione e commissioni<b id="ck-l-spe"></b></li><li><i class="ck-mar"></i>Quello che resta<b id="ck-l-mar"></b></li></ul></div>
+<dl class="ck-n ck-s"><div><dt>Spesa massima per un cliente</dt><dd class="ck-x" id="ck-cpa"></dd><dd id="ck-cpa-t"></dd></div>
+<div><dt>Resa minima della pubblicità</dt><dd class="ck-x" id="ck-roas"></dd><dd id="ck-roas-t"></dd></div>
+<div><dt>Ordini ogni 100 visite</dt><dd class="ck-x" id="ck-cr"></dd><dd id="ck-cr-t"></dd></div></dl>
+<div class="ck-vis ck-s" id="ck-vis"><div><h3>Una visita, tra valore e costo</h3><div class="ck-q"><p><span>Quanto ti può costare al massimo <b id="ck-q1"></b></span><i class="ck-mar" id="ck-w1"></i></p><p><span>Quanto costa <b id="ck-q2"></b></span><i class="ck-spe" id="ck-w2"></i></p></div></div>
+<div><div class="ck-cl"><label for="ck-clic">Costo di un clic sui tuoi annunci</label><span class="ck-i"><input id="ck-clic" type="text" inputmode="decimal" autocomplete="off" value="0,50" aria-describedby="ck-clic-a"><i>€</i></span></div><small id="ck-clic-a">0,50 € è solo un’ipotesi. Se hai già fatto campagne, metti il tuo: lo trovi alla voce CPC.</small><p class="ck-e" id="ck-err2" role="alert"></p></div></div>
+<div class="ck-s"><h3>Tre cose da cui cominciare</h3><ol class="ck-d" id="ck-passi"></ol><p id="ck-mese" style="margin:28px 0 0;color:var(--ink-2)"></p></div>
+</div></section>
+
+<section class="ck-dopo" id="ck-dopo" hidden style="padding-top:0"><div class="wrap">
+<div class="ck-m"><h2 class="h">Vuoi tenerlo?</h2><p>Ti mando il riepilogo via email, con tutti i passaggi del conto e cosa cambierebbe con piccoli miglioramenti.</p>
+<form id="ck-mail" novalidate><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
+<label class="field">La tua email<input name="email" type="email" required autocomplete="email"></label>
+<label class="field">Il tuo sito, se vuoi<input name="sito" autocomplete="url" maxlength="200"></label>
+<label class="check"><input type="checkbox" name="condividi" value="si"><span>Condivido i miei numeri con Giulia Di Lorenzo, che può ricontattarmi per parlarne (facoltativo).</span></label>
+<label class="check"><input type="checkbox" name="marketing" value="si"><span>Accetto di ricevere email da Giulia Di Lorenzo, anche commerciali (facoltativo).</span></label>
+<button class="btn btn-ink" type="submit">Mandami il riepilogo</button><p class="form-msg" role="status"></p>
+<small>Senza caselle spuntate uso l’email solo per questo invio. <a href="/privacy/">Privacy</a></small></form></div>
+<div class="ck-o"><h2 class="h">Se vuoi, li guardiamo insieme</h2><div style="display:grid;gap:22px;justify-items:start"><p>Un numero dice dove guardare, il motivo spesso sta nel negozio. Se ti va, partiamo da qui e vediamo cosa si può migliorare.</p><a class="btn" href="{ck_cons}">{"Scrivimi" if ck_cons == "/#contatto" else "Prenota un’ora con me"}</a></div></div>
+</div></section>
+
+<section class="wrap st-faq ck-come"><h2 class="h h-l">Come leggo questi numeri</h2>{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in ck_faq)}</section>
+{ck_js}"""
+studio_page("/check-up/", "Check-up gratuito dei numeri del tuo e-commerce | Giulia Di Lorenzo", "Quanto puoi spendere per un cliente e quanto deve rendere la pubblicità? Inserisci i numeri di un mese e scopri se partire da sito, margine o campagne.", ck_body, extra=ck_css)
+
 # ---- Articoli: guide per chi ha un negozio Shopify. Per aggiungerne una basta un elemento in st_articoli. ----
 # Regole: esempi inventati e dichiarati, fonti collegate nel testo, obiettivo "vendere di più" e mai una promessa.
 ar_conta = '''<figure class="ar-conta" id="conta">
@@ -543,7 +685,7 @@ st_articoli = [
 
 <h2>Da dove cominciare</h2>
 <p>Scegli il passaggio in cui ne perdi di più rispetto a prima, cambia una cosa sola e segnati la data. Dopo qualche settimana, con un numero di visite simile, riguarda gli stessi quattro numeri. Se cambi tema, prezzi e annunci nello stesso giorno non saprai mai quale dei tre ha funzionato.</p>
-<p>E finché non hai trovato il punto, non aumentare la pubblicità: porterebbe altre persone a fermarsi dove si fermano adesso.</p>'''),
+<p>E finché non hai trovato il punto, non aumentare la pubblicità: porterebbe altre persone a fermarsi dove si fermano adesso. Per capire se conviene partire dal sito, dal margine o dalle campagne puoi usare il <a href="/check-up/">check-up gratuito</a>.</p>'''),
  dict(slug="carrelli-abbandonati-shopify", data="2026-12-29", data_it="29 dicembre 2026",
   titolo="Carrelli abbandonati su Shopify: perché succede e cosa sistemare",
   seo="Carrelli abbandonati su Shopify: cause e cosa fare",
@@ -570,7 +712,7 @@ st_articoli = [
 {ar_scontrino}
 <p>Non sempre puoi abbassarla, ma puoi scriverla prima: sotto il prezzo nella pagina prodotto, e di nuovo nel carrello. Basta una riga come «Spedizione 7,90 €, gratis da 60 €. Arriva in 2 o 3 giorni».</p>
 <p>C’è anche una ragione legale. Il <a href="https://www.brocardi.it/codice-del-consumo/parte-iii/titolo-iii/capo-i/sezione-ii/art49.html" rel="noopener">Codice del consumo, articolo 49</a>, chiede di informare sulle spese di consegna prima dell’acquisto, e se non lo fai il cliente non è tenuto a pagarle. Per il tuo caso specifico, chiedi a un consulente.</p>
-<p>Prima di regalare la spedizione fai il conto sul margine. Una soglia poco sopra il tuo ordine medio può avere senso, ma solo se l’ordine più grande copre davvero il costo del corriere.</p>
+<p>Prima di regalare la spedizione fai il conto sul margine, anche con il <a href="/check-up/">check-up gratuito</a>. Una soglia poco sopra il tuo ordine medio può avere senso, ma solo se l’ordine più grande copre davvero il costo del corriere.</p>
 
 <h2>Poi controlla queste quattro cose</h2>
 <ul><li><strong>Account obbligatorio.</strong> Nelle impostazioni del check-out verifica che si possa comprare senza doversi registrare.</li>
@@ -676,6 +818,7 @@ studio_page("/privacy/", "Informativa privacy | Giulia Di Lorenzo", "Quali dati 
     ("Quali dati raccolgo", "Quelli che scrivi nei moduli: nome, email, sito e le informazioni sul tuo lavoro che decidi di raccontarmi. Con la richiesta salvo anche la pagina del modulo e, se presente nel link, la campagna da cui arrivi. Se acquisti un servizio o Creator Desk ricevo nome, email, indirizzo di fatturazione e dettagli dell’ordine. I dati della carta li gestisce Stripe e non passano da me. Solo con il tuo consenso, Google Analytics e Meta raccolgono dati di navigazione e, in caso di acquisto, Meta riceve anche i dati necessari a misurarlo, in gran parte in forma cifrata."),
     ("Perché li uso", "Per rispondere alle richieste e preparare analisi e preventivi (misure precontrattuali), consegnare e assistere gli acquisti (contratto), rispettare gli obblighi di legge. Invio email commerciali solo con il tuo consenso, e sempre con il consenso misuro le visite e le campagne pubblicitarie."),
     ("Calcolatore e Creator Desk", "Le cifre e le schede che inserisci nel calcolatore e in Creator Desk restano nel tuo browser: non le ricevo e non posso recuperarle."),
+    ("Check-up dei numeri", "Il conto si fa nel tuo browser. Se chiedi il riepilogo via email, i numeri e l’indirizzo passano dal sito solo per prepararlo e inviarlo. Per evitare abusi conservo per un breve periodo un codice ricavato dall’indirizzo, non l’indirizzo stesso. Se scegli di condividere i numeri con me, li salvo insieme all’email e al sito che hai indicato, per poterne parlare con te. Puoi revocare questo consenso quando vuoi, scrivendomi."),
     ("Chi tratta i dati per mio conto", "Brevo (contatti e invio email), Cloudflare (sito e database), Google (copia di sicurezza dei contatti iscritti e, con il consenso, statistiche), Stripe (pagamenti), Meta (solo con il consenso). Alcuni di questi fornitori possono trattare dati anche fuori dall’Unione Europea, con le garanzie indicate nelle loro informative."),
     ("Per quanto tempo", "Conservo le richieste per il tempo necessario a gestirle, i dati degli ordini per il tempo previsto dalla legge e i contatti per le email fino a quando ti cancelli. Dopo la cancellazione resta solo quanto serve a non scriverti più."),
     ("I tuoi diritti", f"Puoi chiedere di vedere, correggere, cancellare o trasferire i tuoi dati, limitarne l’uso od opporti scrivendo a {ST_EMAIL}. Puoi revocare il consenso in qualsiasi momento: dalle email con il link di cancellazione, per i cookie da «Preferenze cookie» in fondo alla pagina. Puoi anche presentare un reclamo al Garante per la protezione dei dati personali."),

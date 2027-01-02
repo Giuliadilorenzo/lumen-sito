@@ -50,7 +50,7 @@ export async function onRequestPost({ request, env }) {
   // Conferma di ricezione, non promozionale. Al massimo una al giorno per indirizzo: il modulo non deve servire a riempire caselle altrui.
   if (tipo === 'studio') {
     try {
-      const altre = await env.DB.prepare("SELECT COUNT(*) n FROM richieste WHERE tipo = 'studio' AND email = ? AND id <> ? AND creato_il > datetime('now', '-1 day')").bind(email, id).first();
+      const altre = await env.DB.prepare("SELECT COUNT(*) n FROM richieste WHERE tipo = 'studio' AND email = ? AND id <> ? AND creato_il > datetime('now', '-1 day') AND COALESCE(json_extract(dati, '$.pagina'), '') <> '/check-up/'").bind(email, id).first();
       const inviata = !altre.n && await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: STUDIO_EMAIL, ...emailRichiestaStudio(nome) });
       dati.risposta_automatica = inviata ? 'inviata' : altre.n ? 'già inviata nelle ultime 24 ore' : 'non inviata';
     } catch {
