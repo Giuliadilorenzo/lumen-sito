@@ -73,7 +73,6 @@ st_faq = [("Ti occupi anche dei post sui social?", "No, sui social mi occupo di 
           ("Garantisci i risultati?", "Non posso garantirli, perché dipendono anche dal prodotto, dal prezzo e dal mercato. All’inizio scegliamo insieme quale numero seguire, e nei report trovi cosa sta funzionando e cosa no."),
           ("Posso chiederti solo una parte?", "Sì. Puoi partire dalle sole campagne, dalle email o da una landing. Se però mi sembra che il problema sia altrove, te lo dico prima di iniziare."),
           ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo; per i negozi Shopify ci sono due formule a prezzo fisso.")]
-st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
 st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
 <h2 class="h h-l" style="margin-bottom:14px">Raccontami il tuo negozio</h2>
 <p class="lead" style="margin:0 0 34px">Scrivi pure con parole tue, non servono numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.</p>
@@ -130,17 +129,6 @@ st_casi = f'''<section class="wrap pg-testa"><h1 class="h">Casi studio</h1>
 </div>
 <p class="cs-fine">Se una di queste situazioni somiglia alla tua, <a href="/#contatto">raccontamela</a> quando vuoi.</p>
 </div></section>'''
-# Versione breve per la home: una riga per caso, il resto è in /casi-studio/
-st_casi_breve = '''<section class="cb" id="casi"><div class="wrap">
-<div class="cb-t"><h2 class="h">Tre lavori, con i numeri</h2><p>I nomi dei clienti restano riservati. Fonti e limiti dei dati sono nella pagina completa.</p></div>
-<ul>
-<li><a href="/casi-studio/#ecommerce"><b>Da 3 a quasi 11</b><span><strong>E-commerce, sito e percorso d’acquisto.</strong> Visite dagli annunci, ogni cento, che finiscono con un prodotto nel carrello.</span></a></li>
-<li><a href="/casi-studio/#compleanni"><b>105</b><span><strong>Parco giochi, campagne per i compleanni.</strong> Richieste di prenotazione in meno di cinque mesi, a circa 22 € l’una.</span></a></li>
-<li><a href="/casi-studio/#formazione"><b>133</b><span><strong>Formazione online, raccolta contatti.</strong> Iscrizioni al webinar, a 3,59 € l’una. Sono contatti, non vendite.</span></a></li>
-</ul>
-<a class="btn btn-line" href="/casi-studio/">Leggi i casi per intero</a>
-</div></section>'''
-
 # "Chi sono": compare nella home solo quando c'è la foto vera (site/assets/img/studio/giulia.jpg, verticale 4:5)
 st_chi = '''<section class="chi" id="chi-sono">
 <img src="/assets/img/studio/giulia.jpg" alt="Giulia" width="1080" height="1350" loading="lazy">
@@ -149,64 +137,54 @@ st_chi = '''<section class="chi" id="chi-sono">
 <p>Con me parli direttamente, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico, e ti spiego perché.</p>
 <a class="btn btn-line" href="#contatto">Scrivimi</a></div>
 </section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
-st_home = f'''<section class="ap">
-<picture><source media="(max-width:700px)" srcset="/assets/img/studio/home-m.jpg" width="994" height="1096"><img src="/assets/img/studio/home.jpg" width="2040" height="1275" fetchpriority="high" alt="Due telefoni: davanti la pagina di un negozio con una borsa in vendita, dietro l’elenco degli ordini di oggi."></picture>
-<div class="ap-t"><h1 class="h">Performance marketing per <span>e-commerce</span></h1>
-<p>Sito, campagne ed email per chi vende online. Ogni progetto lo seguo io, dall’inizio alla fine.</p>
-<a class="btn btn-ink" href="#contatto">Parliamo del tuo negozio</a></div>
-<p class="ap-n">Negozio inventato</p>
+# ---- Servizi acquistabili: i prezzi stanno in functions/_lib/servizi.js e si leggono da lì ----
+def st_prezzo(sid):
+    """Prezzo intero in euro, o None se Giulia non l'ha ancora deciso: in quel caso il pulsante resta spento."""
+    riga = next(l for l in open(os.path.join(ROOT, "..", "functions", "_lib", "servizi.js"), encoding="utf-8") if f"id: '{sid}'" in l)
+    m = _re.search(r"cent: (\d+)", riga)
+    return int(m.group(1)) // 100 if m else None
+st_pc = st_prezzo("consulenza")
+st_pc_txt = f"{st_pc} €" if st_pc else "Prezzo da definire"
+# Dove porta la scheda della consulenza.
+ST_CONSULENZA = "/consulenza/"
+# Corso di Giulia su Veda: la sezione titolo, prezzo e modulo gratuito vengono dalla pagina del corso (2/1/2027); se cambiano lì, aggiornarli qui.
+ST_CORSO = {"url": "https://academy.veda.consulting/corsi/aprire-negozio-online", "titolo": "Aprire un negozio online, dai conti al lancio",
+    "testo": "Il mio corso su Veda Academy, per chi sta pensando di vendere online: dove farlo, quanto resta di ogni ordine e come organizzare i primi 30 giorni. Costa 149 €, IVA inclusa, e il primo modulo è gratuito."}
+st_corso = f'''<section class="co" id="corso"><div><h2 class="h">{ST_CORSO["titolo"]}</h2><p>{ST_CORSO["testo"]}</p></div>
+<a class="btn btn-ink" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></section>''' if ST_CORSO else ""
+# Home breve: modulo con i soli campi che servono per rispondere, e le quattro domande più utili.
+st_form_breve = _re.sub(r'<label class="field">(?:Cosa vendi online|Budget pubblicitario).*?</label>\n', "", st_form)
+st_faq_home = [st_faq[n] for n in (0, 2, 3, 5)]
+st_faq_home_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq_home)
+st_home = f'''<section class="hb"><h1 class="h"><span>Campagne <i aria-hidden="true" style="background-image:url(/assets/img/studio/cursore.jpg)"></i></span> <span>sito <i aria-hidden="true" style="background-image:url(/assets/img/studio/borsa.jpg)"></i></span> <span>ed email <i aria-hidden="true" style="background-image:url(/assets/img/studio/busta.jpg)"></i></span> <span class="hb-u">per chi vende online</span></h1>
+<div class="hb-g"><p>Performance marketing per e-commerce. Ogni progetto lo seguo io, dall’inizio alla fine.</p>
+<a class="hb-c" href="{ST_CONSULENZA}"><span><b>Consulenza di un’ora</b>Per capire cosa ti serve e da dove partire</span><em>{st_pc_txt}</em><strong>Prenota</strong></a></div></section>
+
+<section class="fr"><p>Sono Giulia. Aiuto chi vende online a far crescere il fatturato, con le campagne pubblicitarie e tutto quello che ci sta intorno.</p>
+<p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante.</p></section>
+
+<section class="bn" id="servizi" aria-label="Servizi">
+<a class="bn-a" href="{ST_CONSULENZA}" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Consulenza di un’ora</h2><div><p>Parliamo del tuo progetto, di cosa ti serve e da dove conviene partire. {st_pc_txt}.</p><span>Inizia da qui</span></div></a>
+<a class="bn-b" href="/ottimizzazione-shopify/#formule"><img src="/assets/img/studio/borsa.jpg" alt="" loading="lazy"><h2>Negozio Shopify</h2><div><p>Home, pagina prodotto e carrello più chiari. Da 390 €.</p><span>Vedi le formule</span></div></a>
+<a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><div><span>Scopri</span></div></a>
+<a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email</h2><div><span>Scopri</span></div></a>
 </section>
 
-<section class="fr"><p>Sono Giulia. Mi occupo di campagne pubblicitarie e di tutto quello che ci sta intorno, per aiutare chi vende online a far crescere il fatturato.</p>
-<p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante. Provo il tuo negozio come farebbe un cliente, e insieme vediamo cosa si può migliorare.</p></section>
-
-<section class="tl" aria-label="Servizi">
-<a href="/ottimizzazione-shopify/" style="background-image:url(/assets/img/studio/borsa.jpg)"><h2>Negozi Shopify</h2><p>Home, pagina prodotto e carrello. Da 390 €.</p></a>
-<a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><p>Meta, Google, TikTok e le altre piattaforme.</p></a>
-<a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email e automazioni</h2><p>Carrelli lasciati a metà, primo ordine, clienti che tornano.</p></a>
-<a class="tl-s" href="/servizi/#numeri" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Numeri</h2><p>Per sapere da dove arrivano davvero gli ordini.</p></a>
-</section>
-
-{st_casi_breve}
+{st_corso}
+<section class="nm" id="casi"><div class="nm-t"><h2 class="h h-l">Alcuni lavori</h2><a class="btn btn-line" href="/casi-studio/">Leggi i casi studio</a></div>
+<ul>
+<li><a href="/casi-studio/#ecommerce"><span>E-commerce</span><b>da 3 a quasi 11</b><p>Visite su cento con un prodotto nel carrello, prima e dopo il lavoro sul sito. Nel frattempo sono cambiate anche campagne e offerte.</p></a></li>
+<li><a href="/casi-studio/#compleanni"><span>Parco giochi</span><b>105</b><p>Richieste per un compleanno, a circa 22 € l’una.</p></a></li>
+<li><a href="/casi-studio/#formazione"><span>Formazione online</span><b>133</b><p>Iscrizioni a un webinar, a 3,59 € l’una. Sono contatti, non vendite.</p></a></li>
+</ul></section>
 {st_chi}
 
-<section class="fs"><div class="fs-t"><h2 class="h">Hai già un negozio su Shopify?</h2>
-<p>Sistemo home, pagina prodotto e carrello, senza rifare il sito. Una pagina 390 €, percorso completo 890 €.</p><a class="btn btn-ink" href="/ottimizzazione-shopify/">Guarda le due formule</a></div>
-<img src="/assets/img/studio/borsa-scura.jpg" alt="" width="900" height="1125" loading="lazy"></section>
-
-<section class="wrap cp" id="conto">
-<div class="cp-t"><h2 class="h h-l">Quanto puoi spendere per un cliente?</h2>
-<p class="lead">È uno dei primi numeri che guardo, e si chiama CPA. Se vuoi, puoi provare con un tuo prodotto.</p>
-<div class="cp-f">
-<label>Prezzo di vendita, senza IVA<span><input id="cp-a" type="number" inputmode="decimal" min="0" step="0.01" value="40"> €</span></label>
-<label>Costo del prodotto<span><input id="cp-b" type="number" inputmode="decimal" min="0" step="0.01" value="14"> €</span></label>
-<label>Spedizione, imballo, commissioni<span><input id="cp-c" type="number" inputmode="decimal" min="0" step="0.01" value="8"> €</span></label>
-</div></div>
-<div class="cp-r" aria-live="polite"><span class="cp-g" aria-hidden="true">CPA</span><p id="cp-k">puoi spendere al massimo</p><b id="cp-n">18,00 €</b><p id="cp-s">per ogni cliente. Con questa cifra vai in pari sul primo ordine. Se spendi di più, il primo ordine è in perdita.</p></div>
-</section>
-
-<section class="wrap cm"><h2 class="h h-l">Come si comincia</h2>
-<ol>
-<li><h3>Mi scrivi</h3><p>Mi racconti cosa vendi, dove, e cosa vorresti migliorare. Bastano poche righe.</p></li>
-<li><h3>Guardo tutto il percorso</h3><p>Mi metto nei panni di chi compra: annuncio, sito, carrello. Entro due giorni lavorativi ti scrivo cosa ho notato.</p></li>
-<li><h3>Decidiamo da dove partire</h3><p>Fissiamo una priorità, un budget e un numero da raggiungere. Se conviene sistemare prima il sito e rimandare la pubblicità, te lo dico.</p></li>
-</ol></section>
-
-{st_form}
+{st_form_breve}
 
 <section class="wrap st-faq" style="max-width:900px">
 <h2 class="h h-l" style="margin-bottom:20px">Domande e risposte</h2>
-{st_faq_html}
-</section>
-<script>
-/* Il conto del CPA: margine del primo ordine */
-(function(){{var g=function(i){{return document.getElementById(i)}},v=function(i){{return Math.max(0,parseFloat(String(g(i).value).replace(',','.'))||0)}};
-function c(){{var m=v('cp-a')-v('cp-b')-v('cp-c'),ok=m>0;
-g('cp-k').textContent=ok?'puoi spendere al massimo':'qui il margine è';
-g('cp-n').textContent=m.toLocaleString('it-IT',{{minimumFractionDigits:2,maximumFractionDigits:2}})+' €';
-g('cp-s').textContent=ok?'per ogni cliente. Con questa cifra vai in pari sul primo ordine. Se spendi di più, il primo ordine è in perdita.':'Prima di fare pubblicità conviene rivedere il prezzo o i costi.'}}
-['cp-a','cp-b','cp-c'].forEach(function(i){{g(i).addEventListener('input',c)}})}})();
-</script>'''
+{st_faq_home_html}
+</section>'''
 # Dati strutturati per Google: chi è lo Studio, cosa fa, domande frequenti.
 st_org_ld = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": ST_NOME,
     "url": f"{STUDIO_DOMAIN}/", "logo": f"{STUDIO_DOMAIN}/assets/img/studio/favicon.svg",
@@ -214,17 +192,11 @@ st_org_ld = json.dumps({"@context": "https://schema.org", "@type": "Professional
     "areaServed": {"@type": "Country", "name": "Italia"}, "inLanguage": "it",
     "knowsAbout": ["Performance marketing", "E-commerce", "Conversion rate optimization", "Meta Ads", "Facebook Ads", "Instagram Ads", "Google Ads", "TikTok Ads", "Amazon Ads", "Pinterest Ads", "LinkedIn Ads", "Landing page", "Siti web", "Email marketing", "Marketing automation"]}, ensure_ascii=False)
 st_faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in st_faq]}, ensure_ascii=False)
+    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in st_faq_home]}, ensure_ascii=False)
 studio_page("/", "Giulia Di Lorenzo · Performance marketing per e-commerce",
             "Ads, sito, carrello, email e tracciamento: seguo il percorso di vendita del tuo e-commerce e ti aiuto a migliorarlo. Prima analisi gratuita.", st_home,
             f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
 
-# ---- Servizi acquistabili: i prezzi stanno in functions/_lib/servizi.js e si leggono da lì ----
-def st_prezzo(sid):
-    """Prezzo intero in euro, o None se Giulia non l'ha ancora deciso: in quel caso il pulsante resta spento."""
-    riga = next(l for l in open(os.path.join(ROOT, "..", "functions", "_lib", "servizi.js"), encoding="utf-8") if f"id: '{sid}'" in l)
-    m = _re.search(r"cent: (\d+)", riga)
-    return int(m.group(1)) // 100 if m else None
 def st_acquista(sid, testo):
     """Casella delle condizioni e pulsante verso Stripe."""
     if not st_prezzo(sid):
@@ -234,8 +206,6 @@ def st_acquista(sid, testo):
 <button class="btn btn-ink" type="submit">{testo}</button></form>'''
 ST_ACQ_CSS = f'<link rel="stylesheet" href="/assets/css/consulenza.css?v={ver("assets/css/consulenza.css")}">\n'
 st_meta = -(-st_prezzo("shopify-tutto") // 2)
-st_pc = st_prezzo("consulenza")
-st_pc_txt = f"{st_pc} €" if st_pc else "Prezzo da definire"
 
 # ---- Servizi: ogni servizio ha il suo esempio di lavoro, dichiarato come inventato ----
 st_servizi = f'''<section class="sz-top"><div class="wrap">
