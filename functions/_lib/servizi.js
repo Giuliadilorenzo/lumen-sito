@@ -79,7 +79,7 @@ export async function registraServizio(s, env) {
   if (p.richiesta_id) await db.prepare("UPDATE richieste SET fase = 'cliente' WHERE id = ? AND tipo = 'studio'").bind(p.richiesta_id).run();
   const doppio = !primo.meta.changes;
   const n = primoNome(p.cliente_nome);
-  const invia = (m) => brevoEmail(env, { mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, ...m }).catch(() => false);
+  const invia = (m) => brevoEmail(env, { mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, ...m }).catch(() => false);
   if (!(await invia({
     to: p.cliente_email, name: p.cliente_nome, rispondi: STUDIO_EMAIL, subject: 'Pagamento ricevuto',
     html: `<div style="font:17px/1.55 Helvetica,Arial,sans-serif;color:#3B3431;max-width:560px"><p>Ciao${n ? ' ' + esc(n) : ''},</p><p>ho ricevuto il pagamento di <b>${euro(p.importo_cent)}</b> per <b>${esc(p.titolo)}</b>.</p><p>${scelto ? `Il prossimo passo è rispondere a poche domande, così arrivo preparata: <a href="${linkPagamento(token)}">apri la tua pagina</a>. Il link è personale.</p><p>Ti invio` : 'Ti scrivo per concordare i prossimi passi e ti invio'} la fattura con i dati che hai indicato. Se vuoi aggiungere qualcosa, rispondi a questa email.</p><p>A presto,<br>Giulia Di Lorenzo</p></div>`,

@@ -76,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   }
   // e manda subito l'email con il link al PDF
   if (risorsa) {
-    await brevoEmail(env, { to: email, ...(risorsa.studio ? { mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: STUDIO_EMAIL } : {}), ...(risorsa.mail ? risorsa.mail(risorsa.file) : { subject: risorsa.oggetto, html: risorsa.html(risorsa) }) }).catch(() => {});
+    await brevoEmail(env, { to: email, ...(risorsa.studio ? { mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL } : {}), ...(risorsa.mail ? risorsa.mail(risorsa.file) : { subject: risorsa.oggetto, html: risorsa.html(risorsa) }) }).catch(() => {});
   }
   return json({ ok: true, brevo_ok: brevo, salvato: saved, foglio });
 }

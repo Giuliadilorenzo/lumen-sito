@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
   if (condivisi) await salva(env, request, { email, sito: clean(b.sito, 200), d, r, marketing });
   if (marketing) await iscrivi(env, { email, fonte: 'check-up', tag: 'check-up', liste: [listaConsenso('studio')] });
 
-  const inviata = await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, rispondi: STUDIO_EMAIL, ...emailCheckup(d, r) }).catch(() => false);
+  const inviata = await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL, ...emailCheckup(d, r) }).catch(() => false);
   if (inviata) return json({ ok: true });
   await env.DB.prepare('DELETE FROM checkup_invii WHERE id = ?').bind(invio).run();
   console.error('Check-up: riepilogo non inviato');
