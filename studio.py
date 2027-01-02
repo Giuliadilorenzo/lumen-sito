@@ -139,10 +139,11 @@ st_chi = '''<section class="chi" id="chi-sono">
 </section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
 # Dove porta la scheda della consulenza: passa a "/consulenza/" quando la pagina esiste.
 ST_CONSULENZA = "#contatto"
-# Corso di Giulia su Veda: la sezione compare solo con indirizzo, titolo e descrizione veri, dati da lei.
-ST_CORSO = {}  # {"url": "https://...", "titolo": "...", "testo": "..."}
+# Corso di Giulia su Veda: la sezione titolo, prezzo e modulo gratuito vengono dalla pagina del corso (2/1/2027); se cambiano lì, aggiornarli qui.
+ST_CORSO = {"url": "https://academy.veda.consulting/corsi/aprire-negozio-online", "titolo": "Aprire un negozio online, dai conti al lancio",
+    "testo": "Il mio corso su Veda Academy, per chi sta pensando di vendere online: dove farlo, quanto resta di ogni ordine e come organizzare i primi 30 giorni. Costa 149 €, IVA inclusa, e il primo modulo è gratuito."}
 st_corso = f'''<section class="co" id="corso"><div><h2 class="h">{ST_CORSO["titolo"]}</h2><p>{ST_CORSO["testo"]}</p></div>
-<a class="btn btn-ink" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso su Veda</a></section>''' if ST_CORSO else ""
+<a class="btn btn-ink" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></section>''' if ST_CORSO else ""
 # Home breve: modulo con i soli campi che servono per rispondere, e le quattro domande più utili.
 st_form_breve = _re.sub(r'<label class="field">(?:Cosa vendi online|Budget pubblicitario).*?</label>\n', "", st_form)
 st_faq_home = [st_faq[n] for n in (0, 2, 3, 5)]
