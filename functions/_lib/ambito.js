@@ -4,7 +4,7 @@ import { listeDaRiprovare } from './iscrizioni.js';
 import { BREVO_STUDIO_EMAIL_LIST } from './util.js';
 
 // Prodotti e liste Brevo del marketing: tutto il resto è di Lumen.
-const PRODOTTI_MARKETING = ['creator-desk'];
+const PRODOTTI_MARKETING = ['creator-desk', 'servizi'];
 const LISTE_MARKETING = [13, BREVO_STUDIO_EMAIL_LIST]; // Calcolatore Reel, Email · Lumen Studio
 
 export const ambitoDi = (request) => (new URL(request.url).searchParams.get('ambito') === 'marketing' ? 'marketing' : 'lumen');

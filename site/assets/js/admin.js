@@ -212,7 +212,7 @@
       var digitale = o.prodotto_linea === 'digitale';
       main.className = 'main narrow';
       main.innerHTML = header('#' + (1000 + o.id) + ' ' + pagamento(o) + ' ' + pill(STATI_O, o.stato), '<a class="btn" href="#/ordini/' + o.id + '" data-print>Stampa</a>', '#/ordini') +
-        '<p class="sub">' + quando(o.creato_il) + (MKT ? ' · Creator Desk</p>' : ' · dallo shop online</p>') +
+        '<p class="sub">' + quando(o.creato_il) + (MKT ? (o.prodotto_id === 'servizi' ? ' · link di pagamento</p>' : ' · Creator Desk</p>') : ' · dallo shop online</p>') +
         '<div class="grid2"><div>' +
         '<div class="card card-b"><h2>' + pill(STATI_O, o.stato) + '</h2>' +
         o.righe.map(function (l) { return '<div class="line">' + thumb(foto) + '<div><b>' + esc(l.nome) + '</b></div><span class="q">× ' + l.qty + '</span></div>'; }).join('') +
@@ -541,6 +541,60 @@
   }
 
   // =====================================================================
+  // PAGAMENTI DEI SERVIZI (solo marketing)
+  // =====================================================================
+  var STATI_PAG = { aperto: ['Da pagare', 'giallo'], pagato: ['Pagato', 'verde'], annullato: ['Annullato', 'grigio'] };
+  function vPagamenti(q) {
+    return Promise.all([api('pagamenti'), q.contatto ? api('studio?id=' + encodeURIComponent(q.contatto)) : null]).then(function (res) {
+      var servizi = res[0].servizi, lista = res[0].pagamenti, c = res[1] ? res[1].contatto : null;
+      var tot = function (k) { return lista.reduce(function (a, p) { return a + (p.stato === k ? p.importo_cent : 0); }, 0); };
+      main.innerHTML = header('Pagamenti') + '<p class="sub">Crea un link, mandalo al cliente e quando paga lo trovi qui.</p>' +
+        '<div class="grid2"><div><div class="card"><div class="card-h" style="padding-bottom:12px"><h2>Link creati</h2><span class="muted small">' + eur(tot('aperto')) + ' da incassare, ' + eur(tot('pagato')) + ' incassati</span></div>' +
+        (!lista.length ? emptyBox('Ancora nessun link', 'Creane uno dal modulo qui accanto.') : '<div class="tbl-wrap"><table class="t" style="min-width:0"><thead><tr><th>Cliente</th><th>Stato</th><th class="num">Importo</th></tr></thead><tbody>' +
+          lista.map(function (p) {
+            var f = {}; try { f = JSON.parse(p.fattura || '{}'); } catch (e) {}
+            return '<tr><td><b>' + esc(p.cliente_nome || p.cliente_email) + '</b><br><span class="muted small">' + esc(p.titolo) + '</span>' +
+              (f.codice ? '<br><span class="muted small">Fattura: ' + [f.intestazione, f.codice, f.recapito].filter(Boolean).map(esc).concat(indirizzo(f.indirizzo, ', ') || []).join(', ') + '</span>' : '') +
+              (p.stato === 'aperto' ? '<div style="display:flex;gap:6px;margin-top:10px"><button class="btn btn-s" type="button" data-copia="' + esc(p.link) + '">Copia link</button> <button class="btn btn-s" type="button" data-annulla="' + p.id + '">Annulla</button></div>' : '') +
+              '</td><td>' + pill(STATI_PAG, p.stato) + '<br><span class="muted small">' + giorno(p.pagato_il || p.creato_il) + '</span></td><td class="num">' + eur(p.importo_cent) + '</td></tr>';
+          }).join('') + '</tbody></table></div>') + '</div></div><div>' +
+        '<form class="card card-b" id="pf"><h2>Nuovo link</h2>' +
+        '<div class="f"><label for="g-serv">Servizio</label><select class="in" id="g-serv">' + servizi.map(function (s) { return '<option value="' + s.id + '">' + esc(s.nome) + '</option>'; }).join('') + '</select></div>' +
+        '<div class="f"><label for="g-quota">Cosa incassi con questo link</label><select class="in" id="g-quota"><option value="">Tutto</option><option value="acconto">Metà, acconto</option><option value="saldo">Metà, saldo</option></select></div>' +
+        '<div class="f"><label for="g-tit">Cosa legge il cliente</label><input class="in" id="g-tit" maxlength="150" required><span class="hint">Per le campagne il mese è già scritto: cambialo se serve.</span></div>' +
+        '<div class="f"><label for="g-det">Cosa comprende</label><textarea class="in" id="g-det" maxlength="2000"></textarea></div>' +
+        '<div class="f"><label for="g-imp">Importo</label><div class="pref"><input class="in" id="g-imp" inputmode="decimal" placeholder="0,00" required></div><span class="hint" id="g-aiuto"></span></div>' +
+        '<div class="f"><label for="g-nome">Nome del cliente</label><input class="in" id="g-nome" value="' + esc(c ? c.nome : '') + '"></div>' +
+        '<div class="f"><label for="g-mail">Email del cliente</label><input class="in" id="g-mail" type="email" required value="' + esc(c ? c.email : '') + '"></div>' +
+        '<div style="text-align:right"><button class="btn btn-p" type="submit">Crea link</button></div></form></div></div>';
+      var riempi = function () {
+        var s = servizi.filter(function (x) { return x.id === $('#g-serv').value; })[0];
+        var quota = $('#g-quota').value, tot = (s.mensile && c && c.valore_cent) || s.cent || (c && c.valore_cent);
+        // Con un totale dispari il centesimo in più va nell'acconto.
+        var imp = tot && quota ? (quota === 'acconto' ? Math.ceil(tot / 2) : Math.floor(tot / 2)) : tot;
+        $('#g-tit').value = (s.id === 'altro' ? '' : s.nome + (s.mensile ? ', ' + new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '')) + (quota && s.id !== 'altro' ? ', ' + quota : '');
+        $('#g-det').value = s.dettagli; $('#g-imp').value = inputFromCent(imp);
+        $('#g-aiuto').textContent = s.mensile ? 'Al mese. Il tuo minimo è ' + eur(s.cent) + '.' : quota && !tot ? 'Scrivi la metà del preventivo.' : '';
+      };
+      $('#g-serv').addEventListener('change', function () { var s = servizi.filter(function (x) { return x.id === $('#g-serv').value; })[0]; $('#g-quota').value = s.meta ? 'acconto' : ''; riempi(); });
+      $('#g-quota').addEventListener('change', riempi);
+      if (c && c.valore_cent) { var uguale = servizi.filter(function (s) { return s.cent === c.valore_cent; })[0]; $('#g-serv').value = uguale ? uguale.id : 'altro'; if (uguale && uguale.meta) $('#g-quota').value = 'acconto'; }
+      riempi();
+      var copia = function (t) { return navigator.clipboard.writeText(t).then(function () { toast('Link copiato'); }, function () { toast(t); }); };
+      $('#pf').addEventListener('submit', function (e) {
+        e.preventDefault(); var b = $('#pf [type=submit]'); b.disabled = true;
+        send('pagamenti', 'POST', { servizio: $('#g-serv').value, titolo: $('#g-tit').value, dettagli: $('#g-det').value, importo_cent: centFromInput($('#g-imp').value), cliente_nome: $('#g-nome').value, cliente_email: $('#g-mail').value, richiesta_id: c ? c.id : null })
+          .then(function () { toast('Link creato: copialo dall’elenco'); route(); }).catch(function (x) { b.disabled = false; toast(x.message || 'Link non creato', true); });
+      });
+      main.addEventListener('click', function (e) {
+        var k = e.target.closest('[data-copia]'); if (k) copia(k.dataset.copia);
+        var a = e.target.closest('[data-annulla]');
+        if (a && confirmInline(a, 'Confermi?')) send('pagamenti', 'PATCH', { id: Number(a.dataset.annulla) }).then(function () { toast('Link annullato'); route(); }).catch(function (x) { toast(x.message || 'Non annullato', true); route(); });
+      });
+    });
+  }
+
+  // =====================================================================
   // CLIENTI STUDIO
   // =====================================================================
   function oggiISO() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
@@ -587,7 +641,7 @@
       var kv = function (l, v) { return '<div class="kv"><span class="lab">' + esc(l) + '</span><span>' + v + '</span></div>'; };
       var link = /^https?:\/\//i.test(d.sito || '') ? d.sito : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(d.sito || '') ? 'https://' + d.sito : '';
       main.className = 'main narrow';
-      main.innerHTML = header(esc(c.nome || c.email) + ' ' + pill(FASI, c.fase), '<a class="btn" href="mailto:' + esc(c.email) + '">Scrivi un’email</a>', '#/studio') +
+      main.innerHTML = header(esc(c.nome || c.email) + ' ' + pill(FASI, c.fase), '<a class="btn" href="mailto:' + esc(c.email) + '">Scrivi un’email</a><a class="btn" href="#/pagamenti?contatto=' + c.id + '">Crea link di pagamento</a>', '#/studio') +
         '<p class="sub">Ha scritto: ' + quando(c.creato_il) + '</p><div class="grid2"><div>' +
         '<form class="card card-b" id="tf"><h2>Trattativa</h2><div class="row"><div class="f"><label for="t-fase">Fase</label><select class="in" id="t-fase">' + opts(FASI, c.fase) + '</select></div>' +
         '<div class="f"><label for="t-val">Valore del preventivo</label><div class="pref"><input class="in" id="t-val" inputmode="decimal" placeholder="0,00" value="' + inputFromCent(c.valore_cent) + '"></div></div></div>' +
@@ -689,10 +743,11 @@
       s[0] === 'clienti' ? (s[1] ? vCliente(s[1]) : vClienti(r.q)) :
       s[0] === 'sconti' ? vSconti() : s[0] === 'richieste' ? vRichieste() : s[0] === 'iscritti' ? vIscritti() :
       s[0] === 'studio' ? (s[1] ? vContatto(s[1]) : vStudio(r.q)) :
+      MKT && s[0] === 'pagamenti' ? vPagamenti(r.q) :
       s[0] === 'impostazioni' ? vImpostazioni() : s[0] === 'cerca' ? vCerca(r.q) : vHome();
     v.then(function () {
       main.addEventListener('click', function (e) { var tr = e.target.closest('tr[data-href]'); if (tr && !e.target.closest('a,button,input,select')) location.hash = tr.dataset.href; });
-      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: MKT ? 'Contatti email' : 'Newsletter', studio: 'Clienti Studio', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
+      var t = { '': 'Home', ordini: 'Ordini', prodotti: 'Prodotti', clienti: 'Clienti', sconti: 'Sconti', richieste: 'Richieste', iscritti: MKT ? 'Contatti email' : 'Newsletter', studio: 'Clienti Studio', pagamenti: 'Pagamenti', impostazioni: 'Impostazioni', cerca: 'Cerca' }[s[0] || ''];
       document.title = (t || 'Backoffice') + (MKT ? ' · marketing' : ' · lumen');
       window.scrollTo(0, 0);
     }).catch(function (e) { if (e && e.message !== '401') main.innerHTML = '<div class="card">' + emptyBox('Qualcosa non ha funzionato', esc(e.message || 'Riprova tra poco.')) + '</div>'; });
