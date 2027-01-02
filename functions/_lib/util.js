@@ -27,6 +27,8 @@ export const BREVO_NEWSLETTER_LIST = 3;
 export const BREVO_CLIENTI_DESK_LIST = 21; // chi ha comprato Creator Desk
 // Chi dal modulo Studio accetta le email di Giulia Di Lorenzo (sito Marketing): separata dalla newsletter di Lumen (agende e libri).
 export const BREVO_STUDIO_EMAIL_LIST = 22; // «Email · Lumen Studio»
+// Chi dal check-up accetta le email: l'ingresso in questa lista avvia su Brevo la serie di 3 email dedicate.
+export const BREVO_CHECKUP_LIST = 23; // «Email · Check-up attività»
 // Lista promozionale in cui entra chi dà il consenso da un modulo di richiesta.
 export const listaConsenso = (tipo) => (tipo === 'studio' ? BREVO_STUDIO_EMAIL_LIST : BREVO_NEWSLETTER_LIST);
 
