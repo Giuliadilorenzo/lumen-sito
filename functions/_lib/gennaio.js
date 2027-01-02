@@ -6,7 +6,7 @@ export const emails=[
  [1,'Stasera scrivi la prima spesa','Bastano due minuti e una penna.','giorno 1.<br>si parte.',
   ['Scrivi per cosa vuoi mettere da parte i soldi, e quanto.','Stasera segna cosa hai speso.'],'Non hai speso niente? Scrivi zero.','Apri il giorno 1'],
  [3,'Quale spesa rifaresti domani?','Cerchiane una. Anche se è un optional.','quale spesa rifaresti domani?',
-  ['Somma le spese dei primi tre giorni.','Cerchia quella che rifaresti subito.'],'Raccontacela nelle storie con #ehilumen. Senza cifre.','Apri il giorno 3',['l-rifaresti.jpg','Un cocktail con una fetta di limone']],
+  ['Somma le spese dei primi tre giorni.','Cerchia quella che rifaresti subito.'],'Raccontacela nelle storie con #ehilumen. Senza cifre.','Apri il giorno 3',['l-rifaresti.jpg','Un cocktail con le olive']],
  [10,'Indovina quanto hai speso','Prima la stima, poi la somma vera.','prima indovina.<br>poi somma.',
   ['Scrivi quanto pensi di aver speso dal 4 al 10 gennaio.','Fai la somma vera.','Guarda la differenza.'],'','Apri il giorno 10',['l-indovina.jpg','Scontrini, penne e un caffè su un tavolo']],
  [17,'Fretta, gioia o noia?','Scegli una spesa e scrivi perché.','perché l’hai comprato?',
