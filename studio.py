@@ -49,7 +49,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="{ST_NOME}, home"><span>{ST_NOME}</span></a><p style="margin:0">Performance marketing per chi vende online.</p><p class="ft-shop">Il mio shop di agende e libri: <a href="https://ehilumen.com/" target="_blank" rel="noopener">Lumen</a></p></div>
 <div><h4>Servizi</h4><ul><li><a href="/consulenza/">Consulenza di un’ora</a></li><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
-<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/check-up/">Check-up gratuito</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/check-up/">Check-up gratuito</a></li><li><a href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Corso per aprire un negozio</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/servizi/condizioni/">Condizioni dei servizi</a></li><li><a href="/creator-desk/condizioni/">Condizioni Creator Desk</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} {ST_NOME} · <span data-piva>P.IVA 04611870983</span></span></div>
@@ -149,10 +149,11 @@ st_pc_txt = f"{st_pc} €" if st_pc else "Prezzo da definire"
 # Dove porta la scheda della consulenza.
 ST_CONSULENZA = "/consulenza/"
 # Corso di Giulia su Veda: la sezione titolo, prezzo e modulo gratuito vengono dalla pagina del corso (2/1/2027); se cambiano lì, aggiornarli qui.
-ST_CORSO = {"url": "https://academy.veda.consulting/corsi/aprire-negozio-online", "titolo": "Aprire un negozio online, dai conti al lancio",
-    "testo": "Il mio corso su Veda Academy, per chi sta pensando di vendere online: dove farlo, quanto resta di ogni ordine e come organizzare i primi 30 giorni. Costa 149 €, IVA inclusa, e il primo modulo è gratuito."}
+ST_CORSO = {"url": "https://academy.veda.consulting/corsi/aprire-negozio-online", "titolo": "Aprire un negozio online, dai conti al lancio", "prezzo": "149 €",
+    "lezione": "https://academy.veda.consulting/corsi/aprire-negozio-online/m1-01-dove-vendere"}  # prima lezione, leggibile senza account
+ST_CORSO["testo"] = f'Il mio corso su Veda Academy, per chi sta pensando di vendere online: dove farlo, quanto resta di ogni ordine e come organizzare i primi 30 giorni. Costa {ST_CORSO["prezzo"]}, IVA inclusa, e <a href="{ST_CORSO["lezione"]}" target="_blank" rel="noopener">il primo modulo è gratuito</a>.'
 st_corso = f'''<section class="co" id="corso"><div><h2 class="h">{ST_CORSO["titolo"]}</h2><p>{ST_CORSO["testo"]}</p></div>
-<a class="btn btn-ink" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></section>''' if ST_CORSO else ""
+<a class="btn btn-ink" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></section>'''
 # Home breve: modulo con i soli campi che servono per rispondere, e le quattro domande più utili.
 st_form_breve = _re.sub(r'<label class="field">(?:Cosa vendi online|Budget pubblicitario).*?</label>\n', "", st_form)
 st_faq_home = [st_faq[n] for n in (0, 2, 3, 5)]
@@ -219,6 +220,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <li><a href="#sito"><b>Ricevo visite, ma pochi ordini</b><span>Sito</span></a></li>
 <li><a href="#email"><b>Chi compra una volta di solito non torna</b><span>Email</span></a></li>
 <li><a href="#numeri"><b>Non so da dove arrivano gli ordini</b><span>Numeri</span></a></li>
+<li><a href="#corso"><b>Non ho ancora un negozio online</b><span>Corso</span></a></li>
 </ul>
 </div></section>
 
@@ -227,6 +229,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <li><a href="/consulenza/"><h3>Consulenza di un’ora</h3><p>Guardiamo insieme sito, annunci e numeri, e capiamo da dove partire.</p><b>{st_pc_txt if st_pc else "Da definire"}</b></a></li>
 <li><a href="/ottimizzazione-shopify/#formule"><h3>Shopify, una pagina</h3><p>Una pagina riordinata e i testi di un prodotto. Una settimana.</p><b>{st_prezzo("shopify-una")} €</b></a></li>
 <li><a href="/ottimizzazione-shopify/#formule"><h3>Shopify, percorso completo</h3><p>Home, pagina prodotto e carrello. Due o tre settimane.</p><b>{st_prezzo("shopify-tutto")} €</b></a></li>
+<li id="corso"><a href="{ST_CORSO["url"]}" target="_blank" rel="noopener"><h3>Corso, aprire un negozio online</h3><p>Per chi parte da zero. Si compra e si segue su Veda Academy, il primo modulo è gratuito.</p><b>{ST_CORSO["prezzo"]}</b></a></li>
 </ul>
 <p class="li-n">Campagne, siti ed email cambiano molto da un’attività all’altra, quindi preparo un preventivo. Puoi partire dalla consulenza o <a href="#contatto">scrivermi</a>.</p></section>
 
@@ -380,7 +383,7 @@ def co_scala():
         h += f'<li style="--m:{min_}"><div class="co-tac" aria-hidden="true">{"<i></i>" * min_}</div><small>{min_} minuti</small><h3>{t}</h3><p>{p}</p></li>'
     return f'<ol class="co-ora">{h}</ol>'
 co_faq = [("Che differenza c’è con l’analisi gratuita?", "L’analisi gratuita è una prima risposta scritta: guardo il sito da fuori e ti dico cosa noto. Nella consulenza lavoriamo insieme per un’ora, anche sui tuoi dati, e puoi farmi tutte le domande che vuoi."),
-          ("Non ho ancora iniziato a vendere. Mi serve?", "Può essere utile se hai già un prodotto o un servizio in mente, per capire quali passi fare prima e quanto budget considerare. Se invece è ancora presto te lo dico prima dell’incontro e ti rimborso."),
+          ("Non ho ancora iniziato a vendere. Mi serve?", f'Può essere utile se hai già un prodotto o un servizio in mente, per capire quali passi fare prima e quanto budget considerare. Se invece è ancora presto te lo dico prima dell’incontro e ti rimborso. Se parti da zero puoi cominciare dal <a href="{ST_CORSO["url"]}" target="_blank" rel="noopener">mio corso su Veda Academy</a>: il primo modulo è gratuito.'),
           ("Devo preparare qualcosa?", "Dopo il pagamento trovi poche domande a cui rispondere. Se hai già account pubblicitari o statistiche, tienili aperti: me li mostri condividendo lo schermo, non ti chiedo password."),
           ("Posso spostare l’appuntamento?", "Sì, fino a 24 ore prima. Entro lo stesso termine puoi anche annullare e ricevere il rimborso completo."),
           ("Dopo devo continuare con te?", "No. Il riepilogo resta tuo e puoi usarlo da solo, o con chi già ti segue.")]
@@ -581,7 +584,8 @@ ck_faq = [("Perché proprio sito, margine o campagne?", f"Confronto due cifre: q
           ("Cosa resta fuori dal conto?", "Resi, tasse, affitti, abbonamenti e il tuo tempo. Resta fuori anche chi compra più di una volta: se i tuoi clienti tornano, puoi permetterti di spendere di più per il primo ordine. E chi arriva da un annuncio può comprare meno di chi ti conosce già."),
           ("Chi vede i miei numeri?", "Il conto si fa nel tuo browser. I numeri partono solo se chiedi il riepilogo via email, e io li vedo solo se spunti la casella per condividerli. Trovi i dettagli nella <a href=\"/privacy/\">privacy policy</a>.")]
 ck_body = f"""<section class="wrap pg-testa"><h1 class="h">I conti del tuo negozio</h1>
-<p class="lead">Un check-up gratuito per chi vende online. Con i numeri di un mese vedi quanto puoi spendere per un cliente, quanto deve rendere la pubblicità e da dove conviene partire. Bastano un paio di minuti e il risultato appare subito.</p></section>
+<p class="lead">Un check-up gratuito per chi vende online. Con i numeri di un mese vedi quanto puoi spendere per un cliente, quanto deve rendere la pubblicità e da dove conviene partire. Bastano un paio di minuti e il risultato appare subito.</p>
+<p style="margin:18px 0 0;font-size:17px">Non hai ancora un negozio? Parti dai <a href="/articoli/aprire-negozio-online-conti/">conti da fare prima di aprire</a>.</p></section>
 <section class="ck"><div class="wrap"><form id="ck-f" novalidate><div class="ck-g">
 <fieldset class="ck-p"><legend>Un ordine medio</legend>
 {ck_campo("prezzo", "Quanto paga il cliente", "IVA inclusa, senza la spedizione", ph="48,80")}
@@ -651,6 +655,19 @@ ar_motivi = '''<figure class="ar-mot"><figcaption><b>Perché lasciano il pagamen
 ar_tazza = '''<figure class="ar-pd"><div><p class="ar-k">Prima</p><h3>TAZZA CERAMICA ARTIGIANALE FATTA A MANO BLU IDEA REGALO</h3><p>Splendida tazza in ceramica di altissima qualità, realizzata con cura e passione. Perfetta per ogni occasione, renderà unici i tuoi momenti di relax. Un must have per gli amanti del bello.</p></div>
 <div class="d"><p class="ar-k">Dopo</p><h3>Tazza blu da colazione, 350 ml</h3><p>Ci sta un cappuccino abbondante, e il manico è largo abbastanza per tre dita.</p><ul><li>Alta 9 cm, larga 10</li><li>Va in lavastoviglie e in microonde</li><li>Tornita a mano: il blu cambia un po’ da una tazza all’altra</li><li>Spedizione 5,90 €, arriva in 2 o 3 giorni in una scatola rinforzata</li><li>Se arriva rotta, mandaci una foto e la sostituiamo</li></ul></div>
 <figcaption>Prodotto e testi inventati.</figcaption></figure>'''
+ar_grembiule = '''<figure class="ar-scon"><div>''' + "".join(f"<p><span>{t}</span><span>{c}</span></p>" for t, c in [("Grembiule in lino, IVA inclusa", "42,00 €"), ("IVA al 22%", "− 7,57 €"), ("Tessuto e cucitura", "− 13,00 €"), ("Scatola", "− 1,00 €"), ("Spedizione, la parte che paghi tu", "− 4,00 €"), ("Commissione sul pagamento", "− 1,00 €"), ("Da parte per resi e pacchi persi", "− 0,50 €")]) + '''<p class="t"><b>Resta</b><b>14,93 €</b></p></div>
+<figcaption>Di 42 € ne restano quasi 15, e non sono ancora un guadagno: devono coprire le spese fisse, il tuo tempo e la pubblicità. Esempio inventato.</figcaption></figure>'''
+ar_apri = '''<figure class="ar-conta">
+<figcaption><b>Quanti ordini ti servono ogni mese</b><span>I numeri sono quelli dell’esempio: metti i tuoi. Restano nel tuo browser.</span></figcaption>
+<div class="ar-in"><label>Ordine medio, IVA inclusa (€)<input id="ao-p" type="number" inputmode="decimal" min="0" step="any" value="42"></label><label>IVA (%), 0 se non la applichi<input id="ao-i" type="number" inputmode="decimal" min="0" step="any" value="22"></label><label>Costi per ordine (€)<input id="ao-c" type="number" inputmode="decimal" min="0" step="any" value="19.5"></label><label>Spese fisse e tempo, al mese (€)<input id="ao-f" type="number" inputmode="decimal" min="0" step="any" value="280"></label></div>
+<ul class="ar-leg" aria-live="polite"><li><b id="ao-1">14,93 €</b> restano da ogni ordine</li><li class="p"><b id="ao-2">19 ordini</b> al mese per coprire spese e tempo</li><li class="c"><b id="ao-3">circa 1.500 visite</b> al mese per riceverli, con 1,3 ordini ogni 100</li></ul>
+<p class="ar-nota" id="ao-n">La pubblicità non è ancora compresa.</p>
+</figure>
+<script>(function(){var g=function(i){return document.getElementById(i)},v=function(i){return Math.max(0,parseFloat(g(i).value)||0)},n=function(x,d){return x.toLocaleString('it-IT',{useGrouping:'always',minimumFractionDigits:d,maximumFractionDigits:d})};
+function c(){var r=Math.round((v('ao-p')/(1+v('ao-i')/100)-v('ao-c'))*100)/100,ok=r>0,o=ok?Math.ceil(v('ao-f')/r):0;
+g('ao-1').textContent=n(r,2)+' €';g('ao-2').textContent=ok?n(o,0)+(o===1?' ordine':' ordini'):'n.d.';g('ao-3').textContent=ok?'circa '+n(Math.ceil(o/.013/100)*100,0)+' visite':'n.d.';
+g('ao-n').textContent=ok?'La pubblicità non è ancora compresa.':'Così ogni ordine è in perdita: prima di aprire conviene rivedere prezzo, costi o spedizione.'}
+['ao-p','ao-i','ao-c','ao-f'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>'''
 st_articoli = [
  dict(slug="shopify-visite-ma-nessuna-vendita", data="2026-12-29", data_it="29 dicembre 2026",
   titolo="Il negozio Shopify riceve visite ma non vende: cosa controllare",
@@ -765,6 +782,40 @@ st_articoli = [
 <h2>Lo schema da copiare</h2>
 <blockquote><p>[Cos’è] + [caratteristica che lo distingue]</p><p>[Prezzo]. Spedizione [costo], arriva [quando].</p><p>Per chi [situazione], perché [cosa risolve].</p><p>[Risposta al dubbio 1]<br>[Risposta al dubbio 2]<br>[Risposta al dubbio 3]</p><p>Misure: [altezza, larghezza, peso]. Materiale: [quale]. Si pulisce [come].</p><p>Se non va bene: [cosa fare, entro quando, chi paga il reso].</p></blockquote>
 <p>Comincia dal prodotto che riceve più visite e vende poco. Riscrivi solo quello, segnati la data e guarda se cambiano le aggiunte al carrello. Per leggere quel numero c’è la guida su <a href="/articoli/shopify-visite-ma-nessuna-vendita/">visite ma nessuna vendita</a>.</p>'''),
+ dict(slug="aprire-negozio-online-conti", data="2027-01-02", data_it="2 gennaio 2027", corso=True,
+  titolo="Aprire un negozio online: i conti da fare prima",
+  seo="Aprire un negozio online: i conti da fare prima",
+  desc="Quanto resta di un ordine, quanti ordini servono al mese e quante visite per riceverli: i conti da fare prima di aprire un negozio online, con un esempio.",
+  lead="Prima del nome, del logo e della piattaforma ci sono tre numeri da guardare. Bastano un foglio e mezz’ora, e se non tornano è meglio saperlo adesso.",
+  testo=f'''<h2>Quanto resta di un ordine</h2>
+<p>Prendi il prodotto che pensi di vendere di più e togli dal prezzo tutto quello che un ordine ti costa. Facciamo finta di vendere un grembiule in lino a 42 €.</p>
+{ar_grembiule}
+<p>Le due voci che si dimenticano più spesso sono l’IVA, che incassi ma non è tua, e la parte di spedizione che decidi di non far pagare al cliente. Se sei in regime forfettario l’IVA non la aggiungi alle vendite, però non recuperi quella che paghi ai fornitori: i tuoi costi vanno scritti con l’IVA compresa.</p>
+<p>Se di solito chi compra prende due cose insieme, fai il conto sull’ordine intero. La spedizione si paga una volta per pacco, quindi un ordine più grande spesso lascia di più.</p>
+
+<h2>Quanti ordini servono ogni mese</h2>
+<p>Alcune spese ci sono anche quando non vendi niente: la piattaforma, il dominio, gli altri strumenti. E c’è il tuo tempo, che conviene contare anche se all’inizio non te lo paghi.</p>
+<p>Nell’esempio metto 40 € di strumenti e 20 ore a 12 €, in tutto 280 € al mese. Diviso 14,93 € fa 19 ordini, cioè quasi uno ogni giorno lavorativo.</p>
+{ar_apri}
+<p class="ar-nota">L’ipotesi di 1,3 ordini ogni 100 visite è la media dei negozi Shopify secondo Littledata, <a href="https://www.shopify.com/blog/ecommerce-benchmarks" rel="noopener">citata da Shopify</a> a novembre 2026. Un negozio appena aperto può stare anche sotto.</p>
+<p>Poi c’è quello che spendi una volta sola per aprire: sito, foto, prime scorte. Con 900 € di partenza, nell’esempio, servono altri 61 ordini per recuperarli.</p>
+
+<h2>Da dove arrivano le prime visite</h2>
+<p>Un negozio nuovo non ha passanti. Le visite vanno portate, e la pubblicità è solo uno dei modi.</p>
+<p>Se un clic costasse 0,50 €, con 1,3 ordini ogni 100 visite un ordine costerebbe circa 38 € di annunci. Il grembiule ne lascia 15. Con questi numeri, aprire contando solo sulla pubblicità vuol dire perdere su ogni primo ordine, e può avere senso solo se poi le persone tornano a comprare.</p>
+<p>Per questo, se hai già dei clienti, partirei da loro: chi entra in negozio, chi ti scrive, chi ha già comprato a un mercatino. Ti conoscono, e per raggiungerli non devi pagare ogni visita.</p>
+
+<h2>Se il conto non torna</h2>
+<p>Non vuol dire per forza rinunciare. Di solito si prova a cambiare una di queste cose, e poi si rifà il conto:</p>
+<ul><li><strong>L’ordine medio.</strong> Un set o due pezzi insieme, con la stessa spedizione.</li>
+<li><strong>Il catalogo.</strong> Parti dai prodotti che lasciano di più e lascia fuori quelli che pesano molto e valgono poco.</li>
+<li><strong>Il prezzo.</strong> Anche pochi euro cambiano parecchio quello che resta, se chi compra capisce il motivo.</li>
+<li><strong>Il modo di vendere.</strong> Puoi iniziare raccogliendo ordini via messaggio, con ritiro o spedizione, e aprire il sito quando le richieste ci sono davvero.</li></ul>
+<p>Se dopo questi passaggi i numeri restano lontani, puoi aspettare. Scrivi cosa dovrebbe cambiare per riprovarci, per esempio un costo più basso o un certo numero di richieste al mese.</p>
+
+<h2>Il foglio da copiare</h2>
+<blockquote><p>Ordine medio, IVA inclusa: [quanto]</p><p>Meno IVA, prodotto, scatola, spedizione, commissioni, resi: [quanto]</p><p><strong>Resta da ogni ordine: [A]</strong></p><p>Spese fisse e tempo in un mese: [B]</p><p><strong>Ordini che servono ogni mese: [B diviso A]</strong></p><p>Persone che posso avvisare il primo giorno: [quante]</p></blockquote>
+<p>Per partita IVA, permessi e tasse parla prima con un commercialista: dipendono da cosa vendi e da come lavori già. Quando il negozio sarà aperto da qualche mese, potrai rifare il conto sui numeri veri con il <a href="/check-up/">check-up gratuito</a>.</p>'''),
 ]
 def ar_indice(testo):
     """Dà un id a ogni h2 e restituisce testo e indice."""
@@ -779,14 +830,23 @@ for a in st_articoli:
     a["min"] = max(2, round(len(_re.sub(r"<script.*?</script>|<[^>]+>", " ", a["testo"], flags=_re.S).split()) / 200))
 def ar_ld(*x): return "".join(f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **v}, ensure_ascii=False)}</script>\n' for v in x)
 
+# Chiusura degli articoli: l'analisi gratuita per chi vende già, il corso (corso=True) per chi deve ancora aprire.
+ar_chiusura = '''<section class="ar-cta"><div class="wrap"><h2 class="h">Se vuoi, lo guardiamo insieme</h2>
+<div><p>Aiuto i negozi Shopify a sfruttare meglio le visite che ricevono già. Provo a comprare dal telefono e ti scrivo cosa ho notato, entro due giorni lavorativi. L’analisi è gratuita.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="/ottimizzazione-shopify/#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="/ottimizzazione-shopify/">Formule e prezzi</a></div></div></div></section>'''
+ar_chiusura_corso = f'''<section class="ar-cta"><div class="wrap"><h2 class="h">Se il conto torna, il resto è nel corso</h2>
+<div><p>Il mio corso su Veda Academy va dai conti ai primi trenta giorni di apertura: dove vendere, con quale catalogo partire, cosa deve funzionare dopo l’ordine. Costa {ST_CORSO["prezzo"]}, IVA inclusa. Il primo modulo è gratuito e si legge anche senza registrarsi.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="{ST_CORSO["lezione"]}" target="_blank" rel="noopener">Leggi la prima lezione</a><a class="btn btn-line" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></div></div></div></section>'''
+
 ar_primo, ar_altri = st_articoli[0], st_articoli[1:]
-studio_page("/articoli/", "Articoli per chi ha un negozio Shopify | Giulia Di Lorenzo",
-    "Guide pratiche per chi vende online con Shopify: visite che non diventano vendite, carrelli abbandonati, schede prodotto. Con esempi e schemi da copiare.",
+studio_page("/articoli/", "Articoli per chi ha un negozio online o vuole aprirlo | Giulia Di Lorenzo",
+    "Guide pratiche per chi vende online o sta per iniziare: i conti prima di aprire, visite che non diventano vendite, carrelli abbandonati, schede prodotto.",
     f'''<section class="wrap pg-testa"><h1 class="h">Articoli</h1>
-<p class="lead">Guide per chi ha un negozio online e vuole vendere di più con le visite che riceve già. Puoi metterle in pratica anche da te.</p></section>
+<p class="lead">Guide per chi ha un negozio online, o sta pensando di aprirne uno. Puoi metterle in pratica anche da te.</p></section>
 <section class="wrap ar-el">
 <a class="ar-g" href="{ar_url(ar_primo)}"><div class="ar-punti" aria-hidden="true">{"".join(f'<i class="{"o" if n < 1 else "p" if n < 3 else "c" if n < 6 else ""}"></i>' for n in range(100))}</div><div><h2>{ar_primo["titolo"]}</h2><p>{ar_primo["lead"]}</p><span>{ar_primo["min"]} minuti di lettura</span></div></a>
 {"".join(f'<a class="ar-p" href="{ar_url(a)}"><h2>{a["titolo"]}</h2><p>{a["lead"]}</p><span>{a["min"]} minuti di lettura</span></a>' for a in ar_altri)}
+<a class="ar-p" href="{ST_CORSO["url"]}" target="_blank" rel="noopener"><h2>Il corso: aprire un negozio online, dai conti al lancio</h2><p>Se vuoi un percorso completo, l’ho preparato su Veda Academy: nove lezioni da leggere, con esercizi e un foglio di lavoro. Il primo modulo è gratuito.</p><span>Corso, {ST_CORSO["prezzo"]}</span></a>
 </section>''',
     ar_ld({"@type": "Blog", "name": "Articoli di Giulia Di Lorenzo", "url": f"{STUDIO_DOMAIN}/articoli/", "inLanguage": "it",
            "blogPost": [{"@type": "BlogPosting", "headline": a["titolo"], "url": STUDIO_DOMAIN + ar_url(a), "datePublished": a["data"]} for a in st_articoli]}))
@@ -800,9 +860,7 @@ for a in st_articoli:
 <div class="ar-corpo"><div class="wrap"><nav class="ar-ind" aria-label="In questo articolo"><details open><summary>In questo articolo</summary><ol>{indice}</ol></details><script>if(innerWidth<961)document.querySelector(".ar-ind details").open=false</script></nav>
 <div class="ar-testo">{testo}</div></div></div>
 </article>
-<section class="ar-cta"><div class="wrap"><h2 class="h">Se vuoi, lo guardiamo insieme</h2>
-<div><p>Aiuto i negozi Shopify a sfruttare meglio le visite che ricevono già. Provo a comprare dal telefono e ti scrivo cosa ho notato, entro due giorni lavorativi. L’analisi è gratuita.</p>
-<div class="hx-btns"><a class="btn btn-ink" href="/ottimizzazione-shopify/#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="/ottimizzazione-shopify/">Formule e prezzi</a></div></div></div></section>
+{ar_chiusura_corso if a.get('corso') else ar_chiusura}
 <section class="wrap ar-dopo"><h2>Continua da qui</h2><ul>{altri}</ul></section>''',
         f'<meta property="og:image" content="{img}"><meta property="og:url" content="{STUDIO_DOMAIN}{ar_url(a)}"><meta property="article:published_time" content="{a["data"]}"><meta name="twitter:card" content="summary_large_image">\n'
         + ar_ld({"@type": "BlogPosting", "headline": a["titolo"], "description": a["desc"], "image": img, "datePublished": a["data"], "dateModified": a.get("agg", a["data"]), "inLanguage": "it",
