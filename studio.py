@@ -14,7 +14,7 @@ ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
 ST_EMAIL = "ciao@dilorenzogiulia.com"
 
-ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli"), ("/prodotti-digitali/", "Prodotti digitali")]
+ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli")]
 
 def studio_page(path, title, desc, body, extra="", tipo="website"):
     STUDIO_PAGES.append(path)
@@ -66,25 +66,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
 
-# Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, servizio, ancora nella pagina Servizi)
 st_lampada = '<img src="/assets/img/studio/lampada.jpg" alt="" width="1080" height="848" loading="lazy">'
-st_passi = [
-    ("ads", "Martedì, 21:14", "Marta è sul divano e vede il tuo annuncio", "Stava guardando altro, quindi l’annuncio ha pochi secondi per farle capire cos’è e perché potrebbe piacerle.",
-     f'<div class="pw-ad">{st_lampada}<p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>', "Campagne pubblicitarie", "campagne"),
-    ("siti", "21:15", "Tocca, e si apre il tuo sito", "Vuole sapere quanto è grande, quanto costa e quando arriva. Se trova subito le risposte, è più facile che vada avanti.",
-     '<div class="pw-pag"><b>Lampada Fungo</b><span>49,00 €</span><i>alta 32 cm, arriva giovedì</i><em>Aggiungi al carrello</em></div>', "Sito e scheda prodotto", "sito"),
-    ("carrello", "21:19", "La mette nel carrello, ma non conclude", "All’ultimo passaggio ha scoperto 9,90 € di spedizione, che prima non erano indicati.",
-     '<div class="pw-car"><p><span>Lampada Fungo</span><span>49,00 €</span></p><p class="pw-ahi"><span>Spedizione</span><span>9,90 €</span></p><p><b>Totale</b><b>58,90 €</b></p></div>', "Carrello e pagamento", "sito"),
-    ("email", "Mercoledì, 9:30", "Riceve un’email che risponde al suo dubbio", "Si era fermata per la spedizione, quindi l’email parte da lì.",
-     '<div class="pw-mail"><small>dal tuo shop, 9:30</small><b>La lampada è ancora qui.</b><p>Se aggiungi le lampadine arrivi a 55 € e la spedizione la paghiamo noi.</p></div>', "Email e automazioni", "email"),
-    ("dati", "9:42", "Ordina, e tu sai da dove è arrivata", "Così il mese prossimo puoi decidere il budget partendo dagli ordini reali.",
-     '<div class="pw-ord"><b>Nuovo ordine</b><span>55,00 €</span><small>annuncio B, poi email del carrello</small></div>', "Tracciamento e numeri", "numeri"),
-    ("ritorno", "Un mese dopo", "Ne vuole un’altra, per sua sorella", "Far tornare chi ha già comprato, di solito, costa meno che trovare un cliente nuovo. Per questo continuo a scriverle anche dopo l’ordine.", "", "", ""),
-]
-def st_passo(c):
-    i, ora, t, p, ui, lab, anc = c
-    vai = f'<a href="/servizi/#{anc}">{lab}</a>' if lab else ""
-    return f'<li class="pw{"" if lab else " pw-fine"}" id="{i}"><p class="pw-ora">{ora}</p><div class="pw-st"><h3>{t}</h3><p>{p}</p>{vai}</div><div class="pw-ui">{ui}</div></li>'
 st_faq = [("Ti occupi anche dei post sui social?", "No, sui social mi occupo di pubblicità e non della gestione quotidiana, cioè piano editoriale, post, commenti e messaggi. Se la segue già qualcuno, ci coordiniamo volentieri."),
           ("Lavori solo con e-commerce?", "Lavoro con chi vende online: negozi, ma anche corsi, consulenze, prenotazioni e prodotti digitali. Il percorso è lo stesso, cambia cosa c’è alla fine."),
           ("Quanto budget pubblicitario serve?", "Per avere dati utili da un primo test consiglio almeno 300-600 € al mese, che paghi direttamente alle piattaforme. Il mio compenso è separato e lo definiamo prima di partire."),
@@ -183,12 +165,6 @@ st_home = f'''<section class="ap">
 <a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><p>Meta, Google, TikTok e le altre piattaforme.</p></a>
 <a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email e automazioni</h2><p>Carrelli lasciati a metà, primo ordine, clienti che tornano.</p></a>
 <a class="tl-s" href="/servizi/#numeri" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Numeri</h2><p>Per sapere da dove arrivano davvero gli ordini.</p></a>
-</section>
-
-<section class="wrap pw-sec" id="percorso">
-<div class="pw-testa"><h2 class="h h-l">Come va, di solito, una vendita</h2>
-<p class="lead">Marta e la sua lampada sono inventate. Questo percorso di solito si chiama funnel: con una persona e un esempio mi sembra più facile da spiegare.</p></div>
-<ol class="pw-list">{"".join(st_passo(c) for c in st_passi)}</ol>
 </section>
 
 {st_casi_breve}

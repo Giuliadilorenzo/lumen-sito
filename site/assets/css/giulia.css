@@ -255,6 +255,7 @@ body.studio.studio main>.tl{display:grid;grid-template-columns:repeat(4,minmax(0
 body.studio.studio .tl h2{font-size:clamp(21px,1.95vw,36px);line-height:1.04;letter-spacing:-.045em;margin:0}.tl p{margin:0;font-size:clamp(13.5px,1.1vw,18px);line-height:1.35;max-width:17em}
 body.studio.studio .tl-s{color:#fff}
 
+body.studio.studio main>.tl+.cb.cb{margin-top:12px}
 /* pannelli colorati, staccati dai bordi */
 body.studio.studio main>:is(.cb,.mini-wrap,.cz,.sh-es,.sh-come,.ar-cta,.fs),body.studio.studio main>article>.ar-cta,body.studio.studio #cd>:is(.stripe,.extras),body.studio.studio #cl>.clwhat{width:calc(100% - 24px);margin:0 12px 12px;border-radius:var(--pan)}
 body.studio.studio main>.cb{background:#e9e5e2;color:var(--ink)}body.studio.studio .cb :is(.cb-t p,li a,li span,li strong){color:var(--ink)}body.studio.studio .cb li{border-color:var(--line)}
