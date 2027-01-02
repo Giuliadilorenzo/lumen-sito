@@ -1,4 +1,5 @@
-import {brevoEmail,esc,json} from './util.js'
+import {brevoEmail,json} from './util.js'
+import {mailInDue} from './mail-testi.js'
 import {ensureSchema} from './schema.js'
 import {capiPurchase} from './desk.js'
 // Kakebo in due: foglio Google per coppie, venduto su ehilumen.com.
@@ -33,7 +34,7 @@ export async function deliverDue(s,env){
  const hold=await db.prepare('UPDATE due_sales SET sent=? WHERE session=? AND (sent=0 OR sent>1 AND sent<?)').bind(Date.now(),s.id,Date.now()-120000).run()
  if(!hold.meta.changes)return json({ok:false},503)
  let ok=false
- try{ok=await brevoEmail(env,{to:email,name:nome,subject:'Il vostro Kakebo in due è pronto',html:`<p>Ciao ${esc(nome)},</p><p>grazie! Il pagamento è confermato. Ecco il vostro foglio:</p><p><a href="${sito}/api/kakebo-in-due?key=${sale.token}"><b>Crea la tua copia di Kakebo in due</b></a></p><ol><li>Apri il link con il tuo account Google e premi “Crea una copia”.</li><li>Nella pagina “Inizia qui” scrivi i vostri nomi e l’anno.</li><li>Premi Condividi e aggiungi l’altra persona come Editor. Basta una copia per tutti e due.</li></ol><p>Conserva questa email: il link serve anche per fare una copia nuova l’anno prossimo. È personale, non inoltrarlo.</p><p>Se qualcosa non torna, rispondi a ciao@ehilumen.com.</p><p>Lumen</p><p style="font-size:12px;color:#666">Confermiamo la tua richiesta di ricevere subito il contenuto digitale e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura. Resta ferma la garanzia legale di conformità. Venditore e condizioni complete: <a href="${sito}/prodotti/kakebo-in-due/condizioni/">condizioni di vendita</a>.</p>`})}
+ try{ok=await brevoEmail(env,{to:email,name:nome,...mailInDue(nome,sito+'/api/kakebo-in-due?key='+sale.token)})}
  finally{await db.prepare('UPDATE due_sales SET sent=? WHERE session=?').bind(ok?1:0,s.id).run()}
  return json({ok},ok?200:503)
 }

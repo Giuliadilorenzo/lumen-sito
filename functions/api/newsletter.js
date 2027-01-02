@@ -2,21 +2,21 @@ import { json, readBody, clean, isEmail, sameOrigin, brevoEmail, esc, BREVO_NEWS
 import { STUDIO_EMAIL } from '../_lib/desk.js';
 import { iscrivi, LISTE_ATTESA } from '../_lib/iscrizioni.js';
 import { copiaSuFoglio } from '../_lib/foglio.js';
+import { mailSfondi, mailPdfKakebo } from '../_lib/mail-testi.js';
 
 // Risorse gratuite: id (come in contenuti.py, senza "risorsa-") → email da mandare
 const RISORSE = {
   'un-mese-di-kakebo': {
-    oggetto: 'Il tuo mese di kakebo è qui ✦',
     titolo: 'Un mese di kakebo',
     lista: 4, // lista Brevo «Risorsa · Un mese di kakebo»: fa partire l'automazione dei 25 giorni
     file: 'https://ehilumen.com/risorse/file/un-mese-di-kakebo-lumen.pdf',
+    mail: mailPdfKakebo,
   },
   'sfondi-telefono': {
-    oggetto: 'I tuoi sfondi Lumen ✦',
     titolo: 'Sfondi per il telefono',
     lista: 11, // lista Brevo «Risorsa · Sfondi telefono»: fa partire la sequenza di benvenuto
     file: 'https://ehilumen.com/risorse/file/sfondi/lumen-sfondi-gratis.zip',
-    html: emailSfondi,
+    mail: mailSfondi,
   },
   'calcolatore-reel': {
     oggetto: 'Il tuo calcolatore: quanto ti resta di un Reel ✦',
@@ -45,40 +45,6 @@ function emailCalcolatore() {
 <p style="margin:26px 0 0;">Giulia Di Lorenzo</p></td></tr>
 <tr><td style="padding:26px 6px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td style="background:#2B4BF2;border-radius:18px;padding:18px 22px;color:#ffffff;font-size:13px;line-height:1.5;">Ricevi questa email perché hai chiesto il calcolatore gratuito di Giulia Di Lorenzo. Puoi cancellarti in qualsiasi momento dal link nelle nostre email. <a href="https://www.dilorenzogiulia.com/" style="color:#ffffff;">www.dilorenzogiulia.com</a></td></tr></table></td></tr>
 </table></td></tr></table></body></html>`;
-}
-
-function emailSfondi(r) {
-  const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
-  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#141414;max-width:560px;margin:0 auto;line-height:1.55;font-size:16px">
-<p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#2B4BF2;margin:0 0 6px">lumen ✦ risorse gratuite</p>
-<h1 style="font-size:30px;line-height:1.1;margin:0 0 16px">${r.titolo}</h1>
-<p>Ciao! Gli sfondi li hai già sbloccati sul sito. Te li lasciamo anche qui, nel caso vuoi riscaricarli più avanti.</p>
-<p style="margin:26px 0"><a href="${r.file}" style="${btn}">Scarica tutti gli sfondi</a></p>
-<p>Le frasi vengono dai nostri fogli adesivi: se ti piacciono sul telefono, prova ad attaccarle al pc.</p>
-<p>A presto,<br>Lumen ✦</p>
-<p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
-</div>`;
-}
-
-function emailRisorsa(r) {
-  const btn = 'display:inline-block;background:#2B4BF2;color:#FFF8F2;text-decoration:none;font-weight:800;padding:14px 26px;border-radius:999px';
-  return `<div style="font-family:Arial,Helvetica,sans-serif;color:#141414;max-width:560px;margin:0 auto;line-height:1.55;font-size:16px">
-<p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#2B4BF2;margin:0 0 6px">lumen ✦ risorse gratuite</p>
-<h1 style="font-size:30px;line-height:1.1;margin:0 0 16px">${r.titolo}</h1>
-<p>Ciao! Ecco il PDF che hai chiesto: 10 pagine A4 da stampare per provare il kakebo per un mese intero.</p>
-<p style="margin:26px 0"><a href="${r.file}" style="${btn}">Scarica il PDF</a></p>
-<p><b>Come iniziare, in tre righe:</b></p>
-<ul style="padding-left:20px">
-<li>Stampa le pagine (anche in bianco e nero, i colori delle categorie sono segnati con le lettere N, O, C, E).</li>
-<li>Compila la pagina di inizio mese: entrate, spese fisse e quanto vuoi mettere da parte.</li>
-<li>Ogni sera, due minuti: scrivi le spese del giorno nella colonna giusta.</li>
-</ul>
-<p>Se hai dubbi su dove mettere una spesa, c’è la guida <a href="https://ehilumen.com/blog/categorie-kakebo/" style="color:#2B4BF2">Le 4 categorie del kakebo, con esempi</a>.</p>
-<p>Ti va di provare? <a href="https://ehilumen.com/gennaio/">Gennaio, facciamo i conti</a> raccoglie 30 attività da fare con il tuo Kakebo. Se condividi una foto con #ehilumen, copri cifre e dati personali.</p>
-<p>E se dopo un mese vuoi continuare, c’è il <a href="https://ehilumen.com/kakebo-2027/" style="color:#2B4BF2">Kakebo 2027</a>, il quaderno per tutto l’anno.</p>
-<p>A presto,<br>Lumen ✦</p>
-<p style="font-size:12px;color:#5A5650;margin-top:30px">Ricevi questa email perché hai scaricato una risorsa gratuita su ehilumen.com. Puoi cancellarti dalla newsletter in qualsiasi momento dal link nelle nostre email.</p>
-</div>`;
 }
 
 export async function onRequestPost({ request, env }) {
@@ -110,7 +76,7 @@ export async function onRequestPost({ request, env }) {
   }
   // e manda subito l'email con il link al PDF
   if (risorsa) {
-    await brevoEmail(env, { to: email, ...(risorsa.studio ? { mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL } : {}), subject: risorsa.oggetto, html: (risorsa.html || emailRisorsa)(risorsa) }).catch(() => {});
+    await brevoEmail(env, { to: email, ...(risorsa.studio ? { mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL } : {}), ...(risorsa.mail ? risorsa.mail(risorsa.file) : { subject: risorsa.oggetto, html: risorsa.html(risorsa) }) }).catch(() => {});
   }
   return json({ ok: true, brevo_ok: brevo, salvato: saved, foglio });
 }
