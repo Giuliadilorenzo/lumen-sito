@@ -241,7 +241,7 @@ home = f'''<section class="apre" aria-labelledby="titolo-home">
 
 {quiz_section()}
 
-<section class="voci" aria-label="Lumen in breve"><div class="voci-t">{voci_html}</div>{foto("vita-giornale", "Una persona a tavola, nascosta dietro un giornale aperto")}</section>
+<section class="voci" aria-label="Lumen in breve"><div class="voci-t">{voci_html}</div>{foto("vita-giornale-lumen", "Una persona a tavola, nascosta dietro un giornale aperto")}</section>
 {recensioni_section()}{ugc_section()}''' + newsletter("Il prossimo drop, prima di tutti.", "Una mail quando esce qualcosa di nuovo, con le anteprime di Lumen e qualche pagina da stampare in regalo.")
 pages.append(page("/", "Lumen | Kakebo 2027, agende, planner e libri di carta",
                   "Lumen è uno studio italiano indipendente che crea agende, planner, diari e libri di giochi. Il primo quaderno: il Kakebo 2027, il metodo giapponese per risparmiare.",

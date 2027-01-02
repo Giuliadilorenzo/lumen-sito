@@ -38,7 +38,7 @@ def bollino(fill="#2B4BF2", inner="", cls="bollino", size=None):
             f'<span class="bollino-in">{inner}</span></span>')
 
 # Foto ambientate: (larghezza, altezza) del file grande; la versione "-800" è quella leggera per mobile
-FOTO = {**{f"vita-{n}": (900, 1200) for n in ("vasca", "divano-rosso", "gelato", "vestiti")}, "vita-martini": (1600, 2398), "vita-giornale": (1100, 1375),
+FOTO = {**{f"vita-{n}": (900, 1200) for n in ("vasca", "divano-rosso", "gelato", "vestiti")}, "vita-martini": (1600, 2398), "vita-giornale-lumen": (1100, 1375),
         "soft-sera": (2400, 1200), "beige-dentro-kakebo": (1080, 1350), "beige-dentro-lato": (1080, 1350), "beige-dentro-corea": (1080, 1350),
         "foto-regalo-shop": (1600, 900), "foto-regalo": (1600, 900),
         "foto-caffe-travertino": (1600, 900), "foto-kakebo-bar": (1100, 1375), "foto-kakebo-aperto": (1100, 1375),
