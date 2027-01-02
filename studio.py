@@ -175,7 +175,8 @@ st_home = f'''<section class="ap">
 <p class="ap-n">Negozio inventato</p>
 </section>
 
-<section class="fr"><p>Sono Giulia. Provo il tuo negozio come farebbe un cliente, e insieme vediamo cosa si può migliorare.</p></section>
+<section class="fr"><p>Sono Giulia. Mi occupo di campagne pubblicitarie e di tutto quello che ci sta intorno, per aiutare chi vende online a far crescere il fatturato.</p>
+<p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante. Provo il tuo negozio come farebbe un cliente, e insieme vediamo cosa si può migliorare.</p></section>
 
 <section class="tl" aria-label="Servizi">
 <a href="/ottimizzazione-shopify/" style="background-image:url(/assets/img/studio/borsa.jpg)"><h2>Negozi Shopify</h2><p>Home, pagina prodotto e carrello. Da 390 €.</p></a>
