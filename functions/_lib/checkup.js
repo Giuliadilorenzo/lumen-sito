@@ -47,7 +47,7 @@ export function ckConti(d) {
   return r;
 }
 
-const ckF = (n, dec) => n.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+const ckF = (n, dec) => n.toLocaleString('it-IT', { useGrouping: 'always', minimumFractionDigits: dec, maximumFractionDigits: dec });
 export const ckEuro = (n) => ckF(Object.is(n, -0) ? 0 : n, 2) + ' €';
 // Una cifra decimale, due se il numero è sotto 1.
 export const ckCento = (n) => n.toLocaleString('it-IT', { maximumFractionDigits: n < 1 ? 2 : 1 });
@@ -84,6 +84,7 @@ export function ckTesti(r) {
   }[r.esito];
   const note = [];
   if (r.pochi && (r.esito === 'sito' || r.esito === 'campagne')) note.push('Gli ordini sono meno di 10: bastano due o tre ordini in più per cambiare il risultato. Prendilo come un indizio.');
+  if (r.esito === 'campagne' && r.visita < r.clic * 1.3) note.push(`Lo spazio però è poco: una visita ti può costare al massimo ${ckEuro(r.visita)} e un clic ne costa ${ckEuro(r.clic)}. Parti con una cifra piccola e intanto prova a migliorare il sito.`);
   if (r.clicDaiDati) note.push(`Dai tuoi dati ogni visita costa in media almeno ${ckEuro(r.clic)}, quindi ho usato questa cifra al posto del costo per clic indicato.`);
   return { ...t, note };
 }

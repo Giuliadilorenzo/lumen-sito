@@ -510,7 +510,7 @@ body.studio.studio main>.ck{padding-top:0}
 body.studio.studio .ck-v .ck-e{color:#8f3422;font-weight:500}.ck-e:empty{display:none}
 body.studio.studio main>.ck-r{width:calc(100% - 24px);margin:0 12px 12px;border-radius:var(--pan);background:var(--cielo);padding-block:clamp(36px,5vw,84px)}
 .ck-r[hidden],.ck-dopo[hidden]{display:none!important}
-.ck-r h2{outline:0}
+body.studio.studio .ck-r h2:focus-visible{outline:0}
 .ck-t{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:20px clamp(32px,6vw,110px);align-items:end}
 body.studio.studio .ck-t h2{font-size:clamp(44px,6.4vw,118px);line-height:.95;margin:0;text-transform:lowercase}
 .ck-t p{margin:0;font-size:clamp(18px,1.4vw,22px);line-height:1.42}
