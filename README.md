@@ -113,7 +113,7 @@ Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/ap
 
 - Dominio principale: **https://ehilumen.com** (registrato su Cloudflare, stesso account).
 - `www.ehilumen.com` e `lumen-sito.pages.dev` fanno redirect 301 al dominio principale (`functions/_middleware.js`).
-- Lumen Studio: **https://marketing.ehilumen.com**. Il vecchio `studio.ehilumen.com` deve restare collegato al progetto Pages: rimanda le pagine al nuovo indirizzo e tiene vivi link personali, immagini delle email e caratteri.
+- Sito Marketing (Giulia Di Lorenzo): **https://www.dilorenzogiulia.com**. I vecchi `marketing.ehilumen.com` e `studio.ehilumen.com` devono restare collegati al progetto Pages: rimandano le pagine al nuovo indirizzo e tengono vivi link personali, immagini delle email e caratteri.
 - Backoffice: https://ehilumen.com/admin, protetto da Cloudflare Access (app "Lumen backoffice", team `long-hill-633f`).
 
 ## Carrello e pagamenti (Stripe Checkout)

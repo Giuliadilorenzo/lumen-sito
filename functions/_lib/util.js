@@ -25,7 +25,7 @@ export function sameOrigin(request) {
 export const BREVO_REQUEST_LISTS = Object.freeze({ matrimonio: 7, pubblica: 8, autori: 9, collab: 10, studio: 14, ambassador: 15, illustratori: 16 });
 export const BREVO_NEWSLETTER_LIST = 3;
 export const BREVO_CLIENTI_DESK_LIST = 21; // chi ha comprato Creator Desk
-// Chi dal modulo Studio accetta le email di Lumen Studio: separata dalla newsletter di Lumen (agende e libri).
+// Chi dal modulo Studio accetta le email di Giulia Di Lorenzo (sito Marketing): separata dalla newsletter di Lumen (agende e libri).
 export const BREVO_STUDIO_EMAIL_LIST = 22; // «Email · Lumen Studio»
 // Lista promozionale in cui entra chi dà il consenso da un modulo di richiesta.
 export const listaConsenso = (tipo) => (tipo === 'studio' ? BREVO_STUDIO_EMAIL_LIST : BREVO_NEWSLETTER_LIST);
@@ -56,12 +56,13 @@ export async function brevoRequestContact(env, email, tipo, marketing = false) {
   return brevoUpsertContact(env, email, {}, [listId, ...(marketing && listaConsenso(tipo) ? [listaConsenso(tipo)] : [])]);
 }
 
-export async function brevoEmail(env, { to, name, subject, html, mittente = 'lumen' }) {
+// da: indirizzo del mittente, se diverso da quello di Lumen (il sito Marketing usa BREVO_SENDER_STUDIO, da impostare dopo aver autenticato il dominio).
+export async function brevoEmail(env, { to, name, subject, html, mittente = 'lumen', da, rispondi }) {
   if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !to) return false;
   const r = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': String(env.BREVO_API_KEY).trim(), 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ sender: { email: env.BREVO_SENDER, name: mittente }, to: [{ email: to, name: name || to }], subject, htmlContent: html }),
+    body: JSON.stringify({ sender: { email: da || env.BREVO_SENDER, name: mittente }, ...(rispondi ? { replyTo: { email: rispondi } } : {}), to: [{ email: to, name: name || to }], subject, htmlContent: html }),
   });
   return r.ok;
 }

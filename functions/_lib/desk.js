@@ -1,15 +1,17 @@
 import {brevoEmail,brevoUpsertContact,BREVO_CLIENTI_DESK_LIST,json} from './util.js'
 import {ensureSchema} from './schema.js'
 export const version='50816691a49bdae88fc82ac6e695c1cad20c22a265276b87d3cb396041e9e48f'
-export const studio='https://marketing.ehilumen.com'
-// Indirizzo precedente: chi ha la pagina ancora aperta o un link già ricevuto deve poterlo usare.
-export const studioVecchio='https://studio.ehilumen.com'
+export const studio='https://www.dilorenzogiulia.com'
+// Indirizzi precedenti: chi ha la pagina ancora aperta o un link già ricevuto deve poterli usare.
+export const studiVecchi=['https://marketing.ehilumen.com','https://studio.ehilumen.com']
+// Email pubblica del sito Marketing. Da cambiare insieme a ST_EMAIL in studio.py.
+export const STUDIO_EMAIL='ciao@dilorenzogiulia.com'
 // Guida all'uso in PDF, uguale per clienti e creator
 export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
 export const pixelId='1525568139508109'
 export const price='29.70'
-export const terms="Venditore: Lumen Studio di Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, ciao@ehilumen.com. Creator Desk 1.0, licenza individuale per uso anche professionale. Prezzo totale 29,70 € una tantum. Dopo il pagamento ricevi via email e sulla pagina di conferma un link personale per scaricare il file HTML. Conservane una copia. Richiede computer, browser moderno con JavaScript e memoria locale. Salva periodicamente il backup JSON. Nessun servizio cloud o abbonamento. Puoi usare e condividere i materiali che crei, senza rivendere o distribuire il software. Per i consumatori il termine di recesso è di 14 giorni dalla conclusione del contratto. Con la tua richiesta espressa di esecuzione immediata e la tua accettazione della perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a ciao@ehilumen.com indicando nome, ordine, data e volontà di recedere. Resta ferma la garanzia legale di conformità, inclusi i rimedi previsti dalla legge. Per assistenza e reclami contatta il venditore. Confermiamo la tua richiesta espressa di fornitura immediata e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura."
+export const terms="Venditore: Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, "+STUDIO_EMAIL+". Creator Desk 1.0, licenza individuale per uso anche professionale. Prezzo totale 29,70 € una tantum. Dopo il pagamento ricevi via email e sulla pagina di conferma un link personale per scaricare il file HTML. Conservane una copia. Richiede computer, browser moderno con JavaScript e memoria locale. Salva periodicamente il backup JSON. Nessun servizio cloud o abbonamento. Puoi usare e condividere i materiali che crei, senza rivendere o distribuire il software. Per i consumatori il termine di recesso è di 14 giorni dalla conclusione del contratto. Con la tua richiesta espressa di esecuzione immediata e la tua accettazione della perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a "+STUDIO_EMAIL+" indicando nome, ordine, data e volontà di recedere. Resta ferma la garanzia legale di conformità, inclusi i rimedi previsti dalla legge. Per assistenza e reclami contatta il venditore. Confermiamo la tua richiesta espressa di fornitura immediata e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura."
 export async function setup(db){
  await db.prepare('CREATE TABLE IF NOT EXISTS desk_files (version TEXT PRIMARY KEY, content TEXT NOT NULL)').run()
  await db.prepare('CREATE TABLE IF NOT EXISTS desk_sales (session TEXT PRIMARY KEY, token TEXT UNIQUE, version TEXT, email TEXT, created INTEGER, sent INTEGER DEFAULT 0)').run()
@@ -32,7 +34,7 @@ export async function deliver(s,env){
  const hold=await db.prepare('UPDATE desk_sales SET sent=? WHERE session=? AND (sent=0 OR sent>1 AND sent<?)').bind(Date.now(),id,Date.now()-120000).run()
  if(!hold.meta.changes)return json({ok:false},503)
  let ok=false
- try{ok=await brevoEmail(env,{to:email,subject:'Il tuo Creator Desk è pronto • Lumen Studio',html:'<h1>Benvenuta, benvenuto in Creator Desk.</h1><p>Pagamento confermato. <a href="'+studio+'/api/creator-desk?key='+sale.token+'">Scarica il tuo gestionale</a></p><p><a href="'+guida+'">Apri la guida all’uso (PDF)</a>: ti accompagna dalla prima apertura al primo backup.</p><p>Conserva il file sul computer. Aprilo sempre dallo stesso percorso e browser e scarica spesso il backup. Tieni privato il link personale.</p><p>'+terms+'</p>'})}
+ try{ok=await brevoEmail(env,{to:email,mittente:'Giulia Di Lorenzo',da:env.BREVO_SENDER_STUDIO,rispondi:STUDIO_EMAIL,subject:'Il tuo Creator Desk è pronto',html:'<h1>Benvenuta, benvenuto in Creator Desk.</h1><p>Pagamento confermato. <a href="'+studio+'/api/creator-desk?key='+sale.token+'">Scarica il tuo gestionale</a></p><p><a href="'+guida+'">Apri la guida all’uso (PDF)</a>: ti accompagna dalla prima apertura al primo backup.</p><p>Conserva il file sul computer. Aprilo sempre dallo stesso percorso e browser e scarica spesso il backup. Tieni privato il link personale.</p><p>'+terms+'</p>'})}
  finally{await db.prepare('UPDATE desk_sales SET sent=? WHERE session=?').bind(ok?1:0,id).run()}
  // Prodotto digitale: con l'email partita l'ordine è già consegnato. Se l'invio fallisce resta «Da evadere».
  if(ok)await db.prepare("UPDATE ordini SET stato='consegnato',aggiornato_il=datetime('now') WHERE stripe_session=? AND stato='ricevuto'").bind(id).run().catch(()=>{})

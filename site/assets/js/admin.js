@@ -554,7 +554,7 @@
       var somma = function (l) { return l.reduce(function (a, c) { return a + (c.valore_cent || 0); }, 0); };
       var aperti = in_('analisi').concat(in_('preventivo')), clienti = in_('cliente');
       var tabs = [['', 'Tutti'], ['ricontattare', 'Da risentire']].concat(Object.keys(FASI).map(function (k) { return [k, FASI[k][0]]; }));
-      main.innerHTML = header('Clienti Studio') + '<p class="sub">Chi ha scritto dal modulo di marketing.ehilumen.com, dal primo contatto al preventivo.</p>' +
+      main.innerHTML = header('Clienti Studio') + '<p class="sub">Chi ha scritto dal modulo di www.dilorenzogiulia.com, dal primo contatto al preventivo.</p>' +
         '<div class="kpis"><div class="kpi"><span>Nuovi</span><b>' + in_('nuovo').length + '</b><small>a cui rispondere</small></div>' +
         '<div class="kpi"><span>Da risentire</span><b>' + in_('ricontattare').length + '</b><small>entro oggi</small></div>' +
         '<div class="kpi"><span>In trattativa</span><b>' + aperti.length + '</b><small>' + eur(somma(aperti)) + ' di preventivi</small></div>' +
