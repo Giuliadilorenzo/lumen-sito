@@ -7,7 +7,7 @@ const piede = 'Ricevi questa mail perché hai lasciato la tua email su ehilumen.
 const m = (o) => mail({ piede, disiscrizione: true, ...o });
 export default [
   { id: 2, chiave: 'benvenuto-1', quando: 'Benvenuto, dopo 1 giorno', oggetto: 'Piacere, Lumen', html: m({
-    anteprima: 'Cose di carta per la vita di tutti i giorni.', foto: ['l-benvenuto.jpg', 'Una persona legge il giornale a colazione'],
+    anteprima: 'Cose di carta per la vita di tutti i giorni.', foto: ['l-benvenuto.jpg', 'Una persona sdraiata a faccia in giù su un divano rosso'],
     titolo: 'piacere, Lumen.', testo: ['Facciamo cose di carta per la vita di tutti i giorni: agende, quaderni, libri di enigmi.', 'Nei prossimi giorni ti raccontiamo il kakebo, in tre mail corte. Poi ti scriviamo solo quando c’è una novità.'],
     cta: 'Guarda cosa facciamo', link: root + '/shop/' + utm('benvenuto-1'), nota: 'Quale sfondo hai messo? Rispondi a questa mail e diccelo.' }) },
   { id: 3, chiave: 'benvenuto-2', quando: 'Benvenuto, dopo 3 giorni', oggetto: 'Due minuti la sera, una penna', html: m({
