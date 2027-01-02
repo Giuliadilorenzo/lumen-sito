@@ -117,7 +117,9 @@ Stripe → Sviluppatori → Webhook → aggiungi endpoint `https://TUODOMINIO/ap
 - Backoffice: https://ehilumen.com/admin, protetto da Cloudflare Access (app "Lumen backoffice", team `long-hill-633f`).
 
 ## Link di pagamento dei servizi (sito Marketing)
-Back office marketing → **Pagamenti**: si crea un link personale `www.dilorenzogiulia.com/paga/…`, il cliente paga con Stripe Checkout e il webhook segna l'incasso, sposta il contatto in «Cliente» e invia le email. Usa `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET` già impostate (permesso Checkout Sessions in scrittura). Servizi e prezzi fissi stanno in `functions/_lib/servizi.js`.
+Back office marketing → **Pagamenti**: si crea un link personale `www.dilorenzogiulia.com/paga/…`, il cliente paga con Stripe Checkout e il webhook segna l'incasso, sposta il contatto in «Cliente» e invia le email. Usa `STRIPE_SECRET_KEY` e `STRIPE_WEBHOOK_SECRET` già impostate (permesso Checkout Sessions in scrittura). Servizi e prezzi fissi stanno in `functions/_lib/servizi.js`. Gli stessi prezzi alimentano le pagine del sito (`studio.py` li legge da lì).
+
+Acquisto diretto: i servizi con `diretto: true` si comprano da `/consulenza/` e `/ottimizzazione-shopify/#formule` tramite `/api/acquista`; con `cent: null` il pulsante resta spento. La riga e il contatto nascono solo a pagamento confermato. Dopo il pagamento il cliente risponde alle domande su `/paga/…`. Variabile facoltativa `AGENDA_CONSULENZA`: link alla pagina di prenotazione di Google Calendar; se manca, si chiedono tre orari.
 
 ## Carrello e pagamenti (Stripe Checkout)
 
