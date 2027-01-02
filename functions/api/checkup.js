@@ -1,5 +1,5 @@
 // Riepilogo del check-up (/check-up/) via email. I numeri si salvano solo se la persona sceglie di condividerli.
-import { json, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, listaConsenso, esc } from '../_lib/util.js';
+import { json, clean, isEmail, sameOrigin, brevoEmail, brevoRequestContact, listaConsenso, BREVO_CHECKUP_LIST, esc } from '../_lib/util.js';
 import { STUDIO_EMAIL } from '../_lib/desk.js';
 import { iscrivi } from '../_lib/iscrizioni.js';
 import { ckConti, ckTesti, ckEuro, ckCento } from '../_lib/checkup.js';
@@ -37,7 +37,7 @@ export async function onRequestPost({ request, env }) {
 
   const marketing = b.marketing === 'si', condivisi = b.condividi === 'si';
   if (condivisi) await salva(env, request, { email, sito: clean(b.sito, 200), d, r, marketing });
-  if (marketing) await iscrivi(env, { email, fonte: 'check-up', tag: 'check-up', liste: [listaConsenso('studio')] });
+  if (marketing) await iscrivi(env, { email, fonte: 'check-up', tag: 'check-up', liste: [listaConsenso('studio'), BREVO_CHECKUP_LIST] });
 
   const inviata = await brevoEmail(env, { to: email, mittente: 'Giulia Di Lorenzo', da: STUDIO_EMAIL, rispondi: STUDIO_EMAIL, ...emailCheckup(d, r) }).catch(() => false);
   if (inviata) return json({ ok: true });

@@ -1,11 +1,11 @@
 // Due back office sullo stesso database: Lumen (/admin/) e Marketing (/admin/marketing/).
 // Ogni vista chiede solo i suoi dati con ?ambito=marketing; senza parametro vale «lumen».
 import { listeDaRiprovare } from './iscrizioni.js';
-import { BREVO_STUDIO_EMAIL_LIST } from './util.js';
+import { BREVO_STUDIO_EMAIL_LIST, BREVO_CHECKUP_LIST } from './util.js';
 
 // Prodotti e liste Brevo del marketing: tutto il resto è di Lumen.
 const PRODOTTI_MARKETING = ['creator-desk', 'servizi'];
-const LISTE_MARKETING = [13, BREVO_STUDIO_EMAIL_LIST]; // Calcolatore Reel, Email · Lumen Studio
+const LISTE_MARKETING = [13, BREVO_STUDIO_EMAIL_LIST, BREVO_CHECKUP_LIST]; // Calcolatore Reel, Email · Lumen Studio, Email · Check-up attività
 
 export const ambitoDi = (request) => (new URL(request.url).searchParams.get('ambito') === 'marketing' ? 'marketing' : 'lumen');
 
