@@ -260,6 +260,12 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina. Se il negozio è su Shopify, ci sono <a href="/ottimizzazione-shopify/">due formule a prezzo fisso</a>.</dd></div>
 <div><dt>Cosa ti chiedo</dt><dd>L’accesso al sito e alle statistiche, le foto che hai e le domande che ti fanno più spesso i clienti.</dd></div>
 <div><dt>Quando è meglio aspettare</dt><dd>Se le visite sono ancora poche: sarebbe difficile capire se le modifiche hanno cambiato qualcosa.</dd></div></dl>
+<div class="sz-mis" id="misura"><div><h3>Nel sito è compresa anche la misura</h3><p>Quando il sito è online devi poter vedere se funziona. Per questo preparo anche la parte dei numeri, e te la lascio in ordine.</p></div>
+<ul><li><b>Google Analytics, intestato a te</b><span>Lo creo o sistemo quello che hai. L’account resta tuo, anche se un domani lavori con qualcun altro.</span></li>
+<li><b>Le azioni che contano</b><span>Oltre alle visite si vedono carrelli, ordini, moduli inviati e clic sui pulsanti principali. Se fai pubblicità collego anche il pixel.</span></li>
+<li><b>Il consenso ai cookie</b><span>Statistiche e pixel partono solo quando chi visita il sito accetta.</span></li>
+<li><b>Una prova prima della consegna</b><span>Faccio il percorso come un cliente, fino all’ordine o al modulo, e controllo che i dati arrivino.</span></li>
+<li><b>Una guida di una pagina</b><span>I pochi numeri da guardare ogni mese, e dove si trovano.</span></li></ul></div>
 </div></section>
 
 <section class="wrap sz" id="email">
@@ -283,7 +289,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <figure class="sz-ord"><dl><div><dt>Meta dice</dt><dd style="--q:62%">31 ordini</dd></div><div><dt>Google dice</dt><dd style="--q:44%">22 ordini</dd></div><div class="vero"><dt>Il negozio ne ha ricevuti</dt><dd style="--q:74%">37</dd></div></dl>
 <p>Sommando le due piattaforme verrebbero 53 ordini. Alcuni sono contati due volte.</p>
 <figcaption>Esempio inventato.</figcaption></figure>
-<dl class="sz-n"><div><dt>Come funziona</dt><dd>Lo controllo sempre prima di accendere una campagna. Puoi chiederlo anche da solo, a preventivo.</dd></div>
+<dl class="sz-n"><div><dt>Come funziona</dt><dd>Nei progetti di sito è <a href="#misura">già compreso</a>, e lo controllo sempre prima di accendere una campagna. Se il sito ce l’hai già, puoi chiederlo anche da solo, a preventivo.</dd></div>
 <div><dt>Cosa ti chiedo</dt><dd>L’accesso a sito, statistiche e account pubblicitari.</dd></div>
 <div><dt>Da sapere</dt><dd>Chi rifiuta i cookie non viene tracciato, quindi una parte degli ordini resterà sempre senza provenienza.</dd></div></dl>
 </div></section>
@@ -346,11 +352,11 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 <ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul>
 <details class="ac"><summary class="btn btn-ink">Acquista</summary>{st_acquista("shopify-una", f"Paga {st_prezzo('shopify-una')} €")}</details></article>
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
-<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul>
+<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Google Analytics collegato e provato con un ordine</li><li>Pronto in 2 o 3 settimane</li></ul>
 <details class="ac"><summary class="btn btn-ink">Inizia con {st_meta} €</summary><p>Gli altri {st_meta} € li paghi quando il lavoro è pronto, prima di pubblicarlo.</p>{st_acquista("shopify-tutto", f"Paga {st_meta} €")}</details></article>
 </div>
 <p class="sh-iva">Prima di iniziare guardo il negozio. Se la formula che hai scelto non è adatta te lo dico, e ti rimborso tutto. Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
-<dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
+<dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Prima di iniziare controllo che visite, carrelli e ordini vengano registrati bene. Poi un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
 <div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
 <div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>
 </section>

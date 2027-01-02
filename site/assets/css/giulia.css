@@ -352,3 +352,10 @@ body.studio.studio .hb h1{font-size:clamp(54px,9.6vw,192px);line-height:.98;lett
 .hb-c b{display:block;font-weight:500;font-size:21px;letter-spacing:-.035em;margin-bottom:3px}.hb-c em{font-style:normal;font-size:34px;letter-spacing:-.06em;white-space:nowrap}
 .hb-c strong{font-weight:500;background:var(--vino);color:#fff;border-radius:99px;padding:16px 26px}
 @media(max-width:860px){body.studio.studio .hb h1{font-size:clamp(44px,14.6vw,120px)}.hb h1 .hb-u{white-space:normal}.hb-g{flex-direction:column;align-items:stretch}.hb-c{flex-wrap:wrap;justify-content:space-between;padding:22px}.hb-c span{flex:1 1 100%}}
+
+/* servizi: la misura compresa nel sito */
+.sz-mis{grid-column:1/-1;order:4;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px clamp(36px,6vw,96px);background:var(--cielo);border-radius:var(--pan);padding:clamp(24px,4vw,64px);scroll-margin-top:96px}
+body.studio.studio .sz-mis h3{margin:0;font-size:clamp(30px,3.2vw,54px);font-weight:400;line-height:1;letter-spacing:-.05em;text-transform:lowercase;text-wrap:balance}.sz-mis p{margin:20px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:26em}
+body.studio.studio .sz-mis ul{list-style:none;margin:0;padding:0}.sz-mis li{border-top:1px solid #3b343140;padding:16px 0}.sz-mis li:first-child{border-top:0;padding-top:4px}.sz-mis li:last-child{padding-bottom:0}
+.sz-mis b{display:block;font-weight:500;font-size:20px;letter-spacing:-.025em;margin-bottom:5px}.sz-mis span{display:block;font-size:17px;line-height:1.45;max-width:34em}
+@media(max-width:900px){.sz-mis{grid-template-columns:minmax(0,1fr)}}
