@@ -22,7 +22,7 @@ export function emailCheckup(d, r) {
   const h = (x) => `<h2 style="margin:0 0 12px;font-size:21px;line-height:1.2;font-weight:normal;letter-spacing:-0.5px;">${x}</h2>`;
   const conto = riga('Pagato dal cliente', ckEuro(d.prezzo)) + (d.iva ? riga(`IVA al ${d.iva}%`, '- ' + ckEuro(r.iva)) : '') + riga('Prodotti', '- ' + ckEuro(d.prodotto)) + riga('Spedizione, imballo, commissioni', '- ' + ckEuro(d.spedizione)) + riga('Quello che resta', ckEuro(r.margine), true);
   const numeri = (r.margine > 0 ? riga('Spesa massima per un cliente, per andare in pari', ckEuro(r.margine), true) + riga('Resa minima (ROAS), ordini contati IVA inclusa', ckRoas(r.roas)) + (d.iva ? riga('Resa minima (ROAS), ordini contati senza IVA', ckRoas(r.roasNetto)) : '') : '')
-    + (d.visite ? riga(`Ordini ogni 100 visite (${d.ordini.toLocaleString('it-IT')} su ${d.visite.toLocaleString('it-IT')})`, ckCento(r.quota)) : '')
+    + (d.visite ? riga(`Ordini ogni 100 visite (${d.ordini.toLocaleString('it-IT', { useGrouping: 'always' })} su ${d.visite.toLocaleString('it-IT', { useGrouping: 'always' })})`, ckCento(r.quota)) : '')
     + (r.serve ? riga(`Ordini ogni 100 visite per andare in pari, con clic da ${ckEuro(r.clic)}`, ckCento(r.serve)) : '')
     + (d.ordini || d.ads ? riga('Resta nel mese, prima di tasse e spese fisse', ckEuro(r.resta)) : '');
   const prove = `<tr><td style="padding:0 12px 9px 0;font-size:14px;color:#655B56;">Se cambia solo questo</td><td align="right" style="padding:0 0 9px 8px;font-size:14px;color:#655B56;">Spesa massima per cliente</td><td align="right" style="padding:0 0 9px 12px;font-size:14px;color:#655B56;">Spesa massima per visita</td></tr>`
