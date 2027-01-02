@@ -11,7 +11,8 @@
 <link rel="icon" href="/assets/img/studio/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/HostGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css?v=f339cf8a-b">
-<link rel="stylesheet" href="/assets/css/giulia.css?v=babfdded">
+<link rel="stylesheet" href="/assets/css/giulia.css?v=dbc75ca1">
+<link rel="stylesheet" href="/assets/css/consulenza.css?v=22a83a49">
 </head>
 <body data-page="studio" class="studio">
 <header class="wrap top st-top">
@@ -41,11 +42,17 @@
 <section class="wrap sh-for" id="formule"><h2 class="h">Due formule</h2>
 <div class="sh-due">
 <article><h3>Una pagina</h3><p class="sh-prezzo" data-voce="una">390 €</p><p>Per chi vende pochi prodotti, o sa già quale pagina vorrebbe migliorare. Di solito è la pagina prodotto.</p>
-<ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul></article>
+<ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul>
+<details class="ac"><summary class="btn btn-ink">Acquista</summary><form class="ac-f" method="post" action="/api/acquista"><input type="hidden" name="servizio" value="shopify-una">
+<label class="check"><input type="checkbox" name="condizioni" value="si" required><span>Acquisto per la mia attività, anche se la sto avviando, e ho letto <a href="/servizi/condizioni/" target="_blank" rel="noopener">condizioni</a> e <a href="/privacy/" target="_blank" rel="noopener">privacy</a>.</span></label>
+<button class="btn btn-ink" type="submit">Paga 390 €</button></form></details></article>
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
-<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul></article>
+<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul>
+<details class="ac"><summary class="btn btn-ink">Inizia con 445 €</summary><p>Gli altri 445 € li paghi quando il lavoro è pronto, prima di pubblicarlo.</p><form class="ac-f" method="post" action="/api/acquista"><input type="hidden" name="servizio" value="shopify-tutto">
+<label class="check"><input type="checkbox" name="condizioni" value="si" required><span>Acquisto per la mia attività, anche se la sto avviando, e ho letto <a href="/servizi/condizioni/" target="_blank" rel="noopener">condizioni</a> e <a href="/privacy/" target="_blank" rel="noopener">privacy</a>.</span></label>
+<button class="btn btn-ink" type="submit">Paga 445 €</button></form></details></article>
 </div>
-<p class="sh-iva">Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
+<p class="sh-iva">Prima di iniziare guardo il negozio. Se la formula che hai scelto non è adatta te lo dico, e ti rimborso tutto. Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
 <dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
 <div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
 <div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>
@@ -86,9 +93,9 @@
 <footer class="foot">
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="Giulia Di Lorenzo, home"><span>Giulia Di Lorenzo</span></a><p style="margin:0">Performance marketing per chi vende online.</p><p class="ft-shop">Il mio shop di agende e libri: <a href="https://ehilumen.com/" target="_blank" rel="noopener">Lumen</a></p></div>
-<div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
-<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
-<div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
+<div><h4>Servizi</h4><ul><li><a href="/consulenza/">Consulenza di un’ora</a></li><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
+<div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/check-up/">Check-up gratuito</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
+<div><h4>Aiuto</h4><ul><li><a href="/servizi/condizioni/">Condizioni dei servizi</a></li><li><a href="/creator-desk/condizioni/">Condizioni Creator Desk</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© 2027 Giulia Di Lorenzo · <span data-piva>P.IVA 04611870983</span></span></div>
 </footer>

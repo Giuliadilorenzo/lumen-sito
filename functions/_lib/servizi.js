@@ -10,15 +10,21 @@ export const ITEM = 'servizio-v1';
 // mensile: cent è il minimo da cui partire, da adattare al cliente (non si mostra sul sito).
 // meta: di norma si paga metà all'inizio e metà alla fine.
 // cent: null = a preventivo, l'importo si scrive quando si crea il link.
+// diretto: si compra anche dal sito (api/acquista.js). Senza prezzo il pulsante resta spento.
+// studio.py legge i prezzi da qui: dopo una modifica eseguire python3 build.py.
 export const SERVIZI = [
-  { id: 'shopify-una', nome: 'Ottimizzazione Shopify, una pagina', cent: 39000, dettagli: 'Una pagina riordinata su telefono e computer, testi rivisti per un prodotto, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
-  { id: 'shopify-tutto', meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
+  { id: 'consulenza', diretto: true, nome: 'Consulenza di un’ora', cent: 9000, dettagli: 'Un’ora in videochiamata su sito, annunci e numeri. Entro due giorni lavorativi ricevi un riepilogo scritto con le priorità.' },
+  { id: 'shopify-una', diretto: true, nome: 'Ottimizzazione Shopify, una pagina', cent: 39000, dettagli: 'Una pagina riordinata su telefono e computer, testi rivisti per un prodotto, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
+  { id: 'shopify-tutto', diretto: true, meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
   { id: 'campagne', nome: 'Campagne pubblicitarie', cent: 30000, mensile: true, dettagli: '' },
   { id: 'sito', meta: true, nome: 'Sito e landing', cent: null, dettagli: '' },
   { id: 'email', meta: true, nome: 'Email e automazioni', cent: null, dettagli: '' },
   { id: 'numeri', nome: 'Tracciamento e numeri', cent: null, dettagli: '' },
   { id: 'altro', nome: 'Altro', cent: null, dettagli: '' },
 ];
+// Quanto si paga subito comprando dal sito.
+export const primoImporto = (s) => (s.cent && s.meta ? Math.ceil(s.cent / 2) : s.cent);
+export const servizioDi = (id) => SERVIZI.find((x) => x.id === id);
 export const euro = (c) => (c / 100).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+,)/g, '.') + ' €';
 export const linkPagamento = (token) => `${studio}/paga/${token}`;
 
@@ -50,9 +56,13 @@ export async function registraServizio(s, env) {
   if (!s.livemode || s.mode !== 'payment' || s.payment_status !== 'paid' || s.currency !== 'eur' || s.metadata?.item !== ITEM) return json({ ok: false }, 400);
   const db = env.DB;
   await setupServizi(db);
-  const p = await db.prepare('SELECT * FROM pagamenti_servizi WHERE token = ?').bind(String(s.client_reference_id || '')).first();
+  const cd = s.customer_details || {}, m = s.metadata, token = String(s.client_reference_id || '');
+  // Acquisto dal sito: la riga nasce qui, a pagamento avvenuto.
+  const scelto = m.diretto === 'si' && /^[a-f0-9-]{36}$/.test(token) && cd.email ? servizioDi(m.servizio) : null;
+  if (scelto) await db.prepare("INSERT OR IGNORE INTO pagamenti_servizi (token, servizio, titolo, dettagli, importo_cent, cliente_nome, cliente_email) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(token, scelto.id, m.titolo || scelto.nome, scelto.dettagli, s.amount_total, cd.name || '', cd.email.toLowerCase()).run();
+  const p = await db.prepare('SELECT * FROM pagamenti_servizi WHERE token = ?').bind(token).first();
   if (!p || p.importo_cent !== s.amount_total) return json({ ok: false }, 400);
-  const cd = s.customer_details || {};
   const campo = (k) => (s.custom_fields || []).find((f) => f.key === k)?.text?.value || '';
   const fattura = { intestazione: campo('intestazione'), codice: campo('codice'), recapito: campo('recapito'), indirizzo: cd.address || {} };
   const nome = fattura.intestazione || p.cliente_nome || cd.name || '';
@@ -60,13 +70,19 @@ export async function registraServizio(s, env) {
     VALUES (?, 'servizi', ?, 'eur', ?, ?, ?, ?)`).bind(s.id, s.amount_total, nome, p.cliente_email, JSON.stringify(fattura.indirizzo), 'Servizio: ' + p.titolo).run();
   const primo = await db.prepare("UPDATE pagamenti_servizi SET stato = 'pagato', stripe_session = ?, fattura = ?, pagato_il = datetime('now') WHERE id = ? AND stato <> 'pagato'").bind(s.id, JSON.stringify(fattura), p.id).run();
   if (!nuovo.meta.changes) return json({ ok: true, duplicato: true });
+  // Chi compra dal sito compare tra i «Clienti Studio», con la provenienza della visita.
+  if (scelto && !p.richiesta_id) {
+    const c = await db.prepare("INSERT INTO richieste (tipo, nome, email, dati, fase, valore_cent) VALUES ('studio', ?, ?, ?, 'cliente', ?)")
+      .bind(nome, p.cliente_email, JSON.stringify({ acquisto: p.titolo, pagina: m.pagina || '', provenienza: m.provenienza || '', consenso_marketing: 'no' }), scelto.cent).run();
+    await db.prepare('UPDATE pagamenti_servizi SET richiesta_id = ? WHERE id = ?').bind(c.meta.last_row_id, p.id).run();
+  }
   if (p.richiesta_id) await db.prepare("UPDATE richieste SET fase = 'cliente' WHERE id = ? AND tipo = 'studio'").bind(p.richiesta_id).run();
   const doppio = !primo.meta.changes;
   const n = primoNome(p.cliente_nome);
   const invia = (m) => brevoEmail(env, { mittente: 'Giulia Di Lorenzo', da: env.BREVO_SENDER_STUDIO, ...m }).catch(() => false);
   if (!(await invia({
     to: p.cliente_email, name: p.cliente_nome, rispondi: STUDIO_EMAIL, subject: 'Pagamento ricevuto',
-    html: `<div style="font:17px/1.55 Helvetica,Arial,sans-serif;color:#3B3431;max-width:560px"><p>Ciao${n ? ' ' + esc(n) : ''},</p><p>ho ricevuto il pagamento di <b>${euro(p.importo_cent)}</b> per <b>${esc(p.titolo)}</b>.</p><p>Ti scrivo per concordare i prossimi passi e ti invio la fattura con i dati che hai indicato. Se vuoi aggiungere qualcosa, rispondi a questa email.</p><p>A presto,<br>Giulia Di Lorenzo</p></div>`,
+    html: `<div style="font:17px/1.55 Helvetica,Arial,sans-serif;color:#3B3431;max-width:560px"><p>Ciao${n ? ' ' + esc(n) : ''},</p><p>ho ricevuto il pagamento di <b>${euro(p.importo_cent)}</b> per <b>${esc(p.titolo)}</b>.</p><p>${scelto ? `Il prossimo passo è rispondere a poche domande, così arrivo preparata: <a href="${linkPagamento(token)}">apri la tua pagina</a>. Il link è personale.</p><p>Ti invio` : 'Ti scrivo per concordare i prossimi passi e ti invio'} la fattura con i dati che hai indicato. Se vuoi aggiungere qualcosa, rispondi a questa email.</p><p>A presto,<br>Giulia Di Lorenzo</p></div>`,
   }))) console.error('Servizi: conferma al cliente non inviata');
   if (env.NOTIFICHE_EMAIL) await invia({
     to: env.NOTIFICHE_EMAIL, subject: `${doppio ? 'Pagamento doppio, da rimborsare' : 'Pagamento ricevuto'}: ${euro(p.importo_cent)}`,
@@ -74,3 +90,19 @@ export async function registraServizio(s, env) {
   });
   return json({ ok: true });
 }
+
+// Parametri comuni alle due strade (link dal back office e acquisto dal sito).
+export function parametriSessione(token, titolo, cent, successo, annulla) {
+  const f = new URLSearchParams({
+    mode: 'payment', locale: 'it', 'allowed_payment_method_types[0]': 'card', client_reference_id: token, 'metadata[item]': ITEM,
+    billing_address_collection: 'required', success_url: successo, cancel_url: annulla,
+    'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(cent), 'line_items[0][price_data][product_data][name]': titolo,
+  });
+  [['intestazione', 'Nome o ragione sociale per la fattura'], ['codice', 'Codice fiscale o partita IVA'], ['recapito', 'Codice SDI o PEC']].forEach(([k, l], i) => {
+    f.set(`custom_fields[${i}][key]`, k); f.set(`custom_fields[${i}][type]`, 'text');
+    f.set(`custom_fields[${i}][label][type]`, 'custom'); f.set(`custom_fields[${i}][label][custom]`, l);
+    if (k === 'recapito') f.set(`custom_fields[${i}][optional]`, 'true');
+  });
+  return f;
+}
+export const sessioneValida = (r) => !!r?.ok && r.dati.livemode === true && String(r.dati.url).startsWith('https://checkout.stripe.com/');

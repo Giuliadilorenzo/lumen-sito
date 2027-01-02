@@ -320,3 +320,35 @@ body.studio.studio:has(.st-menu[open]) .st-top.st-top:not(.x){background:#f3f1ef
 @media(max-width:560px){body.studio.studio .foot li a{font-size:15px;letter-spacing:-.025em}}
 
 body.studio.studio .foot .ft-shop{margin:0;font-size:15px;color:var(--muted)}body.studio.studio .foot .ft-shop a{text-decoration:underline;text-underline-offset:4px}body.studio.studio .foot .ft-shop a:hover{color:var(--rosso)}
+
+/* ---- home breve: servizi in griglia, tre numeri, corso ---- */
+.ap-b{display:flex;flex-wrap:wrap;gap:10px}
+body.studio.studio main>.bn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,clamp(300px,27vw,520px));gap:12px;padding:0 12px!important;scroll-margin-top:84px}
+.bn a{position:relative;border-radius:var(--pan);background-size:cover;background-position:50% 45%;padding:var(--pan);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);overflow:hidden}
+.bn .bn-a{grid-area:1/1/3/3;color:#fff}.bn .bn-b{grid-column:3/5;background:#cfcdcb}.bn .bn-b>:not(img){position:relative}body.studio.studio .bn .bn-b p{max-width:13em}body.studio.studio .bn img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+body.studio.studio .bn h2{font-size:clamp(24px,2.1vw,38px);line-height:1.02;letter-spacing:-.05em;margin:0;text-transform:lowercase}body.studio.studio .bn .bn-a h2{font-size:clamp(40px,5vw,92px);max-width:6em}
+.bn p{margin:0 0 14px;font-size:clamp(15px,1.15vw,19px);line-height:1.35;max-width:21em}.bn .bn-a p{font-size:clamp(17px,1.4vw,23px)}
+.bn span{display:inline-block;border-radius:99px;background:#fff;color:var(--ink);font-weight:500;font-size:15px;line-height:1;padding:13px 19px;transition:background .2s,color .2s}.bn a:hover span{background:var(--vino);color:#fff}.bn .bn-a:hover span{background:var(--cielo);color:var(--ink)}
+body.studio.studio main>.co{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 60px;width:calc(100% - 24px);margin:12px 12px 0;padding:clamp(32px,4vw,64px) var(--pad)!important;border-radius:var(--pan);background:var(--cielo)}
+body.studio.studio .co>div{flex:0 1 44em}body.studio.studio .co h2{font-size:clamp(34px,4vw,68px);margin:0;max-width:11em;text-wrap:balance}.co p{margin:18px 0 0;font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:30em}
+.bn a[href$="#campagne"]{background-position:50% 12%}
+.nm-t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(32px,4vw,60px)}body.studio.studio .nm-t h2{margin:0}
+body.studio.studio .nm ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,50px);list-style:none;margin:0;padding:0}
+.nm li a{display:block;height:100%;border-top:1px solid #3b343140;padding-top:16px;color:var(--ink);text-decoration:none}.nm li span{font-size:16px;color:var(--muted)}
+.nm li b{display:block;font-weight:400;font-size:clamp(40px,4.2vw,76px);letter-spacing:-.065em;line-height:1;margin:clamp(28px,4vw,64px) 0 16px;white-space:nowrap;transition:color .2s}.nm li a:hover b{color:var(--rosso)}
+.nm li p{margin:0;font-size:17px;line-height:1.45;color:var(--ink-2);max-width:24em}
+@media(max-width:860px){body.studio.studio main>.bn{grid-template-columns:1fr 1fr;grid-template-rows:none;gap:8px;padding:0 8px!important}.bn a{min-height:300px}.bn .bn-a{grid-area:auto/1/auto/3;min-height:min(118vw,560px)}.bn .bn-b{grid-column:1/3}
+body.studio.studio main>.co{width:calc(100% - 16px);margin:8px 8px 0}body.studio.studio .nm ul{grid-template-columns:minmax(0,1fr)}.nm li b{margin:18px 0 10px;font-size:54px}}
+@media(max-width:700px){body.studio.studio .ap-n{position:static;padding:14px var(--pad) 0}}
+
+/* apertura: i servizi scritti in grande, con la consulenza */
+body.studio.studio main>.hb{display:flex;flex-direction:column;justify-content:space-between;min-height:calc(100svh - 74px);padding:clamp(28px,4vw,72px) var(--pad) clamp(24px,2.6vw,44px)!important}
+body.studio.studio .hb h1{font-size:clamp(54px,9.6vw,192px);line-height:.98;letter-spacing:-.068em;margin:0}
+.hb h1 span{white-space:nowrap}
+.hb i{display:inline-block;height:.74em;width:1.12em;border-radius:99px;vertical-align:-.06em;background-size:102%;background-position:50% 48%;margin-left:-.06em}
+.hb-g{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:48px}
+.hb-g p{margin:0;font-size:clamp(17px,1.35vw,22px);line-height:1.45;max-width:22em}
+.hb-c{display:flex;align-items:center;gap:clamp(18px,2.2vw,36px);background:var(--cielo);border-radius:var(--pan);padding:18px 18px 18px 26px;text-decoration:none;color:var(--ink);font-size:16px}
+.hb-c b{display:block;font-weight:500;font-size:21px;letter-spacing:-.035em;margin-bottom:3px}.hb-c em{font-style:normal;font-size:34px;letter-spacing:-.06em;white-space:nowrap}
+.hb-c strong{font-weight:500;background:var(--vino);color:#fff;border-radius:99px;padding:16px 26px}
+@media(max-width:860px){body.studio.studio .hb h1{font-size:clamp(44px,14.6vw,120px)}.hb h1 .hb-u{white-space:normal}.hb-g{flex-direction:column;align-items:stretch}.hb-c{flex-wrap:wrap;justify-content:space-between;padding:22px}.hb-c span{flex:1 1 100%}}

@@ -41,7 +41,7 @@ export function emailCheckup(d, r) {
 ${h('Tre cose da cui cominciare')}<ol style="margin:0 0 30px;padding-left:22px;">${t.passi.map((x) => `<li style="margin:0 0 10px;">${esc(x)}</li>`).join('')}</ol>
 ${h('Cosa cambierebbe')}${tab(prove)}
 ${p('È un’indicazione, non una certezza: il conto non comprende resi, tasse, spese fisse e clienti che tornano a comprare.')}
-${p(`Se ti va di guardarlo insieme, rispondi a questa email. Per rifare il conto con altri numeri, il check-up è <a href="${SITO}/check-up/" style="color:#3B3431;">sempre qui</a>.`)}
+${p(`Se ti va di guardarlo insieme, rispondi a questa email oppure prenota <a href="${SITO}/consulenza/" style="color:#3B3431;">un’ora di consulenza</a>. Per rifare il conto con altri numeri, il check-up è <a href="${SITO}/check-up/" style="color:#3B3431;">sempre qui</a>.`)}
 <p style="margin:26px 0 0;">A presto,<br>Giulia</p></td></tr>
 <tr><td style="padding:34px 0 0;font-size:13px;line-height:1.5;color:#655B56;">Ricevi questa email perché il tuo indirizzo è stato scritto nel check-up di <a href="${SITO}/" style="color:#655B56;">www.dilorenzogiulia.com</a>. Se non l’hai fatto tu, puoi ignorarla.</td></tr>
 </table></td></tr></table></body></html>`,
