@@ -14,7 +14,7 @@ ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
 ST_EMAIL = "ciao@dilorenzogiulia.com"
 
-ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli"), ("/prodotti-digitali/", "Prodotti digitali")]
+ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli")]
 
 def studio_page(path, title, desc, body, extra="", tipo="website"):
     STUDIO_PAGES.append(path)
@@ -66,44 +66,26 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
 
-# Il percorso di una vendita: (id, quando, titolo, frase, oggetto illustrato, servizio, ancora nella pagina Servizi)
 st_lampada = '<img src="/assets/img/studio/lampada.jpg" alt="" width="1080" height="848" loading="lazy">'
-st_passi = [
-    ("ads", "Martedì, 21:14", "Marta è sul divano e vede il tuo annuncio", "Stava guardando tutt’altro. Se in un paio di secondi non capisce cos’è e perché le piace, continua a scorrere.",
-     f'<div class="pw-ad">{st_lampada}<p><b>Una luce che non fa ufficio.</b><small>Sponsorizzato</small></p></div>', "Campagne pubblicitarie", "campagne"),
-    ("siti", "21:15", "Tocca, e si apre il tuo sito", "Vuole sapere quanto è grande, quanto costa e quando arriva. Più deve cercare, più è facile che torni alla sua serie.",
-     '<div class="pw-pag"><b>Lampada Fungo</b><span>49,00 €</span><i>alta 32 cm, arriva giovedì</i><em>Aggiungi al carrello</em></div>', "Sito e scheda prodotto", "sito"),
-    ("carrello", "21:19", "Riempie il carrello, poi chiude tutto", "All’ultimo passaggio sono comparsi 9,90 € di spedizione che nessuno le aveva detto.",
-     '<div class="pw-car"><p><span>Lampada Fungo</span><span>49,00 €</span></p><p class="pw-ahi"><span>Spedizione</span><span>9,90 €</span></p><p><b>Totale</b><b>58,90 €</b></p></div>', "Carrello e pagamento", "sito"),
-    ("email", "Mercoledì, 9:30", "Le arriva un’email che parla proprio di quello", "Si era fermata per la spedizione, e l’email comincia da lì.",
-     '<div class="pw-mail"><small>dal tuo shop, 9:30</small><b>La lampada è ancora qui.</b><p>Se aggiungi le lampadine arrivi a 55 € e la spedizione la paghiamo noi.</p></div>', "Email e automazioni", "email"),
-    ("dati", "9:42", "Ordina, e tu sai da dove è arrivata", "Così il mese prossimo decidi dove mettere i soldi guardando gli ordini veri.",
-     '<div class="pw-ord"><b>Nuovo ordine</b><span>55,00 €</span><small>annuncio B, poi email del carrello</small></div>', "Tracciamento e numeri", "numeri"),
-    ("ritorno", "Un mese dopo", "Ne vuole un’altra, per sua sorella", "Far tornare chi ha già comprato, di solito, costa meno che trovare un cliente nuovo. Per questo continuo a scriverle anche dopo l’ordine.", "", "", ""),
-]
-def st_passo(c):
-    i, ora, t, p, ui, lab, anc = c
-    vai = f'<a href="/servizi/#{anc}">{lab}</a>' if lab else ""
-    return f'<li class="pw{"" if lab else " pw-fine"}" id="{i}"><p class="pw-ora">{ora}</p><div class="pw-st"><h3>{t}</h3><p>{p}</p>{vai}</div><div class="pw-ui">{ui}</div></li>'
-st_faq = [("Ti occupi anche dei post sui social?", "No. Uso i social per vendere, cioè per fare pubblicità: non preparo piani editoriali, non pubblico ogni giorno e non rispondo a commenti e messaggi. Se hai già chi lo fa, ci coordiniamo."),
+st_faq = [("Ti occupi anche dei post sui social?", "No, sui social mi occupo di pubblicità e non della gestione quotidiana, cioè piano editoriale, post, commenti e messaggi. Se la segue già qualcuno, ci coordiniamo volentieri."),
           ("Lavori solo con e-commerce?", "Lavoro con chi vende online: negozi, ma anche corsi, consulenze, prenotazioni e prodotti digitali. Il percorso è lo stesso, cambia cosa c’è alla fine."),
-          ("Quanto budget pubblicitario serve?", "Per un primo test che dica qualcosa consiglio almeno 300-600 € al mese, pagati da te direttamente alle piattaforme. Il mio compenso è separato e lo definiamo prima di partire."),
-          ("Garantisci i risultati?", "No, perché dipendono anche dal prodotto, dal prezzo e dal mercato. All’inizio decidiamo insieme quale numero guardare, e nei report trovi cosa sta funzionando e cosa no."),
-          ("Posso chiederti un pezzo solo?", "Sì. Puoi partire dalle sole campagne, dalle email o da una landing. Se però il problema è da un’altra parte, te lo dico prima di iniziare."),
+          ("Quanto budget pubblicitario serve?", "Per avere dati utili da un primo test consiglio almeno 300-600 € al mese, che paghi direttamente alle piattaforme. Il mio compenso è separato e lo definiamo prima di partire."),
+          ("Garantisci i risultati?", "Non posso garantirli, perché dipendono anche dal prodotto, dal prezzo e dal mercato. All’inizio scegliamo insieme quale numero seguire, e nei report trovi cosa sta funzionando e cosa no."),
+          ("Posso chiederti solo una parte?", "Sì. Puoi partire dalle sole campagne, dalle email o da una landing. Se però mi sembra che il problema sia altrove, te lo dico prima di iniziare."),
           ("Quanto dura un incarico?", "Per le campagne propongo un primo periodo di 3 mesi, poi decidiamo insieme se continuare, cambiare budget o fermarci. Sito, landing e automazioni sono progetti a preventivo; per i negozi Shopify ci sono due formule a prezzo fisso.")]
 st_faq_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq)
 st_form = '''<section class="mini-wrap" id="contatto"><div class="wrap" style="max-width:900px">
 <h2 class="h h-l" style="margin-bottom:14px">Raccontami il tuo negozio</h2>
-<p class="lead" style="margin:0 0 34px">Vanno bene parole tue, anche senza numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.</p>
+<p class="lead" style="margin:0 0 34px">Scrivi pure con parole tue, non servono numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.</p>
 <form class="form" data-form="studio" data-ok="Grazie! La richiesta è arrivata: ti rispondo entro due giorni lavorativi." novalidate>
 <input type="hidden" name="tipo" value="studio"><input type="text" name="lumen_vuoto" tabindex="-1" autocomplete="off" class="sr" aria-hidden="true">
 <label class="field">Come ti chiami<input name="nome" required autocomplete="name"></label>
 <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
 <label class="field">Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome"></label>
 <label class="field">Cosa vendi online<select name="settore"><option>Prodotti, ho un e-commerce</option><option>Un servizio o consulenze</option><option>Corsi o prodotti digitali</option><option>Sto per aprire</option><option>Altro</option></select></label>
-<label class="field">Dove pensi che sia il problema<select name="servizio"><option>Non lo so, guardiamolo insieme</option><option>Campagne pubblicitarie</option><option>Sito, scheda prodotto o carrello</option><option>Email e automazioni</option><option>Tracciamento e numeri</option></select></label>
+<label class="field">Su cosa vorresti una mano<select name="servizio"><option>Non lo so, guardiamolo insieme</option><option>Campagne pubblicitarie</option><option>Sito, scheda prodotto o carrello</option><option>Email e automazioni</option><option>Tracciamento e numeri</option></select></label>
 <label class="field">Budget pubblicitario al mese<select name="budget"><option>Non lo so ancora</option><option>Meno di 300 €</option><option>300-600 €</option><option>600-1.500 €</option><option>Oltre 1.500 €</option><option>Non mi servono campagne</option></select></label>
-<label class="field full">Racconta<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa non ti torna"></textarea></label>
+<label class="field full">Racconta<textarea name="note" placeholder="Cosa vendi, a chi, cosa hai già provato e cosa vorresti migliorare"></textarea></label>
 <label class="check full"><input type="checkbox" name="privacy" required><span>Ho letto la <a href="/privacy/">privacy policy</a> e acconsento a essere ricontattata/o.</span></label>
 <label class="check full"><input type="checkbox" name="marketing" value="si"><span>Accetto di ricevere email da Giulia Di Lorenzo, anche commerciali (facoltativo).</span></label>
 <div class="full" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><button class="btn btn-ink" type="submit">Invia</button><p class="form-msg" role="status"></p></div>
@@ -119,11 +101,11 @@ st_candeline = ('<svg class="cs-cand" viewBox="0 0 420 200" role="img" aria-labe
     + "".join(f'<g transform="translate({n % 21 * 20 + 10} {n // 21 * 40 + 4})"><path class="cs-f" d="M0 0c4 5 5 7 5 9a5 5 0 0 1-10 0c0-2 1-4 5-9z"/><rect x="-3" y="16" width="6" height="17" rx="1.5"/></g>' for n in range(105))
     + '</svg>')
 st_casi = f'''<section class="wrap pg-testa"><h1 class="h">Casi studio</h1>
-<p class="lead">I nomi dei clienti restano riservati. Trovi il settore, cosa ho fatto, cosa è cambiato e anche cosa quei numeri non bastano a dimostrare.</p></section>
+<p class="lead">I nomi dei clienti restano riservati. Trovi il settore, cosa ho fatto, cosa è cambiato e quali sono i limiti di quei numeri.</p></section>
 <section class="cs cs-pag"><div class="wrap">
 <article class="cs-uno" id="ecommerce">
 <div class="cs-t"><p class="cs-s">E-commerce · sito e percorso d’acquisto</p>
-<h2>Le visite c’erano, ma quasi nessuno riempiva il carrello</h2></div>
+<h2>Le visite c’erano, ma i prodotti nel carrello erano pochi</h2></div>
 <div class="cs-conf">
 <figure>{st_cento(3, "Prima: 3 visite su 100 con un prodotto nel carrello")}<figcaption><b>3 su 100</b><span>Prima: visite con un prodotto nel carrello</span></figcaption></figure>
 <figure class="cs-dopo">{st_cento(10.75, "Dopo: quasi 11 visite su 100 con un prodotto nel carrello")}<figcaption><b>quasi 11 su 100</b><span>Dopo, a parità di visite dagli annunci</span></figcaption></figure>
@@ -139,14 +121,14 @@ st_casi = f'''<section class="wrap pg-testa"><h1 class="h">Casi studio</h1>
 <article class="cs-festa" id="compleanni"><p class="cs-s">Parco giochi · campagne per i compleanni</p>
 <h2>105 richieste per festeggiare un compleanno</h2>
 {st_candeline}
-<p>Circa 22 € di pubblicità per ognuna. Ho contato solo chi è arrivato alla pagina di ringraziamento, non chi ha cliccato e basta.</p>
+<p>Circa 22 € di pubblicità per ognuna. Ho contato solo chi è arrivato alla pagina di ringraziamento, non chi ha solo cliccato.</p>
 <p class="cs-n">Dati Meta, dal 4 agosto al 27 dicembre 2026. Non dicono quante richieste sono poi diventate feste.</p></article>
 <article class="cs-corsi" id="formazione"><p class="cs-s">Formazione online · raccolta contatti</p>
 <h2>Webinar e guide per farsi conoscere, prima di proporre un corso</h2>
 <dl><div><dt>Iscrizioni al webinar</dt><dd>133</dd><dd class="cs-c">3,59 € l’una</dd></div><div><dt>Richieste delle guide gratuite</dt><dd>164</dd><dd class="cs-c">1,59 € l’una</dd></div></dl>
 <p class="cs-n">Dati Meta, campagne del 2025. Misurano i contatti raccolti, non le vendite.</p></article>
 </div>
-<p class="cs-fine">Se una di queste situazioni somiglia alla tua, <a href="/#contatto">raccontamela</a>.</p>
+<p class="cs-fine">Se una di queste situazioni somiglia alla tua, <a href="/#contatto">raccontamela</a> quando vuoi.</p>
 </div></section>'''
 # Versione breve per la home: una riga per caso, il resto è in /casi-studio/
 st_casi_breve = '''<section class="cb" id="casi"><div class="wrap">
@@ -170,24 +152,19 @@ st_chi = '''<section class="chi" id="chi-sono">
 st_home = f'''<section class="ap">
 <picture><source media="(max-width:700px)" srcset="/assets/img/studio/home-m.jpg" width="994" height="1096"><img src="/assets/img/studio/home.jpg" width="2040" height="1275" fetchpriority="high" alt="Due telefoni: davanti la pagina di un negozio con una borsa in vendita, dietro l’elenco degli ordini di oggi."></picture>
 <div class="ap-t"><h1 class="h">Performance marketing per <span>e-commerce</span></h1>
-<p>Sito, campagne ed email per chi vende online. Lavoro di persona su ogni negozio.</p>
+<p>Sito, campagne ed email per chi vende online. Ogni progetto lo seguo io, dall’inizio alla fine.</p>
 <a class="btn btn-ink" href="#contatto">Parliamo del tuo negozio</a></div>
 <p class="ap-n">Negozio inventato</p>
 </section>
 
-<section class="fr"><p>Sono Giulia. Guardo il tuo negozio come lo guarda chi compra, e sistemo quello che non funziona.</p></section>
+<section class="fr"><p>Sono Giulia. Mi occupo di campagne pubblicitarie e di tutto quello che ci sta intorno, per aiutare chi vende online a far crescere il fatturato.</p>
+<p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante. Provo il tuo negozio come farebbe un cliente, e insieme vediamo cosa si può migliorare.</p></section>
 
 <section class="tl" aria-label="Servizi">
 <a href="/ottimizzazione-shopify/" style="background-image:url(/assets/img/studio/borsa.jpg)"><h2>Negozi Shopify</h2><p>Home, pagina prodotto e carrello. Da 390 €.</p></a>
 <a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><p>Meta, Google, TikTok e le altre piattaforme.</p></a>
 <a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email e automazioni</h2><p>Carrelli lasciati a metà, primo ordine, clienti che tornano.</p></a>
 <a class="tl-s" href="/servizi/#numeri" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Numeri</h2><p>Per sapere da dove arrivano davvero gli ordini.</p></a>
-</section>
-
-<section class="wrap pw-sec" id="percorso">
-<div class="pw-testa"><h2 class="h h-l">Come va, di solito, una vendita</h2>
-<p class="lead">Marta e la sua lampada sono inventate. Nei manuali questa cosa si chiama funnel, ma a me aiuta di più pensare a una persona che la sera sta sul divano con il telefono in mano.</p></div>
-<ol class="pw-list">{"".join(st_passo(c) for c in st_passi)}</ol>
 </section>
 
 {st_casi_breve}
@@ -199,20 +176,20 @@ st_home = f'''<section class="ap">
 
 <section class="wrap cp" id="conto">
 <div class="cp-t"><h2 class="h h-l">Quanto puoi spendere per un cliente?</h2>
-<p class="lead">Parto sempre da questo numero, che in gergo si chiama CPA. Prova con un tuo prodotto.</p>
+<p class="lead">È uno dei primi numeri che guardo, e si chiama CPA. Se vuoi, puoi provare con un tuo prodotto.</p>
 <div class="cp-f">
 <label>Prezzo di vendita, senza IVA<span><input id="cp-a" type="number" inputmode="decimal" min="0" step="0.01" value="40"> €</span></label>
 <label>Costo del prodotto<span><input id="cp-b" type="number" inputmode="decimal" min="0" step="0.01" value="14"> €</span></label>
 <label>Spedizione, imballo, commissioni<span><input id="cp-c" type="number" inputmode="decimal" min="0" step="0.01" value="8"> €</span></label>
 </div></div>
-<div class="cp-r" aria-live="polite"><span class="cp-g" aria-hidden="true">CPA</span><p id="cp-k">puoi spendere al massimo</p><b id="cp-n">18,00 €</b><p id="cp-s">per ogni cliente. A questa cifra vai in pari sul primo ordine, oltre ci rimetti.</p></div>
+<div class="cp-r" aria-live="polite"><span class="cp-g" aria-hidden="true">CPA</span><p id="cp-k">puoi spendere al massimo</p><b id="cp-n">18,00 €</b><p id="cp-s">per ogni cliente. Con questa cifra vai in pari sul primo ordine. Se spendi di più, il primo ordine è in perdita.</p></div>
 </section>
 
 <section class="wrap cm"><h2 class="h h-l">Come si comincia</h2>
 <ol>
-<li><h3>Mi scrivi</h3><p>Cosa vendi, dove, e cosa non ti torna. Bastano poche righe.</p></li>
-<li><h3>Guardo tutto il percorso</h3><p>Mi metto nei panni di chi compra: annuncio, sito, carrello. Entro due giorni lavorativi ti scrivo cosa ho visto.</p></li>
-<li><h3>Decidiamo da dove partire</h3><p>Fissiamo una priorità, un budget e un numero da raggiungere. A volte ti dirò di aspettare con la pubblicità e di sistemare prima il sito.</p></li>
+<li><h3>Mi scrivi</h3><p>Mi racconti cosa vendi, dove, e cosa vorresti migliorare. Bastano poche righe.</p></li>
+<li><h3>Guardo tutto il percorso</h3><p>Mi metto nei panni di chi compra: annuncio, sito, carrello. Entro due giorni lavorativi ti scrivo cosa ho notato.</p></li>
+<li><h3>Decidiamo da dove partire</h3><p>Fissiamo una priorità, un budget e un numero da raggiungere. Se conviene sistemare prima il sito e rimandare la pubblicità, te lo dico.</p></li>
 </ol></section>
 
 {st_form}
@@ -227,7 +204,7 @@ st_home = f'''<section class="ap">
 function c(){{var m=v('cp-a')-v('cp-b')-v('cp-c'),ok=m>0;
 g('cp-k').textContent=ok?'puoi spendere al massimo':'qui il margine è';
 g('cp-n').textContent=m.toLocaleString('it-IT',{{minimumFractionDigits:2,maximumFractionDigits:2}})+' €';
-g('cp-s').textContent=ok?'per ogni cliente. A questa cifra vai in pari sul primo ordine, oltre ci rimetti.':'Prima della pubblicità c’è da sistemare il prezzo, o i costi.'}}
+g('cp-s').textContent=ok?'per ogni cliente. Con questa cifra vai in pari sul primo ordine. Se spendi di più, il primo ordine è in perdita.':'Prima di fare pubblicità conviene rivedere il prezzo o i costi.'}}
 ['cp-a','cp-b','cp-c'].forEach(function(i){{g(i).addEventListener('input',c)}})}})();
 </script>'''
 # Dati strutturati per Google: chi è lo Studio, cosa fa, domande frequenti.
@@ -239,25 +216,25 @@ st_org_ld = json.dumps({"@context": "https://schema.org", "@type": "Professional
 st_faq_ld = json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in st_faq]}, ensure_ascii=False)
 studio_page("/", "Giulia Di Lorenzo · Performance marketing per e-commerce",
-            "Ads, sito, carrello, email e tracciamento: seguo tutto il percorso di vendita del tuo e-commerce e sistemo il punto in cui perdi clienti. Prima analisi gratuita.", st_home,
+            "Ads, sito, carrello, email e tracciamento: seguo il percorso di vendita del tuo e-commerce e ti aiuto a migliorarlo. Prima analisi gratuita.", st_home,
             f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
 
 # ---- Servizi: ogni servizio ha il suo esempio di lavoro, dichiarato come inventato ----
 st_servizi = f'''<section class="sz-top"><div class="wrap">
 <h1 class="h">Servizi</h1>
-<p class="lead">Parti da quello che ti succede. Il nome tecnico viene dopo.</p>
+<p class="lead">Se non sai quale servizio ti serve, puoi partire dalla situazione più simile alla tua.</p>
 <ul>
-<li><a href="#campagne"><b>Il prodotto è buono, ma non lo vede nessuno</b><span>Campagne</span></a></li>
-<li><a href="#sito"><b>Arrivano, guardano e se ne vanno</b><span>Sito</span></a></li>
-<li><a href="#email"><b>Comprano una volta e poi spariscono</b><span>Email</span></a></li>
+<li><a href="#campagne"><b>Ho un buon prodotto, ma lo vedono in pochi</b><span>Campagne</span></a></li>
+<li><a href="#sito"><b>Ricevo visite, ma pochi ordini</b><span>Sito</span></a></li>
+<li><a href="#email"><b>Chi compra una volta di solito non torna</b><span>Email</span></a></li>
 <li><a href="#numeri"><b>Non so da dove arrivano gli ordini</b><span>Numeri</span></a></li>
 </ul>
 </div></section>
 
 <section class="wrap sz" id="campagne">
 <div class="sz-t"><h2 class="h">Campagne pubblicitarie</h2>
-<p>Gestisco campagne su Meta, Google, TikTok, Amazon, Pinterest e LinkedIn. Quasi mai servono tutte: di solito si comincia da una o due, quelle dove i tuoi clienti già cercano o si lasciano incuriosire.</p>
-<p>Scrivo i messaggi, preparo le grafiche, scelgo i pubblici e metto a confronto più versioni. Poi sposto il budget su quelle che portano ordini e chiudo le altre.</p></div>
+<p>Gestisco campagne su Meta, Google, TikTok, Amazon, Pinterest e LinkedIn. Di solito non servono tutte: si comincia da una o due, quelle dove i tuoi clienti già cercano o si lasciano incuriosire.</p>
+<p>Scrivo i messaggi, preparo le grafiche, scelgo i pubblici e metto a confronto più versioni. Poi sposto il budget su quelle che portano ordini e fermo le altre.</p></div>
 <figure class="sz-tab"><table><caption>Tre annunci per la stessa lampada, dopo una settimana</caption>
 <thead><tr><th scope="col">Cosa dice</th><th scope="col">Speso</th><th scope="col">Ordini</th><th scope="col">Costo per ordine</th><th scope="col">Cosa faccio</th></tr></thead>
 <tbody><tr class="no"><th scope="row">«Una luce che non fa ufficio»</th><td>60 €</td><td>1</td><td>60 €</td><td>Spengo</td></tr>
@@ -265,25 +242,25 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <tr><th scope="row">«Ordini oggi, arriva giovedì»</th><td>60 €</td><td>3</td><td>20 €</td><td>Aspetto altri dati</td></tr></tbody></table>
 <figcaption>Esempio inventato, per far vedere il tipo di decisione.</figcaption></figure>
 <dl class="sz-n"><div><dt>Come funziona</dt><dd>Un primo periodo di 3 mesi, poi decidiamo se continuare. Il budget consigliato è di almeno 300-600 € al mese, che paghi tu direttamente alle piattaforme. Il mio compenso è a parte.</dd></div>
-<div><dt>Cosa mi serve da te</dt><dd>L’accesso agli account, che restano tuoi, e il margine sui prodotti principali.</dd></div>
-<div><dt>Quando te lo sconsiglio</dt><dd>Se il sito perde già i pochi clienti che arrivano. Pagare per portarne altri, in quel momento, serve a poco.</dd></div></dl>
+<div><dt>Cosa ti chiedo</dt><dd>L’accesso agli account, che restano tuoi, e il margine sui prodotti principali.</dd></div>
+<div><dt>Quando è meglio aspettare</dt><dd>Se chi arriva sul sito fa fatica a comprare. In quel caso conviene sistemare prima il sito, e portare altre visite dopo.</dd></div></dl>
 </section>
 
 <section class="sz-bianco" id="sito"><div class="wrap sz sz-inv">
 <div class="sz-t"><h2 class="h">Sito, scheda prodotto e carrello</h2>
-<p>Lavoro sulle pagine che decidono la vendita: apertura, scheda prodotto, landing, carrello e pagamento. A volte basta riordinare quello che c’è già, a volte conviene rifare una pagina.</p>
-<p>Parto dal telefono, perché dagli annunci si arriva spesso da lì. Cambio poche cose per volta, così si capisce quale ha funzionato.</p></div>
+<p>Lavoro sulle pagine che contano di più per la vendita: apertura, scheda prodotto, landing, carrello e pagamento. A volte basta riordinare quello che c’è già, a volte conviene rifare una pagina.</p>
+<p>Parto dal telefono, perché dagli annunci si arriva spesso da lì. Cambio poche cose per volta, così è più facile capire cosa ha funzionato.</p></div>
 <figure class="sz-sch"><div class="sz-tel">{st_lampada}<div><b>Lampada Fungo</b><p class="n1">49,00 €, spedizione gratis da 55 €</p><p class="n2">Alta 32 cm, come una bottiglia d’acqua</p><p class="n3">Ordini oggi, arriva giovedì</p><em>Aggiungi al carrello</em></div></div>
 <ol><li><b>Il costo della spedizione si legge subito</b>, prima di arrivare al pagamento.</li><li><b>Le misure si capiscono</b> anche senza prendere il metro.</li><li><b>C’è una data</b> al posto di «24-48 ore lavorative».</li></ol>
 <figcaption>Esempio inventato di scheda prodotto rivista.</figcaption></figure>
-<dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina. Se il negozio è su Shopify, ci sono <a href="/ottimizzazione-shopify/">due formule con il prezzo già scritto</a>.</dd></div>
-<div><dt>Cosa mi serve da te</dt><dd>L’accesso al sito e alle statistiche, le foto che hai e le domande che ti fanno più spesso i clienti.</dd></div>
-<div><dt>Quando te lo sconsiglio</dt><dd>Se le visite sono ancora pochissime: non avremmo modo di capire se le modifiche hanno cambiato qualcosa.</dd></div></dl>
+<dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina. Se il negozio è su Shopify, ci sono <a href="/ottimizzazione-shopify/">due formule a prezzo fisso</a>.</dd></div>
+<div><dt>Cosa ti chiedo</dt><dd>L’accesso al sito e alle statistiche, le foto che hai e le domande che ti fanno più spesso i clienti.</dd></div>
+<div><dt>Quando è meglio aspettare</dt><dd>Se le visite sono ancora poche: sarebbe difficile capire se le modifiche hanno cambiato qualcosa.</dd></div></dl>
 </div></section>
 
 <section class="wrap sz" id="email">
 <div class="sz-t"><h2 class="h">Email e automazioni</h2>
-<p>Preparo le email che partono da sole nei momenti che contano: quando qualcuno si iscrive, lascia il carrello a metà, riceve l’ordine o non compra da mesi. E le newsletter di vendita, con testi, grafica e invio.</p>
+<p>Preparo le email che partono da sole nei momenti che contano: quando qualcuno si iscrive, lascia il carrello a metà, riceve l’ordine o non compra da mesi. Posso seguire anche le newsletter di vendita: testi, grafica e invio.</p>
 <p>Curo anche i moduli del sito, così resta un contatto anche di chi oggi non compra.</p></div>
 <figure class="sz-mail"><ul>
 <li><span>Dopo 2 ore</span><b>La lampada è ancora nel carrello</b><small>Un promemoria breve, senza sconto.</small></li>
@@ -291,30 +268,30 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <li><span>Dopo 3 giorni</span><b>Se cambi idea, la rimandi indietro</b><small>Spiega il reso. Se compra prima, questa non parte.</small></li></ul>
 <figcaption>Esempio inventato di sequenza per un carrello abbandonato.</figcaption></figure>
 <dl class="sz-n"><div><dt>Come funziona</dt><dd>Le automazioni sono un progetto a preventivo. Le newsletter si possono aggiungere dopo.</dd></div>
-<div><dt>Cosa mi serve da te</dt><dd>L’accesso allo strumento che usi per le email e l’elenco dei contatti che hanno dato il consenso.</dd></div>
-<div><dt>Quando te lo sconsiglio</dt><dd>Se hai ancora pochi contatti. Prima conviene trovare un buon motivo per farli iscrivere.</dd></div></dl>
+<div><dt>Cosa ti chiedo</dt><dd>L’accesso allo strumento che usi per le email e l’elenco dei contatti che hanno dato il consenso.</dd></div>
+<div><dt>Quando è meglio aspettare</dt><dd>Se hai ancora pochi contatti. Prima conviene trovare un buon motivo per farli iscrivere.</dd></div></dl>
 </section>
 
 <section class="sz-bianco" id="numeri"><div class="wrap sz sz-inv">
 <div class="sz-t"><h2 class="h">Tracciamento e numeri</h2>
-<p>Installo e controllo pixel, conversioni e statistiche. È la parte meno visibile, e quella che decide se ci si può fidare di tutto il resto.</p>
-<p>Le piattaforme tendono a prendersi il merito delle stesse vendite. Io confronto i loro numeri con gli ordini del negozio e ogni mese ti mando un report che si legge senza vocabolario.</p></div>
+<p>Installo e controllo pixel, conversioni e statistiche. È una parte che si vede poco, ma serve per poterci fidare dei dati su cui prendiamo le decisioni.</p>
+<p>Capita che più piattaforme si attribuiscano la stessa vendita. Per questo confronto i loro numeri con gli ordini del negozio, e ogni mese ti mando un report scritto in modo semplice.</p></div>
 <figure class="sz-ord"><dl><div><dt>Meta dice</dt><dd style="--q:62%">31 ordini</dd></div><div><dt>Google dice</dt><dd style="--q:44%">22 ordini</dd></div><div class="vero"><dt>Il negozio ne ha ricevuti</dt><dd style="--q:74%">37</dd></div></dl>
 <p>Sommando le due piattaforme verrebbero 53 ordini. Alcuni sono contati due volte.</p>
 <figcaption>Esempio inventato.</figcaption></figure>
 <dl class="sz-n"><div><dt>Come funziona</dt><dd>Lo controllo sempre prima di accendere una campagna. Puoi chiederlo anche da solo, a preventivo.</dd></div>
-<div><dt>Cosa mi serve da te</dt><dd>L’accesso a sito, statistiche e account pubblicitari.</dd></div>
+<div><dt>Cosa ti chiedo</dt><dd>L’accesso a sito, statistiche e account pubblicitari.</dd></div>
 <div><dt>Da sapere</dt><dd>Chi rifiuta i cookie non viene tracciato, quindi una parte degli ordini resterà sempre senza provenienza.</dd></div></dl>
 </div></section>
 
 <section class="cz" id="cosa"><div class="wrap">
-<h2 class="h h-l">I social li uso per vendere. I post non li faccio.</h2>
-<p class="cz-p">Non preparo piani editoriali, non pubblico ogni giorno e non rispondo a commenti e messaggi. Se c’è già qualcuno che lo fa per te, ci coordiniamo. E non prometto un fatturato: nessuno può saperlo prima.</p>
+<h2 class="h h-l">Mi occupo di pubblicità, non della gestione dei social</h2>
+<p class="cz-p">Piano editoriale, post, commenti e messaggi non rientrano nel mio lavoro. Se li segue già qualcuno, ci coordiniamo volentieri. Sui risultati preferisco non fare promesse: dipendono da tante cose, e li guardiamo insieme lungo il percorso.</p>
 </div></section>
 
 {st_form}'''
 studio_page("/servizi/", "Servizi: campagne, sito, email e tracciamento | Giulia Di Lorenzo",
-            "Cosa faccio per chi vende online: campagne pubblicitarie, sito e scheda prodotto, email e automazioni, tracciamento. Come funziona, cosa serve e quando lo sconsiglio.", st_servizi)
+            "Cosa faccio per chi vende online: campagne pubblicitarie, sito e scheda prodotto, email e automazioni, tracciamento. Come funziona, cosa serve e quando è meglio aspettare.", st_servizi)
 
 studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione | Giulia Di Lorenzo",
             "Tre lavori raccontati con i numeri, le fonti e i loro limiti: un e-commerce, un parco giochi e la formazione online. I nomi dei clienti restano riservati.", st_casi)
@@ -330,25 +307,25 @@ def st_borsa(h):
         '<path d="M88 106C88 20 182 20 182 106" fill="none" stroke="#5A4138" stroke-width="10"/><path d="M80 100h16v26H80zM174 100h16v26h-16z" fill="#5A4138"/>'
         '<path d="M84 108h8M84 119h8M178 108h8M178 119h8" stroke="#fff" stroke-width="1.500"/><path d="M112 152h50v34h-50z" fill="#EADDD5"/><path d="M121 164h32M121 173h20" stroke="#5A4138" stroke-width="3" stroke-linecap="round"/></g></svg>')
 sh_faq = [("Puoi modificare anche la pagina di pagamento?", "Solo in parte, e non dipende da me. Con i piani Shopify normali lì si cambiano logo, colori, caratteri e alcune impostazioni; modifiche più profonde richiedono Shopify Plus. Per questo lavoro soprattutto su quello che viene prima."),
-          ("Quanto aumenteranno le vendite?", "Non posso saperlo prima, e non te lo prometto: contano anche il prodotto, il prezzo e chi arriva sul sito. Dopo 30 giorni guardiamo insieme cosa è cambiato, anche se non è cambiato niente."),
-          ("Il negozio ha ancora poche visite. Ha senso?", "Si possono togliere gli ostacoli evidenti, ma i dati dopo 30 giorni diranno poco. Se le visite sono pochissime te lo dico prima, e forse conviene spendere quei soldi in altro modo."),
-          ("Devo per forza fare anche pubblicità con te?", "No, il lavoro sul sito finisce lì. Se più avanti vorrai portare più persone sul negozio, ne parliamo a parte."),
+          ("Quanto aumenteranno le vendite?", "Non posso saperlo in anticipo, perché contano anche il prodotto, il prezzo e chi arriva sul sito. Dopo 30 giorni guardiamo insieme i dati, qualunque sia il risultato."),
+          ("Il negozio ha ancora poche visite. Ha senso?", "Si possono togliere gli ostacoli evidenti, ma i dati dopo 30 giorni diranno poco. Se le visite sono ancora poche te lo dico prima, così valuti con calma se è il momento giusto."),
+          ("Devo per forza fare anche pubblicità con te?", "No, sono due servizi separati. Se più avanti vorrai portare più persone sul negozio, ne parliamo volentieri."),
           ("Il mio negozio non è su Shopify", "Scrivimi lo stesso. Su altre piattaforme tempi e prezzo possono cambiare, quindi preparo un preventivo dopo aver guardato il sito.")]
 sh_form = st_form.replace("Raccontami il tuo negozio", "Fammi vedere il negozio").replace(
-    "Vanno bene parole tue, anche senza numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.",
-    "Provo a comprare qualcosa dal telefono, come farebbe un tuo cliente. Entro due giorni lavorativi ti scrivo cosa ho visto e quale formula ti serve, se te ne serve una. È gratis.").replace(
+    "Scrivi pure con parole tue, non servono numeri. Guardo il sito, gli annunci e il percorso d’acquisto e ti rispondo entro due giorni lavorativi con una prima analisi, gratuita.",
+    "Provo a comprare qualcosa dal telefono, come farebbe un tuo cliente. Entro due giorni lavorativi ti scrivo cosa ho notato e se una delle due formule può esserti utile. L’analisi è gratuita.").replace(
     'Il tuo sito, se c’è già<input name="sito" placeholder="https:// oppure @nome">', 'Indirizzo del negozio<input name="sito" placeholder="https://">')
 sh_form = _re.sub(r'<label class="field">Cosa vendi online.*?</label>', '<label class="field">Dove si trova<select name="piattaforma"><option>Shopify</option><option>Un’altra piattaforma</option><option>Non lo so</option></select></label>', sh_form)
-sh_form = _re.sub(r'<label class="field">Dove pensi.*?</label>\n<label class="field">Budget.*?</label>', '<label class="field full">Cosa ti interessa<select name="servizio"><option>Ottimizzazione Shopify, non so quale formula</option><option>Ottimizzazione Shopify, una pagina</option><option>Ottimizzazione Shopify, percorso completo</option></select></label>', sh_form)
-sh_form = sh_form.replace("Cosa vendi, a chi, cosa hai già provato e cosa non ti torna", "Cosa vendi, e in che punto ti sembra che le persone si fermino")
+sh_form = _re.sub(r'<label class="field">Su cosa vorresti.*?</label>\n<label class="field">Budget.*?</label>', '<label class="field full">Cosa ti interessa<select name="servizio"><option>Ottimizzazione Shopify, non so quale formula</option><option>Ottimizzazione Shopify, una pagina</option><option>Ottimizzazione Shopify, percorso completo</option></select></label>', sh_form)
+sh_form = sh_form.replace("Cosa vendi, a chi, cosa hai già provato e cosa vorresti migliorare", "Cosa vendi, e in che punto ti sembra che le persone si fermino")
 st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo il tuo negozio Shopify senza rifarlo da capo</h1>
-<div><p class="lead">Lavoro sulle pagine in cui si decide l’acquisto: home, prodotto, carrello. È un servizio a sé, con il prezzo già scritto. Non serve fare anche pubblicità.</p>
+<div><p class="lead">Lavoro sulle pagine in cui si decide l’acquisto: home, prodotto, carrello. È un servizio a sé, a prezzo fisso, e non è necessario fare anche pubblicità.</p>
 <div class="hx-btns"><a class="btn btn-ink" href="#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="#formule">Formule e prezzi</a></div></div></section>
 
 <section class="sh-es"><div class="wrap">
 <div class="sh-t"><h2 class="h">La stessa borsa, prima e dopo</h2>
 <p>Il prodotto e il prezzo sono uguali. Cambia quello che si capisce prima di dover scorrere.</p>
-<ul><li>Il nome è quello che userebbe un cliente</li><li>Spedizione e consegna stanno accanto al prezzo</li><li>C’è la risposta alla domanda che fanno tutti: ci sta il portatile?</li><li>Il pulsante si vede subito</li></ul>
+<ul><li>Il nome è quello che userebbe un cliente</li><li>Spedizione e consegna stanno accanto al prezzo</li><li>C’è la risposta a una domanda frequente: ci sta il portatile?</li><li>Il pulsante si vede subito</li></ul>
 <p class="sh-nota">Esempio inventato.</p></div>
 <div class="sh-tels">
 <figure><figcaption>Prima</figcaption><div class="sh-tel">{st_borsa(310)}
@@ -361,7 +338,7 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 
 <section class="wrap sh-for" id="formule"><h2 class="h">Due formule</h2>
 <div class="sh-due">
-<article><h3>Una pagina</h3><p class="sh-prezzo" data-voce="una">390 €</p><p>Per chi vende pochi prodotti, o sa già quale pagina non funziona. Di solito è la pagina prodotto.</p>
+<article><h3>Una pagina</h3><p class="sh-prezzo" data-voce="una">390 €</p><p>Per chi vende pochi prodotti, o sa già quale pagina vorrebbe migliorare. Di solito è la pagina prodotto.</p>
 <ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul></article>
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
 <ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul></article>
@@ -374,7 +351,7 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 
 <section class="sh-come"><div class="wrap"><h2 class="h">Mentre lavoro, il negozio resta aperto</h2>
 <ol>
-<li><h3>Guardo e ti scrivo</h3><p>Ti mando una prima analisi gratuita. Se non ti serve nessuna delle due formule, te lo dico.</p></li>
+<li><h3>Guardo e ti scrivo</h3><p>Ti mando una prima analisi gratuita. Se nessuna delle due formule fa al caso tuo, te lo dico.</p></li>
 <li><h3>Mi dai un accesso limitato</h3><p>Entro come collaboratore, solo con i permessi che scegli tu. La tua password non mi serve, e l’accesso lo togli quando vuoi.</p></li>
 <li><h3>Lavoro su una copia del tema</h3><p>I clienti continuano a vedere il negozio di sempre. Tu guardi l’anteprima e mi dici cosa cambiare.</p></li>
 <li><h3>Pubblichiamo quando dici sì</h3><p>Il tema di prima resta salvato, così si può tornare indietro. Dopo 30 giorni guardiamo i dati.</p></li>
@@ -387,9 +364,9 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 <section class="wrap ar-dopo"><h2>Se vuoi provarci prima da te</h2><ul><li><a href="/articoli/shopify-visite-ma-nessuna-vendita/">Visite ma nessuna vendita: cosa controllare</a></li><li><a href="/articoli/carrelli-abbandonati-shopify/">Carrelli abbandonati: perché succede e cosa sistemare</a></li><li><a href="/articoli/scheda-prodotto-cosa-scrivere/">Scheda prodotto: cosa scrivere</a></li></ul></section>
 
 {sh_form}
-<p class="wrap sh-marchio">Shopify è un marchio di Shopify Inc. Giulia Di Lorenzo lavora in modo indipendente e non è affiliato a Shopify.</p>'''
+<p class="wrap sh-marchio">Shopify è un marchio di Shopify Inc. Giulia Di Lorenzo lavora in modo indipendente, senza affiliazioni con Shopify.</p>'''
 studio_page("/ottimizzazione-shopify/", "Ottimizzazione negozio Shopify: pagina prodotto e carrello | Giulia Di Lorenzo",
-            "Sistemo home, pagina prodotto e carrello del tuo negozio Shopify, senza rifarlo da capo. Due formule con prezzo chiaro e prima analisi gratuita.", st_shopify)
+            "Miglioro home, pagina prodotto e carrello del tuo negozio Shopify, senza rifarlo da capo. Due formule con prezzo chiaro e prima analisi gratuita.", st_shopify)
 
 # ---- Prodotti digitali: per ora Creator Desk e il calcolatore gratuito ----
 st_prodotti = '''<section class="wrap pg-testa"><h1 class="h">Prodotti digitali</h1>
@@ -524,7 +501,7 @@ st_articoli = [
   titolo="Carrelli abbandonati su Shopify: perché succede e cosa sistemare",
   seo="Carrelli abbandonati su Shopify: cause e cosa fare",
   desc="Aggiungono al carrello ma non comprano? Dove vedere i check-out abbandonati su Shopify, come leggerli e cosa sistemare prima delle email.",
-  lead="Mettono il prodotto nel carrello, magari lasciano anche l’email, e poi spariscono. Una parte è inevitabile. Il resto spesso si può leggere, e correggere.",
+  lead="Mettono il prodotto nel carrello, magari lasciano anche l’email, e poi non concludono. Una parte è inevitabile. Il resto spesso si può leggere, e correggere.",
   testo=f'''<h2>Quanto è normale perderli</h2>
 <p>La media di 50 studi raccolti dal <a href="https://baymard.com/lists/cart-abandonment-rate" rel="noopener">Baymard Institute</a> dice che circa 70 carrelli su 100 non diventano un ordine. Molti non sono clienti persi: negli Stati Uniti il 42% dice di aver lasciato un carrello perché stava solo guardando.</p>
 <p>Portare l’abbandono a zero, quindi, non è un obiettivo. Lo è togliere gli ostacoli a chi aveva già deciso di comprare.</p>
@@ -615,7 +592,7 @@ ar_primo, ar_altri = st_articoli[0], st_articoli[1:]
 studio_page("/articoli/", "Articoli per chi ha un negozio Shopify | Giulia Di Lorenzo",
     "Guide pratiche per chi vende online con Shopify: visite che non diventano vendite, carrelli abbandonati, schede prodotto. Con esempi e schemi da copiare.",
     f'''<section class="wrap pg-testa"><h1 class="h">Articoli</h1>
-<p class="lead">Guide per chi ha un negozio online e vuole vendere di più con le visite che riceve già. Si possono applicare anche senza di me.</p></section>
+<p class="lead">Guide per chi ha un negozio online e vuole vendere di più con le visite che riceve già. Puoi metterle in pratica anche da te.</p></section>
 <section class="wrap ar-el">
 <a class="ar-g" href="{ar_url(ar_primo)}"><div class="ar-punti" aria-hidden="true">{"".join(f'<i class="{"o" if n < 1 else "p" if n < 3 else "c" if n < 6 else ""}"></i>' for n in range(100))}</div><div><h2>{ar_primo["titolo"]}</h2><p>{ar_primo["lead"]}</p><span>{ar_primo["min"]} minuti di lettura</span></div></a>
 {"".join(f'<a class="ar-p" href="{ar_url(a)}"><h2>{a["titolo"]}</h2><p>{a["lead"]}</p><span>{a["min"]} minuti di lettura</span></a>' for a in ar_altri)}
@@ -632,8 +609,8 @@ for a in st_articoli:
 <div class="ar-corpo"><div class="wrap"><nav class="ar-ind" aria-label="In questo articolo"><details open><summary>In questo articolo</summary><ol>{indice}</ol></details><script>if(innerWidth<961)document.querySelector(".ar-ind details").open=false</script></nav>
 <div class="ar-testo">{testo}</div></div></div>
 </article>
-<section class="ar-cta"><div class="wrap"><h2 class="h">Vuoi che lo guardi io?</h2>
-<div><p>Ottimizzo negozi Shopify con un obiettivo: farli vendere di più con le visite che hanno già. Provo a comprare dal telefono e ti scrivo cosa ho visto, gratis, entro due giorni lavorativi.</p>
+<section class="ar-cta"><div class="wrap"><h2 class="h">Se vuoi, lo guardiamo insieme</h2>
+<div><p>Aiuto i negozi Shopify a sfruttare meglio le visite che ricevono già. Provo a comprare dal telefono e ti scrivo cosa ho notato, entro due giorni lavorativi. L’analisi è gratuita.</p>
 <div class="hx-btns"><a class="btn btn-ink" href="/ottimizzazione-shopify/#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="/ottimizzazione-shopify/">Formule e prezzi</a></div></div></div></section>
 <section class="wrap ar-dopo"><h2>Continua da qui</h2><ul>{altri}</ul></section>''',
         f'<meta property="og:image" content="{img}"><meta property="og:url" content="{STUDIO_DOMAIN}{ar_url(a)}"><meta property="article:published_time" content="{a["data"]}"><meta name="twitter:card" content="summary_large_image">\n'

@@ -249,12 +249,13 @@ body.studio.studio .ap h1{font-size:clamp(50px,6.1vw,116px);line-height:.95;lett
 body.studio.studio .ap-n{position:absolute;right:var(--pad);bottom:16px;margin:0;font-size:13px;color:var(--ink)}
 
 /* frase e quattro servizi */
-body.studio.studio main>.fr{text-align:center}.fr p{font-size:clamp(29px,3.4vw,58px);line-height:1.1;letter-spacing:-.05em;max-width:21em;margin:0 auto;text-wrap:balance}
+body.studio.studio main>.fr{text-align:center}.fr p{font-size:clamp(29px,3.4vw,58px);line-height:1.1;letter-spacing:-.05em;max-width:21em;margin:0 auto;text-wrap:balance}.fr .fr-2{font-size:clamp(17px,1.35vw,21px);line-height:1.5;letter-spacing:-.01em;max-width:36em;margin-top:28px;color:var(--ink-2);text-wrap:pretty}
 body.studio.studio main>.tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 12px!important}
 .tl a{aspect-ratio:4/5.3;border-radius:var(--pan);background-size:cover;background-position:50% 45%;padding:clamp(15px,1.5vw,28px);display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:var(--ink);overflow:hidden;transition:opacity .2s}.tl a:hover{opacity:.88}
 body.studio.studio .tl h2{font-size:clamp(21px,1.95vw,36px);line-height:1.04;letter-spacing:-.045em;margin:0}.tl p{margin:0;font-size:clamp(13.5px,1.1vw,18px);line-height:1.35;max-width:17em}
 body.studio.studio .tl-s{color:#fff}
 
+body.studio.studio main>.tl+.cb.cb{margin-top:12px}
 /* pannelli colorati, staccati dai bordi */
 body.studio.studio main>:is(.cb,.mini-wrap,.cz,.sh-es,.sh-come,.ar-cta,.fs),body.studio.studio main>article>.ar-cta,body.studio.studio #cd>:is(.stripe,.extras),body.studio.studio #cl>.clwhat{width:calc(100% - 24px);margin:0 12px 12px;border-radius:var(--pan)}
 body.studio.studio main>.cb{background:#e9e5e2;color:var(--ink)}body.studio.studio .cb :is(.cb-t p,li a,li span,li strong){color:var(--ink)}body.studio.studio .cb li{border-color:var(--line)}
