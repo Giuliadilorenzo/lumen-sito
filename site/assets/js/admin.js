@@ -635,8 +635,8 @@
   function vContatto(id) {
     return api('studio?id=' + encodeURIComponent(id)).then(function (r) {
       var c = r.contatto, d = datiDi(c);
-      var campi = [['settore', 'Cosa vende'], ['servizio', 'Dove pensa che sia il nodo'], ['budget', 'Budget pubblicitario al mese']];
-      var noti = ['nome', 'email', 'sito', 'note', 'pagina', 'provenienza', 'risposta_automatica', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].concat(campi.map(function (x) { return x[0]; }));
+      var campi = [['acquisto', 'Ha acquistato'], ['vendi', 'Cosa vende, e a chi'], ['chiarire', 'Cosa vorrebbe chiarire o migliorare'], ['orari', 'Quando potrebbe'], ['settore', 'Cosa vende'], ['servizio', 'Dove pensa che sia il nodo'], ['budget', 'Budget pubblicitario al mese']];
+      var noti = ['nome', 'email', 'sito', 'note', 'pagina', 'provenienza', 'risposta_automatica', 'risposte_il', 'consenso_marketing', 'consenso_marketing_data', 'consenso_marketing_testo', 'brevo_ok'].concat(campi.map(function (x) { return x[0]; }));
       Object.keys(d).forEach(function (k) { if (noti.indexOf(k) < 0) campi.push([k, k]); });
       var kv = function (l, v) { return '<div class="kv"><span class="lab">' + esc(l) + '</span><span>' + v + '</span></div>'; };
       var link = /^https?:\/\//i.test(d.sito || '') ? d.sito : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(d.sito || '') ? 'https://' + d.sito : '';
