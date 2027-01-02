@@ -8,7 +8,8 @@ STUDIO_PAGES = []
 # Da cambiare (con una pubblicazione a parte, senza toccare style.css) se dopo un aggiornamento la cache di Cloudflare
 # ha salvato lo stile vecchio sotto la versione nuova: capita a chi apre il sito mentre la pubblicazione è in corso.
 ST_CSS = "-b"
-# Marchio del sito, separato da Lumen: niente link, nomi o newsletter dello shop in queste pagine.
+# Marchio del sito, separato da Lumen: unico rimando allo shop, scelto da Giulia, è la riga nel piè di pagina.
+# Lo shop non rimanda mai a questo sito. Niente newsletter dello shop in queste pagine.
 ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
 ST_EMAIL = "ciao@dilorenzogiulia.com"
@@ -45,7 +46,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 </main>
 <footer class="foot">
 <div class="wrap cols">
-<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="{ST_NOME}, home"><span>{ST_NOME}</span></a><p style="margin:0">Performance marketing per chi vende online.</p></div>
+<div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="{ST_NOME}, home"><span>{ST_NOME}</span></a><p style="margin:0">Performance marketing per chi vende online.</p><p class="ft-shop">Il mio shop di agende e libri: <a href="https://ehilumen.com/" target="_blank" rel="noopener">Lumen</a></p></div>
 <div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
 <div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
 <div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
