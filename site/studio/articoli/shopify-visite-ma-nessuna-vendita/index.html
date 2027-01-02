@@ -91,7 +91,9 @@ g('ac-n').textContent=!ok?'Ricontrolla i numeri: di solito ogni passaggio è pi�
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#fff;border-color:#fff" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v=36b35b70"></script>
-<script>LUMEN.email="ciao@dilorenzogiulia.com";LUMEN.metaPixelId="1214083171310703";(function(t,f){f=function(){t.classList.toggle('giu',scrollY>24)};addEventListener('scroll',f,{passive:true});f()})(document.querySelector('.st-top'))</script>
+<script>LUMEN.email="ciao@dilorenzogiulia.com";LUMEN.metaPixelId="1214083171310703";(function(t,f){f=function(){t.classList.toggle('giu',scrollY>24)};addEventListener('scroll',f,{passive:true});f()})(document.querySelector('.st-top'));
+/* clic verso il corso su Veda: fbq e gtag esistono solo dopo il consenso */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="/corsi/aprire-negozio-online"]');if(!a)return;var d=a.closest('footer')?'piè di pagina':'contenuto',t=a.href.indexOf('/m1-')>0?'prima lezione':'corso';if(window.gtag)gtag('event','clic_corso',{link_url:a.href,link_text:t+', '+d});if(window.fbq)fbq('trackCustom','ClicCorso',{destinazione:t,punto:d})})</script>
 <script src="/assets/js/main.js?v=3845cca0"></script>
 </body>
 </html>
