@@ -7,13 +7,15 @@ import { primoNome } from './email-studio.js';
 
 export const ITEM = 'servizio-v1';
 // Prezzi fissi solo dove Giulia li ha approvati: se cambiano, aggiornare anche la pagina in studio.py.
+// mensile: cent è il minimo da cui partire, da adattare al cliente (non si mostra sul sito).
+// meta: di norma si paga metà all'inizio e metà alla fine.
 // cent: null = a preventivo, l'importo si scrive quando si crea il link.
 export const SERVIZI = [
   { id: 'shopify-una', nome: 'Ottimizzazione Shopify, una pagina', cent: 39000, dettagli: 'Una pagina riordinata su telefono e computer, testi rivisti per un prodotto, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
-  { id: 'shopify-tutto', nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
-  { id: 'campagne', nome: 'Campagne pubblicitarie', cent: null, dettagli: '' },
-  { id: 'sito', nome: 'Sito e landing', cent: null, dettagli: '' },
-  { id: 'email', nome: 'Email e automazioni', cent: null, dettagli: '' },
+  { id: 'shopify-tutto', meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
+  { id: 'campagne', nome: 'Campagne pubblicitarie', cent: 30000, mensile: true, dettagli: '' },
+  { id: 'sito', meta: true, nome: 'Sito e landing', cent: null, dettagli: '' },
+  { id: 'email', meta: true, nome: 'Email e automazioni', cent: null, dettagli: '' },
   { id: 'numeri', nome: 'Tracciamento e numeri', cent: null, dettagli: '' },
   { id: 'altro', nome: 'Altro', cent: null, dettagli: '' },
 ];

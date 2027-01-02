@@ -560,18 +560,25 @@
           }).join('') + '</tbody></table></div>') + '</div></div><div>' +
         '<form class="card card-b" id="pf"><h2>Nuovo link</h2>' +
         '<div class="f"><label for="g-serv">Servizio</label><select class="in" id="g-serv">' + servizi.map(function (s) { return '<option value="' + s.id + '">' + esc(s.nome) + '</option>'; }).join('') + '</select></div>' +
-        '<div class="f"><label for="g-tit">Cosa legge il cliente</label><input class="in" id="g-tit" maxlength="150" required><span class="hint">Per acconti e mensilità scrivilo qui, per esempio «Campagne, febbraio 2027».</span></div>' +
+        '<div class="f"><label for="g-quota">Cosa incassi con questo link</label><select class="in" id="g-quota"><option value="">Tutto</option><option value="acconto">Metà, acconto</option><option value="saldo">Metà, saldo</option></select></div>' +
+        '<div class="f"><label for="g-tit">Cosa legge il cliente</label><input class="in" id="g-tit" maxlength="150" required><span class="hint">Per le campagne il mese è già scritto: cambialo se serve.</span></div>' +
         '<div class="f"><label for="g-det">Cosa comprende</label><textarea class="in" id="g-det" maxlength="2000"></textarea></div>' +
-        '<div class="f"><label for="g-imp">Importo</label><div class="pref"><input class="in" id="g-imp" inputmode="decimal" placeholder="0,00" required></div></div>' +
+        '<div class="f"><label for="g-imp">Importo</label><div class="pref"><input class="in" id="g-imp" inputmode="decimal" placeholder="0,00" required></div><span class="hint" id="g-aiuto"></span></div>' +
         '<div class="f"><label for="g-nome">Nome del cliente</label><input class="in" id="g-nome" value="' + esc(c ? c.nome : '') + '"></div>' +
         '<div class="f"><label for="g-mail">Email del cliente</label><input class="in" id="g-mail" type="email" required value="' + esc(c ? c.email : '') + '"></div>' +
         '<div style="text-align:right"><button class="btn btn-p" type="submit">Crea link</button></div></form></div></div>';
       var riempi = function () {
         var s = servizi.filter(function (x) { return x.id === $('#g-serv').value; })[0];
-        $('#g-tit').value = s.id === 'altro' ? '' : s.nome; $('#g-det').value = s.dettagli; $('#g-imp').value = inputFromCent(s.cent || (c && c.valore_cent));
+        var quota = $('#g-quota').value, tot = (s.mensile && c && c.valore_cent) || s.cent || (c && c.valore_cent);
+        // Con un totale dispari il centesimo in più va nell'acconto.
+        var imp = tot && quota ? (quota === 'acconto' ? Math.ceil(tot / 2) : Math.floor(tot / 2)) : tot;
+        $('#g-tit').value = (s.id === 'altro' ? '' : s.nome + (s.mensile ? ', ' + new Date().toLocaleDateString('it-IT', { month: 'long', year: 'numeric' }) : '')) + (quota && s.id !== 'altro' ? ', ' + quota : '');
+        $('#g-det').value = s.dettagli; $('#g-imp').value = inputFromCent(imp);
+        $('#g-aiuto').textContent = s.mensile ? 'Al mese. Il tuo minimo è ' + eur(s.cent) + '.' : quota && !tot ? 'Scrivi la metà del preventivo.' : '';
       };
-      $('#g-serv').addEventListener('change', riempi);
-      if (c && c.valore_cent) { var uguale = servizi.filter(function (s) { return s.cent === c.valore_cent; })[0]; $('#g-serv').value = uguale ? uguale.id : 'altro'; }
+      $('#g-serv').addEventListener('change', function () { var s = servizi.filter(function (x) { return x.id === $('#g-serv').value; })[0]; $('#g-quota').value = s.meta ? 'acconto' : ''; riempi(); });
+      $('#g-quota').addEventListener('change', riempi);
+      if (c && c.valore_cent) { var uguale = servizi.filter(function (s) { return s.cent === c.valore_cent; })[0]; $('#g-serv').value = uguale ? uguale.id : 'altro'; if (uguale && uguale.meta) $('#g-quota').value = 'acconto'; }
       riempi();
       var copia = function (t) { return navigator.clipboard.writeText(t).then(function () { toast('Link copiato'); }, function () { toast(t); }); };
       $('#pf').addEventListener('submit', function (e) {
