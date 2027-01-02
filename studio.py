@@ -13,6 +13,7 @@ ST_CSS = "-b"
 ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
 ST_EMAIL = "ciao@dilorenzogiulia.com"
+ST_PIXEL = "1214083171310703"  # pixel Meta del solo sito Marketing; lo shop usa quello in config.js
 
 ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli")]
 
@@ -58,7 +59,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#fff;border-color:#fff" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
-<script>LUMEN.email="{ST_EMAIL}";(function(t,f){{f=function(){{t.classList.toggle('giu',scrollY>24)}};addEventListener('scroll',f,{{passive:true}});f()}})(document.querySelector('.st-top'))</script>
+<script>LUMEN.email="{ST_EMAIL}";LUMEN.metaPixelId="{ST_PIXEL}";(function(t,f){{f=function(){{t.classList.toggle('giu',scrollY>24)}};addEventListener('scroll',f,{{passive:true}});f()}})(document.querySelector('.st-top'))</script>
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 </body>
 </html>'''
