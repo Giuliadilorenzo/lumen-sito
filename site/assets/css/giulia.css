@@ -317,3 +317,5 @@ body.studio.studio .cb li b{text-transform:lowercase}body.studio.studio .cb li:f
 body.studio.studio:has(.st-menu[open]) .st-top.st-top:not(.x){background:#f3f1ef;-webkit-backdrop-filter:none;backdrop-filter:none}
 @media(min-width:701px) and (max-width:1000px){.ap-t{max-width:36%}.ap img{object-position:88% 58%}body.studio.studio .ap h1{font-size:clamp(44px,6vw,60px)}.tl a{aspect-ratio:4/6}}
 @media(max-width:560px){body.studio.studio .foot li a{font-size:15px;letter-spacing:-.025em}}
+
+body.studio.studio .foot .ft-shop{margin:0;font-size:15px;color:var(--muted)}body.studio.studio .foot .ft-shop a{text-decoration:underline;text-underline-offset:4px}body.studio.studio .foot .ft-shop a:hover{color:var(--rosso)}
