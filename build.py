@@ -568,6 +568,8 @@ open(os.path.join(ROOT, "_headers"), "w").write("""/*
   X-Frame-Options: SAMEORIGIN
 /assets/*
   Cache-Control: public, max-age=86400
+/assets/fonts/*
+  Access-Control-Allow-Origin: *
 /assets/file/creator-desk-guida-all-uso.pdf
   X-Robots-Tag: noindex
 """)
