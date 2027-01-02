@@ -260,6 +260,12 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <dl class="sz-n"><div><dt>Come funziona</dt><dd>È un progetto a preventivo, deciso dopo la prima analisi gratuita. Puoi chiedermi anche una sola pagina. Se il negozio è su Shopify, ci sono <a href="/ottimizzazione-shopify/">due formule a prezzo fisso</a>.</dd></div>
 <div><dt>Cosa ti chiedo</dt><dd>L’accesso al sito e alle statistiche, le foto che hai e le domande che ti fanno più spesso i clienti.</dd></div>
 <div><dt>Quando è meglio aspettare</dt><dd>Se le visite sono ancora poche: sarebbe difficile capire se le modifiche hanno cambiato qualcosa.</dd></div></dl>
+<div class="sz-mis" id="misura"><div><h3>Nel sito è compresa anche la misura</h3><p>Quando il sito è online devi poter vedere se funziona. Per questo preparo anche la parte dei numeri, e te la lascio in ordine.</p></div>
+<ul><li><b>Google Analytics, intestato a te</b><span>Lo creo o sistemo quello che hai. L’account resta tuo, anche se un domani lavori con qualcun altro.</span></li>
+<li><b>Le azioni che contano</b><span>Oltre alle visite si vedono carrelli, ordini, moduli inviati e clic sui pulsanti principali. Se fai pubblicità collego anche il pixel.</span></li>
+<li><b>Il consenso ai cookie</b><span>Statistiche e pixel partono solo quando chi visita il sito accetta.</span></li>
+<li><b>Una prova prima della consegna</b><span>Faccio il percorso come un cliente, fino all’ordine o al modulo, e controllo che i dati arrivino.</span></li>
+<li><b>Una guida di una pagina</b><span>I pochi numeri da guardare ogni mese, e dove si trovano.</span></li></ul></div>
 </div></section>
 
 <section class="wrap sz" id="email">
@@ -283,7 +289,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <figure class="sz-ord"><dl><div><dt>Meta dice</dt><dd style="--q:62%">31 ordini</dd></div><div><dt>Google dice</dt><dd style="--q:44%">22 ordini</dd></div><div class="vero"><dt>Il negozio ne ha ricevuti</dt><dd style="--q:74%">37</dd></div></dl>
 <p>Sommando le due piattaforme verrebbero 53 ordini. Alcuni sono contati due volte.</p>
 <figcaption>Esempio inventato.</figcaption></figure>
-<dl class="sz-n"><div><dt>Come funziona</dt><dd>Lo controllo sempre prima di accendere una campagna. Puoi chiederlo anche da solo, a preventivo.</dd></div>
+<dl class="sz-n"><div><dt>Come funziona</dt><dd>Nei progetti di sito è <a href="#misura">già compreso</a>, e lo controllo sempre prima di accendere una campagna. Se il sito ce l’hai già, puoi chiederlo anche da solo, a preventivo.</dd></div>
 <div><dt>Cosa ti chiedo</dt><dd>L’accesso a sito, statistiche e account pubblicitari.</dd></div>
 <div><dt>Da sapere</dt><dd>Chi rifiuta i cookie non viene tracciato, quindi una parte degli ordini resterà sempre senza provenienza.</dd></div></dl>
 </div></section>
@@ -346,11 +352,11 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 <ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul>
 <details class="ac"><summary class="btn btn-ink">Acquista</summary>{st_acquista("shopify-una", f"Paga {st_prezzo('shopify-una')} €")}</details></article>
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
-<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul>
+<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Google Analytics collegato e provato con un ordine</li><li>Pronto in 2 o 3 settimane</li></ul>
 <details class="ac"><summary class="btn btn-ink">Inizia con {st_meta} €</summary><p>Gli altri {st_meta} € li paghi quando il lavoro è pronto, prima di pubblicarlo.</p>{st_acquista("shopify-tutto", f"Paga {st_meta} €")}</details></article>
 </div>
 <p class="sh-iva">Prima di iniziare guardo il negozio. Se la formula che hai scelto non è adatta te lo dico, e ti rimborso tutto. Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
-<dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
+<dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Prima di iniziare controllo che visite, carrelli e ordini vengano registrati bene. Poi un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
 <div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
 <div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>
 </section>
@@ -670,6 +676,8 @@ function c(){var r=Math.round((v('ao-p')/(1+v('ao-i')/100)-v('ao-c'))*100)/100,o
 g('ao-1').textContent=n(r,2)+' €';g('ao-2').textContent=ok?n(o,0)+(o===1?' ordine':' ordini'):'n.d.';g('ao-3').textContent=ok?'circa '+n(Math.ceil(o/.013/100)*100,0)+' visite':'n.d.';
 g('ao-n').textContent=ok?'La pubblicità non è ancora compresa.':'Così ogni ordine è in perdita: prima di aprire conviene rivedere prezzo, costi o spedizione.'}
 ['ao-p','ao-i','ao-c','ao-f'].forEach(function(i){g(i).addEventListener('input',c)})})();</script>'''
+ar_contati = '''<figure class="ar-mot"><figcaption><b>Gli ordini dello stesso mese</b></figcaption><ul><li style="--q:100%"><span>Ricevuti dal negozio</span><b>40</b></li><li style="--q:77.5%"><span>Visti da Analytics</span><b>31</b></li></ul>
+<p class="ar-nota">Esempio inventato. La differenza cambia da un sito all’altro.</p></figure>'''
 st_articoli = [
  dict(slug="shopify-visite-ma-nessuna-vendita", data="2026-12-29", data_it="29 dicembre 2026",
   titolo="Il negozio Shopify riceve visite ma non vende: cosa controllare",
@@ -784,7 +792,7 @@ st_articoli = [
 <h2>Lo schema da copiare</h2>
 <blockquote><p>[Cos’è] + [caratteristica che lo distingue]</p><p>[Prezzo]. Spedizione [costo], arriva [quando].</p><p>Per chi [situazione], perché [cosa risolve].</p><p>[Risposta al dubbio 1]<br>[Risposta al dubbio 2]<br>[Risposta al dubbio 3]</p><p>Misure: [altezza, larghezza, peso]. Materiale: [quale]. Si pulisce [come].</p><p>Se non va bene: [cosa fare, entro quando, chi paga il reso].</p></blockquote>
 <p>Comincia dal prodotto che riceve più visite e vende poco. Riscrivi solo quello, segnati la data e guarda se cambiano le aggiunte al carrello. Per leggere quel numero c’è la guida su <a href="/articoli/shopify-visite-ma-nessuna-vendita/">visite ma nessuna vendita</a>.</p>'''),
- dict(slug="aprire-negozio-online-conti", data="2027-01-02", data_it="2 gennaio 2027", corso=True,
+ dict(slug="aprire-negozio-online-conti", data="2027-01-02", data_it="2 gennaio 2027", chiusura="corso",
   titolo="Aprire un negozio online: i conti da fare prima",
   seo="Aprire un negozio online: i conti da fare prima",
   desc="Quanto resta di un ordine, quanti ordini servono al mese e quante visite per riceverli: i conti da fare prima di aprire un negozio online, con un esempio.",
@@ -818,6 +826,47 @@ st_articoli = [
 <h2>Il foglio da copiare</h2>
 <blockquote><p>Ordine medio, IVA inclusa: [quanto]</p><p>Meno IVA, prodotto, scatola, spedizione, commissioni, resi: [quanto]</p><p><strong>Resta da ogni ordine: [A]</strong></p><p>Spese fisse e tempo in un mese: [B]</p><p><strong>Ordini che servono ogni mese: [B diviso A]</strong></p><p>Persone che posso avvisare il primo giorno: [quante]</p></blockquote>
 <p>Per partita IVA, permessi e tasse parla prima con un commercialista: dipendono da cosa vendi e da come lavori già. Quando il negozio sarà aperto da qualche mese, potrai rifare il conto sui numeri veri con il <a href="/check-up/">check-up gratuito</a>.</p>'''),
+ dict(slug="google-analytics-sito-cosa-misurare", data="2027-01-02", data_it="2 gennaio 2027", chiusura="sito",
+  titolo="Google Analytics sul tuo sito: cosa misurare, e come capire se funziona",
+  seo="Google Analytics per il tuo sito: cosa misurare",
+  desc="Quali azioni registrare con Google Analytics su un e-commerce o un sito di servizi, come provarle prima di fidarti e quali numeri guardare ogni mese.",
+  lead="Un sito può essere bello e non dirti niente di quello che succede dentro. Bastano poche cose, messe bene all’inizio, per sapere da dove arrivano le persone e dove si fermano.",
+  testo=f'''<h2>Parti dalle domande, non dai grafici</h2>
+<p>Analytics ha decine di report e all’inizio è facile perdersi. Di solito le domande utili sono quattro, e ognuna ha un posto dove guardare.</p>
+<table class="ar-tab"><thead><tr><th scope="col">La domanda</th><th scope="col">Cosa serve per rispondere</th></tr></thead><tbody><tr><td>Da dove arrivano le persone?</td><td>La sorgente delle visite, con i link delle campagne scritti bene</td></tr><tr><td>Cosa guardano?</td><td>Le pagine viste, soprattutto la prima</td></tr><tr><td>Dove si fermano?</td><td>I passaggi fino all’ordine, registrati uno per uno</td></tr><tr><td>Cosa porta ordini o richieste?</td><td>L’ordine o il modulo inviato, collegato alla visita</td></tr></tbody></table>
+<p>Le prime due hanno una risposta quasi subito. Per le altre Analytics deve sapere quali azioni contano per te, e questo va preparato.</p>
+
+<h2>Le azioni da registrare</h2>
+<p>In Analytics ogni azione si chiama evento. Google ha una lista di <a href="https://support.google.com/analytics/answer/9267735" rel="noopener">eventi consigliati</a> con nomi già decisi: conviene usare quelli, perché riempiono da soli i report sulle vendite e sui contatti.</p>
+<p>Se vendi online, ti servono questi quattro:</p>
+<ul><li><strong>view_item</strong>: ha aperto la pagina di un prodotto</li><li><strong>add_to_cart</strong>: l’ha messo nel carrello</li><li><strong>begin_checkout</strong>: ha iniziato il pagamento</li><li><strong>purchase</strong>: ha comprato, e per quale importo</li></ul>
+<p>Se invece offri un servizio, parti da <strong>generate_lead</strong>, cioè il modulo inviato. Aggiungi poi i clic che valgono un contatto: il numero di telefono, WhatsApp, il pulsante per prenotare.</p>
+<p>Su Shopify puoi collegare Analytics con il canale Google &amp; YouTube, che registra da solo una parte degli eventi. Nella <a href="https://help.shopify.com/it/manual/reports-and-analytics/google-analytics/google-analytics-setup" rel="noopener">guida di Shopify</a> c’è anche un dettaglio facile da dimenticare: finché il negozio è protetto da password, Analytics non registra eventi.</p>
+<p>Non serve registrare tutto. Se di un’azione non sapresti cosa fare una volta visto il numero, puoi lasciarla fuori.</p>
+
+<h2>L’account deve essere tuo</h2>
+<p>Crea Analytics con un indirizzo email della tua attività, e poi <a href="https://support.google.com/analytics/answer/9305788?hl=it" rel="noopener">aggiungi come utente</a> chi ti segue il sito o la pubblicità. Se un giorno cambi collaboratore gli togli l’accesso, e lo storico resta a te.</p>
+<p>Se il sito te l’ha fatto qualcun altro, controlla di avere il ruolo di amministratore. È una domanda semplice da fare oggi, un po’ meno quando il rapporto è finito.</p>
+
+<h2>Prima di fidarti, fai una prova</h2>
+<p>Un codice installato può anche non funzionare, o contare due volte. Per accorgertene bastano dieci minuti:</p>
+<ol><li>Apri il sito dal telefono e accetta i cookie.</li><li>Guarda un prodotto, mettilo nel carrello e completa un ordine vero, che poi annulli. Se hai un sito di servizi, invia il modulo.</li><li>Intanto tieni aperto sul computer il report <a href="https://support.google.com/analytics/answer/9271392?hl=it" rel="noopener">In tempo reale</a> di Analytics e cerca i tuoi passaggi.</li><li>Controlla che ci siano tutti, una volta sola, e che l’importo sia giusto.</li></ol>
+<p>Se l’ordine compare due volte, spesso il codice è stato inserito in due punti, per esempio da un’app e a mano nel tema. Rifai la prova ogni volta che cambi tema o modifichi il pagamento.</p>
+
+<h2>Perché i numeri non coincidono</h2>
+<p>Prima o poi noterai che Analytics vede meno ordini di quelli che hai ricevuto.</p>
+{ar_contati}
+<p>Di solito non è un errore. Chi rifiuta i cookie può non essere contato, e alcuni browser bloccano questi strumenti. Per sapere quanto hai venduto fa fede il negozio. Analytics serve a confrontare: una pagina con un’altra, questo mese con quello prima.</p>
+<p>Se però la differenza cresce all’improvviso, o Analytics ne vede più del negozio, rifai la prova qui sopra.</p>
+<p>Il banner dei cookie non è un dettaglio: se hai scelto di chiedere il consenso, statistiche e pixel devono partire solo dopo il sì. Per capire cosa è obbligatorio nel tuo caso, chiedi a un consulente privacy.</p>
+
+<h2>Un’impostazione da cambiare subito</h2>
+<p>Nelle impostazioni della proprietà cerca la conservazione dei dati. Puoi scegliere tra <a href="https://support.google.com/analytics/answer/7667196?hl=it" rel="noopener">2 e 14 mesi</a>: con 14, nelle analisi più dettagliate puoi confrontare un periodo con lo stesso dell’anno prima. I report normali non cambiano. Se scegli 14 mesi, scrivilo anche nella tua informativa privacy.</p>
+
+<h2>Cosa guardare ogni mese</h2>
+<p>Bastano dieci minuti, sempre lo stesso giorno. Puoi copiare questo schema in un foglio e aggiungere una colonna al mese.</p>
+<blockquote><p>Visite: [quante], e le prime tre fonti: [quali]</p><p>Pagina da cui entrano di più: [quale]</p><p>Carrelli, pagamenti iniziati, ordini: [tre numeri]</p><p>Oppure, per un servizio: moduli e contatti ricevuti: [quanti]</p><p>Ordini secondo il negozio: [quanti]</p><p><strong>Cosa ho cambiato questo mese: [una riga]</strong></p></blockquote>
+<p>L’ultima riga è quella che si dimentica più spesso, e senza è difficile spiegare perché un numero è salito o sceso. Se vedi che le visite ci sono ma gli ordini no, puoi continuare con <a href="/articoli/shopify-visite-ma-nessuna-vendita/">visite ma nessuna vendita: cosa controllare</a>.</p>'''),
 ]
 def ar_indice(testo):
     """Dà un id a ogni h2 e restituisce testo e indice."""
@@ -832,23 +881,27 @@ for a in st_articoli:
     a["min"] = max(2, round(len(_re.sub(r"<script.*?</script>|<[^>]+>", " ", a["testo"], flags=_re.S).split()) / 200))
 def ar_ld(*x): return "".join(f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", **v}, ensure_ascii=False)}</script>\n' for v in x)
 
-# Chiusura degli articoli: l'analisi gratuita per chi vende già, il corso (corso=True) per chi deve ancora aprire.
+# Chiusura degli articoli: l'analisi gratuita per chi vende già, il corso (chiusura="corso") per chi deve ancora aprire, il servizio siti (chiusura="sito").
 ar_chiusura = '''<section class="ar-cta"><div class="wrap"><h2 class="h">Se vuoi, lo guardiamo insieme</h2>
 <div><p>Aiuto i negozi Shopify a sfruttare meglio le visite che ricevono già. Provo a comprare dal telefono e ti scrivo cosa ho notato, entro due giorni lavorativi. L’analisi è gratuita.</p>
 <div class="hx-btns"><a class="btn btn-ink" href="/ottimizzazione-shopify/#contatto">Fammi vedere il negozio</a><a class="btn btn-line" href="/ottimizzazione-shopify/">Formule e prezzi</a></div></div></div></section>'''
 ar_chiusura_corso = f'''<section class="ar-cta"><div class="wrap"><h2 class="h">Se il conto torna, il resto è nel corso</h2>
 <div><p>Il mio corso su Veda Academy va dai conti ai primi trenta giorni di apertura: dove vendere, con quale catalogo partire, cosa deve funzionare dopo l’ordine. Costa {ST_CORSO["prezzo"]}, IVA inclusa. Il primo modulo è gratuito e si legge anche senza registrarsi.</p>
 <div class="hx-btns"><a class="btn btn-ink" href="{ST_CORSO["lezione"]}" target="_blank" rel="noopener">Leggi la prima lezione</a><a class="btn btn-line" href="{ST_CORSO["url"]}" target="_blank" rel="noopener">Vai al corso</a></div></div></div></section>'''
+ar_chiusura_sito = '''<section class="ar-cta"><div class="wrap"><h2 class="h">Se preferisci, lo preparo io</h2>
+<div><p>Quando lavoro su un sito la misura è compresa: Analytics intestato a te, le azioni importanti registrate, una prova prima della consegna e una guida di una pagina. Se il sito ce l’hai già, puoi chiedermi anche solo questa parte.</p>
+<div class="hx-btns"><a class="btn btn-ink" href="/servizi/#contatto">Scrivimi</a><a class="btn btn-line" href="/servizi/#misura">Cosa è compreso</a></div></div></div></section>'''
+ar_chiusure = {"analisi": ar_chiusura, "corso": ar_chiusura_corso, "sito": ar_chiusura_sito}
 
 ar_primo, ar_altri = st_articoli[0], st_articoli[1:]
 studio_page("/articoli/", "Articoli per chi ha un negozio online o vuole aprirlo | Giulia Di Lorenzo",
-    "Guide pratiche per chi vende online o sta per iniziare: i conti prima di aprire, visite che non diventano vendite, carrelli abbandonati, schede prodotto.",
+    "Guide pratiche per chi vende online o sta per iniziare: i conti prima di aprire, visite che non diventano vendite, Google Analytics, carrelli abbandonati, schede prodotto.",
     f'''<section class="wrap pg-testa"><h1 class="h">Articoli</h1>
 <p class="lead">Guide per chi ha un negozio online, o sta pensando di aprirne uno. Puoi metterle in pratica anche da te.</p></section>
 <section class="wrap ar-el">
 <a class="ar-g" href="{ar_url(ar_primo)}"><div class="ar-punti" aria-hidden="true">{"".join(f'<i class="{"o" if n < 1 else "p" if n < 3 else "c" if n < 6 else ""}"></i>' for n in range(100))}</div><div><h2>{ar_primo["titolo"]}</h2><p>{ar_primo["lead"]}</p><span>{ar_primo["min"]} minuti di lettura</span></div></a>
 {"".join(f'<a class="ar-p" href="{ar_url(a)}"><h2>{a["titolo"]}</h2><p>{a["lead"]}</p><span>{a["min"]} minuti di lettura</span></a>' for a in ar_altri)}
-<a class="ar-p" href="{ST_CORSO["url"]}" target="_blank" rel="noopener"><h2>Il corso: aprire un negozio online, dai conti al lancio</h2><p>Se vuoi un percorso completo, l’ho preparato su Veda Academy: nove lezioni da leggere, con esercizi e un foglio di lavoro. Il primo modulo è gratuito.</p><span>Corso, {ST_CORSO["prezzo"]}</span></a>
+<a class="ar-p" style="grid-column:1/-1" href="{ST_CORSO["url"]}" target="_blank" rel="noopener"><h2>Il corso: aprire un negozio online, dai conti al lancio</h2><p>Se vuoi un percorso completo, l’ho preparato su Veda Academy: nove lezioni da leggere, con esercizi e un foglio di lavoro. Il primo modulo è gratuito.</p><span>Corso, {ST_CORSO["prezzo"]}</span></a>
 </section>''',
     ar_ld({"@type": "Blog", "name": "Articoli di Giulia Di Lorenzo", "url": f"{STUDIO_DOMAIN}/articoli/", "inLanguage": "it",
            "blogPost": [{"@type": "BlogPosting", "headline": a["titolo"], "url": STUDIO_DOMAIN + ar_url(a), "datePublished": a["data"]} for a in st_articoli]}))
@@ -862,7 +915,7 @@ for a in st_articoli:
 <div class="ar-corpo"><div class="wrap"><nav class="ar-ind" aria-label="In questo articolo"><details open><summary>In questo articolo</summary><ol>{indice}</ol></details><script>if(innerWidth<961)document.querySelector(".ar-ind details").open=false</script></nav>
 <div class="ar-testo">{testo}</div></div></div>
 </article>
-{ar_chiusura_corso if a.get('corso') else ar_chiusura}
+{ar_chiusure[a.get('chiusura', 'analisi')]}
 <section class="wrap ar-dopo"><h2>Continua da qui</h2><ul>{altri}</ul></section>''',
         f'<meta property="og:image" content="{img}"><meta property="og:url" content="{STUDIO_DOMAIN}{ar_url(a)}"><meta property="article:published_time" content="{a["data"]}"><meta name="twitter:card" content="summary_large_image">\n'
         + ar_ld({"@type": "BlogPosting", "headline": a["titolo"], "description": a["desc"], "image": img, "datePublished": a["data"], "dateModified": a.get("agg", a["data"]), "inLanguage": "it",

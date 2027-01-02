@@ -15,7 +15,7 @@ export const ITEM = 'servizio-v1';
 export const SERVIZI = [
   { id: 'consulenza', diretto: true, nome: 'Consulenza di un’ora', cent: 9000, dettagli: 'Un’ora in videochiamata su sito, annunci e numeri. Entro due giorni lavorativi ricevi un riepilogo scritto con le priorità.' },
   { id: 'shopify-una', diretto: true, nome: 'Ottimizzazione Shopify, una pagina', cent: 39000, dettagli: 'Una pagina riordinata su telefono e computer, testi rivisti per un prodotto, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
-  { id: 'shopify-tutto', diretto: true, meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
+  { id: 'shopify-tutto', diretto: true, meta: true, nome: 'Ottimizzazione Shopify, percorso completo', cent: 89000, dettagli: 'Home, pagina prodotto e carrello su telefono e computer, testi rivisti per tre prodotti, impostazioni di pagamento e spedizione controllate, Google Analytics collegato e provato, un giro di modifiche e controllo dei dati dopo 30 giorni.' },
   { id: 'campagne', nome: 'Campagne pubblicitarie', cent: 30000, mensile: true, dettagli: '' },
   { id: 'sito', meta: true, nome: 'Sito e landing', cent: null, dettagli: '' },
   { id: 'email', meta: true, nome: 'Email e automazioni', cent: null, dettagli: '' },
