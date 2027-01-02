@@ -148,19 +148,15 @@ st_corso = f'''<section class="co" id="corso"><div><h2 class="h">{ST_CORSO["tito
 st_form_breve = _re.sub(r'<label class="field">(?:Cosa vendi online|Budget pubblicitario).*?</label>\n', "", st_form)
 st_faq_home = [st_faq[n] for n in (0, 2, 3, 5)]
 st_faq_home_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq_home)
-st_home = f'''<section class="ap">
-<picture><source media="(max-width:700px)" srcset="/assets/img/studio/home-m.jpg" width="994" height="1096"><img src="/assets/img/studio/home.jpg" width="2040" height="1275" fetchpriority="high" alt="Due telefoni: davanti la pagina di un negozio con una borsa in vendita, dietro l’elenco degli ordini di oggi."></picture>
-<div class="ap-t"><h1 class="h">Performance marketing per <span>e-commerce</span></h1>
-<p>Campagne, sito ed email per chi vende online.</p>
-<div class="ap-b"><a class="btn btn-ink" href="#servizi">Vedi i servizi</a><a class="btn btn-line" href="#contatto">Scrivimi</a></div></div>
-<p class="ap-n">Negozio inventato</p>
-</section>
+st_home = f'''<section class="hb"><h1 class="h"><span>Campagne <i aria-hidden="true" style="background-image:url(/assets/img/studio/cursore.jpg)"></i></span> <span>sito <i aria-hidden="true" style="background-image:url(/assets/img/studio/borsa.jpg)"></i></span> <span>ed email <i aria-hidden="true" style="background-image:url(/assets/img/studio/busta.jpg)"></i></span> <span class="hb-u">per chi vende online</span></h1>
+<div class="hb-g"><p>Performance marketing per e-commerce. Ogni progetto lo seguo io, dall’inizio alla fine.</p>
+<a class="hb-c" href="{ST_CONSULENZA}"><span><b>Consulenza di un’ora</b>Per capire cosa ti serve e da dove partire</span><em>90 €</em><strong>{"Richiedila" if ST_CONSULENZA == "#contatto" else "Prenota"}</strong></a></div></section>
 
 <section class="fr"><p>Sono Giulia. Aiuto chi vende online a far crescere il fatturato, con le campagne pubblicitarie e tutto quello che ci sta intorno.</p>
 <p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante.</p></section>
 
 <section class="bn" id="servizi" aria-label="Servizi">
-<a class="bn-a" href="{ST_CONSULENZA}" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Consulenza di un’ora</h2><div><p>Parliamo del tuo progetto, di cosa ti serve e da dove conviene partire.</p><span>Inizia da qui</span></div></a>
+<a class="bn-a" href="{ST_CONSULENZA}" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Consulenza di un’ora</h2><div><p>Parliamo del tuo progetto, di cosa ti serve e da dove conviene partire. 90 €.</p><span>Inizia da qui</span></div></a>
 <a class="bn-b" href="/ottimizzazione-shopify/#formule"><img src="/assets/img/studio/borsa.jpg" alt="" loading="lazy"><h2>Negozio Shopify</h2><div><p>Home, pagina prodotto e carrello più chiari. Da 390 €.</p><span>Vedi le formule</span></div></a>
 <a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><div><span>Scopri</span></div></a>
 <a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email</h2><div><span>Scopri</span></div></a>
