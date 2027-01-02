@@ -9,7 +9,9 @@ export const STUDIO_EMAIL='ciao@dilorenzogiulia.com'
 // Guida all'uso in PDF, uguale per clienti e creator
 export const guida=studio+'/assets/file/creator-desk-guida-all-uso.pdf'
 export const open=true
+// Pixel dello shop Lumen. Il sito Marketing, Creator Desk compreso, usa il suo: da cambiare insieme a ST_PIXEL in studio.py.
 export const pixelId='1525568139508109'
+export const pixelMarketing='1214083171310703'
 export const price='29.70'
 export const terms="Venditore: Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia, Italia. Tel. 3315949004, "+STUDIO_EMAIL+". Creator Desk 1.0, licenza individuale per uso anche professionale. Prezzo totale 29,70 € una tantum. Dopo il pagamento ricevi via email e sulla pagina di conferma un link personale per scaricare il file HTML. Conservane una copia. Richiede computer, browser moderno con JavaScript e memoria locale. Salva periodicamente il backup JSON. Nessun servizio cloud o abbonamento. Puoi usare e condividere i materiali che crei, senza rivendere o distribuire il software. Per i consumatori il termine di recesso è di 14 giorni dalla conclusione del contratto. Con la tua richiesta espressa di esecuzione immediata e la tua accettazione della perdita del diritto, il recesso viene meno all’inizio della fornitura digitale. Fino a quel momento puoi scrivere a "+STUDIO_EMAIL+" indicando nome, ordine, data e volontà di recedere. Resta ferma la garanzia legale di conformità, inclusi i rimedi previsti dalla legge. Per assistenza e reclami contatta il venditore. Confermiamo la tua richiesta espressa di fornitura immediata e la tua accettazione della perdita del diritto di recesso con l’inizio della fornitura."
 export async function setup(db){
@@ -23,7 +25,7 @@ export async function deliver(s,env){
  const nuova=await db.prepare('INSERT OR IGNORE INTO desk_sales(session,token,version,email,created) VALUES(?,?,?,?,?)').bind(id,crypto.randomUUID(),version,email,Date.now()).run()
  // Una sola volta per ordine (webhook e pagina di conferma possono arrivare entrambi).
  if(nuova.meta?.changes){
-  await capiPurchase(s,env).catch(()=>{})
+  await capiPurchase(s,env,{url:studio+'/creator-desk/',value:Number(price),id:'creator-desk'},pixelMarketing,env.META_CAPI_TOKEN_MARKETING||'').catch(()=>{})
   // Lista clienti, non promozionale: nessuna iscrizione alla newsletter.
   if(!await brevoUpsertContact(env,email,{},[BREVO_CLIENTI_DESK_LIST]).catch(()=>false))console.error('Creator Desk: cliente non aggiunto alla lista Brevo')
  }
@@ -42,12 +44,12 @@ export async function deliver(s,env){
 }
 
 // Meta Conversions API: invia l'acquisto solo se al checkout c'era il consenso ai cookie di marketing.
-// Variabile su Cloudflare: META_CAPI_TOKEN (Gestione eventi → Impostazioni → Conversions API → Genera token).
+// Variabili su Cloudflare: META_CAPI_TOKEN per lo shop, META_CAPI_TOKEN_MARKETING per Creator Desk (Gestione eventi → Impostazioni → Conversions API → Genera token).
 // Facoltativa: META_TEST_EVENT_CODE per vedere gli eventi in "Prova eventi".
 async function sha(v){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(v).trim().toLowerCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-export async function capiPurchase(s,env,prodotto={url:studio+'/creator-desk/',value:Number(price),id:'creator-desk'}){
+export async function capiPurchase(s,env,prodotto,pixel=pixelId,token=env.META_CAPI_TOKEN){
  const m=s.metadata||{}
- if(m.mk!=='si'||!env.META_CAPI_TOKEN)return
+ if(m.mk!=='si'||!token)return
  const cd=s.customer_details||{},a=cd.address||{},ud={em:[await sha(cd.email)]}
  const parts=(cd.name||'').trim().split(/\s+/).filter(Boolean)
  if(parts.length){ud.fn=[await sha(parts[0])];if(parts.length>1)ud.ln=[await sha(parts.slice(1).join(' '))]}
@@ -61,6 +63,6 @@ export async function capiPurchase(s,env,prodotto={url:studio+'/creator-desk/',v
  const body={data:[{event_name:'Purchase',event_time:Math.floor(Date.now()/1000),event_id:s.id,action_source:'website',event_source_url:prodotto.url,user_data:ud,custom_data:{currency:'EUR',value:prodotto.value,content_ids:[prodotto.id],content_type:'product',order_id:s.id}}]}
  if(env.META_TEST_EVENT_CODE)body.test_event_code=env.META_TEST_EVENT_CODE
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),5000)
- try{await fetch('https://graph.facebook.com/v26.0/'+pixelId+'/events?access_token='+encodeURIComponent(env.META_CAPI_TOKEN.trim()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal})}
+ try{await fetch('https://graph.facebook.com/v26.0/'+pixel+'/events?access_token='+encodeURIComponent(token.trim()),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal})}
  finally{clearTimeout(t)}
 }

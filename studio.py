@@ -13,6 +13,7 @@ ST_CSS = "-b"
 ST_NOME = "Giulia Di Lorenzo"
 # Email pubblica del sito. Da cambiare insieme a STUDIO_EMAIL in functions/_lib/desk.js.
 ST_EMAIL = "ciao@dilorenzogiulia.com"
+ST_PIXEL = "1214083171310703"  # pixel Meta del solo sito Marketing; lo shop usa quello in config.js
 
 ST_MENU = [("/servizi/", "Servizi"), ("/ottimizzazione-shopify/", "Negozi Shopify"), ("/casi-studio/", "Casi studio"), ("/articoli/", "Articoli")]
 
@@ -58,7 +59,7 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <div class="acts"><button class="btn btn-lime" data-consent="si" type="button">Accetta</button><button class="btn btn-line" style="color:#fff;border-color:#fff" data-consent="no" type="button">Solo necessari</button></div>
 </div>
 <script src="/assets/js/config.js?v={ver("assets/js/config.js")}"></script>
-<script>LUMEN.email="{ST_EMAIL}";(function(t,f){{f=function(){{t.classList.toggle('giu',scrollY>24)}};addEventListener('scroll',f,{{passive:true}});f()}})(document.querySelector('.st-top'))</script>
+<script>LUMEN.email="{ST_EMAIL}";LUMEN.metaPixelId="{ST_PIXEL}";(function(t,f){{f=function(){{t.classList.toggle('giu',scrollY>24)}};addEventListener('scroll',f,{{passive:true}});f()}})(document.querySelector('.st-top'))</script>
 <script src="/assets/js/main.js?v={ver("assets/js/main.js")}"></script>
 </body>
 </html>'''
@@ -548,7 +549,7 @@ body.studio.studio main>.ck .wrap,body.studio.studio main>.ck-dopo .wrap{padding
 """
 ck_js = """<script>(function(){
 """ + ck_conti + """
-var g=function(i){return document.getElementById(i)},f=g('ck-f'),visto=false,campi=['prezzo','prodotto','spedizione','visite','ordini','ads'];
+var g=function(i){return document.getElementById(i)},f=g('ck-f'),visto=false,contato=false,campi=['prezzo','prodotto','spedizione','visite','ordini','ads'];
 function leggi(){var d={iva:Number(g('ck-iva').value),clic:ckNumero(g('ck-clic').value)};campi.forEach(function(k){var v=g('ck-'+k).value.trim();d[k]=k==='ads'&&!v?0:ckNumero(v)});return d}
 function lista(el,voci){el.textContent='';voci.forEach(function(v){var li=document.createElement('li');li.textContent=v;el.appendChild(li)})}
 function errore(x){campi.concat('clic').forEach(function(k){g('ck-'+k).removeAttribute('aria-invalid')});g('ck-err').textContent=g('ck-err2').textContent='';
@@ -564,6 +565,7 @@ var mx=Math.max(r.visita||0,r.clic);g('ck-vis').hidden=!pos||!d.visite;g('ck-q1'
 g('ck-mese').textContent=d.ordini||d.ads?(r.resta<0?'Nel mese, tolti i costi degli ordini e la pubblicità, mancano '+e(-r.resta):'Nel mese, tolti i costi degli ordini e la pubblicità, restano '+e(r.resta))+', prima di tasse e spese fisse.':'';
 g('ck-r').hidden=g('ck-dopo').hidden=false;visto=true;return r}
 f.addEventListener('submit',function(ev){ev.preventDefault();var r=mostra();if(r.errore){g(r.errore.campo==='clic'?'ck-clic':'ck-'+r.errore.campo).focus();return}
+if(!contato){contato=true;if(window.fbq)fbq('trackCustom','CheckupRisultato');if(window.gtag)gtag('event','checkup_risultato')}
 g('ck-h').focus({preventScroll:true});g('ck-r').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 f.addEventListener('input',function(){if(visto)mostra()});g('ck-clic').addEventListener('input',mostra);
 var m=g('ck-mail'),msg=m.querySelector('.form-msg'),b=m.querySelector('button');
