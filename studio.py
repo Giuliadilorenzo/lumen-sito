@@ -47,9 +47,9 @@ def studio_page(path, title, desc, body, extra="", tipo="website"):
 <footer class="foot">
 <div class="wrap cols">
 <div class="stack" style="gap:12px"><a class="logo logo-foot st-logo" href="/" aria-label="{ST_NOME}, home"><span>{ST_NOME}</span></a><p style="margin:0">Performance marketing per chi vende online.</p><p class="ft-shop">Il mio shop di agende e libri: <a href="https://ehilumen.com/" target="_blank" rel="noopener">Lumen</a></p></div>
-<div><h4>Servizi</h4><ul><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
+<div><h4>Servizi</h4><ul><li><a href="/consulenza/">Consulenza di un’ora</a></li><li><a href="/servizi/#campagne">Campagne pubblicitarie</a></li><li><a href="/servizi/#sito">Sito e conversione</a></li><li><a href="/ottimizzazione-shopify/">Ottimizzazione Shopify</a></li><li><a href="/servizi/#email">Email e automazioni</a></li><li><a href="/servizi/#numeri">Tracciamento e numeri</a></li></ul></div>
 <div><h4>Pagine</h4><ul><li><a href="/casi-studio/">Casi studio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/prodotti-digitali/">Prodotti digitali</a></li><li><a href="/#contatto">Contatti</a></li><li><a data-email href="#">Email</a></li></ul></div>
-<div><h4>Aiuto</h4><ul><li><a href="/creator-desk/condizioni/">Condizioni di vendita</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
+<div><h4>Aiuto</h4><ul><li><a href="/servizi/condizioni/">Condizioni dei servizi</a></li><li><a href="/creator-desk/condizioni/">Condizioni Creator Desk</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/cookie/">Cookie</a></li><li><a href="#" data-open-cookie>Preferenze cookie</a></li></ul></div>
 </div>
 <div class="wrap legal"><span>© {datetime.date.today().year} {ST_NOME} · <span data-piva>P.IVA 04611870983</span></span></div>
 </footer>
@@ -137,8 +137,16 @@ st_chi = '''<section class="chi" id="chi-sono">
 <p>Con me parli direttamente, dalla prima analisi all’ultimo report. Se un’idea non mi convince te lo dico, e ti spiego perché.</p>
 <a class="btn btn-line" href="#contatto">Scrivimi</a></div>
 </section>''' if os.path.exists(os.path.join(ROOT, "assets", "img", "studio", "giulia.jpg")) else ""
-# Dove porta la scheda della consulenza: passa a "/consulenza/" quando la pagina esiste.
-ST_CONSULENZA = "#contatto"
+# ---- Servizi acquistabili: i prezzi stanno in functions/_lib/servizi.js e si leggono da lì ----
+def st_prezzo(sid):
+    """Prezzo intero in euro, o None se Giulia non l'ha ancora deciso: in quel caso il pulsante resta spento."""
+    riga = next(l for l in open(os.path.join(ROOT, "..", "functions", "_lib", "servizi.js"), encoding="utf-8") if f"id: '{sid}'" in l)
+    m = _re.search(r"cent: (\d+)", riga)
+    return int(m.group(1)) // 100 if m else None
+st_pc = st_prezzo("consulenza")
+st_pc_txt = f"{st_pc} €" if st_pc else "Prezzo da definire"
+# Dove porta la scheda della consulenza.
+ST_CONSULENZA = "/consulenza/"
 # Corso di Giulia su Veda: la sezione titolo, prezzo e modulo gratuito vengono dalla pagina del corso (2/1/2027); se cambiano lì, aggiornarli qui.
 ST_CORSO = {"url": "https://academy.veda.consulting/corsi/aprire-negozio-online", "titolo": "Aprire un negozio online, dai conti al lancio",
     "testo": "Il mio corso su Veda Academy, per chi sta pensando di vendere online: dove farlo, quanto resta di ogni ordine e come organizzare i primi 30 giorni. Costa 149 €, IVA inclusa, e il primo modulo è gratuito."}
@@ -150,13 +158,13 @@ st_faq_home = [st_faq[n] for n in (0, 2, 3, 5)]
 st_faq_home_html = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in st_faq_home)
 st_home = f'''<section class="hb"><h1 class="h"><span>Campagne <i aria-hidden="true" style="background-image:url(/assets/img/studio/cursore.jpg)"></i></span> <span>sito <i aria-hidden="true" style="background-image:url(/assets/img/studio/borsa.jpg)"></i></span> <span>ed email <i aria-hidden="true" style="background-image:url(/assets/img/studio/busta.jpg)"></i></span> <span class="hb-u">per chi vende online</span></h1>
 <div class="hb-g"><p>Performance marketing per e-commerce. Ogni progetto lo seguo io, dall’inizio alla fine.</p>
-<a class="hb-c" href="{ST_CONSULENZA}"><span><b>Consulenza di un’ora</b>Per capire cosa ti serve e da dove partire</span><em>90 €</em><strong>{"Richiedila" if ST_CONSULENZA == "#contatto" else "Prenota"}</strong></a></div></section>
+<a class="hb-c" href="{ST_CONSULENZA}"><span><b>Consulenza di un’ora</b>Per capire cosa ti serve e da dove partire</span><em>{st_pc_txt}</em><strong>Prenota</strong></a></div></section>
 
 <section class="fr"><p>Sono Giulia. Aiuto chi vende online a far crescere il fatturato, con le campagne pubblicitarie e tutto quello che ci sta intorno.</p>
 <p class="fr-2">Ho un background in economia e lo unisco al mio lavoro nella pubblicità, perché il ritorno sull’investimento è importante.</p></section>
 
 <section class="bn" id="servizi" aria-label="Servizi">
-<a class="bn-a" href="{ST_CONSULENZA}" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Consulenza di un’ora</h2><div><p>Parliamo del tuo progetto, di cosa ti serve e da dove conviene partire. 90 €.</p><span>Inizia da qui</span></div></a>
+<a class="bn-a" href="{ST_CONSULENZA}" style="background-image:url(/assets/img/studio/colonne.jpg)"><h2>Consulenza di un’ora</h2><div><p>Parliamo del tuo progetto, di cosa ti serve e da dove conviene partire. {st_pc_txt}.</p><span>Inizia da qui</span></div></a>
 <a class="bn-b" href="/ottimizzazione-shopify/#formule"><img src="/assets/img/studio/borsa.jpg" alt="" loading="lazy"><h2>Negozio Shopify</h2><div><p>Home, pagina prodotto e carrello più chiari. Da 390 €.</p><span>Vedi le formule</span></div></a>
 <a href="/servizi/#campagne" style="background-image:url(/assets/img/studio/cursore.jpg)"><h2>Campagne</h2><div><span>Scopri</span></div></a>
 <a href="/servizi/#email" style="background-image:url(/assets/img/studio/busta.jpg)"><h2>Email</h2><div><span>Scopri</span></div></a>
@@ -189,6 +197,16 @@ studio_page("/", "Giulia Di Lorenzo · Performance marketing per e-commerce",
             "Ads, sito, carrello, email e tracciamento: seguo il percorso di vendita del tuo e-commerce e ti aiuto a migliorarlo. Prima analisi gratuita.", st_home,
             f'<script type="application/ld+json">{st_org_ld}</script>\n<script type="application/ld+json">{st_faq_ld}</script>\n')
 
+def st_acquista(sid, testo):
+    """Casella delle condizioni e pulsante verso Stripe."""
+    if not st_prezzo(sid):
+        return '<div class="ac-f"><button class="btn btn-ink" type="button" disabled>Disponibile a breve</button></div>'
+    return f'''<form class="ac-f" method="post" action="/api/acquista"><input type="hidden" name="servizio" value="{sid}">
+<label class="check"><input type="checkbox" name="condizioni" value="si" required><span>Acquisto per la mia attività, anche se la sto avviando, e ho letto <a href="/servizi/condizioni/" target="_blank" rel="noopener">condizioni</a> e <a href="/privacy/" target="_blank" rel="noopener">privacy</a>.</span></label>
+<button class="btn btn-ink" type="submit">{testo}</button></form>'''
+ST_ACQ_CSS = f'<link rel="stylesheet" href="/assets/css/consulenza.css?v={ver("assets/css/consulenza.css")}">\n'
+st_meta = -(-st_prezzo("shopify-tutto") // 2)
+
 # ---- Servizi: ogni servizio ha il suo esempio di lavoro, dichiarato come inventato ----
 st_servizi = f'''<section class="sz-top"><div class="wrap">
 <h1 class="h">Servizi</h1>
@@ -200,6 +218,14 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 <li><a href="#numeri"><b>Non so da dove arrivano gli ordini</b><span>Numeri</span></a></li>
 </ul>
 </div></section>
+
+<section class="wrap li" id="acquista"><h2 class="h h-l">Da acquistare subito</h2>
+<ul>
+<li><a href="/consulenza/"><h3>Consulenza di un’ora</h3><p>Guardiamo insieme sito, annunci e numeri, e capiamo da dove partire.</p><b>{st_pc_txt if st_pc else "Da definire"}</b></a></li>
+<li><a href="/ottimizzazione-shopify/#formule"><h3>Shopify, una pagina</h3><p>Una pagina riordinata e i testi di un prodotto. Una settimana.</p><b>{st_prezzo("shopify-una")} €</b></a></li>
+<li><a href="/ottimizzazione-shopify/#formule"><h3>Shopify, percorso completo</h3><p>Home, pagina prodotto e carrello. Due o tre settimane.</p><b>{st_prezzo("shopify-tutto")} €</b></a></li>
+</ul>
+<p class="li-n">Campagne, siti ed email cambiano molto da un’attività all’altra, quindi preparo un preventivo. Puoi partire dalla consulenza o <a href="#contatto">scrivermi</a>.</p></section>
 
 <section class="wrap sz" id="campagne">
 <div class="sz-t"><h2 class="h">Campagne pubblicitarie</h2>
@@ -261,7 +287,7 @@ st_servizi = f'''<section class="sz-top"><div class="wrap">
 
 {st_form}'''
 studio_page("/servizi/", "Servizi: campagne, sito, email e tracciamento | Giulia Di Lorenzo",
-            "Cosa faccio per chi vende online: campagne pubblicitarie, sito e scheda prodotto, email e automazioni, tracciamento. Come funziona, cosa serve e quando è meglio aspettare.", st_servizi)
+            "Cosa faccio per chi vende online: campagne pubblicitarie, sito e scheda prodotto, email e automazioni, tracciamento. Come funziona, cosa serve e quando è meglio aspettare.", st_servizi, ST_ACQ_CSS)
 
 studio_page("/casi-studio/", "Casi studio: e-commerce, prenotazioni e formazione | Giulia Di Lorenzo",
             "Tre lavori raccontati con i numeri, le fonti e i loro limiti: un e-commerce, un parco giochi e la formazione online. I nomi dei clienti restano riservati.", st_casi)
@@ -309,11 +335,13 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 <section class="wrap sh-for" id="formule"><h2 class="h">Due formule</h2>
 <div class="sh-due">
 <article><h3>Una pagina</h3><p class="sh-prezzo" data-voce="una">390 €</p><p>Per chi vende pochi prodotti, o sa già quale pagina vorrebbe migliorare. Di solito è la pagina prodotto.</p>
-<ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul></article>
+<ul><li>La pagina riordinata, su telefono e computer</li><li>Testi rivisti per un prodotto</li><li>Pronta in una settimana</li></ul>
+<details class="ac"><summary class="btn btn-ink">Acquista</summary>{st_acquista("shopify-una", f"Paga {st_prezzo('shopify-una')} €")}</details></article>
 <article class="sh-tutto"><h3>Percorso completo</h3><p class="sh-prezzo" data-voce="tutto">890 €</p><p>Per chi riceve già visite e vuole sistemare tutta la strada, dall’arrivo sul sito fino al pagamento.</p>
-<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul></article>
+<ul><li>Home, pagina prodotto e carrello, su telefono e computer</li><li>Testi rivisti per tre prodotti</li><li>Impostazioni del pagamento e della spedizione controllate</li><li>Pronto in 2 o 3 settimane</li></ul>
+<details class="ac"><summary class="btn btn-ink">Inizia con {st_meta} €</summary><p>Gli altri {st_meta} € li paghi quando il lavoro è pronto, prima di pubblicarlo.</p>{st_acquista("shopify-tutto", f"Paga {st_meta} €")}</details></article>
 </div>
-<p class="sh-iva">Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
+<p class="sh-iva">Prima di iniziare guardo il negozio. Se la formula che hai scelto non è adatta te lo dico, e ti rimborso tutto. Sono in regime forfettario: ai prezzi non si aggiunge l’IVA.</p>
 <dl class="sz-n sh-con"><div><dt>Compreso in tutte e due</dt><dd>Un giro di modifiche dopo che hai visto l’anteprima, e un controllo dei dati dopo 30 giorni.</dd></div>
 <div><dt>Escluso</dt><dd>App e temi a pagamento, foto nuove, funzioni da programmare su misura. Se ne serve una, te lo dico prima di iniziare.</dd></div>
 <div><dt>Per tutti i prodotti</dt><dd>Su Shopify molte schede condividono lo stesso modello: sistemato quello, il nuovo ordine vale per tutte le schede che lo usano.</dd></div></dl>
@@ -336,7 +364,56 @@ st_shopify = f'''<section class="wrap pg-testa sh-testa"><h1 class="h">Ottimizzo
 {sh_form}
 <p class="wrap sh-marchio">Shopify è un marchio di Shopify Inc. Giulia Di Lorenzo lavora in modo indipendente, senza affiliazioni con Shopify.</p>'''
 studio_page("/ottimizzazione-shopify/", "Ottimizzazione negozio Shopify: pagina prodotto e carrello | Giulia Di Lorenzo",
-            "Miglioro home, pagina prodotto e carrello del tuo negozio Shopify, senza rifarlo da capo. Due formule con prezzo chiaro e prima analisi gratuita.", st_shopify)
+            "Miglioro home, pagina prodotto e carrello del tuo negozio Shopify, senza rifarlo da capo. Due formule con prezzo chiaro e prima analisi gratuita.", st_shopify, ST_ACQ_CSS)
+
+# ---- Consulenza di un'ora: pagina a sé, pensata anche per il link nel profilo Instagram ----
+co_ore = [(10, "Mi racconti", "Cosa vendi, a chi, e cosa vorresti ottenere nei prossimi mesi."),
+          (30, "Guardiamo insieme", "Apriamo sito, annunci e statistiche sullo schermo. Provo ad acquistare come farebbe un cliente e cerchiamo i punti in cui le persone si fermano."),
+          (20, "Mettiamo in ordine", "Scegliamo le prime cose da fare, quelle che possono aspettare e quelle che puoi fare senza di me.")]
+def co_scala():
+    """I sessanta minuti, una tacca ciascuno, divisi nelle tre parti dell'incontro."""
+    h, da = "", 0
+    for n, (min_, t, p) in enumerate(co_ore):
+        h += f'<li style="--m:{min_}"><div class="co-tac" aria-hidden="true">{"<i></i>" * min_}</div><small>{min_} minuti</small><h3>{t}</h3><p>{p}</p></li>'
+    return f'<ol class="co-ora">{h}</ol>'
+co_faq = [("Che differenza c’è con l’analisi gratuita?", "L’analisi gratuita è una prima risposta scritta: guardo il sito da fuori e ti dico cosa noto. Nella consulenza lavoriamo insieme per un’ora, anche sui tuoi dati, e puoi farmi tutte le domande che vuoi."),
+          ("Non ho ancora iniziato a vendere. Mi serve?", "Può essere utile se hai già un prodotto o un servizio in mente, per capire quali passi fare prima e quanto budget considerare. Se invece è ancora presto te lo dico prima dell’incontro e ti rimborso."),
+          ("Devo preparare qualcosa?", "Dopo il pagamento trovi poche domande a cui rispondere. Se hai già account pubblicitari o statistiche, tienili aperti: me li mostri condividendo lo schermo, non ti chiedo password."),
+          ("Posso spostare l’appuntamento?", "Sì, fino a 24 ore prima. Entro lo stesso termine puoi anche annullare e ricevere il rimborso completo."),
+          ("Dopo devo continuare con te?", "No. Il riepilogo resta tuo e puoi usarlo da solo, o con chi già ti segue.")]
+st_consulenza = f'''<section class="wrap co-testa"><h1 class="h">Un’ora per capire da dove partire</h1>
+<div><p class="lead">Ci vediamo in videochiamata e guardiamo insieme il tuo sito, gli annunci e i numeri. Alla fine hai un elenco chiaro di cose da fare, in ordine di importanza.</p>
+<div class="co-vai"><a class="btn btn-ink" href="#prenota">Prenota la consulenza</a><b>{st_pc_txt}</b></div></div></section>
+
+<section class="co-pan"><div class="wrap"><h2 class="h h-l">Come usiamo i sessanta minuti</h2>{co_scala()}</div></section>
+
+<section class="wrap co-pd">
+<div><h2 class="h h-l">Prima</h2><p>Rispondi a poche domande su cosa vendi e su cosa vorresti chiarire. Io guardo il sito prima di incontrarci, così non usiamo l’ora per le presentazioni.</p></div>
+<div><h2 class="h h-l">Dopo</h2><p>Entro due giorni lavorativi ti mando un riepilogo scritto: le tre priorità, perché vengono prima delle altre e come iniziare.</p></div>
+</section>
+
+<section class="co-pren" id="prenota"><div class="wrap"><div><h2 class="h h-l">Consulenza di un’ora</h2><p class="co-pr">{st_pc_txt}</p></div>
+<div><ol><li>Paghi con carta sulla pagina di Stripe</li><li>Rispondi alle domande</li><li>Fissiamo giorno e ora</li></ol>
+{st_acquista("consulenza", f"Paga {st_pc} €")}
+<p class="co-nota">Sono in regime forfettario: l’IVA non si aggiunge. Ricevi la fattura via email.</p></div></div></section>
+
+<section class="wrap st-faq"><h2 class="h h-l">Domande e risposte</h2>
+{"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in co_faq)}
+</section>'''
+studio_page("/consulenza/", "Consulenza di un’ora per chi vende online | Giulia Di Lorenzo",
+            "Un’ora in videochiamata su sito, annunci e numeri, per capire da dove partire. Dopo l’incontro ricevi un riepilogo scritto con le priorità.", st_consulenza, ST_ACQ_CSS)
+
+# Condizioni dei servizi: BOZZA, da far verificare a un consulente prima della pubblicazione.
+studio_page("/servizi/condizioni/", "Condizioni dei servizi | Giulia Di Lorenzo", "Cosa comprendono i servizi acquistabili online, pagamenti, spostamenti e rimborsi.", '<section class="wrap lg"><h1 class="h">Condizioni dei servizi</h1>' + "".join(f"<h2>{t}</h2><p>{x}</p>" for t, x in [
+    ("Chi vende", f"Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia. Email {ST_EMAIL}, telefono 3315949004."),
+    ("A chi sono rivolti", "I servizi sono riservati a chi li acquista per la propria impresa o professione, anche in fase di avvio. Non sono rivolti ai consumatori, cioè a chi acquista per scopi estranei alla propria attività."),
+    ("Consulenza di un’ora", "Comprende un incontro in videochiamata di 60 minuti e un riepilogo scritto, inviato entro due giorni lavorativi. Puoi spostare l’incontro, o annullarlo con rimborso completo, fino a 24 ore prima. Se annulli più tardi o non ti presenti, l’importo non viene rimborsato. Se devo spostarlo io, scegli tra una nuova data e il rimborso completo."),
+    ("Ottimizzazione Shopify", "Cosa comprende ogni formula è scritto nella <a href=\"/ottimizzazione-shopify/#formule\">pagina del servizio</a>. Prima di iniziare controllo il negozio: se la formula non è adatta te lo dico e rimborso tutto. I tempi partono da quando ho accessi e materiali. Le modifiche vengono pubblicate solo dopo la tua approvazione."),
+    ("Pagamenti", "La consulenza e la formula da una pagina si pagano per intero all’acquisto. Il percorso completo si paga in due parti uguali: la prima all’acquisto, la seconda a lavoro pronto, prima della pubblicazione. In regime forfettario l’IVA non si aggiunge. I pagamenti con carta sono gestiti da Stripe."),
+    ("Se ci si ferma a metà", "Se decidi di interrompere un lavoro già iniziato, paghi solo la parte svolta fino a quel momento e ti consegno quello che è pronto. Se l’importo versato è più alto, rimborso la differenza."),
+    ("Risultati", "Mi impegno a svolgere il lavoro con cura. Non posso garantire vendite o altri risultati, perché dipendono anche da prodotto, prezzo, mercato e traffico."),
+    ("Accessi e riservatezza", "Chiedo solo gli accessi necessari, che puoi togliere in qualsiasi momento, e non ti chiedo password. Le informazioni sulla tua attività restano riservate."),
+]) + "</section>")
 
 # ---- Prodotti digitali: per ora Creator Desk e il calcolatore gratuito ----
 st_prodotti = '''<section class="wrap pg-testa"><h1 class="h">Prodotti digitali</h1>
@@ -596,7 +673,7 @@ def st_legale(titolo, sezioni):
 
 studio_page("/privacy/", "Informativa privacy | Giulia Di Lorenzo", "Quali dati raccoglie questo sito, perché, chi li tratta e come chiedere di vederli, correggerli o cancellarli.", st_legale("Informativa privacy", [
     ("Titolare del trattamento", f"Giulia Di Lorenzo, P. IVA 04611870983, via Solera 32, Brescia. Per qualsiasi domanda sui tuoi dati scrivi a {ST_EMAIL}."),
-    ("Quali dati raccolgo", "Quelli che scrivi nei moduli: nome, email, sito e le informazioni sul tuo lavoro che decidi di raccontarmi. Con la richiesta salvo anche la pagina del modulo e, se presente nel link, la campagna da cui arrivi. Se acquisti Creator Desk ricevo nome, email, indirizzo di fatturazione e dettagli dell’ordine. I dati della carta li gestisce Stripe e non passano da me. Solo con il tuo consenso, Google Analytics e Meta raccolgono dati di navigazione e, in caso di acquisto, Meta riceve anche i dati necessari a misurarlo, in gran parte in forma cifrata."),
+    ("Quali dati raccolgo", "Quelli che scrivi nei moduli: nome, email, sito e le informazioni sul tuo lavoro che decidi di raccontarmi. Con la richiesta salvo anche la pagina del modulo e, se presente nel link, la campagna da cui arrivi. Se acquisti un servizio o Creator Desk ricevo nome, email, indirizzo di fatturazione e dettagli dell’ordine. I dati della carta li gestisce Stripe e non passano da me. Solo con il tuo consenso, Google Analytics e Meta raccolgono dati di navigazione e, in caso di acquisto, Meta riceve anche i dati necessari a misurarlo, in gran parte in forma cifrata."),
     ("Perché li uso", "Per rispondere alle richieste e preparare analisi e preventivi (misure precontrattuali), consegnare e assistere gli acquisti (contratto), rispettare gli obblighi di legge. Invio email commerciali solo con il tuo consenso, e sempre con il consenso misuro le visite e le campagne pubblicitarie."),
     ("Calcolatore e Creator Desk", "Le cifre e le schede che inserisci nel calcolatore e in Creator Desk restano nel tuo browser: non le ricevo e non posso recuperarle."),
     ("Chi tratta i dati per mio conto", "Brevo (contatti e invio email), Cloudflare (sito e database), Google (copia di sicurezza dei contatti iscritti e, con il consenso, statistiche), Stripe (pagamenti), Meta (solo con il consenso). Alcuni di questi fornitori possono trattare dati anche fuori dall’Unione Europea, con le garanzie indicate nelle loro informative."),
