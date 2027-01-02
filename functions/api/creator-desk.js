@@ -1,3 +1,4 @@
+import {conNome} from '../_lib/nome-stripe.js'
 import {studio,STUDIO_EMAIL,studiVecchi,guida,open,deliver,version,pixelId,price} from '../_lib/desk.js'
 const reply=(s,status=200,headers={})=>new Response(s,{status,headers:{'Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff',...headers}})
 // Pixel sulla pagina di conferma, solo se il visitatore ha accettato i cookie di marketing sul sito.
@@ -27,8 +28,8 @@ export async function onRequest({request:r,env}){
   if(ip)f.set('metadata[ip]',ip.slice(0,100))
   if(ua)f.set('metadata[ua]',ua.slice(0,500))
  }
- const resp=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Authorization:'Bearer '+env.STRIPE_SECRET_KEY.trim()},body:f.toString()})
- const s=await resp.json()
+ const resp=await conNome(f,async x=>{const q=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded',Authorization:'Bearer '+env.STRIPE_SECRET_KEY.trim()},body:x.toString()});return{ok:q.ok,dati:await q.json()}})
+ const s=resp.dati
  if(!resp.ok||!s.livemode||!s.url?.startsWith('https://checkout.stripe.com/'))return reply('Pagamento al momento non disponibile. Riprova più tardi.',503)
  return Response.redirect(s.url,303)
  }

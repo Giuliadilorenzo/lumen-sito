@@ -1,4 +1,5 @@
 // Pagina di pagamento personale di un servizio. Il link si crea dal back office (Pagamenti).
+import { conNome } from '../_lib/nome-stripe.js';
 import { esc, sameOrigin, clean, brevoEmail } from '../_lib/util.js';
 import { ensureSchema } from '../_lib/schema.js';
 import { STUDIO_EMAIL } from '../_lib/desk.js';
@@ -67,7 +68,7 @@ export async function onRequest({ request, env, params }) {
   const qui = url.origin + url.pathname;
   const f = parametriSessione(p.token, p.titolo, p.importo_cent, qui + '?grazie', qui);
   f.set('customer_email', p.cliente_email);
-  const r = await stripe(env, 'checkout/sessions', f).catch(() => null);
+  const r = await conNome(f, (x) => stripe(env, 'checkout/sessions', x)).catch(() => null);
   if (!sessioneValida(r)) {
     console.error('Servizi: sessione Stripe non creata', r?.dati?.error?.code || r?.dati?.error?.type || '');
     return pagina('Riprova', `<h1>Il pagamento non si apre</h1><p>Riprova tra qualche minuto.</p>${scrivimi}`, 503);
